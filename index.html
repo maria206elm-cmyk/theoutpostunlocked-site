@@ -85,7 +85,7 @@ c.querySelectorAll('[id]').forEach(n=>{const o=n.id;n.id='i-'+o;c.querySelectorA
 intro.append(c);const go=()=>{intro.classList.add('gone');setTimeout(()=>intro.remove(),900)};const t=setTimeout(go,4200);intro.addEventListener('click',()=>{clearTimeout(t);go()})})();
 // Waitlist: fill these in to save emails to your Supabase "waitlist" table.
 const SUPABASE_URL = 'https://vrecuusytqnomclezbeo.supabase.co';
-const SUPABASE_ANON_KEY = 'PASTE_ANON_KEY_HERE';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZyZWN1dXN5dHFub21jbGV6YmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzODgyMjgsImV4cCI6MjExMTk2NDIyOH0.Adldn1Q5BLm4CfD4O4aC6dWFTaCbi5K2zhYwdPOD5mM';
 const f = document.getElementById('f'), em = document.getElementById('em'), note = document.getElementById('note');
 f.addEventListener('submit', async e => {
   e.preventDefault();
