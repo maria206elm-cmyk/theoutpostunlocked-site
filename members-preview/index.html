@@ -372,7 +372,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
     $('idbox').hidden = data.status === 'declined';
     $('idstat').textContent = 'ID · ' + (ID[ids] || ids);
     const again = ['not_started', 'in_progress', 'abandoned', 'expired', 'declined'].includes(ids);
-    $('idbtn').hidden = !again;
+    $('idbtn').hidden = !again; $('idbtn').style.display = again ? '' : 'none';
     $('idbtn').textContent = ids === 'not_started' ? 'Verify my ID' : 'Continue ID check';
     $('idmsg').textContent = ids === 'approved' ? 'Thank you. Your ID is verified.'
       : ids === 'in_review' ? 'Your ID is being reviewed. No action needed.'
