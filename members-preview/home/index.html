@@ -74,6 +74,11 @@ dt{color:var(--muted)}dd{margin:0}
 .lock{padding:22px;border:1px dashed var(--gold-soft);color:var(--muted);text-align:center;margin-top:12px}
 .center{text-align:center}
 .empty{color:var(--muted);text-align:center;padding:40px 0}
+.val{border-top:1px solid var(--gold-soft);padding:16px 0}
+.val:first-of-type{border-top:0}
+.val p{font:400 17px/1.6 'Playfair Display',serif;margin:0;white-space:pre-wrap}
+.val .by{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.val .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .pop{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,6,17,.75)}
 .pop-in{max-width:380px;width:100%;background:var(--bg2);border:1.5px solid var(--gold);padding:30px 28px;text-align:center}
 .pop-in p{font:400 20px/1.4 'Playfair Display',serif;margin:0 0 22px}
@@ -130,6 +135,9 @@ dt{color:var(--muted)}dd{margin:0}
       <div style="margin-top:34px"><button class="btn" id="save" type="submit">Save my profile</button></div>
       <p class="note" id="enote" role="status"></p>
     </form>
+    <h2>Validations about you</h2>
+    <p class="lead">Members you have met can write a few words about you. Nothing shows on your profile until you publish it.</p>
+    <div id="myvals"></div>
   </section>
 
   <!-- Browse -->
@@ -230,6 +238,7 @@ dt{color:var(--muted)}dd{margin:0}
     $('nav').hidden = false;
     buildForm();
     await loadMyPhotos();
+    loadMyVals();
     show();
   }
 
@@ -329,6 +338,23 @@ dt{color:var(--muted)}dd{margin:0}
     setTimeout(() => { location.hash = 'browse'; }, 600);
   });
 
+  // ---------- validations about me ----------
+  const fdate = d => new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  async function loadMyVals() {
+    const { data } = await sb.from('validations').select('*').eq('about_id', me.id).order('created_at', { ascending: false });
+    const list = data || [], L = { pending: 'Waiting for you', published: 'Published', hidden: 'Hidden' };
+    $('myvals').innerHTML = list.length ? list.map(v => `<div class="val"><p>${esc(v.body)}</p>
+      <div class="by">${esc(v.author_username || 'Member')} · ${fdate(v.created_at)} · ${L[v.status]}</div>
+      <div class="acts">${v.status !== 'published' ? `<button type="button" class="btn-out" data-pub="${v.id}">Publish</button>` : ''}${v.status !== 'hidden' ? `<button type="button" class="btn-out" data-hide="${v.id}">Hide</button>` : ''}</div></div>`).join('')
+      : '<p class="lead">None yet.</p>';
+  }
+  $('myvals').addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    b.disabled = true;
+    await sb.from('validations').update({ status: b.dataset.pub ? 'published' : 'hidden' }).eq('id', b.dataset.pub || b.dataset.hide);
+    loadMyVals();
+  });
+
   // ---------- browse ----------
   let timer;
   ['fshow', 'fcountry', 'fmin', 'fmax', 'fme'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(browse, 350); }));
@@ -363,10 +389,12 @@ dt{color:var(--muted)}dd{margin:0}
     const box = $('member'); box.innerHTML = '<p class="empty">One moment…</p>';
     const { data: p } = await sb.from('profiles').select('*').eq('id', id).maybeSingle();
     if (!p) { box.innerHTML = '<p class="empty">This profile is not available.</p>'; return; }
-    const [{ data: ph }, { data: grants }] = await Promise.all([
+    const [{ data: ph }, { data: grants }, { data: vals }] = await Promise.all([
       sb.from('profile_photos').select('path,is_private,sort').eq('user_id', id).order('sort'),
       sb.from('album_access').select('owner_id,viewer_id').or(`and(owner_id.eq.${me.id},viewer_id.eq.${id}),and(owner_id.eq.${id},viewer_id.eq.${me.id})`),
+      sb.from('validations').select('*').eq('about_id', id).order('created_at', { ascending: false }),
     ]);
+    const pubVals = (vals || []).filter(v => v.status === 'published'), myVal = (vals || []).find(v => v.author_id === me.id);
     const photos = ph || [], urls = await signed(photos.map(x => x.path));
     const iShare = (grants || []).some(g => g.owner_id === me.id), theyShare = (grants || []).some(g => g.owner_id === id);
     const pub = photos.filter(x => !x.is_private), priv = photos.filter(x => x.is_private);
@@ -382,7 +410,23 @@ dt{color:var(--muted)}dd{margin:0}
       <h2>Private album</h2>
       ${priv.length ? (theyShare ? `<div class="photos">${priv.map(img).join('')}</div>` : `<div class="lock">${priv.length} private photo${priv.length > 1 ? 's' : ''}. Opens when ${esc(p.username)} shares it with you.</div>`) : `<p class="lead">No private photos.</p>`}
       <div style="margin-top:22px"><button class="btn-out" id="share" type="button">${iShare ? 'Stop sharing my private album' : 'Share my private album with ' + esc(p.username)}</button></div>
-      <p class="note" id="mnote"></p>`;
+      <p class="note" id="mnote"></p>
+      <h2>Validations</h2>
+      ${pubVals.length ? pubVals.map(v => `<div class="val"><p>${esc(v.body)}</p><div class="by">${esc(v.author_username || 'Member')} · ${fdate(v.created_at)}</div></div>`).join('') : '<p class="lead">No validations yet.</p>'}
+      <label for="vbody">${myVal ? 'Your validation' + (myVal.status === 'published' ? '' : ' (waiting for ' + esc(p.username) + ' to publish)') : 'Met ' + esc(p.username) + '? Leave a validation'}</label>
+      <textarea id="vbody" rows="4" maxlength="1000" placeholder="A few honest words about meeting them.">${esc(myVal ? myVal.body : '')}</textarea>
+      <div style="margin-top:14px"><button class="btn-out" id="vsave" type="button">${myVal ? 'Update my validation' : 'Send validation'}</button></div>
+      <p class="note" id="vnote"></p>`;
+    $('vsave').addEventListener('click', async () => {
+      const body = $('vbody').value.trim(), vn = $('vnote'); vn.classList.remove('err');
+      if (body.length < 10) { vn.textContent = 'Please write at least a sentence.'; vn.classList.add('err'); return; }
+      $('vsave').disabled = true;
+      const { error } = myVal
+        ? await sb.from('validations').update({ body }).eq('id', myVal.id)
+        : await sb.from('validations').insert({ about_id: id, author_id: me.id, body });
+      if (error) { vn.textContent = 'Could not send. Please try again.'; vn.classList.add('err'); console.error(error); $('vsave').disabled = false; return; }
+      member(id);
+    });
     $('share').addEventListener('click', async () => {
       const b = $('share'); b.disabled = true;
       const { error } = iShare
