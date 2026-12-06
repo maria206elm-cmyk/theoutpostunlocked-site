@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Outpost Unlocked · Members</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0f24;--bg2:#1c0918;--ink:#f4ece0;--gold:#d9b77a;--gold-soft:rgba(217,183,122,.55);--muted:#c7aebd}
+*{box-sizing:border-box;min-width:0;font-style:normal!important}
+html,body{margin:0}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% -10%,#4a1c3f 0%,var(--bg) 45%,var(--bg2) 100%)}
+body{background:var(--bg2);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;font-weight:300;min-height:100vh;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--gold-soft)}
+.brand{font:400 15px 'Playfair Display',serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a,.nav button{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:0;background:none;color:var(--ink);font-size:12px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;border-bottom:1px solid transparent}
+.nav a.on{color:var(--gold);border-bottom-color:var(--gold)}
+.view{display:none;padding:34px 0 60px}.view.on{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font:400 clamp(30px,5vw,44px)/1.1 'Playfair Display',Georgia,serif;margin:0}
+h2{font:400 15px 'Playfair Display',serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:36px 0 10px;padding-top:24px;border-top:1px solid var(--gold-soft)}
+.lead{color:var(--muted);margin:10px 0 0}
+label{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:18px}
+input,select,textarea{width:100%;margin-top:8px;background:transparent;border:0;border-bottom:1px solid var(--gold-soft);color:var(--ink);font:300 16px Montserrat,sans-serif;padding:10px 2px;min-height:44px}
+select option{background:var(--bg2)}
+textarea{border:1px solid var(--gold-soft);padding:12px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.chip{margin:0;font-size:12px;letter-spacing:.2em}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--gold-soft);border-radius:999px;color:var(--ink);cursor:pointer;text-transform:uppercase}
+.chip input:checked+span{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;border:0;border-radius:999px;background:var(--gold);color:var(--bg);font:500 14px Montserrat,sans-serif;letter-spacing:.1em;cursor:pointer}
+.btn-out{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid var(--gold-soft);border-radius:999px;background:none;color:var(--gold);font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.btn:disabled,.btn-out:disabled{opacity:.6;cursor:wait}
+.note{margin-top:14px;font-size:14px;color:var(--muted);min-height:18px}
+.note.err{color:#e8a0a0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+.who{font:400 20px 'Playfair Display',serif;margin:6px 0 0}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
+.photos figure{position:relative;margin:0;aspect-ratio:3/4;border:1px solid var(--gold-soft);overflow:hidden;background:#140611}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos figcaption{position:absolute;inset:auto 0 0 0;display:flex;gap:6px;padding:6px;background:linear-gradient(transparent,rgba(20,6,17,.9))}
+.photos figcaption button{flex:1;min-height:36px;border:1px solid var(--gold-soft);border-radius:999px;background:rgba(28,9,24,.8);color:var(--gold);font-size:10px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+.drop{display:flex;align-items:center;justify-content:center;min-height:90px;margin-top:12px;border:1px dashed var(--gold);cursor:pointer;letter-spacing:.3em;font-size:12px;color:var(--gold);text-transform:uppercase}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 18px;align-items:end}
+@media(max-width:800px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:28px}
+.mcard{display:block;border:1px solid var(--gold-soft);padding:6px;transition:border-color .2s}
+.mcard:hover,.mcard:focus-visible{border-color:var(--gold);outline:none}
+.mcard .ph{aspect-ratio:3/4;background:#140611;overflow:hidden}
+.mcard img{width:100%;height:100%;object-fit:cover;display:block}
+.mcard .meta{padding:12px 8px 8px}
+.mcard .u{font:400 19px 'Playfair Display',serif}
+.mcard .s{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{padding:6px 14px;border:1px solid var(--gold-soft);border-radius:999px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+dl{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:8px 14px;margin:12px 0 0;font-size:15px}
+dt{color:var(--muted)}dd{margin:0}
+.about{font:400 18px/1.6 'Playfair Display',serif;white-space:pre-wrap;margin-top:12px}
+.lock{padding:22px;border:1px dashed var(--gold-soft);color:var(--muted);text-align:center;margin-top:12px}
+.center{text-align:center}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">The Outpost</div>
+    <nav class="nav" id="nav" hidden>
+      <a href="#browse" data-v="browse">Browse</a>
+      <a href="#edit" data-v="edit">My profile</a>
+      <button type="button" id="out">Sign out</button>
+    </nav>
+  </header>
+
+  <section class="view" id="v-loading"><p class="empty">One moment…</p></section>
+
+  <!-- Edit my profile -->
+  <section class="view" id="v-edit">
+    <h1 id="ehead">Your profile</h1>
+    <p class="lead" id="elead">Finish your profile to start browsing. Every question has "Prefer not to say".</p>
+    <form id="f-edit" novalidate>
+      <h2>The basics</h2>
+      <div class="grid2">
+        <div><label for="pcity">City</label><input id="pcity" required maxlength="60"></div>
+        <div><label for="pcountry">Country</label><input id="pcountry" required maxlength="60"></div>
+      </div>
+      <label>Looking for</label>
+      <div class="chips" id="plook">
+        <label class="chip"><input type="checkbox" name="look" value="women"><span>Women</span></label>
+        <label class="chip"><input type="checkbox" name="look" value="couples"><span>Couples</span></label>
+      </div>
+      <label>Interested in</label>
+      <div class="chips" id="pconn"></div>
+      <label for="pabout">About <span id="pyou">you</span></label>
+      <textarea id="pabout" rows="5" maxlength="1200" placeholder="A few lines about what makes a great connection for you."></textarea>
+
+      <div class="cols">
+        <div><h2 id="herh">About her</h2><div id="herf"></div></div>
+        <div id="himwrap" hidden><h2>About him</h2><div id="himf"></div></div>
+      </div>
+
+      <h2>Photos</h2>
+      <p class="lead">At least 2 public photos with your face clearly shown. Your private album opens only for members you choose.</p>
+      <div class="photos" id="myphotos"></div>
+      <div class="grid2">
+        <label class="drop" for="addpub">+ Add public photos<input id="addpub" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+        <label class="drop" for="addpriv">+ Add to private album<input id="addpriv" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+      </div>
+      <button type="button" class="btn-out" id="useapp" style="margin-top:14px" hidden>Use my application photos</button>
+
+      <div style="margin-top:34px"><button class="btn" id="save" type="submit">Save my profile</button></div>
+      <p class="note" id="enote" role="status"></p>
+    </form>
+  </section>
+
+  <!-- Browse -->
+  <section class="view" id="v-browse">
+    <h1>Browse</h1>
+    <div class="filters" style="margin-top:10px">
+      <div><label for="fshow">Show</label><select id="fshow"><option value="">Women &amp; couples</option><option value="women">Women</option><option value="couples">Couples</option></select></div>
+      <div><label for="fcountry">Country</label><input id="fcountry" placeholder="Any"></div>
+      <div class="grid2" style="gap:0 10px"><div><label for="fmin">Age from</label><input id="fmin" type="number" min="21" max="99" value="21"></div><div><label for="fmax">To</label><input id="fmax" type="number" min="21" max="99" value="80"></div></div>
+      <div class="chips"><label class="chip"><input type="checkbox" id="fme" checked><span>Looking for me</span></label></div>
+    </div>
+    <div class="results" id="results"></div>
+    <p class="note center" id="bnote"></p>
+  </section>
+
+  <!-- One member -->
+  <section class="view" id="v-member">
+    <a href="#browse" class="btn-out">← Back</a>
+    <div id="member" style="margin-top:24px"></div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const sb = supabase.createClient('https://vrecuusytqnomclezbeo.supabase.co',
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZyZWN1dXN5dHFub21jbGV6YmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzODgyMjgsImV4cCI6MjExMTk2NDIyOH0.Adldn1Q5BLm4CfD4O4aC6dWFTaCbi5K2zhYwdPOD5mM');
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const PNS = 'Prefer not to say';
+  const HEIGHTS = []; for (let i = 58; i <= 80; i++) HEIGHTS.push(Math.floor(i / 12) + "'" + (i % 12) + '"');
+  const FIELDS = [
+    ['height', 'Height', HEIGHTS],
+    ['body', 'Body type', ['Slim', 'Athletic', 'Average', 'Curvy', 'Full figured', 'Muscular']],
+    ['ethnicity', 'Ethnic background', ['Asian', 'Black', 'Hispanic / Latino', 'Middle Eastern', 'Mixed', 'Native American', 'Pacific Islander', 'South Asian', 'White', 'Other']],
+    ['smoking', 'Smoking', ['No', 'Socially', 'Yes']],
+    ['drinking', 'Drinking', ['No', 'Socially', 'Yes']],
+    ['piercings', 'Piercings', ['None', 'A few', 'Many']],
+    ['tattoos', 'Tattoos', ['None', 'A few', 'Many']],
+    ['sexuality', 'Sexuality', { her: ['Straight', 'Bi-curious', 'Bisexual', 'Lesbian', 'Fluid'], him: ['Straight', 'Bi-curious', 'Bisexual', 'Gay', 'Fluid'] }],
+    ['orientation', 'Relationship style', ['Monogamous', 'Open-minded', 'Swinger', 'Polyamorous', 'ENM']],
+    ['experience', 'Experience', ['Curious', 'Newbie', 'Intermediate', 'Advanced']],
+    ['looks', 'Looks important?', ['Not important', 'Somewhat', 'Very']],
+    ['intel', 'Intelligence important?', ['Not important', 'Somewhat', 'Very']],
+  ];
+  const CONN = [['dinner', 'Dinner & drinks'], ['casual', 'Casual'], ['ongoing', 'Ongoing'], ['longterm', 'Long-term connection'], ['friendship', 'Friendship'], ['travel', 'Travel']];
+  const CONNL = Object.fromEntries(CONN);
+
+  let me = null, app = null, mine = null, myPhotos = [];
+
+  const ageFrom = born => { if (!born) return null; const [y, m] = born.split('-').map(Number), t = new Date(); let a = t.getFullYear() - y; if (t.getMonth() + 1 < m) a--; return a; };
+  const born = dob => dob ? dob.slice(0, 7) : null;   // keep year + month only, never the full birth date
+  const ages = p => [ageFrom(p.her && p.her.born), p.is_couple ? ageFrom(p.him && p.him.born) : null].filter(Boolean).join(' & ');
+
+  // ---------- shrink photos before upload ----------
+  const shrink = async f => {
+    try {
+      const bm = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(bm.width, bm.height));
+      const c = document.createElement('canvas'); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
+      c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+      const b = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+      return b || f;
+    } catch (e) { return f; }
+  };
+  const signed = async paths => {
+    if (!paths.length) return {};
+    const { data } = await sb.storage.from('member-photos').createSignedUrls(paths, 3600);
+    return Object.fromEntries((data || []).filter(d => d.signedUrl).map(d => [d.path, d.signedUrl]));
+  };
+
+  // ---------- routing ----------
+  const show = () => {
+    const h = location.hash.slice(1) || 'browse';
+    const [v, arg] = h.split('/');
+    if (!mine || !mine.completed) { if (v !== 'edit') { location.hash = 'edit'; return; } }
+    document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + (v === 'm' ? 'member' : v)));
+    document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+    if (v === 'browse') browse();
+    if (v === 'm' && arg) member(arg);
+    window.scrollTo(0, 0);
+  };
+  addEventListener('hashchange', show);
+
+  // ---------- start ----------
+  async function start() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) { location.href = '../#login'; return; }
+    me = session.user;
+    const { data: a } = await sb.from('applications').select('id,username,status,partner_involvement,answers,photo_paths').eq('id', me.id).maybeSingle();
+    if (!a || a.status !== 'approved') { location.href = '../#account'; return; }
+    app = a;
+    const { data: p } = await sb.from('profiles').select('*').eq('id', me.id).maybeSingle();
+    mine = p;
+    $('nav').hidden = false;
+    buildForm();
+    await loadMyPhotos();
+    show();
+  }
+
+  // ---------- edit profile ----------
+  function selectHtml(who, f) {
+    const [key, label, opts] = f, list = Array.isArray(opts) ? opts : opts[who];
+    return `<label for="${who}-${key}">${esc(label)}</label><select id="${who}-${key}" required><option value="">Choose…</option>${list.map(o => `<option>${esc(o)}</option>`).join('')}<option>${PNS}</option></select>`;
+  }
+  function buildForm() {
+    const couple = app.partner_involvement === 'both', x = app.answers || {};
+    $('himwrap').hidden = !couple;
+    $('herh').textContent = couple ? 'About her' : 'About you';
+    $('pyou').textContent = couple ? 'you two' : 'you';
+    $('herf').innerHTML = FIELDS.map(f => selectHtml('her', f)).join('') + `<label for="her-lang">Languages</label><input id="her-lang" maxlength="80" placeholder="English">`;
+    $('himf').innerHTML = FIELDS.map(f => selectHtml('him', f)).join('') + `<label for="him-lang">Languages</label><input id="him-lang" maxlength="80" placeholder="English">`;
+    $('pconn').innerHTML = CONN.map(([v, l]) => `<label class="chip"><input type="checkbox" name="conn" value="${v}"><span>${esc(l)}</span></label>`).join('');
+    const p = mine || { city: x.city, country: x.country, looking_for: [], connection: (x.looking_for || []).filter(v => CONNL[v]), her: {}, him: {} };
+    $('pcity').value = p.city || ''; $('pcountry').value = p.country || ''; $('pabout').value = p.about || '';
+    document.querySelectorAll('[name=look]').forEach(i => i.checked = (p.looking_for || []).includes(i.value));
+    document.querySelectorAll('[name=conn]').forEach(i => i.checked = (p.connection || []).includes(i.value));
+    for (const who of ['her', 'him']) {
+      const d = p[who] || {};
+      FIELDS.forEach(([k]) => { if (d[k]) $(`${who}-${k}`).value = d[k]; });
+      $(`${who}-lang`).value = d.lang || '';
+    }
+    $('ehead').textContent = mine && mine.completed ? 'Your profile' : 'Welcome, ' + app.username + '.';
+    $('elead').hidden = !!(mine && mine.completed);
+    $('useapp').hidden = !(app.photo_paths && app.photo_paths.length);
+  }
+
+  async function loadMyPhotos() {
+    const { data } = await sb.from('profile_photos').select('*').eq('user_id', me.id).order('sort');
+    myPhotos = data || [];
+    const urls = await signed(myPhotos.map(p => p.path));
+    $('myphotos').innerHTML = myPhotos.length ? myPhotos.map(p => `<figure><img src="${esc(urls[p.path] || '')}" alt="Your photo">
+      <figcaption><button type="button" data-t="${p.id}">${p.is_private ? 'Private' : 'Public'}</button><button type="button" data-d="${p.id}">Remove</button></figcaption></figure>`).join('')
+      : '<p class="lead">No photos yet.</p>';
+  }
+  $('myphotos').addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const p = myPhotos.find(x => x.id === (b.dataset.t || b.dataset.d)); if (!p) return;
+    b.disabled = true;
+    if (b.dataset.t) await sb.from('profile_photos').update({ is_private: !p.is_private }).eq('id', p.id);
+    else { await sb.from('profile_photos').delete().eq('id', p.id); await sb.storage.from('member-photos').remove([p.path]); }
+    await loadMyPhotos();
+  });
+  async function addPhotos(files, priv) {
+    const n = $('enote'); n.classList.remove('err');
+    for (const f of [...files].slice(0, 12)) {
+      n.textContent = 'Uploading…';
+      const b = await shrink(f), path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const { error } = await sb.storage.from('member-photos').upload(path, b, { contentType: 'image/jpeg' });
+      if (error) { n.textContent = 'A photo could not be uploaded. Please try again.'; n.classList.add('err'); console.error(error); continue; }
+      await sb.from('profile_photos').insert({ user_id: me.id, path, is_private: priv, sort: myPhotos.length + 1 });
+      myPhotos.push({});
+    }
+    n.textContent = '';
+    await loadMyPhotos();
+  }
+  $('addpub').addEventListener('change', e => { addPhotos(e.target.files, false); e.target.value = ''; });
+  $('addpriv').addEventListener('change', e => { addPhotos(e.target.files, true); e.target.value = ''; });
+  $('useapp').addEventListener('click', async () => {
+    const b = $('useapp'); b.disabled = true; b.textContent = 'Adding…';
+    const files = [];
+    for (const p of app.photo_paths || []) {
+      const { data } = await sb.storage.from('application-photos').download(p);
+      if (data) files.push(data);
+    }
+    await addPhotos(files, false);
+    b.hidden = true;
+  });
+
+  $('f-edit').addEventListener('submit', async e => {
+    e.preventDefault();
+    const n = $('enote'), couple = app.partner_involvement === 'both', x = app.answers || {};
+    n.classList.remove('err');
+    const pick = name => [...document.querySelectorAll(`[name=${name}]:checked`)].map(i => i.value);
+    const grab = who => Object.fromEntries(FIELDS.map(([k]) => [k, $(`${who}-${k}`).value]).concat([['lang', $(`${who}-lang`).value.trim()]]));
+    const her = { ...grab('her'), born: born(x.dob) }, him = couple ? { ...grab('him'), born: born(x.partner1 && x.partner1.dob) } : {};
+    const missing = [];
+    if (!$('pcity').value.trim() || !$('pcountry').value.trim()) missing.push('your city and country');
+    if (!pick('look').length) missing.push('who you are looking for');
+    if (FIELDS.some(([k]) => !her[k]) || (couple && FIELDS.some(([k]) => !him[k]))) missing.push('every profile question');
+    if (myPhotos.filter(p => p.id && !p.is_private).length < 2) missing.push('at least 2 public photos');
+    const row = {
+      id: me.id, username: app.username, city: $('pcity').value.trim(), country: $('pcountry').value.trim(),
+      about: $('pabout').value.trim(), looking_for: pick('look'), connection: pick('conn'), her, him, completed: !missing.length,
+    };
+    const btn = $('save'); btn.disabled = true;
+    const { data, error } = await sb.from('profiles').upsert(row).select().single();
+    btn.disabled = false;
+    if (error) { n.textContent = 'Could not save. Please try again.'; n.classList.add('err'); console.error(error); return; }
+    mine = data;
+    if (missing.length) { n.textContent = 'Saved. To start browsing, please add ' + missing.join(', ') + '.'; n.classList.add('err'); return; }
+    n.textContent = 'Saved.';
+    buildForm();
+    setTimeout(() => { location.hash = 'browse'; }, 600);
+  });
+
+  // ---------- browse ----------
+  let timer;
+  ['fshow', 'fcountry', 'fmin', 'fmax', 'fme'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(browse, 350); }));
+  async function browse() {
+    const out = $('results'), n = $('bnote');
+    n.textContent = 'Loading…';
+    let q = sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for').eq('completed', true).neq('id', me.id).order('updated_at', { ascending: false }).limit(120);
+    const showv = $('fshow').value;
+    if (showv === 'women') q = q.eq('is_couple', false);
+    if (showv === 'couples') q = q.eq('is_couple', true);
+    if ($('fme').checked) q = q.contains('looking_for', [mine.is_couple ? 'couples' : 'women']);
+    const c = $('fcountry').value.trim(); if (c) q = q.ilike('country', '%' + c + '%');
+    const { data, error } = await q;
+    if (error) { n.textContent = 'Could not load members.'; console.error(error); return; }
+    const lo = +$('fmin').value || 21, hi = +$('fmax').value || 99;
+    const list = (data || []).filter(p => { const a = ageFrom(p.her && p.her.born); return !a || (a >= lo && a <= hi); });
+    const ids = list.map(p => p.id);
+    let cover = {};
+    if (ids.length) {
+      const { data: ph } = await sb.from('profile_photos').select('user_id,path,sort').in('user_id', ids).eq('is_private', false).order('sort');
+      const first = {}; (ph || []).forEach(p => { if (!first[p.user_id]) first[p.user_id] = p.path; });
+      const urls = await signed(Object.values(first));
+      cover = Object.fromEntries(Object.entries(first).map(([u, p]) => [u, urls[p]]));
+    }
+    out.innerHTML = list.map(p => `<a class="mcard" href="#m/${p.id}"><div class="ph">${cover[p.id] ? `<img src="${esc(cover[p.id])}" alt="${esc(p.username)}" loading="lazy">` : ''}</div>
+      <div class="meta"><div class="u">${esc(p.username)}</div><div class="s">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''}</div><div class="s">${esc(p.city)}, ${esc(p.country)}</div></div></a>`).join('');
+    n.textContent = list.length ? '' : 'No members match yet. Try widening your search.';
+  }
+
+  // ---------- one member ----------
+  async function member(id) {
+    const box = $('member'); box.innerHTML = '<p class="empty">One moment…</p>';
+    const { data: p } = await sb.from('profiles').select('*').eq('id', id).maybeSingle();
+    if (!p) { box.innerHTML = '<p class="empty">This profile is not available.</p>'; return; }
+    const [{ data: ph }, { data: grants }] = await Promise.all([
+      sb.from('profile_photos').select('path,is_private,sort').eq('user_id', id).order('sort'),
+      sb.from('album_access').select('owner_id,viewer_id').or(`and(owner_id.eq.${me.id},viewer_id.eq.${id}),and(owner_id.eq.${id},viewer_id.eq.${me.id})`),
+    ]);
+    const photos = ph || [], urls = await signed(photos.map(x => x.path));
+    const iShare = (grants || []).some(g => g.owner_id === me.id), theyShare = (grants || []).some(g => g.owner_id === id);
+    const pub = photos.filter(x => !x.is_private), priv = photos.filter(x => x.is_private);
+    const img = x => `<figure><img src="${esc(urls[x.path] || '')}" alt="${esc(p.username)}" loading="lazy"></figure>`;
+    const details = d => `<dl>${FIELDS.map(([k, l]) => d[k] && d[k] !== PNS ? `<dt>${esc(l)}</dt><dd>${esc(d[k])}</dd>` : '').join('')}${d.lang ? `<dt>Languages</dt><dd>${esc(d.lang)}</dd>` : ''}</dl>`;
+    box.innerHTML = `
+      <h1>${esc(p.username)}</h1>
+      <p class="who">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''} · ${esc(p.city)}, ${esc(p.country)}</p>
+      <div class="tags">${(p.looking_for || []).map(v => `<span class="tag">Seeking ${esc(v)}</span>`).join('')}${(p.connection || []).map(v => `<span class="tag">${esc(CONNL[v] || v)}</span>`).join('')}</div>
+      <div class="photos">${pub.map(img).join('')}</div>
+      ${p.about ? `<h2>About</h2><p class="about">${esc(p.about)}</p>` : ''}
+      <div class="cols"><div><h2>${p.is_couple ? 'Her' : 'Details'}</h2>${details(p.her || {})}</div>${p.is_couple ? `<div><h2>Him</h2>${details(p.him || {})}</div>` : ''}</div>
+      <h2>Private album</h2>
+      ${priv.length ? (theyShare ? `<div class="photos">${priv.map(img).join('')}</div>` : `<div class="lock">${priv.length} private photo${priv.length > 1 ? 's' : ''}. Opens when ${esc(p.username)} shares it with you.</div>`) : `<p class="lead">No private photos.</p>`}
+      <div style="margin-top:22px"><button class="btn-out" id="share" type="button">${iShare ? 'Stop sharing my private album' : 'Share my private album with ' + esc(p.username)}</button></div>
+      <p class="note" id="mnote"></p>`;
+    $('share').addEventListener('click', async () => {
+      const b = $('share'); b.disabled = true;
+      const { error } = iShare
+        ? await sb.from('album_access').delete().eq('owner_id', me.id).eq('viewer_id', id)
+        : await sb.from('album_access').insert({ owner_id: me.id, viewer_id: id });
+      if (error) { $('mnote').textContent = 'Could not update. Please try again.'; console.error(error); b.disabled = false; return; }
+      member(id);
+    });
+  }
+
+  $('out').addEventListener('click', async () => { await sb.auth.signOut(); location.href = '../'; });
+  start();
+})();
+</script>
+</body>
+</html>

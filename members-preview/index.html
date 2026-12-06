@@ -374,6 +374,8 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
     if (!session) { location.hash = 'login'; return; }
     const { data, error } = await sb.from('applications').select('username,status,id_status').eq('id', session.user.id).maybeSingle();
     if (error || !data) { $('uname').textContent = 'member'; $('ustatus').textContent = 'Status · Not found'; $('umsg').textContent = 'We could not find your application.'; return; }
+    // Approved members go straight into the member area.
+    if (data.status === 'approved') { location.href = HOME + 'home/'; return; }
     $('uname').textContent = data.username;
     $('ustatus').textContent = 'Status · ' + (LABEL[data.status] || data.status);
     $('umsg').textContent = data.status === 'approved' ? 'Welcome in. Your profile setup opens here soon.'
