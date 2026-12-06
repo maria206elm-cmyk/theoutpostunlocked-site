@@ -56,6 +56,16 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
       <button class="btn" type="submit">Sign In</button>
       <p class="note err" id="ln"></p>
+      <p class="note"><a href="#" id="forgot" style="color:var(--gold);border-bottom:1px solid var(--gold-soft)">Forgot password?</a></p>
+    </form>
+  </div>
+
+  <div id="v-reset" hidden>
+    <form class="login" id="f-reset">
+      <p class="kicker">The Outpost</p><h1>New password</h1>
+      <label for="rp">New password</label><input id="rp" type="password" autocomplete="new-password" minlength="8" required>
+      <button class="btn" type="submit">Save password</button>
+      <p class="note" id="rn"></p>
     </form>
   </div>
 
@@ -94,6 +104,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
   let filter = 'pending';
 
   async function start() {
+    if (recovering) { showReset(); return; }
     const { data: { session } } = await sb.auth.getSession();
     if (!session) { $('v-login').hidden = false; $('v-dash').hidden = true; return; }
     const { data: isAdmin } = await sb.rpc('is_admin');
@@ -106,6 +117,23 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     const { error } = await sb.auth.signInWithPassword({ email: $('le').value.trim(), password: $('lp').value });
     if (error) { $('ln').textContent = 'That email or password is not right.'; return; }
     start();
+  });
+  $('forgot').addEventListener('click', async e => {
+    e.preventDefault(); const em = $('le').value.trim();
+    if (!em) { $('ln').textContent = 'Enter your email above, then tap Forgot password.'; return; }
+    const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + '/members-preview/admin/' });
+    $('ln').style.color = error ? '' : 'var(--muted)';
+    $('ln').textContent = error ? 'Could not send the link. Please wait a minute and try again.' : 'Reset link sent. Check your inbox.';
+  });
+  let recovering = /type=recovery/.test(location.hash);
+  sb.auth.onAuthStateChange(evt => { if (evt === 'PASSWORD_RECOVERY') { recovering = true; showReset(); } });
+  function showReset() { $('v-login').hidden = true; $('v-dash').hidden = true; $('v-reset').hidden = false; }
+  $('f-reset').addEventListener('submit', async e => {
+    e.preventDefault();
+    if ($('rp').value.length < 8) { $('rn').textContent = 'At least 8 characters.'; return; }
+    const { error } = await sb.auth.updateUser({ password: $('rp').value });
+    if (error) { $('rn').textContent = 'Link expired. Please request a new one.'; return; }
+    recovering = false; history.replaceState(null, '', location.pathname); $('v-reset').hidden = true; start();
   });
   $('logout').addEventListener('click', async () => { await sb.auth.signOut(); start(); });
   $('tabs').addEventListener('click', e => {
