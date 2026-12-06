@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#2a0f24;--bg2:#1c0918;--ink:#f4ece0;--gold:#d9b77a;--gold-soft:rgba(217,183,122,.55);--muted:#c7aebd}
+:root{color-scheme:dark;--bg:#2a0f24;--bg2:#1c0918;--ink:#f4ece0;--gold:#d9b77a;--gold-soft:rgba(217,183,122,.55);--line:rgba(217,183,122,.25);--muted:#c7aebd}
 *{box-sizing:border-box;min-width:0;font-style:normal!important}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -16,16 +16,42 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 body{background:var(--bg2);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;font-weight:300;min-height:100vh;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--gold-soft)}
-.brand{font:400 15px 'Playfair Display',serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
-.nav{display:flex;gap:6px;flex-wrap:wrap}
-.nav a,.nav button{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:0;background:none;color:var(--ink);font-size:12px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;border-bottom:1px solid transparent}
-.nav a.on{color:var(--gold);border-bottom-color:var(--gold)}
-.view{display:none;padding:34px 0 60px}.view.on{display:block;animation:fade .4s ease}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;height:68px;padding:0 14px;background:rgba(28,9,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--gold-soft)}
+.brand{font:400 15px 'Playfair Display',serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-right:auto;white-space:nowrap}
+.tb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:60px;min-height:56px;padding:0 6px;border:0;background:none;color:var(--ink);font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.tb:hover,.tb.on{color:var(--gold)}
+.badge{position:absolute;top:4px;right:10px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--gold);color:var(--bg);font:500 11px/18px Montserrat,sans-serif;letter-spacing:0;text-align:center}
+#menubtn{margin-right:2px}
+@media(max-width:560px){.tb span.l{display:none}.tb{min-width:46px}.brand{font-size:12px;letter-spacing:.22em}}
+
+/* ---------- three-part layout ---------- */
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 68px)}
+.side{border-right:1px solid var(--line);padding:18px 0;position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto}
+.side a,.side button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 20px;border:0;background:none;color:var(--ink);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:left;cursor:pointer;border-left:2px solid transparent}
+.side a:hover,.side button:hover{color:var(--gold)}
+.side a.on{color:var(--gold);border-left-color:var(--gold);background:rgba(217,183,122,.06)}
+.side .ct{margin-left:auto;min-width:22px;height:20px;padding:0 6px;border-radius:999px;border:1px solid var(--gold-soft);color:var(--gold);font-size:11px;line-height:18px;letter-spacing:0;text-align:center}
+.side .soon{margin-left:auto;font-size:9px;letter-spacing:.14em;color:var(--muted)}
+.side hr{border:0;border-top:1px solid var(--line);margin:12px 20px}
+.main{padding:30px 32px 70px}
+.scrim{display:none}
+@media(max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;z-index:8;top:68px;left:0;width:260px;background:var(--bg2);transform:translateX(-100%);transition:transform .25s}
+  body.menu .side{transform:none}
+  body.menu .scrim{display:block;position:fixed;inset:68px 0 0 0;z-index:7;background:rgba(20,6,17,.6)}
+  .main{padding:24px 18px 60px}
+}
+@media(min-width:901px){#menubtn{display:none}}
+
+/* ---------- shared ---------- */
+.view{display:none}.view.on{display:block;animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-h1{font:400 clamp(30px,5vw,44px)/1.1 'Playfair Display',Georgia,serif;margin:0}
-h2{font:400 15px 'Playfair Display',serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:36px 0 10px;padding-top:24px;border-top:1px solid var(--gold-soft)}
+h1{font:400 clamp(28px,4.4vw,40px)/1.1 'Playfair Display',Georgia,serif;margin:0}
+h2{font:400 15px 'Playfair Display',serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:34px 0 10px;padding-top:22px;border-top:1px solid var(--gold-soft)}
 .lead{color:var(--muted);margin:10px 0 0}
 label{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:18px}
 input,select,textarea{width:100%;margin-top:8px;background:transparent;border:0;border-bottom:1px solid var(--gold-soft);color:var(--ink);font:300 16px Montserrat,sans-serif;padding:10px 2px;min-height:44px}
@@ -33,8 +59,7 @@ select option{background:var(--bg2)}
 textarea{border:1px solid var(--gold-soft);padding:12px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px}
-@media(max-width:700px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .chip{margin:0;font-size:12px;letter-spacing:.2em}
 .chip input{position:absolute;opacity:0;width:1px;height:1px}
@@ -42,8 +67,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .chip input:checked+span{background:var(--gold);color:var(--bg);border-color:var(--gold)}
 .chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;border:0;border-radius:999px;background:var(--gold);color:var(--bg);font:500 14px Montserrat,sans-serif;letter-spacing:.1em;cursor:pointer}
-.btn-out{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid var(--gold-soft);border-radius:999px;background:none;color:var(--gold);font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.btn-out{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--gold-soft);border-radius:999px;background:none;color:var(--gold);font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.btn-out.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
 .btn:disabled,.btn-out:disabled{opacity:.6;cursor:wait}
+.row-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .note{margin-top:14px;font-size:14px;color:var(--muted);min-height:18px}
 .note.err{color:#e8a0a0}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px}
@@ -54,11 +81,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .photos img{width:100%;height:100%;object-fit:cover;display:block}
 .photos figcaption{position:absolute;inset:auto 0 0 0;display:flex;gap:6px;padding:6px;background:linear-gradient(transparent,rgba(20,6,17,.9))}
 .photos figcaption button{flex:1;min-height:36px;border:1px solid var(--gold-soft);border-radius:999px;background:rgba(28,9,24,.8);color:var(--gold);font-size:10px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
-.drop{display:flex;align-items:center;justify-content:center;min-height:90px;margin-top:12px;border:1px dashed var(--gold);cursor:pointer;letter-spacing:.3em;font-size:12px;color:var(--gold);text-transform:uppercase}
+.drop{position:relative;display:flex;align-items:center;justify-content:center;min-height:90px;margin-top:14px;border:1px dashed var(--gold);cursor:pointer;letter-spacing:.3em;font-size:12px;color:var(--gold);text-transform:uppercase}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
 .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 18px;align-items:end}
-@media(max-width:800px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:28px}
+@media(max-width:1000px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;margin-top:26px}
 .mcard{display:block;border:1px solid var(--gold-soft);padding:6px;transition:border-color .2s}
 .mcard:hover,.mcard:focus-visible{border-color:var(--gold);outline:none}
 .mcard .ph{aspect-ratio:3/4;background:#140611;overflow:hidden}
@@ -79,89 +106,363 @@ dt{color:var(--muted)}dd{margin:0}
 .val p{font:400 17px/1.6 'Playfair Display',serif;margin:0;white-space:pre-wrap}
 .val .by{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px}
 .val .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+/* ---------- settings: page + right-side list ---------- */
+.settings{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:0 30px;align-items:start}
+.slist{position:sticky;top:96px;border-left:1px solid var(--line)}
+.slist a{display:flex;align-items:center;min-height:40px;padding:0 16px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;border-left:2px solid transparent;margin-left:-1px}
+.slist a:hover{color:var(--gold)}
+.slist a.on{color:var(--gold);border-left-color:var(--gold)}
+@media(max-width:1100px){
+  .settings{grid-template-columns:minmax(0,1fr)}
+  .slist{position:static;order:-1;display:flex;overflow-x:auto;border-left:0;border-bottom:1px solid var(--line);margin-bottom:22px;scrollbar-width:thin}
+  .slist a{flex:0 0 auto;border-left:0;border-bottom:2px solid transparent;margin:0 0 -1px}
+  .slist a.on{border-bottom-color:var(--gold)}
+}
+.tabs{display:flex;border-bottom:1px solid var(--gold-soft);margin-bottom:24px;overflow-x:auto}
+.tabs a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a.on{color:var(--gold);border-bottom-color:var(--gold)}
+.phead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.list .item{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.list .item:first-child{border-top:0}
+.list .thumb{width:54px;height:72px;flex:0 0 auto;background:#140611;border:1px solid var(--gold-soft);overflow:hidden}
+.list .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.list .txt{flex:1}
+.list .u{font:400 18px 'Playfair Display',serif}
+.list .s{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.list .body{font-size:15px;color:var(--ink);margin-top:6px;white-space:pre-wrap}
+.list .acts{display:flex;gap:8px;flex-wrap:wrap}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;border-top:1px solid var(--line);margin:0;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+.toggle:first-of-type{border-top:0}
+.toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.toggle .sw{flex:0 0 auto;width:46px;height:26px;border:1px solid var(--gold-soft);border-radius:999px;position:relative;transition:background .2s}
+.toggle .sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.toggle input:checked+.sw{background:rgba(217,183,122,.25);border-color:var(--gold)}
+.toggle input:checked+.sw::after{transform:translateX(20px);background:var(--gold)}
+.toggle input:focus-visible+.sw{outline:2px solid var(--ink);outline-offset:2px}
+table.nt{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+table.nt th{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:400;text-align:center;padding:8px}
+table.nt th:first-child,table.nt td:first-child{text-align:left}
+table.nt td{border-top:1px solid var(--line);padding:6px 8px;text-align:center}
+table.nt .toggle{border:0;padding:6px 0;justify-content:center}
+.actbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* ---------- notifications drop-down + popups ---------- */
+.ndrop{position:fixed;z-index:9;top:72px;right:10px;width:min(360px,calc(100vw - 20px));max-height:70vh;overflow-y:auto;background:var(--bg2);border:1px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.ndrop .nh{padding:14px 18px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line)}
+.ndrop a{display:block;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.ndrop a:hover{background:rgba(217,183,122,.06)}
+.ndrop .t{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px}
 .pop{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,6,17,.75)}
-.pop-in{max-width:380px;width:100%;background:var(--bg2);border:1.5px solid var(--gold);padding:30px 28px;text-align:center}
+.pop-in{max-width:400px;width:100%;background:var(--bg2);border:1.5px solid var(--gold);padding:30px 28px;text-align:center}
 .pop-in p{font:400 20px/1.4 'Playfair Display',serif;margin:0 0 22px}
+.pop-in .row-btns{justify-content:center;margin-top:0}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand">The Outpost</div>
-    <nav class="nav" id="nav" hidden>
-      <a href="#browse" data-v="browse">Browse</a>
-      <a href="#edit" data-v="edit">My profile</a>
-      <button type="button" id="out">Sign out</button>
-    </nav>
-  </header>
 
-  <section class="view" id="v-loading"><p class="empty">One moment…</p></section>
+<!-- ===== Top bar: Menu · brand · Messenger · Notifications · Search · Settings ===== -->
+<header class="top">
+  <button type="button" class="tb" id="menubtn" aria-label="Menu" aria-expanded="false">
+    <svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="l">Menu</span>
+  </button>
+  <a class="brand" href="#browse">The Outpost</a>
+  <div id="topnav" hidden style="display:contents">
+    <button type="button" class="tb" data-soon="Messenger">
+      <svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="l">Messenger</span>
+    </button>
+    <button type="button" class="tb" id="nbtn" aria-haspopup="true" aria-expanded="false">
+      <svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4"/></svg><span class="l">Notifications</span>
+      <span class="badge" id="nbadge" hidden></span>
+    </button>
+    <a class="tb" href="#search" data-top="search">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span class="l">Search</span>
+    </a>
+    <a class="tb" href="#settings/profile" data-top="settings">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><span class="l">Settings</span>
+    </a>
+  </div>
+</header>
+<div class="ndrop" id="ndrop" hidden role="region" aria-label="Notifications"></div>
 
-  <!-- Edit my profile -->
-  <section class="view" id="v-edit">
-    <h1 id="ehead">Your profile</h1>
-    <p class="lead" id="elead">Finish your profile to start browsing.</p>
-    <form id="f-edit" novalidate>
-      <h2>The basics</h2>
-      <div class="grid2">
-        <div><label for="pcity">City</label><input id="pcity" required maxlength="60"></div>
-        <div><label for="pcountry">Country</label><input id="pcountry" required maxlength="60"></div>
+<div class="shell">
+  <!-- ===== Left: main menu ===== -->
+  <nav class="side" id="side" aria-label="Main menu" hidden>
+    <a href="#browse" data-v="browse">Browse</a>
+    <a href="#new" data-v="new">New members</a>
+    <a href="#search" data-v="search">Search</a>
+    <button type="button" data-soon="Messenger">Messenger <span class="soon">Soon</span></button>
+    <button type="button" data-soon="The 11th Hour">The 11th Hour <span class="soon">Soon</span></button>
+    <hr>
+    <a href="#settings/likes" data-v="likes">Likes <span class="ct" id="c-likes" hidden></span></a>
+    <a href="#settings/friends" data-v="friends">Friends <span class="ct" id="c-friends" hidden></span></a>
+    <a href="#settings/saved" data-v="saved">Saved</a>
+    <a href="#settings/profile" data-v="vals">Validations <span class="ct" id="c-vals" hidden></span></a>
+    <hr>
+    <button type="button" data-soon="Parties &amp; Events">Parties &amp; Events <span class="soon">Soon</span></button>
+    <button type="button" data-soon="Classifieds">Classifieds <span class="soon">Soon</span></button>
+  </nav>
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ===== Middle: the page ===== -->
+  <main class="main">
+    <section class="view on" id="v-loading"><p class="empty">One moment…</p></section>
+
+    <!-- Browse / New members / Search -->
+    <section class="view" id="v-browse">
+      <h1 id="btitle">Browse</h1>
+      <div class="filters" style="margin-top:10px">
+        <div id="fuserwrap"><label for="fuser">Username</label><input id="fuser" placeholder="Any" maxlength="40"></div>
+        <div><label for="fshow">Show</label><select id="fshow"><option value="">Women &amp; couples</option><option value="women">Women</option><option value="couples">Couples</option></select></div>
+        <div><label for="fcountry">Country</label><input id="fcountry" placeholder="Any"></div>
+        <div class="grid2" style="gap:0 10px"><div><label for="fmin">Age from</label><input id="fmin" type="number" min="21" max="99" value="21"></div><div><label for="fmax">To</label><input id="fmax" type="number" min="21" max="99" value="80"></div></div>
+        <div class="chips"><label class="chip"><input type="checkbox" id="fme" checked><span>Looking for me</span></label></div>
       </div>
-      <label>Looking for</label>
-      <div class="chips" id="plook">
-        <label class="chip"><input type="checkbox" name="look" value="women"><span>Women</span></label>
-        <label class="chip"><input type="checkbox" name="look" value="couples"><span>Couples</span></label>
-        <label class="chip"><input type="checkbox" id="lookmen"><span>Men</span></label>
+      <div class="results" id="results"></div>
+      <p class="note center" id="bnote"></p>
+    </section>
+
+    <!-- One member -->
+    <section class="view" id="v-member">
+      <a href="#browse" class="btn-out" id="mback">← Back</a>
+      <div id="member" style="margin-top:24px"></div>
+    </section>
+
+    <!-- Settings: page on the left, list on the right -->
+    <section class="view" id="v-settings">
+      <div class="settings">
+        <div id="spane">
+
+          <!-- PROFILE (tabs: Profile · Pictures · Videos · Album) -->
+          <div class="sp" id="sp-profile">
+            <nav class="tabs">
+              <a href="#settings/profile" data-t="view">Profile</a>
+              <a href="#settings/profile/pictures" data-t="pictures">Pictures</a>
+              <a href="#settings/profile/videos" data-t="videos">Videos</a>
+              <a href="#settings/profile/album" data-t="album">Album</a>
+            </nav>
+            <div class="tp" id="tp-view">
+              <div class="phead"><p class="lead" style="margin:0">This is how other members see you.</p><a class="btn-out" href="#settings/edit">✎ Edit profile</a></div>
+              <div id="myprofile" style="margin-top:20px"></div>
+              <h2 id="vals">Validations about you</h2>
+              <p class="lead">Members you have met can write a few words about you. Nothing shows on your profile until you publish it.</p>
+              <div id="myvals"></div>
+            </div>
+            <div class="tp" id="tp-pictures">
+              <p class="lead" style="margin-top:0">Public photos — at least 2, with your face clearly shown. Couples show both partners.</p>
+              <div class="photos" id="pubphotos"></div>
+              <label class="drop" for="addpub">+ Add pictures<input id="addpub" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+              <button type="button" class="btn-out" id="useapp" style="margin-top:14px" hidden>Use my application photos</button>
+              <p class="note" id="pnote" role="status"></p>
+            </div>
+            <div class="tp" id="tp-videos"><p class="empty">Videos are coming soon.</p></div>
+            <div class="tp" id="tp-album">
+              <p class="lead" style="margin-top:0">Your private album opens only for members you choose. Share it from their profile.</p>
+              <div class="photos" id="privphotos"></div>
+              <label class="drop" for="addpriv">+ Add to private album<input id="addpriv" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+              <p class="note" id="anote" role="status"></p>
+              <h2>Shared with</h2>
+              <div class="list" id="sharedwith"></div>
+            </div>
+          </div>
+
+          <!-- EDIT PROFILE (one page, Save + Go back) -->
+          <div class="sp" id="sp-edit">
+            <a href="#settings/profile" class="btn-out" id="goback">← Go back</a>
+            <h1 id="ehead" style="margin-top:22px">Edit profile</h1>
+            <p class="lead" id="elead">Finish your profile to start browsing.</p>
+            <form id="f-edit" novalidate>
+              <h2>The basics</h2>
+              <div class="grid2">
+                <div><label for="pcity">City</label><input id="pcity" required maxlength="60"></div>
+                <div><label for="pcountry">Country</label><input id="pcountry" required maxlength="60"></div>
+              </div>
+              <label>Looking for</label>
+              <div class="chips" id="plook">
+                <label class="chip"><input type="checkbox" name="look" value="women"><span>Women</span></label>
+                <label class="chip"><input type="checkbox" name="look" value="couples"><span>Couples</span></label>
+                <label class="chip"><input type="checkbox" id="lookmen"><span>Men</span></label>
+              </div>
+              <label>Interested in</label>
+              <div class="chips" id="pconn"></div>
+              <label for="pabout">About <span id="pyou">you</span></label>
+              <textarea id="pabout" rows="5" maxlength="1200" placeholder="A few lines about what makes a great connection for you."></textarea>
+              <div class="cols">
+                <div><h2 id="herh">About her</h2><div id="herf"></div></div>
+                <div id="himwrap" hidden><h2>About him</h2><div id="himf"></div></div>
+              </div>
+              <div style="margin-top:34px"><button class="btn" id="save" type="submit">Save</button></div>
+              <p class="note" id="enote" role="status"></p>
+            </form>
+          </div>
+
+          <!-- ACCOUNT -->
+          <div class="sp" id="sp-account">
+            <h1>Account</h1>
+            <dl style="margin-top:22px"><dt>Username</dt><dd id="acuser"></dd><dt>Joined</dt><dd id="acjoined"></dd><dt>Email</dt><dd id="acemail"></dd></dl>
+            <h2>Change email</h2>
+            <label for="newemail">New email</label><input id="newemail" type="email" autocomplete="email">
+            <div class="row-btns"><button type="button" class="btn-out" id="saveemail">Change email</button></div>
+            <p class="note" id="emnote" role="status"></p>
+            <h2>Change password</h2>
+            <div class="grid2">
+              <div><label for="pw1">New password</label><input id="pw1" type="password" autocomplete="new-password" minlength="8"></div>
+              <div><label for="pw2">Confirm password</label><input id="pw2" type="password" autocomplete="new-password" minlength="8"></div>
+            </div>
+            <div class="row-btns"><button type="button" class="btn-out" id="savepw">Save password</button></div>
+            <p class="note" id="pwnote" role="status"></p>
+            <h2>Sign out</h2>
+            <div class="row-btns"><button type="button" class="btn-out" id="out">Sign out</button></div>
+          </div>
+
+          <!-- LOCATION -->
+          <div class="sp" id="sp-location">
+            <h1>Location</h1>
+            <h2>Your location</h2>
+            <div class="grid2">
+              <div><label for="lcity">City</label><input id="lcity" maxlength="60"></div>
+              <div><label for="lcountry">Country</label><input id="lcountry" maxlength="60"></div>
+            </div>
+            <h2>Second location</h2>
+            <p class="lead">A second home or a city you spend time in.</p>
+            <div class="grid2">
+              <div><label for="lcity2">City</label><input id="lcity2" maxlength="60"></div>
+              <div><label for="lcountry2">Country</label><input id="lcountry2" maxlength="60"></div>
+            </div>
+            <div class="row-btns"><button type="button" class="btn-out" id="swaploc">⇅ Swap locations</button></div>
+            <h2>Show distances in</h2>
+            <div class="chips"><label class="chip"><input type="radio" name="unit" value="mi"><span>Miles</span></label><label class="chip"><input type="radio" name="unit" value="km"><span>Kilometers</span></label></div>
+            <div style="margin-top:28px"><button type="button" class="btn" id="saveloc">Save</button></div>
+            <p class="note" id="lnote" role="status"></p>
+          </div>
+
+          <!-- FRIENDS -->
+          <div class="sp" id="sp-friends">
+            <h1>Friends</h1>
+            <h2>Friend requests</h2><div class="list" id="frreq"></div>
+            <h2>Your friends</h2><div class="list" id="frlist"></div>
+            <h2>Requests you sent</h2><div class="list" id="frsent"></div>
+          </div>
+
+          <!-- INVITE FRIENDS -->
+          <div class="sp" id="sp-invite">
+            <h1>Invite friends</h1>
+            <p class="lead">Know a couple or a woman who belongs here? Anyone who applies with your link is connected to you as their referral.</p>
+            <label for="invmsg">Your message — edit freely</label>
+            <textarea id="invmsg" rows="6" maxlength="1200"></textarea>
+            <div class="row-btns"><button type="button" class="btn" id="invcopy">Copy message + link</button></div>
+            <p class="note" id="invnote" role="status"></p>
+          </div>
+
+          <!-- LIKES / DISLIKES -->
+          <div class="sp" id="sp-likes">
+            <h1>Likes</h1>
+            <nav class="tabs" style="margin-top:20px">
+              <a href="#settings/likes" data-t="in">Liked you</a>
+              <a href="#settings/likes/out" data-t="out">You liked</a>
+              <a href="#settings/likes/dis" data-t="dis">Disliked</a>
+            </nav>
+            <div class="list" id="likelist"></div>
+          </div>
+
+          <!-- BLOCKLIST -->
+          <div class="sp" id="sp-blocklist">
+            <h1>Blocklist</h1>
+            <p class="lead">Blocked members can't see you, and you won't see them.</p>
+            <div class="list" id="blocklist" style="margin-top:18px"></div>
+          </div>
+
+          <!-- NOTES -->
+          <div class="sp" id="sp-notes">
+            <h1>Notes</h1>
+            <p class="lead">Private notes you keep on members. Only you can see them.</p>
+            <div class="list" id="notelist" style="margin-top:18px"></div>
+          </div>
+
+          <!-- SAVED -->
+          <div class="sp" id="sp-saved">
+            <h1>Saved</h1>
+            <nav class="tabs" style="margin-top:20px">
+              <a href="#settings/saved" data-t="profiles">Profiles</a>
+              <a href="#settings/saved/parties" data-t="parties">Parties &amp; Events</a>
+              <a href="#settings/saved/classifieds" data-t="classifieds">Classifieds</a>
+            </nav>
+            <div id="savedbox"></div>
+          </div>
+
+          <!-- PRIVACY -->
+          <div class="sp" id="sp-privacy">
+            <h1>Privacy</h1>
+            <p class="lead">Each switch takes effect as its feature opens.</p>
+            <div style="margin-top:18px" id="privbox">
+              <label class="toggle">Show members that I viewed their profile<input type="checkbox" data-p="show_views" checked><span class="sw"></span></label>
+              <label class="toggle">Show when I'm online<input type="checkbox" data-p="show_online" checked><span class="sw"></span></label>
+              <label class="toggle">Show my activity to my friends<input type="checkbox" data-p="show_activity" checked><span class="sw"></span></label>
+              <label class="toggle">Only friends can message me<input type="checkbox" data-p="friends_only_msg"><span class="sw"></span></label>
+            </div>
+            <div style="margin-top:24px"><button type="button" class="btn" id="savepriv">Save</button></div>
+            <p class="note" id="prnote" role="status"></p>
+          </div>
+
+          <!-- NOTIFICATIONS -->
+          <div class="sp" id="sp-notifications">
+            <h1>Notifications</h1>
+            <p class="lead">Choose the alerts you want. You can change these any time.</p>
+            <table class="nt"><thead><tr><th></th><th>Push</th><th>Email</th></tr></thead><tbody id="ntbody"></tbody></table>
+            <div style="margin-top:24px"><button type="button" class="btn" id="savenot">Save</button></div>
+            <p class="note" id="ntnote" role="status"></p>
+          </div>
+
+          <!-- MEMBER SERVICES -->
+          <div class="sp" id="sp-services">
+            <h1>Member services</h1>
+            <p class="lead">Services and businesses offered by members. Opens with Classifieds.</p>
+            <p class="empty">Coming soon.</p>
+          </div>
+
+          <!-- BUG REPORT -->
+          <div class="sp" id="sp-bug">
+            <h1>Report a problem</h1>
+            <p class="lead">Please be as detailed as you can: what you tapped, what you expected, and what happened. We add your device and browser for you.</p>
+            <label for="bugtxt">What happened?</label>
+            <textarea id="bugtxt" rows="6" maxlength="4000"></textarea>
+            <div style="margin-top:20px"><button type="button" class="btn" id="bugsend">Send</button></div>
+            <p class="note" id="bugnote" role="status"></p>
+          </div>
+
+          <!-- HIDE PROFILE -->
+          <div class="sp" id="sp-hide">
+            <h1>Hide profile</h1>
+            <p class="lead" id="hidelead"></p>
+            <div class="row-btns"><button type="button" class="btn" id="hidebtn"></button></div>
+            <p class="note" id="hidenote" role="status"></p>
+          </div>
+        </div>
+
+        <!-- right-side list -->
+        <nav class="slist" id="slist" aria-label="Settings">
+          <a href="#settings/profile" data-s="profile">Profile</a>
+          <a href="#settings/account" data-s="account">Account</a>
+          <a href="#settings/location" data-s="location">Location</a>
+          <a href="#settings/friends" data-s="friends">Friends</a>
+          <a href="#settings/invite" data-s="invite">Invite friends</a>
+          <a href="#settings/likes" data-s="likes">Likes / Dislike</a>
+          <a href="#settings/blocklist" data-s="blocklist">Blocklist</a>
+          <a href="#settings/notes" data-s="notes">Notes</a>
+          <a href="#settings/saved" data-s="saved">Saved</a>
+          <a href="#settings/privacy" data-s="privacy">Privacy</a>
+          <a href="#settings/notifications" data-s="notifications">Notifications</a>
+          <a href="#settings/services" data-s="services">Member services</a>
+          <a href="#settings/bug" data-s="bug">Bug report</a>
+          <a href="#settings/hide" data-s="hide">Hide profile</a>
+        </nav>
       </div>
-      <label>Interested in</label>
-      <div class="chips" id="pconn"></div>
-      <label for="pabout">About <span id="pyou">you</span></label>
-      <textarea id="pabout" rows="5" maxlength="1200" placeholder="A few lines about what makes a great connection for you."></textarea>
-
-      <div class="cols">
-        <div><h2 id="herh">About her</h2><div id="herf"></div></div>
-        <div id="himwrap" hidden><h2>About him</h2><div id="himf"></div></div>
-      </div>
-
-      <h2>Photos</h2>
-      <p class="lead">At least 2 public photos with your face clearly shown. Your private album opens only for members you choose.</p>
-      <div class="photos" id="myphotos"></div>
-      <div class="grid2">
-        <label class="drop" for="addpub">+ Add public photos<input id="addpub" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
-        <label class="drop" for="addpriv">+ Add to private album<input id="addpriv" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
-      </div>
-      <button type="button" class="btn-out" id="useapp" style="margin-top:14px" hidden>Use my application photos</button>
-
-      <div style="margin-top:34px"><button class="btn" id="save" type="submit">Save my profile</button></div>
-      <p class="note" id="enote" role="status"></p>
-    </form>
-    <h2>Validations about you</h2>
-    <p class="lead">Members you have met can write a few words about you. Nothing shows on your profile until you publish it.</p>
-    <div id="myvals"></div>
-  </section>
-
-  <!-- Browse -->
-  <section class="view" id="v-browse">
-    <h1>Browse</h1>
-    <div class="filters" style="margin-top:10px">
-      <div><label for="fshow">Show</label><select id="fshow"><option value="">Women &amp; couples</option><option value="women">Women</option><option value="couples">Couples</option></select></div>
-      <div><label for="fcountry">Country</label><input id="fcountry" placeholder="Any"></div>
-      <div class="grid2" style="gap:0 10px"><div><label for="fmin">Age from</label><input id="fmin" type="number" min="21" max="99" value="21"></div><div><label for="fmax">To</label><input id="fmax" type="number" min="21" max="99" value="80"></div></div>
-      <div class="chips"><label class="chip"><input type="checkbox" id="fme" checked><span>Looking for me</span></label></div>
-    </div>
-    <div class="results" id="results"></div>
-    <p class="note center" id="bnote"></p>
-  </section>
-
-  <!-- One member -->
-  <section class="view" id="v-member">
-    <a href="#browse" class="btn-out">← Back</a>
-    <div id="member" style="margin-top:24px"></div>
-  </section>
+    </section>
+  </main>
 </div>
 
 <div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="poptxt">
-  <div class="pop-in"><p id="poptxt">That feature has not launched yet.</p><button type="button" class="btn" id="popok">OK</button></div>
+  <div class="pop-in"><p id="poptxt"></p><div class="row-btns"><button type="button" class="btn-out" id="popno" hidden>Cancel</button><button type="button" class="btn" id="popok">OK</button></div></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -189,14 +490,35 @@ dt{color:var(--muted)}dd{margin:0}
   ];
   const CONN = [['dinner', 'Dinner & drinks'], ['casual', 'Casual'], ['ongoing', 'Ongoing'], ['longterm', 'Long-term connection'], ['friendship', 'Friendship'], ['travel', 'Travel']];
   const CONNL = Object.fromEntries(CONN);
+  const ALERTS = [['message', 'New message'], ['like', 'New like'], ['validation', 'New validation'], ['friend', 'New friend request']];
 
-  let me = null, app = null, mine = null, myPhotos = [];
+  let me = null, app = null, mine = null, myPhotos = [], settings = { privacy: {}, notify: {}, unit: 'mi' };
 
   const ageFrom = born => { if (!born) return null; const [y, m] = born.split('-').map(Number), t = new Date(); let a = t.getFullYear() - y; if (t.getMonth() + 1 < m) a--; return a; };
   const born = dob => dob ? dob.slice(0, 7) : null;   // keep year + month only, never the full birth date
   const ages = p => [ageFrom(p.her && p.her.born), p.is_couple ? ageFrom(p.him && p.him.born) : null].filter(Boolean).join(' & ');
+  const fdate = d => new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  const say = (el, txt, err) => { el.textContent = txt; el.classList.toggle('err', !!err); };
 
-  // ---------- shrink photos before upload ----------
+  // ---------- popup: notice or confirm ----------
+  let popYes = null;
+  function pop(text, opts = {}) {
+    $('poptxt').textContent = text;
+    $('popok').textContent = opts.ok || 'OK';
+    $('popno').hidden = !opts.onYes;
+    popYes = opts.onYes || null;
+    $('pop').hidden = false; $('popok').focus();
+  }
+  const closePop = () => { $('pop').hidden = true; popYes = null; };
+  $('popok').addEventListener('click', () => { const f = popYes; closePop(); if (f) f(); });
+  $('popno').addEventListener('click', closePop);
+  $('pop').addEventListener('click', e => { if (e.target.id === 'pop') closePop(); });
+  document.addEventListener('click', e => {
+    const s = e.target.closest('[data-soon]'); if (!s) return;
+    pop(s.dataset.soon + ' is coming soon.'); closeMenu();
+  });
+
+  // ---------- photos ----------
   const shrink = async f => {
     try {
       const bm = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(bm.width, bm.height));
@@ -211,16 +533,48 @@ dt{color:var(--muted)}dd{margin:0}
     const { data } = await sb.storage.from('member-photos').createSignedUrls(paths, 3600);
     return Object.fromEntries((data || []).filter(d => d.signedUrl).map(d => [d.path, d.signedUrl]));
   };
+  // first public photo + basic info for a set of members (only those visible to me come back)
+  async function cards(ids) {
+    ids = [...new Set(ids)].filter(Boolean);
+    if (!ids.length) return {};
+    const [{ data: ps }, { data: ph }] = await Promise.all([
+      sb.from('profiles').select('id,username,is_couple,city,country,her,him').in('id', ids),
+      sb.from('profile_photos').select('user_id,path,sort').in('user_id', ids).eq('is_private', false).order('sort'),
+    ]);
+    const first = {}; (ph || []).forEach(p => { if (!first[p.user_id]) first[p.user_id] = p.path; });
+    const urls = await signed(Object.values(first));
+    return Object.fromEntries((ps || []).map(p => [p.id, { ...p, cover: urls[first[p.id]] || '' }]));
+  }
+  const line = p => `${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''} · ${esc(p.city)}, ${esc(p.country)}`;
+  const item = (id, c, extra = '', acts = '', fallback = 'A member') => c
+    ? `<div class="item"><a class="thumb" href="#m/${id}">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(c.username)}" loading="lazy">` : ''}</a>
+        <div class="txt"><a class="u" href="#m/${id}">${esc(c.username)}</a><div class="s">${line(c)}</div>${extra}</div><div class="acts">${acts}</div></div>`
+    : `<div class="item"><div class="thumb"></div><div class="txt"><div class="u">${esc(fallback)}</div><div class="s">Profile not available</div>${extra}</div><div class="acts">${acts}</div></div>`;
+  const none = t => `<p class="lead">${t}</p>`;
+
+  // ---------- left menu (phone) ----------
+  const closeMenu = () => { document.body.classList.remove('menu'); $('menubtn').setAttribute('aria-expanded', 'false'); };
+  $('menubtn').addEventListener('click', () => { const on = document.body.classList.toggle('menu'); $('menubtn').setAttribute('aria-expanded', on); });
+  $('scrim').addEventListener('click', closeMenu);
 
   // ---------- routing ----------
+  // #browse · #new · #search · #m/<id> · #settings/<item>[/<tab>]
+  const SETTINGS = ['profile', 'edit', 'account', 'location', 'friends', 'invite', 'likes', 'blocklist', 'notes', 'saved', 'privacy', 'notifications', 'services', 'bug', 'hide'];
+  let lastList = '#browse';
   const show = () => {
-    const h = location.hash.slice(1) || 'browse';
-    const [v, arg] = h.split('/');
-    if (!mine || !mine.completed) { if (v !== 'edit') { location.hash = 'edit'; return; } }
-    document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + (v === 'm' ? 'member' : v)));
-    document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
-    if (v === 'browse') browse();
-    if (v === 'm' && arg) member(arg);
+    const parts = (location.hash.slice(1) || 'browse').split('/');
+    let [v, a, b] = parts;
+    if (!mine || !mine.completed) { if (v !== 'settings') { location.hash = 'settings/edit'; return; } }
+    if (v === 'settings' && !SETTINGS.includes(a)) { location.hash = 'settings/profile'; return; }
+    const page = ['browse', 'new', 'search'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'browse';
+    document.querySelectorAll('main > .view').forEach(s => s.classList.toggle('on', s.id === 'v-' + page));
+    const sideKey = page === 'browse' ? v : page === 'settings' ? (a === 'profile' && !b ? 'vals' : a) : '';
+    document.querySelectorAll('#side a').forEach(x => x.classList.toggle('on', x.dataset.v === sideKey));
+    document.querySelectorAll('[data-top]').forEach(x => x.classList.toggle('on', (x.dataset.top === 'search' && v === 'search') || (x.dataset.top === 'settings' && v === 'settings')));
+    closeMenu(); $('ndrop').hidden = true;
+    if (page === 'browse') { lastList = '#' + v; $('mback').href = lastList; openBrowse(v); }
+    if (page === 'member' && a) member(a);
+    if (page === 'settings') openSettings(a, b);
     window.scrollTo(0, 0);
   };
   addEventListener('hashchange', show);
@@ -233,13 +587,227 @@ dt{color:var(--muted)}dd{margin:0}
     const { data: a } = await sb.from('applications').select('id,username,status,partner_involvement,answers,photo_paths').eq('id', me.id).maybeSingle();
     if (!a || a.status !== 'approved') { location.href = '../#account'; return; }
     app = a;
-    const { data: p } = await sb.from('profiles').select('*').eq('id', me.id).maybeSingle();
-    mine = p;
-    $('nav').hidden = false;
+    const [{ data: p }, { data: st }] = await Promise.all([
+      sb.from('profiles').select('*').eq('id', me.id).maybeSingle(),
+      sb.from('member_settings').select('*').eq('id', me.id).maybeSingle(),
+    ]);
+    mine = p; if (st) settings = st;
+    $('topnav').hidden = false; $('side').hidden = false;
     buildForm();
     await loadMyPhotos();
-    loadMyVals();
+    refreshCounts();
     show();
+  }
+
+  // ---------- counts + notifications ----------
+  let notes = [];
+  async function refreshCounts() {
+    const [{ data: lk }, { data: fr }, { data: vs }] = await Promise.all([
+      sb.from('member_likes').select('liker_id,created_at').eq('liked_id', me.id).eq('is_like', true).order('created_at', { ascending: false }).limit(50),
+      sb.from('friendships').select('requester_id,created_at').eq('addressee_id', me.id).eq('status', 'pending').order('created_at', { ascending: false }),
+      sb.from('validations').select('author_username,created_at').eq('about_id', me.id).eq('status', 'pending').order('created_at', { ascending: false }),
+    ]);
+    const setC = (id, n) => { $(id).textContent = n; $(id).hidden = !n; };
+    setC('c-likes', (lk || []).length); setC('c-friends', (fr || []).length); setC('c-vals', (vs || []).length);
+    const names = await cards([...(lk || []).map(x => x.liker_id), ...(fr || []).map(x => x.requester_id)]);
+    const nm = id => names[id] ? names[id].username : 'A member';
+    notes = [
+      ...(fr || []).map(x => ({ at: x.created_at, href: '#settings/friends', txt: nm(x.requester_id) + ' sent you a friend request' })),
+      ...(vs || []).map(x => ({ at: x.created_at, href: '#settings/profile', txt: (x.author_username || 'A member') + ' wrote you a validation' })),
+      ...(lk || []).slice(0, 15).map(x => ({ at: x.created_at, href: '#m/' + x.liker_id, txt: nm(x.liker_id) + ' likes your profile' })),
+    ].sort((a, b) => b.at.localeCompare(a.at));
+    const fresh = (fr || []).length + (vs || []).length;
+    $('nbadge').textContent = fresh; $('nbadge').hidden = !fresh;
+  }
+  $('nbtn').addEventListener('click', e => {
+    e.stopPropagation();
+    const d = $('ndrop'), open = d.hidden;
+    d.innerHTML = '<div class="nh">Notifications</div>' + (notes.length
+      ? notes.map(n => `<a href="${n.href}">${esc(n.txt)}<div class="t">${fdate(n.at)}</div></a>`).join('')
+      : '<p class="lead" style="padding:0 18px 16px">Nothing new yet.</p>');
+    d.hidden = !open; $('nbtn').setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('#ndrop')) $('ndrop').hidden = true; });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { $('ndrop').hidden = true; closePop(); closeMenu(); } });
+
+  // ---------- browse / new / search ----------
+  let timer, mode = 'browse';
+  ['fuser', 'fshow', 'fcountry', 'fmin', 'fmax', 'fme'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(browse, 350); }));
+  function openBrowse(v) {
+    mode = v;
+    $('btitle').textContent = v === 'new' ? 'New members' : v === 'search' ? 'Search' : 'Browse';
+    $('fuserwrap').hidden = v !== 'search';
+    if (v === 'search') setTimeout(() => $('fuser').focus(), 50);
+    browse();
+  }
+  async function browse() {
+    const out = $('results'), n = $('bnote');
+    n.textContent = 'Loading…';
+    let q = sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for').eq('completed', true).neq('id', me.id)
+      .order(mode === 'new' ? 'created_at' : 'updated_at', { ascending: false }).limit(mode === 'new' ? 60 : 120);
+    const showv = $('fshow').value;
+    if (showv === 'women') q = q.eq('is_couple', false);
+    if (showv === 'couples') q = q.eq('is_couple', true);
+    if ($('fme').checked) q = q.contains('looking_for', [mine.is_couple ? 'couples' : 'women']);
+    const c = $('fcountry').value.trim(); if (c) q = q.ilike('country', '%' + c + '%');
+    const u = mode === 'search' ? $('fuser').value.trim().replace(/[%_,()]/g, '') : ''; if (u) q = q.ilike('username', '%' + u + '%');
+    const [{ data, error }, { data: dis }] = await Promise.all([q, sb.from('member_likes').select('liked_id').eq('liker_id', me.id).eq('is_like', false)]);
+    if (error) { n.textContent = 'Could not load members.'; console.error(error); return; }
+    const hide = new Set((dis || []).map(x => x.liked_id));
+    const lo = +$('fmin').value || 21, hi = +$('fmax').value || 99;
+    const list = (data || []).filter(p => !hide.has(p.id)).filter(p => { const a = ageFrom(p.her && p.her.born); return !a || (a >= lo && a <= hi); });
+    const cv = await cards(list.map(p => p.id));
+    out.innerHTML = list.map(p => `<a class="mcard" href="#m/${p.id}"><div class="ph">${cv[p.id] && cv[p.id].cover ? `<img src="${esc(cv[p.id].cover)}" alt="${esc(p.username)}" loading="lazy">` : ''}</div>
+      <div class="meta"><div class="u">${esc(p.username)}</div><div class="s">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''}</div><div class="s">${esc(p.city)}, ${esc(p.country)}</div></div></a>`).join('');
+    n.textContent = list.length ? '' : 'No members match yet. Try widening your search.';
+  }
+
+  // ---------- a profile, as members see it ----------
+  const details = d => `<dl>${FIELDS.map(([k, l]) => d[k] && d[k] !== PNS ? `<dt>${esc(l)}</dt><dd>${esc(d[k])}</dd>` : '').join('')}${d.lang ? `<dt>Languages</dt><dd>${esc(d.lang)}</dd>` : ''}</dl>`;
+  function profileHtml(p, pub, urls) {
+    const img = x => `<figure><img src="${esc(urls[x.path] || '')}" alt="${esc(p.username)}" loading="lazy"></figure>`;
+    const second = p.city2 ? ` · Also ${esc(p.city2)}${p.country2 ? ', ' + esc(p.country2) : ''}` : '';
+    return `<h1>${esc(p.username)}</h1>
+      <p class="who">${line(p)}${second}</p>
+      <div class="tags">${(p.looking_for || []).map(v => `<span class="tag">Seeking ${esc(v)}</span>`).join('')}${(p.connection || []).map(v => `<span class="tag">${esc(CONNL[v] || v)}</span>`).join('')}</div>
+      <div class="photos">${pub.map(img).join('')}</div>
+      ${p.about ? `<h2>About</h2><p class="about">${esc(p.about)}</p>` : ''}
+      <div class="cols"><div><h2>${p.is_couple ? 'Her' : 'Details'}</h2>${details(p.her || {})}</div>${p.is_couple ? `<div><h2>Him</h2>${details(p.him || {})}</div>` : ''}</div>`;
+  }
+
+  // ---------- one member ----------
+  async function member(id) {
+    const box = $('member'); box.innerHTML = '<p class="empty">One moment…</p>';
+    if (id === me.id) { location.hash = 'settings/profile'; return; }
+    const { data: p } = await sb.from('profiles').select('*').eq('id', id).maybeSingle();
+    if (!p) { box.innerHTML = '<p class="empty">This profile is not available.</p>'; return; }
+    const [{ data: ph }, { data: grants }, { data: vals }, { data: lk }, { data: sv }, { data: fr }, { data: nt }] = await Promise.all([
+      sb.from('profile_photos').select('path,is_private,sort').eq('user_id', id).order('sort'),
+      sb.from('album_access').select('owner_id,viewer_id').or(`and(owner_id.eq.${me.id},viewer_id.eq.${id}),and(owner_id.eq.${id},viewer_id.eq.${me.id})`),
+      sb.from('validations').select('*').eq('about_id', id).order('created_at', { ascending: false }),
+      sb.from('member_likes').select('is_like').eq('liker_id', me.id).eq('liked_id', id).maybeSingle(),
+      sb.from('saved_profiles').select('saved_id').eq('owner_id', me.id).eq('saved_id', id).maybeSingle(),
+      sb.from('friendships').select('*').or(`and(requester_id.eq.${me.id},addressee_id.eq.${id}),and(requester_id.eq.${id},addressee_id.eq.${me.id})`).maybeSingle(),
+      sb.from('member_notes').select('body').eq('owner_id', me.id).eq('about_id', id).maybeSingle(),
+    ]);
+    const pubVals = (vals || []).filter(v => v.status === 'published'), myVal = (vals || []).find(v => v.author_id === me.id);
+    const photos = ph || [], urls = await signed(photos.map(x => x.path));
+    const iShare = (grants || []).some(g => g.owner_id === me.id), theyShare = (grants || []).some(g => g.owner_id === id);
+    const pub = photos.filter(x => !x.is_private), priv = photos.filter(x => x.is_private);
+    const img = x => `<figure><img src="${esc(urls[x.path] || '')}" alt="${esc(p.username)}" loading="lazy"></figure>`;
+    const liked = lk && lk.is_like, disliked = lk && !lk.is_like;
+    const frLabel = !fr ? '+ Add friend' : fr.status === 'accepted' ? '✓ Friends' : fr.requester_id === me.id ? 'Request sent' : 'Accept friend request';
+    box.innerHTML = `
+      ${profileHtml(p, pub, urls)}
+      <div class="actbar">
+        <button type="button" class="btn-out${liked ? ' on' : ''}" data-a="like">${liked ? '♥ Liked' : '♡ Like'}</button>
+        <button type="button" class="btn-out${disliked ? ' on' : ''}" data-a="dislike">${disliked ? 'Disliked' : 'Dislike'}</button>
+        <button type="button" class="btn-out${sv ? ' on' : ''}" data-a="save">${sv ? '★ Saved' : '☆ Save'}</button>
+        <button type="button" class="btn-out${fr && fr.status === 'accepted' ? ' on' : ''}" data-a="friend">${frLabel}</button>
+        <button type="button" class="btn-out" data-a="block">Block</button>
+      </div>
+      <p class="note" id="anote2"></p>
+      <h2>Private album</h2>
+      ${priv.length ? (theyShare ? `<div class="photos">${priv.map(img).join('')}</div>` : `<div class="lock">${priv.length} private photo${priv.length > 1 ? 's' : ''}. Opens when ${esc(p.username)} shares it with you.</div>`) : `<p class="lead">No private photos.</p>`}
+      <div style="margin-top:22px"><button class="btn-out" data-a="share" type="button">${iShare ? 'Stop sharing my private album' : 'Share my private album with ' + esc(p.username)}</button></div>
+      <h2>Validations</h2>
+      ${pubVals.length ? pubVals.map(v => `<div class="val"><p>${esc(v.body)}</p><div class="by">${esc(v.author_username || 'Member')} · ${fdate(v.created_at)}</div></div>`).join('') : '<p class="lead">No validations yet.</p>'}
+      <label for="vbody">${myVal ? 'Your validation' + (myVal.status === 'published' ? '' : ' (waiting for ' + esc(p.username) + ' to publish)') : 'Met ' + esc(p.username) + '? Leave a validation'}</label>
+      <textarea id="vbody" rows="4" maxlength="1000" placeholder="A few honest words about meeting them.">${esc(myVal ? myVal.body : '')}</textarea>
+      <div style="margin-top:14px"><button class="btn-out" data-a="val" type="button">${myVal ? 'Update my validation' : 'Send validation'}</button></div>
+      <p class="note" id="vnote"></p>
+      <h2>My private note</h2>
+      <p class="lead">Only you can see this.</p>
+      <textarea id="mnotebody" rows="3" maxlength="2000" placeholder="Where you met, what you talked about…">${esc(nt ? nt.body : '')}</textarea>
+      <div style="margin-top:14px"><button class="btn-out" data-a="note" type="button">Save note</button></div>
+      <p class="note" id="mnote"></p>`;
+
+    const fail = (el, err) => { say(el, 'Could not update. Please try again.', true); console.error(err); };
+    box.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', async () => {
+      const a = b.dataset.a, n = $('anote2');
+      if (a === 'block') {
+        pop(`Block ${p.username}? They won't see you, and you won't see them.`, { ok: 'Block', onYes: async () => {
+          const { error } = await sb.from('member_blocks').insert({ blocker_id: me.id, blocked_id: id });
+          if (error) return fail(n, error);
+          refreshCounts(); location.hash = lastList.slice(1);
+        } });
+        return;
+      }
+      b.disabled = true;
+      let r = {};
+      if (a === 'like' || a === 'dislike') {
+        const want = a === 'like';
+        r = (lk && lk.is_like === want)
+          ? await sb.from('member_likes').delete().eq('liker_id', me.id).eq('liked_id', id)
+          : await sb.from('member_likes').upsert({ liker_id: me.id, liked_id: id, is_like: want });
+      }
+      if (a === 'save') r = sv ? await sb.from('saved_profiles').delete().eq('owner_id', me.id).eq('saved_id', id)
+        : await sb.from('saved_profiles').insert({ owner_id: me.id, saved_id: id });
+      if (a === 'friend') {
+        if (!fr) r = await sb.from('friendships').insert({ requester_id: me.id, addressee_id: id });
+        else if (fr.status === 'pending' && fr.addressee_id === me.id) r = await sb.from('friendships').update({ status: 'accepted' }).eq('requester_id', id).eq('addressee_id', me.id);
+        else { location.hash = 'settings/friends'; return; }
+      }
+      if (a === 'share') r = iShare ? await sb.from('album_access').delete().eq('owner_id', me.id).eq('viewer_id', id)
+        : await sb.from('album_access').insert({ owner_id: me.id, viewer_id: id });
+      if (a === 'val') {
+        const body = $('vbody').value.trim(), vn = $('vnote');
+        if (body.length < 10) { say(vn, 'Please write at least a sentence.', true); b.disabled = false; return; }
+        r = myVal ? await sb.from('validations').update({ body }).eq('id', myVal.id) : await sb.from('validations').insert({ about_id: id, author_id: me.id, body });
+        if (r.error) { say(vn, 'Could not send. Please try again.', true); console.error(r.error); b.disabled = false; return; }
+      }
+      if (a === 'note') {
+        const body = $('mnotebody').value.trim(), mn = $('mnote');
+        r = body ? await sb.from('member_notes').upsert({ owner_id: me.id, about_id: id, body, updated_at: new Date().toISOString() })
+          : await sb.from('member_notes').delete().eq('owner_id', me.id).eq('about_id', id);
+        b.disabled = false;
+        if (r.error) return fail(mn, r.error);
+        say(mn, body ? 'Note saved.' : 'Note removed.'); return;
+      }
+      if (r.error) { b.disabled = false; return fail(n, r.error); }
+      if (a === 'dislike' && !(lk && !lk.is_like)) { location.hash = lastList.slice(1); return; }
+      if (a === 'friend') refreshCounts();
+      member(id);
+    }));
+  }
+
+  // ---------- settings ----------
+  function openSettings(a, b) {
+    document.querySelectorAll('#spane > .sp').forEach(s => s.hidden = s.id !== 'sp-' + a);
+    document.querySelectorAll('#slist a').forEach(x => x.classList.toggle('on', x.dataset.s === a || (a === 'edit' && x.dataset.s === 'profile')));
+    const tabs = (sel, key) => document.querySelectorAll(sel + ' .tabs a').forEach(x => x.classList.toggle('on', x.dataset.t === key));
+    if (a === 'profile') {
+      const t = ['pictures', 'videos', 'album'].includes(b) ? b : 'view';
+      tabs('#sp-profile', t);
+      document.querySelectorAll('#sp-profile .tp').forEach(x => x.hidden = x.id !== 'tp-' + t);
+      if (t === 'view') { myProfile(); loadMyVals(); }
+      if (t === 'pictures' || t === 'album') { loadMyPhotos(); if (t === 'album') sharedWith(); }
+    }
+    if (a === 'edit') { buildForm(); $('goback').hidden = !(mine && mine.completed); }
+    if (a === 'account') account();
+    if (a === 'location') location_();
+    if (a === 'friends') friends();
+    if (a === 'invite') invite();
+    if (a === 'likes') { const t = ['out', 'dis'].includes(b) ? b : 'in'; tabs('#sp-likes', t); likes(t); }
+    if (a === 'blocklist') blocklist();
+    if (a === 'notes') notesList();
+    if (a === 'saved') { const t = ['parties', 'classifieds'].includes(b) ? b : 'profiles'; tabs('#sp-saved', t); saved(t); }
+    if (a === 'privacy') document.querySelectorAll('#privbox [data-p]').forEach(i => { if (i.dataset.p in settings.privacy) i.checked = !!settings.privacy[i.dataset.p]; });
+    if (a === 'notifications') notifTable();
+    if (a === 'hide') hideView();
+  }
+  async function saveSettings(patch, noteEl) {
+    settings = { ...settings, ...patch };
+    const { error } = await sb.from('member_settings').upsert({ id: me.id, privacy: settings.privacy, notify: settings.notify, unit: settings.unit, updated_at: new Date().toISOString() });
+    if (error) { say(noteEl, 'Could not save. Please try again.', true); console.error(error); return false; }
+    say(noteEl, 'Saved.'); return true;
+  }
+
+  // Profile tab: how others see me
+  async function myProfile() {
+    if (!mine || !mine.completed) { $('myprofile').innerHTML = '<p class="lead">Finish your profile to see how it looks to members.</p>'; return; }
+    const pub = myPhotos.filter(x => x.id && !x.is_private), urls = await signed(pub.map(x => x.path));
+    $('myprofile').innerHTML = (mine.hidden ? '<div class="lock" style="margin:0 0 20px">Your profile is hidden. <a href="#settings/hide" style="color:var(--gold)">Show it again</a></div>' : '') + profileHtml(mine, pub, urls);
   }
 
   // ---------- edit profile ----------
@@ -264,57 +832,14 @@ dt{color:var(--muted)}dd{margin:0}
       FIELDS.forEach(([k]) => { if (d[k]) $(`${who}-${k}`).value = d[k]; });
       $(`${who}-lang`).value = d.lang || '';
     }
-    $('ehead').textContent = mine && mine.completed ? 'Your profile' : 'Welcome, ' + app.username + '.';
+    $('ehead').textContent = mine && mine.completed ? 'Edit profile' : 'Welcome, ' + app.username + '.';
     $('elead').hidden = !!(mine && mine.completed);
     $('useapp').hidden = !(app.photo_paths && app.photo_paths.length);
   }
 
-  async function loadMyPhotos() {
-    const { data } = await sb.from('profile_photos').select('*').eq('user_id', me.id).order('sort');
-    myPhotos = data || [];
-    const urls = await signed(myPhotos.map(p => p.path));
-    $('myphotos').innerHTML = myPhotos.length ? myPhotos.map(p => `<figure><img src="${esc(urls[p.path] || '')}" alt="Your photo">
-      <figcaption><button type="button" data-t="${p.id}">${p.is_private ? 'Private' : 'Public'}</button><button type="button" data-d="${p.id}">Remove</button></figcaption></figure>`).join('')
-      : '<p class="lead">No photos yet.</p>';
-  }
-  $('myphotos').addEventListener('click', async e => {
-    const b = e.target.closest('button'); if (!b) return;
-    const p = myPhotos.find(x => x.id === (b.dataset.t || b.dataset.d)); if (!p) return;
-    b.disabled = true;
-    if (b.dataset.t) await sb.from('profile_photos').update({ is_private: !p.is_private }).eq('id', p.id);
-    else { await sb.from('profile_photos').delete().eq('id', p.id); await sb.storage.from('member-photos').remove([p.path]); }
-    await loadMyPhotos();
-  });
-  async function addPhotos(files, priv) {
-    const n = $('enote'); n.classList.remove('err');
-    for (const f of [...files].slice(0, 12)) {
-      n.textContent = 'Uploading…';
-      const b = await shrink(f), path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
-      const { error } = await sb.storage.from('member-photos').upload(path, b, { contentType: 'image/jpeg' });
-      if (error) { n.textContent = 'A photo could not be uploaded. Please try again.'; n.classList.add('err'); console.error(error); continue; }
-      await sb.from('profile_photos').insert({ user_id: me.id, path, is_private: priv, sort: myPhotos.length + 1 });
-      myPhotos.push({});
-    }
-    n.textContent = '';
-    await loadMyPhotos();
-  }
-  $('addpub').addEventListener('change', e => { addPhotos(e.target.files, false); e.target.value = ''; });
-  $('addpriv').addEventListener('change', e => { addPhotos(e.target.files, true); e.target.value = ''; });
-  $('useapp').addEventListener('click', async () => {
-    const b = $('useapp'); b.disabled = true; b.textContent = 'Adding…';
-    const files = [];
-    for (const p of app.photo_paths || []) {
-      const { data } = await sb.storage.from('application-photos').download(p);
-      if (data) files.push(data);
-    }
-    await addPhotos(files, false);
-    b.hidden = true;
-  });
-
   $('f-edit').addEventListener('submit', async e => {
     e.preventDefault();
     const n = $('enote'), couple = app.partner_involvement === 'both', x = app.answers || {};
-    n.classList.remove('err');
     const pick = name => [...document.querySelectorAll(`[name=${name}]:checked`)].map(i => i.value);
     const grab = who => Object.fromEntries(FIELDS.map(([k]) => [k, $(`${who}-${k}`).value]).concat([['lang', $(`${who}-lang`).value.trim()]]));
     const her = { ...grab('her'), born: born(x.dob) }, him = couple ? { ...grab('him'), born: born(x.partner1 && x.partner1.dob) } : {};
@@ -322,7 +847,7 @@ dt{color:var(--muted)}dd{margin:0}
     if (!$('pcity').value.trim() || !$('pcountry').value.trim()) missing.push('your city and country');
     if (!pick('look').length) missing.push('who you are looking for');
     if (FIELDS.some(([k]) => !her[k]) || (couple && FIELDS.some(([k]) => !him[k]))) missing.push('every profile question');
-    if (myPhotos.filter(p => p.id && !p.is_private).length < 2) missing.push('at least 2 public photos');
+    if (myPhotos.filter(p => p.id && !p.is_private).length < 2) missing.push('at least 2 public photos (under Pictures)');
     const row = {
       id: me.id, username: app.username, city: $('pcity').value.trim(), country: $('pcountry').value.trim(),
       about: $('pabout').value.trim(), looking_for: pick('look'), connection: pick('conn'), her, him, completed: !missing.length,
@@ -330,120 +855,272 @@ dt{color:var(--muted)}dd{margin:0}
     const btn = $('save'); btn.disabled = true;
     const { data, error } = await sb.from('profiles').upsert(row).select().single();
     btn.disabled = false;
-    if (error) { n.textContent = 'Could not save. Please try again.'; n.classList.add('err'); console.error(error); return; }
+    if (error) { say(n, 'Could not save. Please try again.', true); console.error(error); return; }
     mine = data;
-    if (missing.length) { n.textContent = 'Saved. To start browsing, please add ' + missing.join(', ') + '.'; n.classList.add('err'); return; }
-    n.textContent = 'Saved.';
-    buildForm();
-    setTimeout(() => { location.hash = 'browse'; }, 600);
+    if (missing.length) { say(n, 'Saved. To start browsing, please add ' + missing.join(', ') + '.', true); return; }
+    say(n, 'Saved.');
+    setTimeout(() => { location.hash = 'settings/profile'; }, 600);
+  });
+
+  // ---------- pictures + album ----------
+  async function loadMyPhotos() {
+    const { data } = await sb.from('profile_photos').select('*').eq('user_id', me.id).order('sort');
+    myPhotos = data || [];
+    const urls = await signed(myPhotos.map(p => p.path));
+    const fig = p => `<figure><img src="${esc(urls[p.path] || '')}" alt="Your photo">
+      <figcaption><button type="button" data-t="${p.id}">${p.is_private ? 'Make public' : 'Move to album'}</button><button type="button" data-d="${p.id}">Remove</button></figcaption></figure>`;
+    const pub = myPhotos.filter(p => !p.is_private), priv = myPhotos.filter(p => p.is_private);
+    $('pubphotos').innerHTML = pub.length ? pub.map(fig).join('') : '<p class="lead">No pictures yet.</p>';
+    $('privphotos').innerHTML = priv.length ? priv.map(fig).join('') : '<p class="lead">No private photos yet.</p>';
+  }
+  const photoClick = async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const p = myPhotos.find(x => x.id === (b.dataset.t || b.dataset.d)); if (!p) return;
+    b.disabled = true;
+    if (b.dataset.t) await sb.from('profile_photos').update({ is_private: !p.is_private }).eq('id', p.id);
+    else { await sb.from('profile_photos').delete().eq('id', p.id); await sb.storage.from('member-photos').remove([p.path]); }
+    await loadMyPhotos();
+  };
+  $('pubphotos').addEventListener('click', photoClick);
+  $('privphotos').addEventListener('click', photoClick);
+  async function addPhotos(files, priv, n) {
+    n.classList.remove('err');
+    for (const f of [...files].slice(0, 12)) {
+      n.textContent = 'Uploading…';
+      const b = await shrink(f), path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const { error } = await sb.storage.from('member-photos').upload(path, b, { contentType: 'image/jpeg' });
+      if (error) { say(n, 'A photo could not be uploaded. Please try again.', true); console.error(error); continue; }
+      await sb.from('profile_photos').insert({ user_id: me.id, path, is_private: priv, sort: myPhotos.length + 1 });
+      myPhotos.push({});
+    }
+    if (!n.classList.contains('err')) n.textContent = '';
+    await loadMyPhotos();
+  }
+  $('addpub').addEventListener('change', e => { addPhotos(e.target.files, false, $('pnote')); e.target.value = ''; });
+  $('addpriv').addEventListener('change', e => { addPhotos(e.target.files, true, $('anote')); e.target.value = ''; });
+  $('useapp').addEventListener('click', async () => {
+    const b = $('useapp'); b.disabled = true; b.textContent = 'Adding…';
+    const files = [];
+    for (const p of app.photo_paths || []) {
+      const { data } = await sb.storage.from('application-photos').download(p);
+      if (data) files.push(data);
+    }
+    await addPhotos(files, false, $('pnote'));
+    b.hidden = true;
+  });
+  async function sharedWith() {
+    const { data } = await sb.from('album_access').select('viewer_id').eq('owner_id', me.id);
+    const ids = (data || []).map(x => x.viewer_id), c = await cards(ids);
+    $('sharedwith').innerHTML = ids.length ? ids.map(id => item(id, c[id], '', `<button type="button" class="btn-out" data-unshare="${id}">Stop sharing</button>`)).join('') : none('You haven\'t shared your album with anyone yet.');
+  }
+  $('sharedwith').addEventListener('click', async e => {
+    const b = e.target.closest('[data-unshare]'); if (!b) return;
+    b.disabled = true; await sb.from('album_access').delete().eq('owner_id', me.id).eq('viewer_id', b.dataset.unshare); sharedWith();
   });
 
   // ---------- validations about me ----------
-  const fdate = d => new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
   async function loadMyVals() {
     const { data } = await sb.from('validations').select('*').eq('about_id', me.id).order('created_at', { ascending: false });
     const list = data || [], L = { pending: 'Waiting for you', published: 'Published', hidden: 'Hidden' };
     $('myvals').innerHTML = list.length ? list.map(v => `<div class="val"><p>${esc(v.body)}</p>
       <div class="by">${esc(v.author_username || 'Member')} · ${fdate(v.created_at)} · ${L[v.status]}</div>
       <div class="acts">${v.status !== 'published' ? `<button type="button" class="btn-out" data-pub="${v.id}">Publish</button>` : ''}${v.status !== 'hidden' ? `<button type="button" class="btn-out" data-hide="${v.id}">Hide</button>` : ''}</div></div>`).join('')
-      : '<p class="lead">None yet.</p>';
+      : none('None yet.');
   }
   $('myvals').addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
     b.disabled = true;
     await sb.from('validations').update({ status: b.dataset.pub ? 'published' : 'hidden' }).eq('id', b.dataset.pub || b.dataset.hide);
-    loadMyVals();
+    loadMyVals(); refreshCounts();
   });
 
-  // ---------- browse ----------
-  let timer;
-  ['fshow', 'fcountry', 'fmin', 'fmax', 'fme'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(browse, 350); }));
-  async function browse() {
-    const out = $('results'), n = $('bnote');
-    n.textContent = 'Loading…';
-    let q = sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for').eq('completed', true).neq('id', me.id).order('updated_at', { ascending: false }).limit(120);
-    const showv = $('fshow').value;
-    if (showv === 'women') q = q.eq('is_couple', false);
-    if (showv === 'couples') q = q.eq('is_couple', true);
-    if ($('fme').checked) q = q.contains('looking_for', [mine.is_couple ? 'couples' : 'women']);
-    const c = $('fcountry').value.trim(); if (c) q = q.ilike('country', '%' + c + '%');
-    const { data, error } = await q;
-    if (error) { n.textContent = 'Could not load members.'; console.error(error); return; }
-    const lo = +$('fmin').value || 21, hi = +$('fmax').value || 99;
-    const list = (data || []).filter(p => { const a = ageFrom(p.her && p.her.born); return !a || (a >= lo && a <= hi); });
-    const ids = list.map(p => p.id);
-    let cover = {};
-    if (ids.length) {
-      const { data: ph } = await sb.from('profile_photos').select('user_id,path,sort').in('user_id', ids).eq('is_private', false).order('sort');
-      const first = {}; (ph || []).forEach(p => { if (!first[p.user_id]) first[p.user_id] = p.path; });
-      const urls = await signed(Object.values(first));
-      cover = Object.fromEntries(Object.entries(first).map(([u, p]) => [u, urls[p]]));
-    }
-    out.innerHTML = list.map(p => `<a class="mcard" href="#m/${p.id}"><div class="ph">${cover[p.id] ? `<img src="${esc(cover[p.id])}" alt="${esc(p.username)}" loading="lazy">` : ''}</div>
-      <div class="meta"><div class="u">${esc(p.username)}</div><div class="s">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''}</div><div class="s">${esc(p.city)}, ${esc(p.country)}</div></div></a>`).join('');
-    n.textContent = list.length ? '' : 'No members match yet. Try widening your search.';
+  // ---------- account ----------
+  function account() {
+    $('acuser').textContent = app.username;
+    $('acjoined').textContent = fdate(me.created_at);
+    $('acemail').textContent = me.email || '';
   }
+  $('saveemail').addEventListener('click', async () => {
+    const v = $('newemail').value.trim(), n = $('emnote');
+    if (!/^\S+@\S+\.\S+$/.test(v)) return say(n, 'Please enter a valid email.', true);
+    $('saveemail').disabled = true;
+    const { error } = await sb.auth.updateUser({ email: v });
+    $('saveemail').disabled = false;
+    if (error) { say(n, error.message || 'Could not change email.', true); return; }
+    say(n, 'Check both inboxes — we sent a link to confirm the change.');
+  });
+  $('savepw').addEventListener('click', async () => {
+    const a = $('pw1').value, b = $('pw2').value, n = $('pwnote');
+    if (a.length < 8) return say(n, 'Use at least 8 characters.', true);
+    if (a !== b) return say(n, 'The two passwords don\'t match.', true);
+    $('savepw').disabled = true;
+    const { error } = await sb.auth.updateUser({ password: a });
+    $('savepw').disabled = false;
+    if (error) { say(n, error.message || 'Could not save password.', true); return; }
+    $('pw1').value = $('pw2').value = ''; say(n, 'Password saved.');
+  });
+  $('out').addEventListener('click', async () => { await sb.auth.signOut(); location.href = '../'; });
 
-  // ---------- one member ----------
-  async function member(id) {
-    const box = $('member'); box.innerHTML = '<p class="empty">One moment…</p>';
-    const { data: p } = await sb.from('profiles').select('*').eq('id', id).maybeSingle();
-    if (!p) { box.innerHTML = '<p class="empty">This profile is not available.</p>'; return; }
-    const [{ data: ph }, { data: grants }, { data: vals }] = await Promise.all([
-      sb.from('profile_photos').select('path,is_private,sort').eq('user_id', id).order('sort'),
-      sb.from('album_access').select('owner_id,viewer_id').or(`and(owner_id.eq.${me.id},viewer_id.eq.${id}),and(owner_id.eq.${id},viewer_id.eq.${me.id})`),
-      sb.from('validations').select('*').eq('about_id', id).order('created_at', { ascending: false }),
-    ]);
-    const pubVals = (vals || []).filter(v => v.status === 'published'), myVal = (vals || []).find(v => v.author_id === me.id);
-    const photos = ph || [], urls = await signed(photos.map(x => x.path));
-    const iShare = (grants || []).some(g => g.owner_id === me.id), theyShare = (grants || []).some(g => g.owner_id === id);
-    const pub = photos.filter(x => !x.is_private), priv = photos.filter(x => x.is_private);
-    const img = x => `<figure><img src="${esc(urls[x.path] || '')}" alt="${esc(p.username)}" loading="lazy"></figure>`;
-    const details = d => `<dl>${FIELDS.map(([k, l]) => d[k] && d[k] !== PNS ? `<dt>${esc(l)}</dt><dd>${esc(d[k])}</dd>` : '').join('')}${d.lang ? `<dt>Languages</dt><dd>${esc(d.lang)}</dd>` : ''}</dl>`;
-    box.innerHTML = `
-      <h1>${esc(p.username)}</h1>
-      <p class="who">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''} · ${esc(p.city)}, ${esc(p.country)}</p>
-      <div class="tags">${(p.looking_for || []).map(v => `<span class="tag">Seeking ${esc(v)}</span>`).join('')}${(p.connection || []).map(v => `<span class="tag">${esc(CONNL[v] || v)}</span>`).join('')}</div>
-      <div class="photos">${pub.map(img).join('')}</div>
-      ${p.about ? `<h2>About</h2><p class="about">${esc(p.about)}</p>` : ''}
-      <div class="cols"><div><h2>${p.is_couple ? 'Her' : 'Details'}</h2>${details(p.her || {})}</div>${p.is_couple ? `<div><h2>Him</h2>${details(p.him || {})}</div>` : ''}</div>
-      <h2>Private album</h2>
-      ${priv.length ? (theyShare ? `<div class="photos">${priv.map(img).join('')}</div>` : `<div class="lock">${priv.length} private photo${priv.length > 1 ? 's' : ''}. Opens when ${esc(p.username)} shares it with you.</div>`) : `<p class="lead">No private photos.</p>`}
-      <div style="margin-top:22px"><button class="btn-out" id="share" type="button">${iShare ? 'Stop sharing my private album' : 'Share my private album with ' + esc(p.username)}</button></div>
-      <p class="note" id="mnote"></p>
-      <h2>Validations</h2>
-      ${pubVals.length ? pubVals.map(v => `<div class="val"><p>${esc(v.body)}</p><div class="by">${esc(v.author_username || 'Member')} · ${fdate(v.created_at)}</div></div>`).join('') : '<p class="lead">No validations yet.</p>'}
-      <label for="vbody">${myVal ? 'Your validation' + (myVal.status === 'published' ? '' : ' (waiting for ' + esc(p.username) + ' to publish)') : 'Met ' + esc(p.username) + '? Leave a validation'}</label>
-      <textarea id="vbody" rows="4" maxlength="1000" placeholder="A few honest words about meeting them.">${esc(myVal ? myVal.body : '')}</textarea>
-      <div style="margin-top:14px"><button class="btn-out" id="vsave" type="button">${myVal ? 'Update my validation' : 'Send validation'}</button></div>
-      <p class="note" id="vnote"></p>`;
-    $('vsave').addEventListener('click', async () => {
-      const body = $('vbody').value.trim(), vn = $('vnote'); vn.classList.remove('err');
-      if (body.length < 10) { vn.textContent = 'Please write at least a sentence.'; vn.classList.add('err'); return; }
-      $('vsave').disabled = true;
-      const { error } = myVal
-        ? await sb.from('validations').update({ body }).eq('id', myVal.id)
-        : await sb.from('validations').insert({ about_id: id, author_id: me.id, body });
-      if (error) { vn.textContent = 'Could not send. Please try again.'; vn.classList.add('err'); console.error(error); $('vsave').disabled = false; return; }
-      member(id);
-    });
-    $('share').addEventListener('click', async () => {
-      const b = $('share'); b.disabled = true;
-      const { error } = iShare
-        ? await sb.from('album_access').delete().eq('owner_id', me.id).eq('viewer_id', id)
-        : await sb.from('album_access').insert({ owner_id: me.id, viewer_id: id });
-      if (error) { $('mnote').textContent = 'Could not update. Please try again.'; console.error(error); b.disabled = false; return; }
-      member(id);
-    });
+  // ---------- location ----------
+  function location_() {
+    const p = mine || {};
+    $('lcity').value = p.city || ''; $('lcountry').value = p.country || '';
+    $('lcity2').value = p.city2 || ''; $('lcountry2').value = p.country2 || '';
+    document.querySelectorAll('[name=unit]').forEach(i => i.checked = i.value === (settings.unit || 'mi'));
   }
+  $('swaploc').addEventListener('click', () => {
+    const a = [$('lcity').value, $('lcountry').value];
+    $('lcity').value = $('lcity2').value; $('lcountry').value = $('lcountry2').value;
+    $('lcity2').value = a[0]; $('lcountry2').value = a[1];
+  });
+  $('saveloc').addEventListener('click', async () => {
+    const n = $('lnote');
+    if (!$('lcity').value.trim() || !$('lcountry').value.trim()) return say(n, 'Please fill in your city and country.', true);
+    const b = $('saveloc'); b.disabled = true;
+    const unit = (document.querySelector('[name=unit]:checked') || {}).value || 'mi';
+    let ok = true;
+    if (mine) {
+      const { data, error } = await sb.from('profiles').update({ city: $('lcity').value.trim(), country: $('lcountry').value.trim(), city2: $('lcity2').value.trim() || null, country2: $('lcountry2').value.trim() || null }).eq('id', me.id).select().single();
+      if (error) { ok = false; say(n, 'Could not save. Please try again.', true); console.error(error); } else mine = data;
+    } else ok = false, say(n, 'Please finish your profile first.', true);
+    if (ok) await saveSettings({ unit }, n);
+    b.disabled = false;
+  });
+
+  // ---------- friends ----------
+  async function friends() {
+    const { data } = await sb.from('friendships').select('*').or(`requester_id.eq.${me.id},addressee_id.eq.${me.id}`).order('created_at', { ascending: false });
+    const all = data || [], other = f => f.requester_id === me.id ? f.addressee_id : f.requester_id;
+    const c = await cards(all.map(other));
+    const req = all.filter(f => f.status === 'pending' && f.addressee_id === me.id);
+    const acc = all.filter(f => f.status === 'accepted');
+    const sent = all.filter(f => f.status === 'pending' && f.requester_id === me.id);
+    $('frreq').innerHTML = req.length ? req.map(f => item(other(f), c[other(f)], '', `<button type="button" class="btn-out" data-acc="${other(f)}">Accept</button><button type="button" class="btn-out" data-rm="${other(f)}">Decline</button>`)).join('') : none('No requests right now.');
+    $('frlist').innerHTML = acc.length ? acc.map(f => item(other(f), c[other(f)], '', `<button type="button" class="btn-out" data-rm="${other(f)}">Remove</button>`)).join('') : none('No friends yet. Add friends from their profile.');
+    $('frsent').innerHTML = sent.length ? sent.map(f => item(other(f), c[other(f)], '', `<button type="button" class="btn-out" data-rm="${other(f)}">Cancel</button>`)).join('') : none('None.');
+  }
+  $('sp-friends').addEventListener('click', async e => {
+    const b = e.target.closest('[data-acc],[data-rm]'); if (!b) return;
+    b.disabled = true;
+    if (b.dataset.acc) await sb.from('friendships').update({ status: 'accepted' }).eq('requester_id', b.dataset.acc).eq('addressee_id', me.id);
+    else { const o = b.dataset.rm; await sb.from('friendships').delete().or(`and(requester_id.eq.${me.id},addressee_id.eq.${o}),and(requester_id.eq.${o},addressee_id.eq.${me.id})`); }
+    friends(); refreshCounts();
+  });
+
+  // ---------- invite ----------
+  const inviteLink = () => 'https://theoutpostunlocked.com/members-preview/?ref=' + encodeURIComponent(app.username) + '#join';
+  function invite() {
+    if (!$('invmsg').value) $('invmsg').value = `I'm on The Outpost Unlocked — curated dating for every arrangement, and every member is verified. I think you'd fit right in. Apply with my link and I'll be your referral:`;
+  }
+  $('invcopy').addEventListener('click', async () => {
+    const txt = $('invmsg').value.trim() + '\n' + inviteLink(), n = $('invnote');
+    try { await navigator.clipboard.writeText(txt); say(n, 'Copied. Paste it into a text or email.'); }
+    catch (e) { say(n, 'Your link: ' + inviteLink()); }
+  });
+
+  // ---------- likes ----------
+  async function likes(t) {
+    let rows = [];
+    if (t === 'in') ({ data: rows } = await sb.from('member_likes').select('liker_id,created_at').eq('liked_id', me.id).eq('is_like', true).order('created_at', { ascending: false }));
+    else ({ data: rows } = await sb.from('member_likes').select('liked_id,created_at').eq('liker_id', me.id).eq('is_like', t === 'out').order('created_at', { ascending: false }));
+    rows = rows || [];
+    const id = r => r.liker_id || r.liked_id, c = await cards(rows.map(id));
+    const empty = { in: 'No likes yet.', out: 'You haven\'t liked anyone yet.', dis: 'No one here. Disliked members are hidden from your browse.' }[t];
+    $('likelist').innerHTML = rows.length ? rows.map(r => item(id(r), c[id(r)], `<div class="s">${fdate(r.created_at)}</div>`,
+      t === 'in' ? '' : `<button type="button" class="btn-out" data-unlike="${id(r)}">${t === 'out' ? 'Unlike' : 'Undo'}</button>`)).join('') : none(empty);
+  }
+  $('likelist').addEventListener('click', async e => {
+    const b = e.target.closest('[data-unlike]'); if (!b) return;
+    b.disabled = true; await sb.from('member_likes').delete().eq('liker_id', me.id).eq('liked_id', b.dataset.unlike);
+    const t = (location.hash.split('/')[2]) || 'in'; likes(['out', 'dis'].includes(t) ? t : 'in');
+  });
+
+  // ---------- blocklist ----------
+  async function blocklist() {
+    const { data } = await sb.from('member_blocks').select('*').eq('blocker_id', me.id).order('created_at', { ascending: false });
+    const rows = data || [];
+    $('blocklist').innerHTML = rows.length ? rows.map(r => `<div class="item"><div class="txt"><div class="u">${esc(r.blocked_username || 'A member')}</div><div class="s">Blocked ${fdate(r.created_at)}</div></div>
+      <div class="acts"><button type="button" class="btn-out" data-unblock="${r.blocked_id}">Unblock</button></div></div>`).join('') : none('No one is blocked.');
+  }
+  $('blocklist').addEventListener('click', async e => {
+    const b = e.target.closest('[data-unblock]'); if (!b) return;
+    b.disabled = true; await sb.from('member_blocks').delete().eq('blocker_id', me.id).eq('blocked_id', b.dataset.unblock); blocklist();
+  });
+
+  // ---------- notes ----------
+  async function notesList() {
+    const { data } = await sb.from('member_notes').select('*').eq('owner_id', me.id).order('updated_at', { ascending: false });
+    const rows = data || [], c = await cards(rows.map(r => r.about_id));
+    $('notelist').innerHTML = rows.length ? rows.map(r => item(r.about_id, c[r.about_id], `<div class="body">${esc(r.body)}</div><div class="s">${fdate(r.updated_at)}</div>`,
+      `<button type="button" class="btn-out" data-delnote="${r.about_id}">Delete</button>`)).join('') : none('No notes yet. Add one from any member\'s profile.');
+  }
+  $('notelist').addEventListener('click', async e => {
+    const b = e.target.closest('[data-delnote]'); if (!b) return;
+    b.disabled = true; await sb.from('member_notes').delete().eq('owner_id', me.id).eq('about_id', b.dataset.delnote); notesList();
+  });
+
+  // ---------- saved ----------
+  async function saved(t) {
+    const box = $('savedbox');
+    if (t !== 'profiles') { box.innerHTML = `<p class="empty">${t === 'parties' ? 'Parties & Events' : 'Classifieds'} are coming soon.</p>`; return; }
+    const { data } = await sb.from('saved_profiles').select('*').eq('owner_id', me.id).order('created_at', { ascending: false });
+    const rows = data || [], c = await cards(rows.map(r => r.saved_id));
+    box.innerHTML = `<div class="list">${rows.length ? rows.map(r => item(r.saved_id, c[r.saved_id], '', `<button type="button" class="btn-out" data-unsave="${r.saved_id}">Remove</button>`)).join('') : none('Nothing saved yet. Tap ☆ Save on any profile.')}</div>`;
+  }
+  $('savedbox').addEventListener('click', async e => {
+    const b = e.target.closest('[data-unsave]'); if (!b) return;
+    b.disabled = true; await sb.from('saved_profiles').delete().eq('owner_id', me.id).eq('saved_id', b.dataset.unsave); saved('profiles');
+  });
+
+  // ---------- privacy ----------
+  $('savepriv').addEventListener('click', async () => {
+    const privacy = {}; document.querySelectorAll('#privbox [data-p]').forEach(i => privacy[i.dataset.p] = i.checked);
+    $('savepriv').disabled = true; await saveSettings({ privacy }, $('prnote')); $('savepriv').disabled = false;
+  });
+
+  // ---------- notifications ----------
+  function notifTable() {
+    const n = settings.notify || {};
+    const cell = (k, ch) => { const key = k + '_' + ch, on = key in n ? n[key] : true;
+      return `<td><label class="toggle" aria-label="${ch} for ${k}"><input type="checkbox" data-n="${key}"${on ? ' checked' : ''}><span class="sw"></span></label></td>`; };
+    $('ntbody').innerHTML = ALERTS.map(([k, l]) => `<tr><td>${l}</td>${cell(k, 'push')}${cell(k, 'email')}</tr>`).join('');
+  }
+  $('savenot').addEventListener('click', async () => {
+    const notify = {}; document.querySelectorAll('#ntbody [data-n]').forEach(i => notify[i.dataset.n] = i.checked);
+    $('savenot').disabled = true; await saveSettings({ notify }, $('ntnote')); $('savenot').disabled = false;
+  });
+
+  // ---------- bug report ----------
+  $('bugsend').addEventListener('click', async () => {
+    const body = $('bugtxt').value.trim(), n = $('bugnote');
+    if (body.length < 5) return say(n, 'Please tell us a little more.', true);
+    $('bugsend').disabled = true;
+    const { error } = await sb.from('bug_reports').insert({ user_id: me.id, body, device: navigator.userAgent.slice(0, 300), page: location.hash });
+    $('bugsend').disabled = false;
+    if (error) { say(n, 'Could not send. Please try again.', true); console.error(error); return; }
+    $('bugtxt').value = ''; say(n, 'Thank you — we\'ve got it.');
+  });
+
+  // ---------- hide profile ----------
+  function hideView() {
+    const h = !!(mine && mine.hidden);
+    $('hidelead').textContent = h ? 'Your profile is hidden. Members can\'t find or open it until you show it again.'
+      : 'Taking a break? Hide your profile and members won\'t find or open it. Your photos, likes and friends stay as they are.';
+    $('hidebtn').textContent = h ? 'Show my profile' : 'Hide my profile';
+    $('hidebtn').disabled = !mine;
+    if (!mine) say($('hidenote'), 'Please finish your profile first.', true);
+  }
+  $('hidebtn').addEventListener('click', async () => {
+    const b = $('hidebtn'); b.disabled = true;
+    const { data, error } = await sb.from('profiles').update({ hidden: !mine.hidden }).eq('id', me.id).select().single();
+    b.disabled = false;
+    if (error) { say($('hidenote'), 'Could not update. Please try again.', true); console.error(error); return; }
+    mine = data; say($('hidenote'), mine.hidden ? 'Your profile is now hidden.' : 'Your profile is visible again.'); hideView();
+  });
 
   // "Men" is not open yet: show a notice instead of selecting it.
-  $('lookmen').addEventListener('change', e => { e.target.checked = false; $('pop').hidden = false; $('popok').focus(); });
-  $('popok').addEventListener('click', () => { $('pop').hidden = true; $('lookmen').focus(); });
-  $('pop').addEventListener('click', e => { if (e.target.id === 'pop') $('pop').hidden = true; });
-  addEventListener('keydown', e => { if (e.key === 'Escape') $('pop').hidden = true; });
+  $('lookmen').addEventListener('change', e => { e.target.checked = false; pop('That feature has not launched yet.'); });
 
-  $('out').addEventListener('click', async () => { await sb.auth.signOut(); location.href = '../'; });
   start();
 })();
 </script>

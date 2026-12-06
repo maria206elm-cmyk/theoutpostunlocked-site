@@ -209,6 +209,10 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
   };
   addEventListener('hashchange', show);
 
+  // Invite links carry ?ref=USERNAME: fill in the referral box for them.
+  const refParam = new URLSearchParams(location.search).get('ref');
+  if (refParam && $('jref')) $('jref').value = refParam.slice(0, 24);
+
   // --- join form behaviour ---
   const fj = $('f-join'), jn = $('jnote');
   const setBoth = on => {
