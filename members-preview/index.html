@@ -237,6 +237,16 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
   $('addp').addEventListener('click', () => { fj.classList.add('two-ptn'); ['jpn2','jpa2'].forEach(i => $(i).required = true); $('jpn2').focus(); });
 
   let photos = [];
+  // Resize to max 1600px JPEG before upload; also removes hidden location data.
+  const shrink = async f => {
+    try {
+      const bm = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(bm.width, bm.height));
+      const c = document.createElement('canvas'); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
+      c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+      const b = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+      return b ? new File([b], 'photo.jpg', { type: 'image/jpeg' }) : f;
+    } catch (e) { return f; }
+  };
   const thumbs = $('thumbs'), jph = $('jph');
   const drawThumbs = () => {
     thumbs.innerHTML = '';
@@ -294,7 +304,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
 
       const paths = [];
       for (let i = 0; i < photos.length; i++) {
-        const f = photos[i], ext = (f.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
+        const f = await shrink(photos[i]), ext = (f.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
         const path = `${uid}/${Date.now()}-${i + 1}.${ext}`;
         const { error: pErr } = await sb.storage.from('application-photos').upload(path, f, { contentType: f.type, upsert: false });
         if (pErr) throw pErr;

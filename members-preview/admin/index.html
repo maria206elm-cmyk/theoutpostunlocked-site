@@ -95,6 +95,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const LABEL = { pending:'Pending', approved:'Approved', declined:'Declined', more_photos:'New photos requested' };
   const IDL = { not_started:'Not started', in_progress:'In progress', approved:'Verified', declined:'Failed', in_review:'Needs review', abandoned:'Not finished', expired:'Expired' };
+  const PHL = { not_checked:'Not checked', passed:'Passed', flagged:'Flagged' };
+  const PFL = { photo_none:'No photos', photo_nudity:'Nudity', photo_minor:'Possible minor', photo_contact_info:'Contact info or watermark',
+    photo_face_covered:'Face covered', photo_no_face:'No clear face', photo_partner_missing:'Partner not shown', photo_other_people:'Other people shown',
+    photo_face_mismatch:'Photo does not match ID', photo_check_error:'Check could not finish' };
   const NICE = { solo:'Solo', married:'Married', partnered:'Partnered', none:'No partner', just_me:'Just for me', both:'Both of us',
     single_woman:'A single woman', ptn_woman:'A married or partnered woman', couple:'A couple', curious:'Curious about couples',
     two_women:'Just the two women', couples_only:'Only as couples', either:'Either works', one_on_one:'One-on-one with her', with_couple:'With her and her partner',
@@ -164,7 +168,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     el.innerHTML = `
       <div class="head"><div><h2 class="name">${esc(a.username)}</h2>
         <p class="meta">${esc(nice(a.member_type))} · ${esc(x.city)}, ${esc(x.country)} · Applied ${new Date(a.created_at).toLocaleDateString()}</p></div>
-        <div><span class="pill">${esc(LABEL[a.status] || a.status)}</span> <span class="pill">ID · ${esc(IDL[a.id_status] || a.id_status)}</span></div>${a.id_result && a.id_result.warnings && a.id_result.warnings.length ? `<div class="pill" style="margin-top:6px">ID notes: ${esc(a.id_result.warnings.join(", "))}</div>` : ""}</div>
+        <div><span class="pill">${esc(LABEL[a.status] || a.status)}</span> <span class="pill">ID · ${esc(IDL[a.id_status] || a.id_status)}</span> <span class="pill">Photos · ${esc(PHL[a.photo_status] || a.photo_status || 'Not checked')}</span></div>${a.id_result && a.id_result.warnings && a.id_result.warnings.length ? `<div class="pill" style="margin-top:6px">ID notes: ${esc(a.id_result.warnings.join(", "))}</div>` : ""}</div>
+      ${(a.flags || []).some(f => f.startsWith('photo_')) ? `<div class="pill" style="margin:10px 0 0">Photo notes: ${esc((a.flags || []).filter(f => f.startsWith('photo_')).map(f => PFL[f] || f).join(', '))}</div>` : ''}
       <div class="photos">${photos || '<p class="note">No photos.</p>'}</div>
       <dl>
         <dt>Name (private)</dt><dd>${esc(x.first_name)}, ${age(x.dob)} (${esc(x.dob)})</dd>
@@ -183,11 +188,19 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
         <button class="btn-out" data-a="more_photos">Ask for new photos</button>
         <button class="btn-red" data-a="declined">Decline</button>
         <button class="btn-out" data-a="note">Save note</button>
+        <button class="btn-out" data-a="recheck">Re-check photos</button>
       </div>
       <p class="note"></p>`;
     el.querySelector('.acts').addEventListener('click', async e => {
       const b = e.target.closest('button'); if (!b) return;
       const act = b.dataset.a, out = el.querySelector('p.note:last-child'), note = el.querySelector('textarea').value.trim() || null;
+      if (act === 'recheck') {
+        b.disabled = true; out.textContent = 'Checking photos…';
+        const { data, error } = await sb.functions.invoke('check-photos', { body: { application_id: a.id } });
+        b.disabled = false;
+        out.textContent = error ? 'Photo check is not available right now.' : 'Photos ' + (PHL[data.photo_status] || data.photo_status) + (data.flags && data.flags.length ? ': ' + data.flags.map(f => PFL[f] || f).join(', ') : '.');
+        return;
+      }
       const upd = { admin_note: note };
       if (act !== 'note') { upd.status = act; upd.reviewed_at = new Date().toISOString(); }
       el.querySelectorAll('button').forEach(x => x.disabled = true);

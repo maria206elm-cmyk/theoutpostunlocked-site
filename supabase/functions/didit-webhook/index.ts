@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
 
   // Keep only the outcome and warnings, never ID images or document numbers.
   const d = ev.decision || {};
-  const warnings = [d.id_verification, d.liveness, d.face_match]
+  const warnings = [...(d.id_verifications || []), ...(d.liveness_checks || []), ...(d.face_matches || [])]
     .flatMap((x: any) => (x && x.warnings) || [])
     .map((w: any) => w.short_description || w.risk || String(w));
   const flags = new Set<string>(app.flags || []);
@@ -56,6 +56,17 @@ Deno.serve(async (req) => {
     id_result: { status: ev.status, warnings },
     flags: [...flags],
   }).eq("id", app.id);
+
+  // ID passed: run the automatic photo check in the background.
+  if (idStatus === "approved") {
+    const run = fetch(Deno.env.get("SUPABASE_URL") + "/functions/v1/check-photos", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), "Content-Type": "application/json" },
+      body: JSON.stringify({ application_id: app.id }),
+    }).catch((e) => console.error(e));
+    // @ts-ignore EdgeRuntime is provided by Supabase
+    if (typeof EdgeRuntime !== "undefined") EdgeRuntime.waitUntil(run); else await run;
+  }
 
   return new Response("ok");
 });
