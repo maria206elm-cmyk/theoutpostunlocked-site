@@ -250,6 +250,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
           <div><label for="pfrom">From</label><input id="pfrom" type="time" required></div>
           <div><label for="pto">Until</label><input id="pto" type="time" required></div>
         </div>
+        <label for="pwhere">Where</label>
+        <input id="pwhere" maxlength="80" required placeholder="City or area, e.g. The Woodlands">
         <label for="pnote">Short note</label>
         <input id="pnote" maxlength="200" required placeholder="What's the plan?">
         <div style="margin-top:20px"><button class="btn" id="psend" type="submit">Post</button></div>
@@ -784,7 +786,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     $('pnote2').textContent = '';
     const list = await livePosts(kind), cv = await cards(list.map(p => p.user_id));
     $('plist').innerHTML = list.length ? list.map(p => item(p.user_id, cv[p.user_id] || (p.user_id === me.id ? { username: app.username, city: mine.city, country: mine.country, is_couple: mine.is_couple, her: mine.her, him: mine.him } : null),
-        `<div class="s" style="color:var(--gold)">${esc(when(p))}</div>${p.note ? `<div style="margin-top:4px">${esc(p.note)}</div>` : ''}`,
+        `<div class="s" style="color:var(--gold)">${esc(when(p))}${p.place ? ' · ' + esc(p.place) : ''}</div>${p.note ? `<div style="margin-top:4px">${esc(p.note)}</div>` : ''}`,
         p.user_id === me.id ? `<button type="button" class="btn-out" data-del="${p.id}">Remove</button>` : '')).join('')
       : none(hour ? 'No one has posted for today yet. Be the first.' : 'No plans posted yet.');
   }
@@ -797,6 +799,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const n = $('pnote2'), hour = postKind === 'hour';
     const day = hour ? ymd(new Date()) : $('pdate').value, f = $('pfrom').value, t = $('pto').value;
     if (!day || !f || !t) return say(n, 'Please choose your times.', true);
+    if (!$('pwhere').value.trim()) { $('pwhere').focus(); return say(n, 'Please add where.', true); }
     if (!$('pnote').value.trim()) { $('pnote').focus(); return say(n, "Please add a short note about the plan.", true); }
     const start = new Date(day + 'T' + f), end = new Date(day + 'T' + t);
     if (end <= start) end.setDate(end.getDate() + 1);          // e.g. 10 PM – 2 AM
@@ -804,17 +807,17 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (!hour && start <= new Date()) return say(n, 'Pick a date from tomorrow on.', true);
     if (hour && start.toDateString() !== new Date().toDateString()) return say(n, "The 11th Hour is for today only. Use Let's Make Plans for later.", true);
     $('psend').disabled = true;
-    const { error } = await sb.from('date_posts').insert({ user_id: me.id, kind: postKind, starts_at: start.toISOString(), ends_at: end.toISOString(), note: $('pnote').value.trim() });
+    const { error } = await sb.from('date_posts').insert({ user_id: me.id, kind: postKind, starts_at: start.toISOString(), ends_at: end.toISOString(), note: $('pnote').value.trim(), place: $('pwhere').value.trim() });
     $('psend').disabled = false;
     if (error) { say(n, 'Could not post. Please try again.', true); console.error(error); return; }
-    $('pnote').value = ''; say(n, 'Posted.'); openPosts(postKind);
+    $('pnote').value = ''; $('pwhere').value = ''; say(n, 'Posted.'); openPosts(postKind);
   });
   async function homeHour() {
     const list = await livePosts('hour'), cv = await cards(list.map(p => p.user_id));
     $('hhour').innerHTML = list.filter(p => cv[p.user_id] || p.user_id === me.id).map(p => {
       const c = cv[p.user_id] || { username: app.username };
       return `<a class="hcard" href="${p.user_id === me.id ? '#hour' : '#m/' + p.user_id}"><div class="ph">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(c.username)}" loading="lazy">` : ''}</div>
-        <div class="u">${esc(c.username)}</div><div class="t">${esc(when(p))}</div>${p.note ? `<div class="n">${esc(p.note)}</div>` : ''}</a>`;
+        <div class="u">${esc(c.username)}</div><div class="t">${esc(when(p))}</div>${p.place ? `<div class="t" style="color:var(--muted)">${esc(p.place)}</div>` : ''}${p.note ? `<div class="n">${esc(p.note)}</div>` : ''}</a>`;
     }).join('') || '<p class="lead">No one has posted for today yet. <a href="#hour" style="color:var(--gold)">Post your window</a>.</p>';
   }
 
