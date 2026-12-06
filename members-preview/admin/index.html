@@ -72,7 +72,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
   <div id="v-dash" hidden>
     <div class="top">
       <div><p class="kicker">The Outpost</p><h1>Applications</h1></div>
-      <button class="btn-out" type="button" id="logout">Sign out</button>
+      <div style="display:flex;gap:10px"><button class="btn-out" type="button" id="chpw">Change password</button><button class="btn-out" type="button" id="logout">Sign out</button></div>
     </div>
     <div class="tabs" id="tabs">
       <button class="tab on" data-s="pending">Pending</button>
@@ -135,6 +135,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     if (error) { $('rn').textContent = 'Link expired. Please request a new one.'; return; }
     recovering = false; history.replaceState(null, '', location.pathname); $('v-reset').hidden = true; start();
   });
+  $('chpw').addEventListener('click', showReset);
   $('logout').addEventListener('click', async () => { await sb.auth.signOut(); start(); });
   $('tabs').addEventListener('click', e => {
     const b = e.target.closest('.tab'); if (!b) return;
