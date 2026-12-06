@@ -231,7 +231,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <!-- Browse / New members / Search -->
     <section class="view" id="v-browse">
       <h1 id="btitle">Browse</h1>
-      <div class="filters" style="margin-top:10px">
+      <div class="filters" id="filters" style="margin-top:10px">
         <div id="fuserwrap"><label for="fuser">Username</label><input id="fuser" placeholder="Any" maxlength="40"></div>
         <div><label for="fshow">Show</label><select id="fshow"><option value="">Women &amp; couples</option><option value="women">Women</option><option value="couples">Couples</option></select></div>
         <div><label for="fcountry">State</label><input id="fcountry" placeholder="Any"></div>
@@ -654,6 +654,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     mode = v;
     $('btitle').textContent = v === 'new' ? 'New members' : v === 'search' ? 'Search' : 'Browse';
     $('fuserwrap').hidden = v !== 'search';
+    $('filters').hidden = v === 'new';
     if (v === 'search') setTimeout(() => $('fuser').focus(), 50);
     browse();
   }
@@ -662,16 +663,17 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     n.textContent = 'Loading…';
     let q = sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for').eq('completed', true).neq('id', me.id)
       .order(mode === 'new' ? 'created_at' : 'updated_at', { ascending: false }).limit(mode === 'new' ? 60 : 120);
-    const showv = $('fshow').value;
+    const nf = mode === 'new';   // New members: no filters
+    const showv = nf ? '' : $('fshow').value;
     if (showv === 'women') q = q.eq('is_couple', false);
     if (showv === 'couples') q = q.eq('is_couple', true);
-    if ($('fme').checked) q = q.contains('looking_for', [mine.is_couple ? 'couples' : 'women']);
-    const c = $('fcountry').value.trim(); if (c) q = q.ilike('country', '%' + c + '%');
+    if (!nf && $('fme').checked) q = q.contains('looking_for', [mine.is_couple ? 'couples' : 'women']);
+    const c = nf ? '' : $('fcountry').value.trim(); if (c) q = q.ilike('country', '%' + c + '%');
     const u = mode === 'search' ? $('fuser').value.trim().replace(/[%_,()]/g, '') : ''; if (u) q = q.ilike('username', '%' + u + '%');
     const [{ data, error }, { data: dis }] = await Promise.all([q, sb.from('member_likes').select('liked_id').eq('liker_id', me.id).eq('is_like', false)]);
     if (error) { n.textContent = 'Could not load members.'; console.error(error); return; }
     const hide = new Set((dis || []).map(x => x.liked_id));
-    const lo = +$('fmin').value || 21, hi = +$('fmax').value || 99;
+    const lo = nf ? 0 : (+$('fmin').value || 21), hi = nf ? 200 : (+$('fmax').value || 99);
     const list = (data || []).filter(p => !hide.has(p.id)).filter(p => { const a = ageFrom(p.her && p.her.born); return !a || (a >= lo && a <= hi); });
     const cv = await cards(list.map(p => p.id));
     out.innerHTML = list.map(p => `<a class="mcard" href="#m/${p.id}"><div class="ph">${cv[p.id] && cv[p.id].cover ? `<img src="${esc(cv[p.id].cover)}" alt="${esc(p.username)}" loading="lazy">` : ''}</div>
@@ -707,15 +709,15 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
         `<div class="s">Viewed ${fdate(v.last_at)}${v.unlocked ? ' · ' + v.views + ' time' + (v.views === 1 ? '' : 's') : ''}</div>`,
         v.unlocked ? '' : `<button type="button" class="btn-out" data-unlock="${v.viewer_id}">How many times? · 1 credit</button>`)).join('')
       : none('No one yet. A complete profile with great photos gets noticed.');
-    // New for you: joined this week, in my state, and a fit both ways
-    const since = new Date(Date.now() - 7 * 864e5).toISOString(), myType = mine.is_couple ? 'couples' : 'women';
+    // New for you: everyone who joined this week, no filters
+    const since = new Date(Date.now() - 7 * 864e5).toISOString();
     const { data: nw } = await sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for')
-      .eq('completed', true).neq('id', me.id).gte('created_at', since).ilike('country', (mine.country || '').trim() || '%').contains('looking_for', [myType]).order('created_at', { ascending: false }).limit(24);
-    const fit = (nw || []).filter(p => (mine.looking_for || []).includes(p.is_couple ? 'couples' : 'women'));
+      .eq('completed', true).neq('id', me.id).gte('created_at', since).order('created_at', { ascending: false }).limit(24);
+    const fit = nw || [];
     const nc = await cards(fit.map(p => p.id));
     $('hnew').innerHTML = fit.map(p => `<a class="mcard" href="#m/${p.id}"><div class="ph">${nc[p.id] && nc[p.id].cover ? `<img src="${esc(nc[p.id].cover)}" alt="${esc(p.username)}" loading="lazy">` : ''}</div>
       <div class="meta"><div class="u">${esc(p.username)}</div><div class="s">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''}</div><div class="s">${esc(p.city)}, ${esc(p.country)}</div></div></a>`).join('')
-      || '<p class="lead">No new members in your state this week yet. Check back soon.</p>';
+      || '<p class="lead">No new members this week yet. Check back soon.</p>';
   }
   $('hviews').addEventListener('click', async e => {
     const b = e.target.closest('[data-unlock]'); if (!b) return;
