@@ -101,6 +101,14 @@ dt{color:var(--muted)}dd{margin:0}
 .lock{padding:22px;border:1px dashed var(--gold-soft);color:var(--muted);text-align:center;margin-top:12px}
 .center{text-align:center}
 .empty{color:var(--muted);text-align:center;padding:40px 0}
+.carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:12px}
+.carousel .hcard{flex:0 0 200px;scroll-snap-align:start;border:1px solid var(--gold-soft);padding:6px;display:block}
+.carousel .hcard:hover,.carousel .hcard:focus-visible{border-color:var(--gold);outline:none}
+.hcard .ph{aspect-ratio:1/1;background:#140611;overflow:hidden}
+.hcard img{width:100%;height:100%;object-fit:cover;display:block}
+.hcard .u{font:400 17px 'Playfair Display',serif;margin:10px 6px 0}
+.hcard .t{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:4px 6px 0}
+.hcard .n{font-size:14px;color:var(--ink);margin:6px 6px 6px}
 .postits{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px;margin-top:16px;padding:6px}
 .postit{background:#f3e3b6;color:#2a1424;padding:20px 18px 16px;box-shadow:0 8px 18px rgba(0,0,0,.35);transform:rotate(-1.5deg);min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
 .postit:nth-child(3n+2){background:#f0d7d1;transform:rotate(1.2deg)}
@@ -200,7 +208,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <a href="#new" data-v="new">New members</a>
     <a href="#search" data-v="search">Search</a>
     <button type="button" data-soon="Messenger">Messenger <span class="soon">Soon</span></button>
-    <button type="button" data-soon="The 11th Hour">The 11th Hour <span class="soon">Soon</span></button>
+    <a href="#hour" data-v="hour">The 11th Hour</a>
     <hr>
     <a href="#settings/likes" data-v="likes">Likes <span class="ct" id="c-likes" hidden></span></a>
     <a href="#settings/friends" data-v="friends">Friends <span class="ct" id="c-friends" hidden></span></a>
@@ -208,7 +216,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <a href="#settings/profile/vals" data-v="vals">Validations <span class="ct" id="c-vals" hidden></span></a>
     <hr>
     <button type="button" data-soon="Parties &amp; Events">Parties &amp; Events <span class="soon">Soon</span></button>
-    <button type="button" data-soon="Classifieds">Classifieds <span class="soon">Soon</span></button>
+    <a href="#plans" data-v="plans">Let's Make Plans</a>
   </nav>
   <div class="scrim" id="scrim"></div>
 
@@ -224,8 +232,29 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       <div id="hviews"></div>
       <h2>Check out our newest members, say hello</h2>
       <div class="results" id="hnew"></div>
+      <h2>The 11th Hour · today</h2>
+      <div class="carousel" id="hhour"></div>
       <h2>This week near you</h2>
       <p class="lead">Parties &amp; Events are coming soon.</p>
+    </section>
+
+    <!-- The 11th Hour (today) and Let's Make Plans (tomorrow on) -->
+    <section class="view" id="v-posts">
+      <h1 id="ptitle">The 11th Hour</h1>
+      <p class="lead" id="plead"></p>
+      <form id="f-post" novalidate>
+        <div class="grid3">
+          <div id="pdatewrap"><label for="pdate">Date</label><input id="pdate" type="date"></div>
+          <div><label for="pfrom">From</label><input id="pfrom" type="time" required></div>
+          <div><label for="pto">Until</label><input id="pto" type="time" required></div>
+        </div>
+        <label for="pnote">Short note</label>
+        <input id="pnote" maxlength="200" placeholder="Drinks in The Woodlands, anyone?">
+        <div style="margin-top:20px"><button class="btn" id="psend" type="submit">Post</button></div>
+        <p class="note" id="pnote2"></p>
+      </form>
+      <h2 id="plisth">Today's postings</h2>
+      <div id="plist"></div>
     </section>
 
     <!-- Browse / New members / Search -->
@@ -405,7 +434,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
             <nav class="tabs" style="margin-top:20px">
               <a href="#settings/saved" data-t="profiles">Profiles</a>
               <a href="#settings/saved/parties" data-t="parties">Parties &amp; Events</a>
-              <a href="#settings/saved/classifieds" data-t="classifieds">Classifieds</a>
+              <a href="#settings/saved/classifieds" data-t="classifieds">Let's Make Plans</a>
             </nav>
             <div id="savedbox"></div>
           </div>
@@ -436,7 +465,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
           <!-- MEMBER SERVICES -->
           <div class="sp" id="sp-services">
             <h1>Member services</h1>
-            <p class="lead">Services and businesses offered by members. Opens with Classifieds.</p>
+            <p class="lead">Services and businesses offered by members. Opens with Let's Make Plans.</p>
             <p class="empty">Coming soon.</p>
           </div>
 
@@ -582,14 +611,15 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     let [v, a, b] = parts;
     if (!mine || !mine.completed) { if (v !== 'settings') { location.hash = 'settings/edit'; return; } }
     if (v === 'settings' && !SETTINGS.includes(a)) { location.hash = 'settings/profile'; return; }
-    const page = v === 'home' ? 'home' : ['browse', 'new', 'search'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'home';
+    const page = v === 'home' ? 'home' : ['hour', 'plans'].includes(v) ? 'posts' : ['browse', 'new', 'search'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'home';
     document.querySelectorAll('main > .view').forEach(s => s.classList.toggle('on', s.id === 'v-' + page));
-    const sideKey = page === 'home' ? 'home' : page === 'browse' ? v : page === 'settings' ? (a === 'profile' ? (b === 'vals' ? 'vals' : '') : a) : '';
+    const sideKey = page === 'home' ? 'home' : page === 'posts' ? v : page === 'browse' ? v : page === 'settings' ? (a === 'profile' ? (b === 'vals' ? 'vals' : '') : a) : '';
     document.querySelectorAll('#side a').forEach(x => x.classList.toggle('on', x.dataset.v === sideKey));
     document.querySelectorAll('[data-top]').forEach(x => x.classList.toggle('on', (x.dataset.top === 'search' && v === 'search') || (x.dataset.top === 'settings' && v === 'settings')));
     closeMenu(); $('ndrop').hidden = true;
     if (page === 'browse') { lastList = '#' + v; $('mback').href = lastList; openBrowse(v); }
     if (page === 'home') openHome();
+    if (page === 'posts') openPosts(v);
     if (page === 'member' && a) member(a);
     if (page === 'settings') openSettings(a, b);
     window.scrollTo(0, 0);
@@ -697,6 +727,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   // ---------- home ----------
   async function openHome() {
     $('hname').textContent = ', ' + app.username;
+    homeHour();
     const [{ data: cr }, { data: vw, error: vwErr }] = await Promise.all([
       sb.from('member_credits').select('balance').eq('user_id', me.id).maybeSingle(),
       sb.rpc('my_viewers'),
@@ -726,6 +757,63 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (error) { b.textContent = /credits/.test(error.message) ? 'Not enough credits' : 'Try again later'; return; }
     openHome();
   });
+
+  // ---------- The 11th Hour + Let's Make Plans ----------
+  const tfmt = d => new Date(d).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  const dfmt = d => new Date(d).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  const when = p => (p.kind === 'plans' ? dfmt(p.starts_at) + ' · ' : '') + tfmt(p.starts_at) + '–' + tfmt(p.ends_at);
+  const ymd = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  let postKind = 'hour';
+  async function livePosts(kind) {
+    const { data } = await sb.from('date_posts').select('*').eq('kind', kind).gt('ends_at', new Date().toISOString())
+      .order('starts_at').limit(60);
+    return data || [];
+  }
+  async function openPosts(kind) {
+    postKind = kind;
+    const hour = kind === 'hour', tmr = new Date(Date.now() + 864e5);
+    $('ptitle').textContent = hour ? 'The 11th Hour' : "Let's Make Plans";
+    $('plead').innerHTML = hour ? 'Free today, day or night? Post your window. It disappears when your time is up. Planning for tomorrow or later? Use <a href="#plans" style="color:var(--gold)">Let\'s Make Plans</a>.'
+      : 'Plan a date for tomorrow or later. For today, use <a href="#hour" style="color:var(--gold)">The 11th Hour</a>.';
+    $('pdatewrap').hidden = hour;
+    $('pdate').min = ymd(tmr); $('pdate').max = ymd(new Date(Date.now() + 60 * 864e5));
+    if (!hour && !$('pdate').value) $('pdate').value = ymd(tmr);
+    $('plisth').textContent = hour ? "Today's postings" : 'Upcoming plans';
+    $('pnote2').textContent = '';
+    const list = await livePosts(kind), cv = await cards(list.map(p => p.user_id));
+    $('plist').innerHTML = list.length ? list.map(p => item(p.user_id, cv[p.user_id] || (p.user_id === me.id ? { username: app.username, city: mine.city, country: mine.country, is_couple: mine.is_couple, her: mine.her, him: mine.him } : null),
+        `<div class="s" style="color:var(--gold)">${esc(when(p))}</div>${p.note ? `<div style="margin-top:4px">${esc(p.note)}</div>` : ''}`,
+        p.user_id === me.id ? `<button type="button" class="btn-out" data-del="${p.id}">Remove</button>` : '')).join('')
+      : none(hour ? 'No one has posted for today yet. Be the first.' : 'No plans posted yet.');
+  }
+  $('plist').addEventListener('click', async e => {
+    const b = e.target.closest('[data-del]'); if (!b) return;
+    b.disabled = true; await sb.from('date_posts').delete().eq('id', b.dataset.del); openPosts(postKind);
+  });
+  $('f-post').addEventListener('submit', async e => {
+    e.preventDefault();
+    const n = $('pnote2'), hour = postKind === 'hour';
+    const day = hour ? ymd(new Date()) : $('pdate').value, f = $('pfrom').value, t = $('pto').value;
+    if (!day || !f || !t) return say(n, 'Please choose your times.', true);
+    const start = new Date(day + 'T' + f), end = new Date(day + 'T' + t);
+    if (end <= start) end.setDate(end.getDate() + 1);          // e.g. 10 PM – 2 AM
+    if (end <= new Date()) return say(n, 'That time has already passed.', true);
+    if (!hour && start <= new Date()) return say(n, 'Pick a date from tomorrow on.', true);
+    if (hour && start.toDateString() !== new Date().toDateString()) return say(n, "The 11th Hour is for today only. Use Let's Make Plans for later.", true);
+    $('psend').disabled = true;
+    const { error } = await sb.from('date_posts').insert({ user_id: me.id, kind: postKind, starts_at: start.toISOString(), ends_at: end.toISOString(), note: $('pnote').value.trim() || null });
+    $('psend').disabled = false;
+    if (error) { say(n, 'Could not post. Please try again.', true); console.error(error); return; }
+    $('pnote').value = ''; say(n, 'Posted.'); openPosts(postKind);
+  });
+  async function homeHour() {
+    const list = await livePosts('hour'), cv = await cards(list.map(p => p.user_id));
+    $('hhour').innerHTML = list.filter(p => cv[p.user_id] || p.user_id === me.id).map(p => {
+      const c = cv[p.user_id] || { username: app.username };
+      return `<a class="hcard" href="${p.user_id === me.id ? '#hour' : '#m/' + p.user_id}"><div class="ph">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(c.username)}" loading="lazy">` : ''}</div>
+        <div class="u">${esc(c.username)}</div><div class="t">${esc(when(p))}</div>${p.note ? `<div class="n">${esc(p.note)}</div>` : ''}</a>`;
+    }).join('') || '<p class="lead">No one has posted for today yet. <a href="#hour" style="color:var(--gold)">Post your window</a>.</p>';
+  }
 
   // ---------- one member ----------
   async function member(id) {
@@ -1115,7 +1203,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   // ---------- saved ----------
   async function saved(t) {
     const box = $('savedbox');
-    if (t !== 'profiles') { box.innerHTML = `<p class="empty">${t === 'parties' ? 'Parties & Events' : 'Classifieds'} are coming soon.</p>`; return; }
+    if (t !== 'profiles') { box.innerHTML = `<p class="empty">${t === 'parties' ? 'Parties & Events are' : "Saved Let's Make Plans posts are"} coming soon.</p>`; return; }
     const { data } = await sb.from('saved_profiles').select('*').eq('owner_id', me.id).order('created_at', { ascending: false });
     const rows = data || [], c = await cards(rows.map(r => r.saved_id));
     box.innerHTML = `<div class="list">${rows.length ? rows.map(r => item(r.saved_id, c[r.saved_id], '', `<button type="button" class="btn-out" data-unsave="${r.saved_id}">Remove</button>`)).join('') : none('Nothing saved yet. Tap ☆ Save on any profile.')}</div>`;

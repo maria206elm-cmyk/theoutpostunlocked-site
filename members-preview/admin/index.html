@@ -104,7 +104,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     single_woman:'A single woman', ptn_woman:'A married or partnered woman', couple:'A couple', curious:'Curious about couples',
     two_women:'Just the two women', couples_only:'Only as couples', either:'Either works', one_on_one:'One-on-one with her', with_couple:'With her and her partner',
     absolute:'Absolute', preferred:'Preferred', open:'Open to discussing', dinner:'Dinner & drinks', casual:'Casual', ongoing:'Ongoing',
-    longterm:'Long-term connection', friendship:'Friendship', travel:'Travel', cesoir:'The 11th Hour', classifieds:'Classifieds' };
+    longterm:'Long-term connection', friendship:'Friendship', travel:'Travel', cesoir:'The 11th Hour', classifieds:"Let's Make Plans" };
   const nice = x => Array.isArray(x) ? x.map(i => NICE[i] || i).join(', ') : (NICE[x] || x || '—');
   const age = d => { if (!d) return ''; const b = new Date(d + 'T00:00'), t = new Date(); let a = t.getFullYear() - b.getFullYear(); if (t < new Date(t.getFullYear(), b.getMonth(), b.getDate())) a--; return a; };
   let filter = 'pending';
