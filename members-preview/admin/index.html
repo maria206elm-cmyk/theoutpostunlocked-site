@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Outpost · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0f24;--bg2:#1c0918;--ink:#f4ece0;--gold:#d9b77a;--gold-soft:rgba(217,183,122,.45);--muted:#c7aebd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg2);color:var(--ink);font:15px/1.5 Montserrat,system-ui,sans-serif;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% -10%,#4a1c3f 0%,var(--bg) 45%,var(--bg2) 100%)}
+.wrap{max-width:1100px;margin:0 auto;padding:30px 20px 60px}
+h1{font:400 clamp(30px,4vw,42px) 'Playfair Display',Georgia,serif;margin:0}
+.kicker{font:400 13px 'Playfair Display',serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--gold-soft);padding-bottom:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.tab,.btn,.btn-out{min-height:40px;padding:0 18px;border-radius:999px;font:500 12px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.tab{border:1px solid var(--gold-soft);background:transparent;color:var(--ink)}
+.tab.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.btn{border:0;background:var(--gold);color:var(--bg)}
+.btn-out{border:1px solid var(--gold);background:transparent;color:var(--gold)}
+.btn-red{border:1px solid #e8a0a0;background:transparent;color:#e8a0a0}
+button:disabled{opacity:.5;cursor:wait}
+.card{border:1px solid var(--gold-soft);padding:22px;margin-bottom:18px;background:rgba(28,9,24,.4)}
+.head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.name{font:400 24px 'Playfair Display',serif;margin:0}
+.meta{margin:4px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pill{display:inline-block;padding:4px 12px;border:1px solid var(--gold);border-radius:999px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:16px 0}
+.photos a{display:block;aspect-ratio:3/4;border:1px solid var(--gold-soft);overflow:hidden;background:#1c0918}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+dl{display:grid;grid-template-columns:minmax(150px,max-content) 1fr;gap:6px 18px;margin:0;font-size:14px}
+dt{color:var(--gold);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding-top:2px}
+dd{margin:0}
+textarea{width:100%;margin-top:14px;background:rgba(255,255,255,.03);border:1px solid var(--gold-soft);border-radius:6px;color:var(--ink);font:14px/1.5 Montserrat,sans-serif;padding:10px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.note{color:var(--muted);font-size:14px;min-height:20px;margin-top:10px}
+.err{color:#e8a0a0}
+.login{max-width:420px;margin:80px auto;border:1px solid var(--gold);padding:34px}
+label{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:18px}
+input{width:100%;margin-top:6px;background:transparent;border:0;border-bottom:1px solid var(--gold-soft);color:var(--ink);font:16px Montserrat,sans-serif;padding:10px 2px}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.login .btn{width:100%;margin-top:26px;min-height:46px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="v-login" hidden>
+    <form class="login" id="f-login">
+      <p class="kicker">The Outpost</p><h1>Admin</h1>
+      <label for="le">Email</label><input id="le" type="email" autocomplete="email" required>
+      <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Sign In</button>
+      <p class="note err" id="ln"></p>
+    </form>
+  </div>
+
+  <div id="v-dash" hidden>
+    <div class="top">
+      <div><p class="kicker">The Outpost</p><h1>Applications</h1></div>
+      <button class="btn-out" type="button" id="logout">Sign out</button>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-s="pending">Pending</button>
+      <button class="tab" data-s="more_photos">New photos requested</button>
+      <button class="tab" data-s="approved">Approved</button>
+      <button class="tab" data-s="declined">Declined</button>
+      <button class="tab" data-s="all">All</button>
+    </div>
+    <p class="note" id="dn"></p>
+    <div id="list"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const sb = supabase.createClient('https://vrecuusytqnomclezbeo.supabase.co',
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZyZWN1dXN5dHFub21jbGV6YmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzODgyMjgsImV4cCI6MjExMTk2NDIyOH0.Adldn1Q5BLm4CfD4O4aC6dWFTaCbi5K2zhYwdPOD5mM');
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const LABEL = { pending:'Pending', approved:'Approved', declined:'Declined', more_photos:'New photos requested' };
+  const NICE = { solo:'Solo', married:'Married', partnered:'Partnered', none:'No partner', just_me:'Just for me', both:'Both of us',
+    single_woman:'A single woman', ptn_woman:'A married or partnered woman', couple:'A couple', curious:'Curious about couples',
+    two_women:'Just the two women', couples_only:'Only as couples', either:'Either works', one_on_one:'One-on-one with her', with_couple:'With her and her partner',
+    absolute:'Absolute', preferred:'Preferred', open:'Open to discussing', dinner:'Dinner & drinks', casual:'Casual', ongoing:'Ongoing',
+    longterm:'Long-term connection', friendship:'Friendship', travel:'Travel', cesoir:'The 11th Hour', classifieds:'Classifieds' };
+  const nice = x => Array.isArray(x) ? x.map(i => NICE[i] || i).join(', ') : (NICE[x] || x || '—');
+  const age = d => { if (!d) return ''; const b = new Date(d + 'T00:00'), t = new Date(); let a = t.getFullYear() - b.getFullYear(); if (t < new Date(t.getFullYear(), b.getMonth(), b.getDate())) a--; return a; };
+  let filter = 'pending';
+
+  async function start() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) { $('v-login').hidden = false; $('v-dash').hidden = true; return; }
+    const { data: isAdmin } = await sb.rpc('is_admin');
+    if (!isAdmin) { await sb.auth.signOut(); $('ln').textContent = 'This account is not an admin.'; $('v-login').hidden = false; $('v-dash').hidden = true; return; }
+    $('v-login').hidden = true; $('v-dash').hidden = false; load();
+  }
+
+  $('f-login').addEventListener('submit', async e => {
+    e.preventDefault(); $('ln').textContent = '';
+    const { error } = await sb.auth.signInWithPassword({ email: $('le').value.trim(), password: $('lp').value });
+    if (error) { $('ln').textContent = 'That email or password is not right.'; return; }
+    start();
+  });
+  $('logout').addEventListener('click', async () => { await sb.auth.signOut(); start(); });
+  $('tabs').addEventListener('click', e => {
+    const b = e.target.closest('.tab'); if (!b) return;
+    filter = b.dataset.s; document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t === b)); load();
+  });
+
+  async function load() {
+    $('dn').textContent = 'Loading…'; $('list').innerHTML = '';
+    let q = sb.from('applications').select('*').order('created_at', { ascending: true });
+    if (filter !== 'all') q = q.eq('status', filter);
+    const { data, error } = await q;
+    if (error) { $('dn').textContent = 'Could not load applications.'; console.error(error); return; }
+    $('dn').textContent = data.length ? data.length + ' application' + (data.length > 1 ? 's' : '') : 'Nothing here right now.';
+    for (const a of data) $('list').append(await card(a));
+  }
+
+  async function card(a) {
+    const x = a.answers || {}, el = document.createElement('article'); el.className = 'card';
+    let photos = '';
+    if (a.photo_paths && a.photo_paths.length) {
+      const { data } = await sb.storage.from('application-photos').createSignedUrls(a.photo_paths, 3600);
+      photos = (data || []).filter(p => p.signedUrl).map(p => `<a href="${esc(p.signedUrl)}" target="_blank" rel="noopener"><img src="${esc(p.signedUrl)}" alt="Applicant photo"></a>`).join('');
+    }
+    const p = pt => pt ? `${esc(pt.first_name)}, ${age(pt.dob)} (${esc(pt.dob)})` : '';
+    el.innerHTML = `
+      <div class="head"><div><h2 class="name">${esc(a.username)}</h2>
+        <p class="meta">${esc(nice(a.member_type))} · ${esc(x.city)}, ${esc(x.country)} · Applied ${new Date(a.created_at).toLocaleDateString()}</p></div>
+        <div><span class="pill">${esc(LABEL[a.status] || a.status)}</span> <span class="pill">ID · ${esc(a.id_status)}</span></div></div>
+      <div class="photos">${photos || '<p class="note">No photos.</p>'}</div>
+      <dl>
+        <dt>Name (private)</dt><dd>${esc(x.first_name)}, ${age(x.dob)} (${esc(x.dob)})</dd>
+        ${x.partner1 ? `<dt>Partner</dt><dd>${p(x.partner1)}</dd>` : ''}
+        ${x.partner2 ? `<dt>Second partner</dt><dd>${p(x.partner2)}</dd>` : ''}
+        <dt>Partner involvement</dt><dd>${esc(nice(a.partner_involvement))}</dd>
+        ${x.willing_to_meet && x.willing_to_meet.length ? `<dt>Willing to meet</dt><dd>${esc(nice(x.willing_to_meet))}</dd>` : ''}
+        <dt>How to meet</dt><dd>${esc(nice(x.meet))} · ${esc(nice(x.meet_firm))}</dd>
+        <dt>Looking for</dt><dd>${esc(nice(x.looking_for))}</dd>
+        <dt>Age range</dt><dd>${esc(x.age_min)}–${esc(x.age_max)}</dd>
+        ${x.referral ? `<dt>Referral</dt><dd>${esc(x.referral)}</dd>` : ''}
+      </dl>
+      <textarea rows="2" placeholder="Private note (only you see this)">${esc(a.admin_note || '')}</textarea>
+      <div class="acts">
+        <button class="btn" data-a="approved">Approve</button>
+        <button class="btn-out" data-a="more_photos">Ask for new photos</button>
+        <button class="btn-red" data-a="declined">Decline</button>
+        <button class="btn-out" data-a="note">Save note</button>
+      </div>
+      <p class="note"></p>`;
+    el.querySelector('.acts').addEventListener('click', async e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const act = b.dataset.a, out = el.querySelector('p.note:last-child'), note = el.querySelector('textarea').value.trim() || null;
+      const upd = { admin_note: note };
+      if (act !== 'note') { upd.status = act; upd.reviewed_at = new Date().toISOString(); }
+      el.querySelectorAll('button').forEach(x => x.disabled = true);
+      const { error } = await sb.from('applications').update(upd).eq('id', a.id);
+      el.querySelectorAll('button').forEach(x => x.disabled = false);
+      if (error) { out.textContent = 'Could not save. Please try again.'; out.classList.add('err'); console.error(error); return; }
+      out.textContent = act === 'note' ? 'Note saved.' : 'Marked ' + LABEL[act] + '.';
+      if (act !== 'note' && filter !== 'all') setTimeout(() => el.remove(), 900);
+    });
+    return el;
+  }
+
+  start();
+})();
+</script>
+</body>
+</html>
