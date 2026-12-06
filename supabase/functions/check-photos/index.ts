@@ -124,7 +124,7 @@ Deno.serve(async (req) => {
 
   const admin = createClient(url, service);
   const { data: app } = await admin.from("applications")
-    .select("id,photo_paths,partner_involvement,id_session_id,id_status,flags").eq("id", application_id).maybeSingle();
+    .select("id,status,photo_paths,partner_involvement,id_session_id,id_status,flags").eq("id", application_id).maybeSingle();
   if (!app) return json({ error: "not found" }, 404);
 
   const couple = app.partner_involvement === "both";
@@ -175,9 +175,14 @@ Deno.serve(async (req) => {
 
   const photoFlags = [...flags].filter((f) => f.startsWith("photo_"));
   const photo_status = photoFlags.length ? "flagged" : "passed";
+  // Auto-approve: ID verified, photos passed, nothing flagged, still waiting.
+  const auto = photo_status === "passed" && app.id_status === "approved" && app.status === "pending" && flags.size === 0
+    && !!app.id_session_id && result.match?.status === "Approved";
+  const now = new Date().toISOString();
   await admin.from("applications").update({
-    photo_status, photo_result: result, photo_checked_at: new Date().toISOString(), flags: [...flags],
+    photo_status, photo_result: result, photo_checked_at: now, flags: [...flags],
+    ...(auto ? { status: "approved", auto_approved: true, reviewed_at: now } : {}),
   }).eq("id", app.id);
 
-  return json({ photo_status, flags: photoFlags });
+  return json({ photo_status, flags: photoFlags, auto_approved: auto });
 });

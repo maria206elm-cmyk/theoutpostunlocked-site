@@ -77,6 +77,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     <div class="tabs" id="tabs">
       <button class="tab on" data-s="pending">Pending</button>
       <button class="tab" data-s="more_photos">New photos requested</button>
+      <button class="tab" data-s="auto">Auto-approved</button>
       <button class="tab" data-s="approved">Approved</button>
       <button class="tab" data-s="declined">Declined</button>
       <button class="tab" data-s="all">All</button>
@@ -150,7 +151,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
   async function load() {
     $('dn').textContent = 'Loading…'; $('list').innerHTML = '';
     let q = sb.from('applications').select('*').order('created_at', { ascending: true });
-    if (filter !== 'all') q = q.eq('status', filter);
+    if (filter === 'auto') q = q.eq('status', 'approved').eq('auto_approved', true);
+    else if (filter !== 'all') q = q.eq('status', filter);
     const { data, error } = await q;
     if (error) { $('dn').textContent = 'Could not load applications.'; console.error(error); return; }
     $('dn').textContent = data.length ? data.length + ' application' + (data.length > 1 ? 's' : '') : 'Nothing here right now.';
@@ -168,7 +170,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     el.innerHTML = `
       <div class="head"><div><h2 class="name">${esc(a.username)}</h2>
         <p class="meta">${esc(nice(a.member_type))} · ${esc(x.city)}, ${esc(x.country)} · Applied ${new Date(a.created_at).toLocaleDateString()}</p></div>
-        <div><span class="pill">${esc(LABEL[a.status] || a.status)}</span> <span class="pill">ID · ${esc(IDL[a.id_status] || a.id_status)}</span> <span class="pill">Photos · ${esc(PHL[a.photo_status] || a.photo_status || 'Not checked')}</span></div>${a.id_result && a.id_result.warnings && a.id_result.warnings.length ? `<div class="pill" style="margin-top:6px">ID notes: ${esc(a.id_result.warnings.join(", "))}</div>` : ""}</div>
+        <div><span class="pill">${esc(a.status === 'approved' && a.auto_approved ? 'Auto-approved' : (LABEL[a.status] || a.status))}</span> <span class="pill">ID · ${esc(IDL[a.id_status] || a.id_status)}</span> <span class="pill">Photos · ${esc(PHL[a.photo_status] || a.photo_status || 'Not checked')}</span></div>${a.id_result && a.id_result.warnings && a.id_result.warnings.length ? `<div class="pill" style="margin-top:6px">ID notes: ${esc(a.id_result.warnings.join(", "))}</div>` : ""}</div>
       ${(a.flags || []).some(f => f.startsWith('photo_')) ? `<div class="pill" style="margin:10px 0 0">Photo notes: ${esc((a.flags || []).filter(f => f.startsWith('photo_')).map(f => PFL[f] || f).join(', '))}</div>` : ''}
       <div class="photos">${photos || '<p class="note">No photos.</p>'}</div>
       <dl>
@@ -202,7 +204,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
         return;
       }
       const upd = { admin_note: note };
-      if (act !== 'note') { upd.status = act; upd.reviewed_at = new Date().toISOString(); }
+      if (act !== 'note') { upd.status = act; upd.reviewed_at = new Date().toISOString(); upd.auto_approved = false; }
       el.querySelectorAll('button').forEach(x => x.disabled = true);
       const { error } = await sb.from('applications').update(upd).eq('id', a.id);
       el.querySelectorAll('button').forEach(x => x.disabled = false);
