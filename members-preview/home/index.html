@@ -210,7 +210,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <a href="#new" data-v="new">New members</a>
     <a href="#search" data-v="search">Search</a>
     <button type="button" data-soon="Messenger">Messenger <span class="soon">Soon</span></button>
-    <a href="#hour" data-v="hour">The 11th Hour</a>
+    <a href="#hour" data-v="hour">The Eleventh Hour</a>
     <hr>
     <a href="#settings/likes" data-v="likes">Likes <span class="ct" id="c-likes" hidden></span></a>
     <a href="#settings/friends" data-v="friends">Friends <span class="ct" id="c-friends" hidden></span></a>
@@ -234,15 +234,15 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       <div id="hviews"></div>
       <h2>Check out our newest members, say hello</h2>
       <div class="results" id="hnew"></div>
-      <h2>The 11th Hour · today</h2>
+      <h2>The Eleventh Hour · today</h2>
       <div class="carousel" id="hhour"></div>
       <h2>This week near you</h2>
       <p class="lead">Parties &amp; Events are coming soon.</p>
     </section>
 
-    <!-- The 11th Hour (today) and Let's Make Plans (tomorrow on) -->
+    <!-- The Eleventh Hour (today) and Let's Make Plans (tomorrow on) -->
     <section class="view" id="v-posts">
-      <h1 id="ptitle">The 11th Hour</h1>
+      <h1 id="ptitle">The Eleventh Hour</h1>
       <p class="lead" id="plead"></p>
       <form id="f-post" novalidate>
         <div class="grid3">
@@ -762,7 +762,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     openHome();
   });
 
-  // ---------- The 11th Hour + Let's Make Plans ----------
+  // ---------- The Eleventh Hour + Let's Make Plans ----------
   const tfmt = d => new Date(d).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
   const dfmt = d => new Date(d).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
   const when = p => (p.kind === 'plans' ? dfmt(p.starts_at) + ' · ' : '') + tfmt(p.starts_at) + '–' + tfmt(p.ends_at);
@@ -776,9 +776,9 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   async function openPosts(kind) {
     postKind = kind;
     const hour = kind === 'hour', tmr = new Date(Date.now() + 864e5);
-    $('ptitle').textContent = hour ? 'The 11th Hour' : "Let's Make Plans";
+    $('ptitle').textContent = hour ? 'The Eleventh Hour' : "Let's Make Plans";
     $('plead').innerHTML = hour ? 'Free today, day or night? Post your window. It disappears when your time is up. Planning for tomorrow or later? Use <a href="#plans" style="color:var(--gold)">Let\'s Make Plans</a>.'
-      : 'Plan a date for tomorrow or later. For today, use <a href="#hour" style="color:var(--gold)">The 11th Hour</a>.';
+      : 'Plan a date for tomorrow or later. For today, use <a href="#hour" style="color:var(--gold)">The Eleventh Hour</a>.';
     $('pdatewrap').hidden = hour;
     $('pdate').min = ymd(tmr); $('pdate').max = ymd(new Date(Date.now() + 60 * 864e5));
     if (!hour && !$('pdate').value) $('pdate').value = ymd(tmr);
@@ -805,7 +805,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (end <= start) end.setDate(end.getDate() + 1);          // e.g. 10 PM – 2 AM
     if (end <= new Date()) return say(n, 'That time has already passed.', true);
     if (!hour && start <= new Date()) return say(n, 'Pick a date from tomorrow on.', true);
-    if (hour && start.toDateString() !== new Date().toDateString()) return say(n, "The 11th Hour is for today only. Use Let's Make Plans for later.", true);
+    if (hour && start.toDateString() !== new Date().toDateString()) return say(n, "The Eleventh Hour is for today only. Use Let's Make Plans for later.", true);
     $('psend').disabled = true;
     const { error } = await sb.from('date_posts').insert({ user_id: me.id, kind: postKind, starts_at: start.toISOString(), ends_at: end.toISOString(), note: $('pnote').value.trim(), place: $('pwhere').value.trim() });
     $('psend').disabled = false;
