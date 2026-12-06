@@ -376,7 +376,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
     $('ustatus').textContent = 'Status · ' + (LABEL[data.status] || data.status);
     $('umsg').textContent = data.status === 'approved' ? 'Welcome in. Your profile setup opens here soon.'
       : data.status === 'more_photos' ? 'Please check your email: we asked for new photos.'
-      : 'We review every application by hand. You will hear from us by email.';
+      : 'The ID check takes under 2 minutes, and most applications are approved minutes later. You will hear from us by email.';
     const ID = { not_started: 'Not verified', in_progress: 'In progress', approved: 'Verified', declined: 'Not verified', in_review: 'Under review', abandoned: 'Not finished', expired: 'Expired' };
     const ids = data.id_status || 'not_started';
     $('idbox').hidden = data.status === 'declined';
