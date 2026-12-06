@@ -250,8 +250,14 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
           <div><label for="pfrom">From</label><input id="pfrom" type="time" required></div>
           <div><label for="pto">Until</label><input id="pto" type="time" required></div>
         </div>
+        <label>Suggest</label>
+        <div class="chips" id="psug">
+          <button type="button" class="btn-out" data-sug="Brunch">Brunch</button>
+          <button type="button" class="btn-out" data-sug="Dinner">Dinner</button>
+          <button type="button" class="btn-out" data-sug="Drinks">Drinks</button>
+        </div>
         <label for="pnote">Short note</label>
-        <input id="pnote" maxlength="200" placeholder="Drinks in The Woodlands, anyone?">
+        <input id="pnote" maxlength="200" placeholder="Brunch, dinner or drinks?">
         <div style="margin-top:20px"><button class="btn" id="psend" type="submit">Post</button></div>
         <p class="note" id="pnote2"></p>
       </form>
@@ -788,6 +794,14 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
         p.user_id === me.id ? `<button type="button" class="btn-out" data-del="${p.id}">Remove</button>` : '')).join('')
       : none(hour ? 'No one has posted for today yet. Be the first.' : 'No plans posted yet.');
   }
+  // Brunch / Dinner / Drinks: tap to start the note with it
+  $('psug').addEventListener('click', e => {
+    const b = e.target.closest('[data-sug]'); if (!b) return;
+    const n = $('pnote'), rest = n.value.replace(/^(Brunch|Dinner|Drinks)\b[\s·,-]*/i, '');
+    n.value = b.dataset.sug + (rest ? ' · ' + rest : '');
+    document.querySelectorAll('#psug [data-sug]').forEach(x => x.classList.toggle('on', x === b));
+    n.focus();
+  });
   $('plist').addEventListener('click', async e => {
     const b = e.target.closest('[data-del]'); if (!b) return;
     b.disabled = true; await sb.from('date_posts').delete().eq('id', b.dataset.del); openPosts(postKind);
