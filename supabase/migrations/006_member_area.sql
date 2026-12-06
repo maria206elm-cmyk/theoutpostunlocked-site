@@ -1,9 +1,8 @@
 -- Member area: profiles, photos (public + private album), private album access.
 
-create or replace function public.is_approved(uid uuid default auth.uid())
-returns boolean language sql stable security definer set search_path = public as $$
-  select exists (select 1 from public.applications where id = uid and status = 'approved');
-$$;
+-- public.is_approved() already exists (true when the signed-in member's application is approved).
+-- An earlier, unused and empty draft "profiles" table is replaced by the one below.
+drop table if exists public.profiles cascade;
 
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
