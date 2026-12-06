@@ -38,11 +38,13 @@ const TOOL = {
             notes: { type: "string", description: "One short sentence about any problem, or empty" },
           },
           required: ["index", "adult_faces_visible", "face_covered", "nudity", "minor_present", "contact_info", "watermark", "notes"],
+          additionalProperties: false,
         },
       },
       best_face_photo: { type: "integer", description: "Photo number with the clearest single face of the applicant, or 0 if none" },
     },
     required: ["photos", "best_face_photo"],
+    additionalProperties: false,
   },
 };
 
@@ -50,7 +52,7 @@ async function reviewPhotos(imgs: { type: string; b64: string }[], couple: boole
   const content: any[] = [{
     type: "text",
     text: `You review profile photos for an adults-only (21+) dating site. The applicant is ${couple ? "a couple (two people)" : "one person"}.
-Check each photo carefully and report with the tool. Lingerie and swimwear are allowed; only report nudity as defined.
+Check each photo carefully and answer in the required JSON format. Lingerie and swimwear are allowed; only report nudity as defined.
 Be strict about anyone who may be under 18. Photos are numbered in order.`,
   }];
   imgs.forEach((im, i) => {
@@ -65,16 +67,16 @@ Be strict about anyone who may be under 18. Photos are numbered in order.`,
       "content-type": "application/json",
     },
     body: JSON.stringify({
-      model: MODEL, max_tokens: 2000, tools: [TOOL],
-      tool_choice: { type: "tool", name: "report" },
+      model: MODEL, max_tokens: 4000,
+      output_config: { format: { type: "json_schema", schema: TOOL.input_schema } },
       messages: [{ role: "user", content }],
     }),
   });
   if (!r.ok) throw new Error("ai " + r.status + " " + (await r.text()).slice(0, 300));
   const out = await r.json();
-  const use = (out.content || []).find((c: any) => c.type === "tool_use");
-  if (!use) throw new Error("ai no result");
-  return use.input as { photos: any[]; best_face_photo: number };
+  const text = (out.content || []).find((c: any) => c.type === "text");
+  if (!text) throw new Error("ai no result");
+  return JSON.parse(text.text) as { photos: any[]; best_face_photo: number };
 }
 
 async function selfieUrl(sessionId: string) {
