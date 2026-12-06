@@ -181,6 +181,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
     <h1>Welcome, <span id="uname"></span>.</h1>
     <p class="status" id="ustatus">Status · Pending approval</p>
     <p class="op-note" id="umsg"></p>
+    <div id="idbox" hidden><p class="status" id="idstat">ID · Not verified</p><p class="op-note" id="idmsg">One quick step: a photo of your driver's license or passport and a selfie. Your ID is never shown to members.</p><button class="btn" type="button" id="idbtn">Verify my ID</button></div>
     <button class="btn" type="button" id="logout">Sign out</button>
   </div></div>
 </section>
@@ -361,7 +362,27 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
     $('umsg').textContent = data.status === 'approved' ? 'Welcome in. Your profile setup opens here soon.'
       : data.status === 'more_photos' ? 'Please check your email: we asked for new photos.'
       : 'We review every application by hand. You will hear from us by email.';
+    const ID = { not_started: 'Not verified', in_progress: 'In progress', approved: 'Verified', declined: 'Not verified', in_review: 'Under review', abandoned: 'Not finished', expired: 'Expired' };
+    const ids = data.id_status || 'not_started';
+    $('idbox').hidden = data.status === 'declined';
+    $('idstat').textContent = 'ID · ' + (ID[ids] || ids);
+    const again = ['not_started', 'in_progress', 'abandoned', 'expired', 'declined'].includes(ids);
+    $('idbtn').hidden = !again;
+    $('idbtn').textContent = ids === 'not_started' ? 'Verify my ID' : 'Continue ID check';
+    $('idmsg').textContent = ids === 'approved' ? 'Thank you. Your ID is verified.'
+      : ids === 'in_review' ? 'Your ID is being reviewed. No action needed.'
+      : "One quick step: a photo of your driver's license or passport and a selfie. Your ID is never shown to members.";
   }
+  $('idbtn').addEventListener('click', async () => {
+    const b = $('idbtn'); b.disabled = true; b.textContent = 'Opening…';
+    try {
+      const { data, error } = await sb.functions.invoke('start-id-check', { method: 'POST' });
+      if (error || !data) throw error || new Error('no data');
+      if (data.url) { location.href = data.url; return; }
+      loadAccount();
+    } catch (e) { console.error(e); $('idmsg').textContent = 'ID check is not available right now. Please try again later.'; }
+    finally { b.disabled = false; }
+  });
   $('logout').addEventListener('click', async () => { await sb.auth.signOut(); location.hash = 'login'; });
 
   const fromLink = /access_token|type=signup|error_description/.test(location.hash);

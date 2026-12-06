@@ -94,6 +94,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const LABEL = { pending:'Pending', approved:'Approved', declined:'Declined', more_photos:'New photos requested' };
+  const IDL = { not_started:'Not started', in_progress:'In progress', approved:'Verified', declined:'Failed', in_review:'Needs review', abandoned:'Not finished', expired:'Expired' };
   const NICE = { solo:'Solo', married:'Married', partnered:'Partnered', none:'No partner', just_me:'Just for me', both:'Both of us',
     single_woman:'A single woman', ptn_woman:'A married or partnered woman', couple:'A couple', curious:'Curious about couples',
     two_women:'Just the two women', couples_only:'Only as couples', either:'Either works', one_on_one:'One-on-one with her', with_couple:'With her and her partner',
@@ -163,7 +164,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     el.innerHTML = `
       <div class="head"><div><h2 class="name">${esc(a.username)}</h2>
         <p class="meta">${esc(nice(a.member_type))} · ${esc(x.city)}, ${esc(x.country)} · Applied ${new Date(a.created_at).toLocaleDateString()}</p></div>
-        <div><span class="pill">${esc(LABEL[a.status] || a.status)}</span> <span class="pill">ID · ${esc(a.id_status)}</span></div></div>
+        <div><span class="pill">${esc(LABEL[a.status] || a.status)}</span> <span class="pill">ID · ${esc(IDL[a.id_status] || a.id_status)}</span></div>${a.id_result && a.id_result.warnings && a.id_result.warnings.length ? `<div class="pill" style="margin-top:6px">ID notes: ${esc(a.id_result.warnings.join(", "))}</div>` : ""}</div>
       <div class="photos">${photos || '<p class="note">No photos.</p>'}</div>
       <dl>
         <dt>Name (private)</dt><dd>${esc(x.first_name)}, ${age(x.dob)} (${esc(x.dob)})</dd>
