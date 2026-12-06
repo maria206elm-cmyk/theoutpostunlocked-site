@@ -61,9 +61,9 @@ fieldset .q.first{margin-top:4px}
 @media(max-width:600px){.cards,.two{grid-template-columns:minmax(0,1fr)}}
 .rules{margin:0 0 6px;padding-left:20px;font-size:14px;line-height:1.9}
 .rules li::marker{color:var(--gold)}
-form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-solo .q-who{display:block}.meet-solo .hide{display:none}.chip-none{display:none}.meet-solo,form.is-solo .meet-ptn{display:none}form.is-solo .meet-solo{display:flex}form.is-solo .q-myinv{display:none}
-.r-cpl{display:none}form.has-ptn .r-cpl{display:list-item}form.has-ptn .r-solo{display:none}
-.ptn,.ptn2,.ptn-btn{display:none}form.has-ptn .ptn,form.has-ptn.two-ptn .ptn2{display:grid}form.has-ptn:not(.two-ptn) .ptn-btn{display:inline-flex}
+form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-solo .q-who{display:block}.meet-solo .hide{display:none}.chip-none{display:none}.meet-solo,form.is-solo .meet-ptn{display:none}form.is-solo .meet-solo{display:flex}.q-myinv{display:none}form.has-ptn .q-myinv{display:block}
+.r-cpl{display:none}form.has-ptn.inv-both .r-cpl{display:list-item}form.has-ptn.inv-both .r-solo{display:none}
+.ptn,.ptn2,.ptn-btn{display:none}form.has-ptn.inv-both .ptn,form.has-ptn.inv-both.two-ptn .ptn2{display:grid}form.has-ptn.inv-both:not(.two-ptn) .ptn-btn{display:inline-flex}
 .addp{align-items:center;min-height:44px;margin-top:16px;padding:0 18px;border:1px dashed var(--gold-soft);border-radius:999px;background:transparent;color:var(--gold);font:400 12px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
 .opt{text-transform:none;letter-spacing:0;color:var(--muted)}
 .drop{display:flex;align-items:center;justify-content:center;min-height:110px;margin-top:18px;border:1px dashed var(--gold);cursor:pointer;letter-spacing:.3em;font-size:12px;color:var(--gold)}
@@ -92,6 +92,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
       <p class="verify-note"><b>Verification</b>After you apply, our secure verification partner will ask for a photo of your driver's license or passport and a quick selfie. Your ID is never shown to members. Couples: only one partner needs verification.</p>
       <fieldset><legend>Your account</legend>
         <p class="q first">Your status</p><div class="chips"><label class="chip"><input type="radio" name="status" value="solo" required><span>Solo</span></label><label class="chip"><input type="radio" name="status" value="married" required><span>Married</span></label><label class="chip"><input type="radio" name="status" value="partnered" required><span>Partnered</span></label></div><p class="mini">Shown on your profile, so members can decide for themselves.</p>
+        <div class="q-myinv"><p class="q">Your partner's involvement</p><div class="chips"><label class="chip chip-none"><input type="radio" name="myinv" value="none" required><span>No partner</span></label><label class="chip"><input type="radio" name="myinv" value="just_me" required><span>Just for me</span></label><label class="chip"><input type="radio" name="myinv" value="both" required><span>Both of us</span></label></div></div>
         <label for="ju">Create username</label><input id="ju" autocomplete="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_.]+">
         <p class="mini">Username is shown to members. Real names stay private.</p>
         <label for="je">Email</label><input id="je" type="email" autocomplete="email" required>
@@ -110,7 +111,6 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
       </fieldset>
       <fieldset class="after-status"><legend>Your arrangement</legend>
         <div class="q-who"><p class="q">Who are you willing to meet?</p><p class="mini">Choose all that apply.</p><div class="chips"><label class="chip"><input type="checkbox" name="who" value="single_woman"><span>A single woman</span></label><label class="chip"><input type="checkbox" name="who" value="ptn_woman"><span>A married or partnered woman</span></label><label class="chip"><input type="checkbox" name="who" value="couple"><span>A couple</span></label><label class="chip"><input type="checkbox" name="who" value="curious"><span>Curious about couples</span></label></div></div>
-        <div class="q-myinv"><p class="q">Your partner's involvement</p><div class="chips"><label class="chip chip-none"><input type="radio" name="myinv" value="none" required><span>No partner</span></label><label class="chip"><input type="radio" name="myinv" value="just_me" required><span>Just for me</span></label><label class="chip"><input type="radio" name="myinv" value="both" required><span>Both of us</span></label></div></div>
         <p class="q">How you'd like to meet</p><div class="chips meet-ptn"><label class="chip"><input type="radio" name="meet" value="two_women" required><span>Just the two women</span></label><label class="chip"><input type="radio" name="meet" value="couples_only" required><span>Only as couples</span></label><label class="chip"><input type="radio" name="meet" value="either" required><span>Either works</span></label></div><div class="chips meet-solo"><label class="chip m-one_on_one"><input type="radio" name="meet" value="one_on_one" required><span>One-on-one with her</span></label><label class="chip m-with_couple"><input type="radio" name="meet" value="with_couple" required><span>With her and her partner</span></label><label class="chip"><input type="radio" name="meet" value="either" required><span>Either works</span></label></div>
         <p class="mini">How firm is this?</p><div class="chips"><label class="chip"><input type="radio" name="meetfirm" value="absolute" required><span>Absolute</span></label><label class="chip"><input type="radio" name="meetfirm" value="preferred" required><span>Preferred</span></label><label class="chip"><input type="radio" name="meetfirm" value="open" required><span>Open to discussing</span></label></div>
       </fieldset>
@@ -211,6 +211,11 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
 
   // --- join form behaviour ---
   const fj = $('f-join'), jn = $('jnote');
+  const setBoth = on => {
+    fj.classList.toggle('inv-both', on);
+    ['jpn','jpa'].forEach(i => $(i).required = on);
+    if (!on) { fj.classList.remove('two-ptn'); ['jpn2','jpa2'].forEach(i => $(i).required = false); }
+  };
   fj.addEventListener('change', e => {
     if (e.target.name === 'status') {
       const on = e.target.value !== 'solo';
@@ -218,9 +223,9 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
       const nn = fj.querySelector('input[name=myinv][value=none]');
       if (!on) nn.checked = true; else if (nn.checked) nn.checked = false;
       fj.querySelectorAll('input[name=meet]').forEach(r => r.checked = false);
-      ['jpn','jpa'].forEach(i => $(i).required = on);
-      if (!on) { fj.classList.remove('two-ptn'); ['jpn2','jpa2'].forEach(i => $(i).required = false); }
+      if (!on) setBoth(false);
     }
+    if (e.target.name === 'myinv') setBoth(e.target.value === 'both');
     if (e.target.name === 'who') {
       const w = [...fj.querySelectorAll('input[name=who]:checked')].map(i => i.value), any = !w.length;
       const her = any || w.includes('single_woman') || w.includes('ptn_woman'), cpl = any || w.includes('couple') || w.includes('curious');
@@ -296,7 +301,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
         paths.push(path);
       }
 
-      const isPtn = fj.classList.contains('has-ptn'), two = fj.classList.contains('two-ptn');
+      const isPtn = fj.classList.contains('has-ptn') && fj.classList.contains('inv-both'), two = fj.classList.contains('two-ptn');
       const answers = {
         first_name: v('jn'), dob: v('ja'), city: v('jc'), country: v('jco'), referral: v('jref') || null,
         partner1: isPtn ? { first_name: v('jpn'), dob: v('jpa') } : null,
