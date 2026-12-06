@@ -189,6 +189,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 <div class="shell">
   <!-- ===== Left: main menu ===== -->
   <nav class="side" id="side" aria-label="Main menu" hidden>
+    <a href="#home" data-v="home">Home</a>
     <a href="#browse" data-v="browse">Browse</a>
     <a href="#new" data-v="new">New members</a>
     <a href="#search" data-v="search">Search</a>
@@ -208,6 +209,18 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   <!-- ===== Middle: the page ===== -->
   <main class="main">
     <section class="view on" id="v-loading"><p class="empty">One moment…</p></section>
+
+    <!-- Home: who viewed me, new for you, this week -->
+    <section class="view" id="v-home">
+      <h1>Welcome back<span id="hname"></span>.</h1>
+      <h2>Who viewed you</h2>
+      <p class="lead" id="hcredits"></p>
+      <div id="hviews"></div>
+      <h2>New for you</h2>
+      <div class="results" id="hnew"></div>
+      <h2>This week near you</h2>
+      <p class="lead">Parties &amp; Events are coming soon.</p>
+    </section>
 
     <!-- Browse / New members / Search -->
     <section class="view" id="v-browse">
@@ -560,17 +573,18 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   const SETTINGS = ['profile', 'edit', 'account', 'location', 'friends', 'invite', 'likes', 'blocklist', 'notes', 'saved', 'privacy', 'notifications', 'services', 'bug', 'hide'];
   let lastList = '#browse';
   const show = () => {
-    const parts = (location.hash.slice(1) || 'browse').split('/');
+    const parts = (location.hash.slice(1) || 'home').split('/');
     let [v, a, b] = parts;
     if (!mine || !mine.completed) { if (v !== 'settings') { location.hash = 'settings/edit'; return; } }
     if (v === 'settings' && !SETTINGS.includes(a)) { location.hash = 'settings/profile'; return; }
-    const page = ['browse', 'new', 'search'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'browse';
+    const page = v === 'home' ? 'home' : ['browse', 'new', 'search'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'home';
     document.querySelectorAll('main > .view').forEach(s => s.classList.toggle('on', s.id === 'v-' + page));
-    const sideKey = page === 'browse' ? v : page === 'settings' ? (a === 'profile' ? (b === 'vals' ? 'vals' : '') : a) : '';
+    const sideKey = page === 'home' ? 'home' : page === 'browse' ? v : page === 'settings' ? (a === 'profile' ? (b === 'vals' ? 'vals' : '') : a) : '';
     document.querySelectorAll('#side a').forEach(x => x.classList.toggle('on', x.dataset.v === sideKey));
     document.querySelectorAll('[data-top]').forEach(x => x.classList.toggle('on', (x.dataset.top === 'search' && v === 'search') || (x.dataset.top === 'settings' && v === 'settings')));
     closeMenu(); $('ndrop').hidden = true;
     if (page === 'browse') { lastList = '#' + v; $('mback').href = lastList; openBrowse(v); }
+    if (page === 'home') openHome();
     if (page === 'member' && a) member(a);
     if (page === 'settings') openSettings(a, b);
     window.scrollTo(0, 0);
@@ -673,10 +687,44 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       <div class="cols"><div><h2>${p.is_couple ? 'Her' : 'Details'}</h2>${details(p.her || {})}</div>${p.is_couple ? `<div><h2>Him</h2>${details(p.him || {})}</div>` : ''}</div>`;
   }
 
+  // ---------- home ----------
+  async function openHome() {
+    $('hname').textContent = ', ' + app.username;
+    const [{ data: cr }, { data: vw, error: vwErr }] = await Promise.all([
+      sb.from('member_credits').select('balance').eq('user_id', me.id).maybeSingle(),
+      sb.rpc('my_viewers'),
+    ]);
+    const bal = (cr && cr.balance) || 0;
+    $('hcredits').textContent = `You have ${bal} credit${bal === 1 ? '' : 's'}. Use 1 to see how many times someone viewed you. Earn a credit for every validation you leave that gets published. Buying credits is coming soon.`;
+    const views = vwErr ? [] : (vw || []);
+    const cv = await cards(views.map(v => v.viewer_id));
+    $('hviews').innerHTML = views.length ? views.map(v => item(v.viewer_id, cv[v.viewer_id],
+        `<div class="s">Viewed ${fdate(v.last_at)}${v.unlocked ? ' · ' + v.views + ' time' + (v.views === 1 ? '' : 's') : ''}</div>`,
+        v.unlocked ? '' : `<button type="button" class="btn-out" data-unlock="${v.viewer_id}">How many times? · 1 credit</button>`)).join('')
+      : none('No one yet. A complete profile with great photos gets noticed.');
+    // New for you: joined in the last 14 days and a fit both ways
+    const since = new Date(Date.now() - 14 * 864e5).toISOString(), myType = mine.is_couple ? 'couples' : 'women';
+    const { data: nw } = await sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for')
+      .eq('completed', true).neq('id', me.id).gte('created_at', since).contains('looking_for', [myType]).order('created_at', { ascending: false }).limit(24);
+    const fit = (nw || []).filter(p => (mine.looking_for || []).includes(p.is_couple ? 'couples' : 'women'));
+    const nc = await cards(fit.map(p => p.id));
+    $('hnew').innerHTML = fit.map(p => `<a class="mcard" href="#m/${p.id}"><div class="ph">${nc[p.id] && nc[p.id].cover ? `<img src="${esc(nc[p.id].cover)}" alt="${esc(p.username)}" loading="lazy">` : ''}</div>
+      <div class="meta"><div class="u">${esc(p.username)}</div><div class="s">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''}</div><div class="s">${esc(p.city)}, ${esc(p.country)}</div></div></a>`).join('')
+      || '<p class="lead">No new members that fit you yet. Check back soon.</p>';
+  }
+  $('hviews').addEventListener('click', async e => {
+    const b = e.target.closest('[data-unlock]'); if (!b) return;
+    b.disabled = true;
+    const { error } = await sb.rpc('unlock_view_count', { viewer: b.dataset.unlock });
+    if (error) { b.textContent = /credits/.test(error.message) ? 'Not enough credits' : 'Try again later'; return; }
+    openHome();
+  });
+
   // ---------- one member ----------
   async function member(id) {
     const box = $('member'); box.innerHTML = '<p class="empty">One moment…</p>';
     if (id === me.id) { location.hash = 'settings/profile'; return; }
+    sb.rpc('record_view', { viewed: id }).then(() => {}, () => {});
     const { data: p } = await sb.from('profiles').select('*').eq('id', id).maybeSingle();
     if (!p) { box.innerHTML = '<p class="empty">This profile is not available.</p>'; return; }
     const [{ data: ph }, { data: grants }, { data: vals }, { data: lk }, { data: sv }, { data: fr }, { data: nt }] = await Promise.all([
