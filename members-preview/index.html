@@ -327,11 +327,13 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
       if (aErr) throw aErr;
 
       $('aname').textContent = username;
-      location.hash = 'applied';
+      // Signed in right away (no email confirmation): go straight to the ID check.
+      location.hash = su.session ? 'account' : 'applied';
     } catch (err) {
       console.error(err);
       const m = (err && err.message) || '';
-      jn.textContent = /rate limit/i.test(m) ? 'Too many tries just now. Please wait a minute and try again.'
+      jn.textContent = /already registered/i.test(m) ? 'That email is already registered. Please sign in instead.'
+        : /rate limit/i.test(m) ? 'Too many tries just now. Please wait a minute and try again.'
         : /password/i.test(m) ? m
         : 'Something went wrong sending your RSVP. Please try again.';
     } finally { btn.disabled = false; btn.textContent = 'Send My RSVP'; }
