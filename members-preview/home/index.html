@@ -255,9 +255,12 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
           <button type="button" class="btn-out" data-sug="Brunch">Brunch</button>
           <button type="button" class="btn-out" data-sug="Dinner">Dinner</button>
           <button type="button" class="btn-out" data-sug="Drinks">Drinks</button>
+          <button type="button" class="btn-out" data-sug="Party">Party</button>
+          <button type="button" class="btn-out" data-sug="Travel">Travel</button>
+          <button type="button" class="btn-out" data-sug="Spa day">Spa day</button>
         </div>
         <label for="pnote">Short note</label>
-        <input id="pnote" maxlength="200" placeholder="Brunch, dinner or drinks?">
+        <input id="pnote" maxlength="200" placeholder="Brunch, drinks, a party, travel or a spa day?">
         <div style="margin-top:20px"><button class="btn" id="psend" type="submit">Post</button></div>
         <p class="note" id="pnote2"></p>
       </form>
@@ -797,7 +800,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   // Brunch / Dinner / Drinks: tap to start the note with it
   $('psug').addEventListener('click', e => {
     const b = e.target.closest('[data-sug]'); if (!b) return;
-    const n = $('pnote'), rest = n.value.replace(/^(Brunch|Dinner|Drinks)\b[\s·,-]*/i, '');
+    const n = $('pnote'), rest = n.value.replace(/^(Brunch|Dinner|Drinks|Party|Travel|Spa day)\b[\s·,-]*/i, '');
     n.value = b.dataset.sug + (rest ? ' · ' + rest : '');
     document.querySelectorAll('#psug [data-sug]').forEach(x => x.classList.toggle('on', x === b));
     n.focus();
