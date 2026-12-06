@@ -74,6 +74,9 @@ dt{color:var(--muted)}dd{margin:0}
 .lock{padding:22px;border:1px dashed var(--gold-soft);color:var(--muted);text-align:center;margin-top:12px}
 .center{text-align:center}
 .empty{color:var(--muted);text-align:center;padding:40px 0}
+.pop{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,6,17,.75)}
+.pop-in{max-width:380px;width:100%;background:var(--bg2);border:1.5px solid var(--gold);padding:30px 28px;text-align:center}
+.pop-in p{font:400 20px/1.4 'Playfair Display',serif;margin:0 0 22px}
 </style>
 </head>
 <body>
@@ -103,6 +106,7 @@ dt{color:var(--muted)}dd{margin:0}
       <div class="chips" id="plook">
         <label class="chip"><input type="checkbox" name="look" value="women"><span>Women</span></label>
         <label class="chip"><input type="checkbox" name="look" value="couples"><span>Couples</span></label>
+        <label class="chip"><input type="checkbox" id="lookmen"><span>Men</span></label>
       </div>
       <label>Interested in</label>
       <div class="chips" id="pconn"></div>
@@ -146,6 +150,10 @@ dt{color:var(--muted)}dd{margin:0}
     <a href="#browse" class="btn-out">← Back</a>
     <div id="member" style="margin-top:24px"></div>
   </section>
+</div>
+
+<div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="poptxt">
+  <div class="pop-in"><p id="poptxt">That feature has not launched yet.</p><button type="button" class="btn" id="popok">OK</button></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -384,6 +392,12 @@ dt{color:var(--muted)}dd{margin:0}
       member(id);
     });
   }
+
+  // "Men" is not open yet: show a notice instead of selecting it.
+  $('lookmen').addEventListener('change', e => { e.target.checked = false; $('pop').hidden = false; $('popok').focus(); });
+  $('popok').addEventListener('click', () => { $('pop').hidden = true; $('lookmen').focus(); });
+  $('pop').addEventListener('click', e => { if (e.target.id === 'pop') $('pop').hidden = true; });
+  addEventListener('keydown', e => { if (e.key === 'Escape') $('pop').hidden = true; });
 
   $('out').addEventListener('click', async () => { await sb.auth.signOut(); location.href = '../'; });
   start();
