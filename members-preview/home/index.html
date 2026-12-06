@@ -101,6 +101,12 @@ dt{color:var(--muted)}dd{margin:0}
 .lock{padding:22px;border:1px dashed var(--gold-soft);color:var(--muted);text-align:center;margin-top:12px}
 .center{text-align:center}
 .empty{color:var(--muted);text-align:center;padding:40px 0}
+.postits{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px;margin-top:16px;padding:6px}
+.postit{background:#f3e3b6;color:#2a1424;padding:20px 18px 16px;box-shadow:0 8px 18px rgba(0,0,0,.35);transform:rotate(-1.5deg);min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.postit:nth-child(3n+2){background:#f0d7d1;transform:rotate(1.2deg)}
+.postit:nth-child(3n){background:#e9dcc4;transform:rotate(-.6deg)}
+.postit p{font:400 16px/1.5 'Playfair Display',serif;margin:0;white-space:pre-wrap}
+.postit .by{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6b4a5e;margin-top:14px}
 .val{border-top:1px solid var(--gold-soft);padding:16px 0}
 .val:first-of-type{border-top:0}
 .val p{font:400 17px/1.6 'Playfair Display',serif;margin:0;white-space:pre-wrap}
@@ -228,7 +234,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       <div class="filters" style="margin-top:10px">
         <div id="fuserwrap"><label for="fuser">Username</label><input id="fuser" placeholder="Any" maxlength="40"></div>
         <div><label for="fshow">Show</label><select id="fshow"><option value="">Women &amp; couples</option><option value="women">Women</option><option value="couples">Couples</option></select></div>
-        <div><label for="fcountry">Country</label><input id="fcountry" placeholder="Any"></div>
+        <div><label for="fcountry">State</label><input id="fcountry" placeholder="Any"></div>
         <div class="grid2" style="gap:0 10px"><div><label for="fmin">Age from</label><input id="fmin" type="number" min="21" max="99" value="21"></div><div><label for="fmax">To</label><input id="fmax" type="number" min="21" max="99" value="80"></div></div>
         <div class="chips"><label class="chip"><input type="checkbox" id="fme" checked><span>Looking for me</span></label></div>
       </div>
@@ -289,7 +295,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
               <h2>The basics</h2>
               <div class="grid2">
                 <div><label for="pcity">City</label><input id="pcity" required maxlength="60"></div>
-                <div><label for="pcountry">Country</label><input id="pcountry" required maxlength="60"></div>
+                <div class="grid2" style="gap:0 14px"><div><label for="pcountry">State</label><input id="pcountry" required maxlength="40" placeholder="TX"></div><div><label for="pzip">ZIP code</label><input id="pzip" maxlength="10" inputmode="numeric" placeholder="Optional"></div></div>
               </div>
               <label>Looking for</label>
               <div class="chips" id="plook">
@@ -335,13 +341,13 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
             <h2>Your location</h2>
             <div class="grid2">
               <div><label for="lcity">City</label><input id="lcity" maxlength="60"></div>
-              <div><label for="lcountry">Country</label><input id="lcountry" maxlength="60"></div>
+              <div><label for="lcountry">State</label><input id="lcountry" maxlength="60"></div>
             </div>
             <h2>Second location</h2>
             <p class="lead">A second home or a city you spend time in.</p>
             <div class="grid2">
               <div><label for="lcity2">City</label><input id="lcity2" maxlength="60"></div>
-              <div><label for="lcountry2">Country</label><input id="lcountry2" maxlength="60"></div>
+              <div><label for="lcountry2">State</label><input id="lcountry2" maxlength="60"></div>
             </div>
             <div class="row-btns"><button type="button" class="btn-out" id="swaploc">⇅ Swap locations</button></div>
             <h2>Show distances in</h2>
@@ -459,7 +465,6 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
           <a href="#settings/account" data-s="account">Account</a>
           <a href="#settings/location" data-s="location">Location</a>
           <a href="#settings/friends" data-s="friends">Friends</a>
-          <a href="#settings/invite" data-s="invite">Invite friends</a>
           <a href="#settings/likes" data-s="likes">Likes / Dislike</a>
           <a href="#settings/blocklist" data-s="blocklist">Blocklist</a>
           <a href="#settings/notes" data-s="notes">Notes</a>
@@ -570,7 +575,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 
   // ---------- routing ----------
   // #browse · #new · #search · #m/<id> · #settings/<item>[/<tab>]
-  const SETTINGS = ['profile', 'edit', 'account', 'location', 'friends', 'invite', 'likes', 'blocklist', 'notes', 'saved', 'privacy', 'notifications', 'services', 'bug', 'hide'];
+  const SETTINGS = ['profile', 'edit', 'account', 'location', 'friends', 'likes', 'blocklist', 'notes', 'saved', 'privacy', 'notifications', 'services', 'bug', 'hide'];
   let lastList = '#browse';
   const show = () => {
     const parts = (location.hash.slice(1) || 'home').split('/');
@@ -695,22 +700,22 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       sb.rpc('my_viewers'),
     ]);
     const bal = (cr && cr.balance) || 0;
-    $('hcredits').textContent = `You have ${bal} credit${bal === 1 ? '' : 's'}. Use 1 to see how many times someone viewed you. Earn a credit for every validation you leave that gets published. Buying credits is coming soon.`;
+    $('hcredits').textContent = `You have ${bal} credit${bal === 1 ? '' : 's'}. Use 1 to see how many times someone viewed you. Earn 3 credits for every validation you leave that gets published. Buying credits is coming soon.`;
     const views = vwErr ? [] : (vw || []);
     const cv = await cards(views.map(v => v.viewer_id));
     $('hviews').innerHTML = views.length ? views.map(v => item(v.viewer_id, cv[v.viewer_id],
         `<div class="s">Viewed ${fdate(v.last_at)}${v.unlocked ? ' · ' + v.views + ' time' + (v.views === 1 ? '' : 's') : ''}</div>`,
         v.unlocked ? '' : `<button type="button" class="btn-out" data-unlock="${v.viewer_id}">How many times? · 1 credit</button>`)).join('')
       : none('No one yet. A complete profile with great photos gets noticed.');
-    // New for you: joined in the last 14 days and a fit both ways
-    const since = new Date(Date.now() - 14 * 864e5).toISOString(), myType = mine.is_couple ? 'couples' : 'women';
+    // New for you: joined this week, in my state, and a fit both ways
+    const since = new Date(Date.now() - 7 * 864e5).toISOString(), myType = mine.is_couple ? 'couples' : 'women';
     const { data: nw } = await sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for')
-      .eq('completed', true).neq('id', me.id).gte('created_at', since).contains('looking_for', [myType]).order('created_at', { ascending: false }).limit(24);
+      .eq('completed', true).neq('id', me.id).gte('created_at', since).ilike('country', (mine.country || '').trim() || '%').contains('looking_for', [myType]).order('created_at', { ascending: false }).limit(24);
     const fit = (nw || []).filter(p => (mine.looking_for || []).includes(p.is_couple ? 'couples' : 'women'));
     const nc = await cards(fit.map(p => p.id));
     $('hnew').innerHTML = fit.map(p => `<a class="mcard" href="#m/${p.id}"><div class="ph">${nc[p.id] && nc[p.id].cover ? `<img src="${esc(nc[p.id].cover)}" alt="${esc(p.username)}" loading="lazy">` : ''}</div>
       <div class="meta"><div class="u">${esc(p.username)}</div><div class="s">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''}</div><div class="s">${esc(p.city)}, ${esc(p.country)}</div></div></a>`).join('')
-      || '<p class="lead">No new members that fit you yet. Check back soon.</p>';
+      || '<p class="lead">No new members in your state this week yet. Check back soon.</p>';
   }
   $('hviews').addEventListener('click', async e => {
     const b = e.target.closest('[data-unlock]'); if (!b) return;
@@ -756,17 +761,17 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       <h2>Private album</h2>
       ${priv.length ? (theyShare ? `<div class="photos">${priv.map(img).join('')}</div>` : `<div class="lock">${priv.length} private photo${priv.length > 1 ? 's' : ''}. Opens when ${esc(p.username)} shares it with you.</div>`) : `<p class="lead">No private photos.</p>`}
       <div style="margin-top:22px"><button class="btn-out" data-a="share" type="button">${iShare ? 'Stop sharing my private album' : 'Share my private album with ' + esc(p.username)}</button></div>
-      <h2>Validations</h2>
-      ${pubVals.length ? pubVals.map(v => `<div class="val"><p>${esc(v.body)}</p><div class="by">${esc(v.author_username || 'Member')} · ${fdate(v.created_at)}</div></div>`).join('') : '<p class="lead">No validations yet.</p>'}
-      <label for="vbody">${myVal ? 'Your validation' + (myVal.status === 'published' ? '' : ' (waiting for ' + esc(p.username) + ' to publish)') : 'Met ' + esc(p.username) + '? Leave a validation'}</label>
-      <textarea id="vbody" rows="4" maxlength="1000" placeholder="A few honest words about meeting them.">${esc(myVal ? myVal.body : '')}</textarea>
-      <div style="margin-top:14px"><button class="btn-out" data-a="val" type="button">${myVal ? 'Update my validation' : 'Send validation'}</button></div>
-      <p class="note" id="vnote"></p>
       <h2>My private note</h2>
       <p class="lead">Only you can see this.</p>
       <textarea id="mnotebody" rows="3" maxlength="2000" placeholder="Where you met, what you talked about…">${esc(nt ? nt.body : '')}</textarea>
       <div style="margin-top:14px"><button class="btn-out" data-a="note" type="button">Save note</button></div>
-      <p class="note" id="mnote"></p>`;
+      <p class="note" id="mnote"></p>
+      <h2>Validations</h2>
+      ${pubVals.length ? `<div class="postits">${pubVals.map(v => `<div class="postit"><p>${esc(v.body)}</p><div class="by">${esc(v.author_username || 'Member')} · ${fdate(v.created_at)}</div></div>`).join('')}</div>` : '<p class="lead">No validations yet.</p>'}
+      <label for="vbody">${myVal ? 'Your validation' + (myVal.status === 'published' ? '' : ' (waiting for ' + esc(p.username) + ' to publish)') : 'Met ' + esc(p.username) + '? Leave a validation'}</label>
+      <textarea id="vbody" rows="4" maxlength="1000" placeholder="A few honest words about meeting them.">${esc(myVal ? myVal.body : '')}</textarea>
+      <div style="margin-top:14px"><button class="btn-out" data-a="val" type="button">${myVal ? 'Update my validation' : 'Send validation'}</button></div>
+      <p class="note" id="vnote"></p>`;
 
     const fail = (el, err) => { say(el, 'Could not update. Please try again.', true); console.error(err); };
     box.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', async () => {
@@ -869,8 +874,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     $('herf').innerHTML = FIELDS.map(f => selectHtml('her', f)).join('') + `<label for="her-lang">Languages</label><input id="her-lang" maxlength="80" placeholder="English">`;
     $('himf').innerHTML = FIELDS.map(f => selectHtml('him', f)).join('') + `<label for="him-lang">Languages</label><input id="him-lang" maxlength="80" placeholder="English">`;
     $('pconn').innerHTML = CONN.map(([v, l]) => `<label class="chip"><input type="checkbox" name="conn" value="${v}"><span>${esc(l)}</span></label>`).join('');
-    const p = mine || { city: x.city, country: x.country, looking_for: [], connection: (x.looking_for || []).filter(v => CONNL[v]), her: {}, him: {} };
-    $('pcity').value = p.city || ''; $('pcountry').value = p.country || ''; $('pabout').value = p.about || '';
+    const p = mine || { city: x.city, country: '', looking_for: [], connection: (x.looking_for || []).filter(v => CONNL[v]), her: {}, him: {} };
+    $('pcity').value = p.city || ''; $('pcountry').value = p.country || ''; $('pzip').value = p.zip || ''; $('pabout').value = p.about || '';
     document.querySelectorAll('[name=look]').forEach(i => i.checked = (p.looking_for || []).includes(i.value));
     document.querySelectorAll('[name=conn]').forEach(i => i.checked = (p.connection || []).includes(i.value));
     for (const who of ['her', 'him']) {
@@ -890,12 +895,12 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const grab = who => Object.fromEntries(FIELDS.map(([k]) => [k, $(`${who}-${k}`).value]).concat([['lang', $(`${who}-lang`).value.trim()]]));
     const her = { ...grab('her'), born: born(x.dob) }, him = couple ? { ...grab('him'), born: born(x.partner1 && x.partner1.dob) } : {};
     const missing = [];
-    if (!$('pcity').value.trim() || !$('pcountry').value.trim()) missing.push('your city and country');
+    if (!$('pcity').value.trim() || !$('pcountry').value.trim()) missing.push('your city and state');
     if (!pick('look').length) missing.push('who you are looking for');
     if (FIELDS.some(([k]) => !her[k]) || (couple && FIELDS.some(([k]) => !him[k]))) missing.push('every profile question');
     if (myPhotos.filter(p => p.id && !p.is_private).length < 2) missing.push('at least 2 public photos (under Pictures)');
     const row = {
-      id: me.id, username: app.username, city: $('pcity').value.trim(), country: $('pcountry').value.trim(),
+      id: me.id, username: app.username, city: $('pcity').value.trim(), country: $('pcountry').value.trim(), zip: $('pzip').value.trim() || null,
       about: $('pabout').value.trim(), looking_for: pick('look'), connection: pick('conn'), her, him, completed: !missing.length,
     };
     const btn = $('save'); btn.disabled = true;
@@ -1021,7 +1026,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   });
   $('saveloc').addEventListener('click', async () => {
     const n = $('lnote');
-    if (!$('lcity').value.trim() || !$('lcountry').value.trim()) return say(n, 'Please fill in your city and country.', true);
+    if (!$('lcity').value.trim() || !$('lcountry').value.trim()) return say(n, 'Please fill in your city and state.', true);
     const b = $('saveloc'); b.disabled = true;
     const unit = (document.querySelector('[name=unit]:checked') || {}).value || 'mi';
     let ok = true;
