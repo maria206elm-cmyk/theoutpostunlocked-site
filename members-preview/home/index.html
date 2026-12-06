@@ -95,7 +95,7 @@ dt{color:var(--muted)}dd{margin:0}
   <!-- Edit my profile -->
   <section class="view" id="v-edit">
     <h1 id="ehead">Your profile</h1>
-    <p class="lead" id="elead">Finish your profile to start browsing. Every question has "Prefer not to say".</p>
+    <p class="lead" id="elead">Finish your profile to start browsing.</p>
     <form id="f-edit" novalidate>
       <h2>The basics</h2>
       <div class="grid2">
@@ -236,7 +236,7 @@ dt{color:var(--muted)}dd{margin:0}
   // ---------- edit profile ----------
   function selectHtml(who, f) {
     const [key, label, opts] = f, list = Array.isArray(opts) ? opts : opts[who];
-    return `<label for="${who}-${key}">${esc(label)}</label><select id="${who}-${key}" required><option value="">Choose…</option>${list.map(o => `<option>${esc(o)}</option>`).join('')}<option>${PNS}</option></select>`;
+    return `<label for="${who}-${key}">${esc(label)}</label><select id="${who}-${key}" required><option value="">Choose…</option>${list.map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
   }
   function buildForm() {
     const couple = app.partner_involvement === 'both', x = app.answers || {};
