@@ -20,8 +20,6 @@ function email(username: string) {
 Your account is ready. Log in any time:
 Member Log In: ${LOGIN}
 
-Discretion comes first here. Your real name and ID are never shown to other members.
-
 Now go be a little bad. Your secret is safe with us.
 
 XOXO,
@@ -35,8 +33,7 @@ Mia`;
 <tr><td style="padding:16px 40px 0;font-size:16px;line-height:1.6">Your account is ready. Log in any time:</td></tr>
 <tr><td style="padding:22px 40px;text-align:center">
 <a href="${LOGIN}" style="display:inline-block;background:#d8b878;color:#1c0918;text-decoration:none;padding:14px 34px;font-family:Arial,Helvetica,sans-serif;font-size:14px;letter-spacing:2px">Member Log In</a></td></tr>
-<tr><td style="padding:0 40px;font-size:16px;line-height:1.6">Discretion comes first here. Your real name and ID are never shown to other members.</td></tr>
-<tr><td style="padding:16px 40px 0;font-size:16px;line-height:1.6">Now go be a little bad. Your secret is safe with us.</td></tr>
+<tr><td style="padding:0 40px;font-size:16px;line-height:1.6">Now go be a little bad. Your secret is safe with us.</td></tr>
 <tr><td style="padding:24px 40px 40px;font-size:16px;line-height:1.6">XOXO,<br>Mia</td></tr>
 </table></td></tr></table></body></html>`;
   return { text, html };
