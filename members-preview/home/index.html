@@ -119,7 +119,8 @@ dt{color:var(--muted)}dd{margin:0}
   .slist a{flex:0 0 auto;border-left:0;border-bottom:2px solid transparent;margin:0 0 -1px}
   .slist a.on{border-bottom-color:var(--gold)}
 }
-.tabs{display:flex;border-bottom:1px solid var(--gold-soft);margin-bottom:24px;overflow-x:auto}
+.tabs{display:flex;border-bottom:1px solid var(--gold-soft);margin-bottom:24px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs a.on{color:var(--gold);border-bottom-color:var(--gold)}
 .phead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
@@ -197,7 +198,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <a href="#settings/likes" data-v="likes">Likes <span class="ct" id="c-likes" hidden></span></a>
     <a href="#settings/friends" data-v="friends">Friends <span class="ct" id="c-friends" hidden></span></a>
     <a href="#settings/saved" data-v="saved">Saved</a>
-    <a href="#settings/profile" data-v="vals">Validations <span class="ct" id="c-vals" hidden></span></a>
+    <a href="#settings/profile/vals" data-v="vals">Validations <span class="ct" id="c-vals" hidden></span></a>
     <hr>
     <button type="button" data-soon="Parties &amp; Events">Parties &amp; Events <span class="soon">Soon</span></button>
     <button type="button" data-soon="Classifieds">Classifieds <span class="soon">Soon</span></button>
@@ -568,7 +569,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (v === 'settings' && !SETTINGS.includes(a)) { location.hash = 'settings/profile'; return; }
     const page = ['browse', 'new', 'search'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'browse';
     document.querySelectorAll('main > .view').forEach(s => s.classList.toggle('on', s.id === 'v-' + page));
-    const sideKey = page === 'browse' ? v : page === 'settings' ? (a === 'profile' && !b ? 'vals' : a) : '';
+    const sideKey = page === 'browse' ? v : page === 'settings' ? (a === 'profile' ? (b === 'vals' ? 'vals' : '') : a) : '';
     document.querySelectorAll('#side a').forEach(x => x.classList.toggle('on', x.dataset.v === sideKey));
     document.querySelectorAll('[data-top]').forEach(x => x.classList.toggle('on', (x.dataset.top === 'search' && v === 'search') || (x.dataset.top === 'settings' && v === 'settings')));
     closeMenu(); $('ndrop').hidden = true;
@@ -613,7 +614,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const nm = id => names[id] ? names[id].username : 'A member';
     notes = [
       ...(fr || []).map(x => ({ at: x.created_at, href: '#settings/friends', txt: nm(x.requester_id) + ' sent you a friend request' })),
-      ...(vs || []).map(x => ({ at: x.created_at, href: '#settings/profile', txt: (x.author_username || 'A member') + ' wrote you a validation' })),
+      ...(vs || []).map(x => ({ at: x.created_at, href: '#settings/profile/vals', txt: (x.author_username || 'A member') + ' wrote you a validation' })),
       ...(lk || []).slice(0, 15).map(x => ({ at: x.created_at, href: '#m/' + x.liker_id, txt: nm(x.liker_id) + ' likes your profile' })),
     ].sort((a, b) => b.at.localeCompare(a.at));
     const fresh = (fr || []).length + (vs || []).length;
@@ -780,7 +781,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       const t = ['pictures', 'videos', 'album'].includes(b) ? b : 'view';
       tabs('#sp-profile', t);
       document.querySelectorAll('#sp-profile .tp').forEach(x => x.hidden = x.id !== 'tp-' + t);
-      if (t === 'view') { myProfile(); loadMyVals(); }
+      if (t === 'view') { myProfile(); loadMyVals(); if (b === 'vals') setTimeout(() => $('vals').scrollIntoView({ behavior: 'smooth' }), 150); }
       if (t === 'pictures' || t === 'album') { loadMyPhotos(); if (t === 'album') sharedWith(); }
     }
     if (a === 'edit') { buildForm(); $('goback').hidden = !(mine && mine.completed); }
