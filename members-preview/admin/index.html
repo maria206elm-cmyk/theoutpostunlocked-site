@@ -210,6 +210,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       el.querySelectorAll('button').forEach(x => x.disabled = false);
       if (error) { out.textContent = 'Could not save. Please try again.'; out.classList.add('err'); console.error(error); return; }
       out.textContent = act === 'note' ? 'Note saved.' : 'Marked ' + LABEL[act] + '.';
+      if (act === 'approved') {
+        const { data: w } = await sb.functions.invoke('send-welcome', { body: { application_id: a.id } });
+        if (w && w.sent) out.textContent += ' Welcome email sent.';
+      }
       if (act !== 'note' && filter !== 'all') setTimeout(() => el.remove(), 900);
     });
     return el;

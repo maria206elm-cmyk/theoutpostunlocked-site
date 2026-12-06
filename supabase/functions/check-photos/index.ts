@@ -184,5 +184,13 @@ Deno.serve(async (req) => {
     ...(auto ? { status: "approved", auto_approved: true, reviewed_at: now } : {}),
   }).eq("id", app.id);
 
+  if (auto) {
+    await fetch(url + "/functions/v1/send-welcome", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + service, "Content-Type": "application/json" },
+      body: JSON.stringify({ application_id: app.id }),
+    }).catch((e) => console.error("welcome", e));
+  }
+
   return json({ photo_status, flags: photoFlags, auto_approved: auto });
 });
