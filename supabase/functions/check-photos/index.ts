@@ -106,10 +106,12 @@ Deno.serve(async (req) => {
 
   const url = Deno.env.get("SUPABASE_URL")!, service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
   const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
-  if (!token) return json({ error: "auth" }, 401);
+  const apikey = req.headers.get("apikey") || "";
   let secretKeys: string[] = [];
   try { secretKeys = Object.values(JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}")) as string[]; } catch { /* none */ }
-  if (token !== service && !secretKeys.includes(token)) {
+  const trusted = [token, apikey].some((k) => k && (k === service || secretKeys.includes(k)));
+  if (!trusted) {
+    if (!token) return json({ error: "auth" }, 401);
     const asUser = createClient(url, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: "Bearer " + token } } });
     const { data: ok } = await asUser.rpc("is_admin");
     if (ok !== true) return json({ error: "auth" }, 401);
