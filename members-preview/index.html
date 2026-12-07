@@ -20,7 +20,8 @@ a{color:inherit;text-decoration:none}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .center{text-align:center}
 h1{font:400 clamp(34px,6vw,50px)/1.05 'Playfair Display',Georgia,serif;margin:16px 0 0}
-.kicker{font:400 14px 'Playfair Display',serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);text-align:center}
+.kicker{font:400 17px 'Playfair Display',serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);text-align:center}
+.kicker a{color:inherit;text-decoration:none}
 .sub{font:400 22px/1.3 'Playfair Display',serif;text-align:center;margin:8px 0 26px}
 .card{max-width:460px;margin:60px auto;border:1.5px solid var(--gold);padding:6px}
 .card-in{border:1px solid var(--gold-soft);padding:38px 34px}
@@ -85,7 +86,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
 
 <section class="view" id="v-join">
   <div class="apply">
-    <p class="kicker">The Outpost</p>
+    <p class="kicker"><a href="/members-preview/home/">The Outpost</a></p>
     <h1 class="center">Accept your invitation.</h1>
     <p class="sub">Members 21 and over. Every application is reviewed.</p>
     <form id="f-join" novalidate>
@@ -139,7 +140,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
 
 <section class="view" id="v-applied">
   <div class="card"><div class="card-in center">
-    <p class="kicker">The Outpost</p>
+    <p class="kicker"><a href="/members-preview/home/">The Outpost</a></p>
     <h1>Application received.</h1>
     <p class="sub">Thank you, <span id="aname"></span>.</p>
     <p class="q">Next: confirm your email</p>
@@ -150,7 +151,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
 
 <section class="view" id="v-login">
   <div class="card"><div class="card-in">
-    <p class="kicker">The Outpost</p>
+    <p class="kicker"><a href="/members-preview/home/">The Outpost</a></p>
     <h1 class="center">Members Sign In</h1>
     <form id="f-login" novalidate>
       <label for="le">Email</label><input id="le" type="email" autocomplete="email" required>
@@ -165,7 +166,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
 
 <section class="view" id="v-reset">
   <div class="card"><div class="card-in">
-    <p class="kicker">The Outpost</p>
+    <p class="kicker"><a href="/members-preview/home/">The Outpost</a></p>
     <h1 class="center">New password</h1>
     <form id="f-reset" novalidate>
       <label for="rp">New password</label><input id="rp" type="password" autocomplete="new-password" minlength="8" required>
@@ -177,7 +178,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
 
 <section class="view" id="v-account">
   <div class="card"><div class="card-in center">
-    <p class="kicker">The Outpost</p>
+    <p class="kicker"><a href="/members-preview/home/">The Outpost</a></p>
     <h1>Welcome, <span id="uname"></span>.</h1>
     <p class="status" id="ustatus">Status · Pending approval</p>
     <p class="op-note" id="umsg"></p>
