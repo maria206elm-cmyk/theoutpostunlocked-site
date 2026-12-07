@@ -183,7 +183,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   <button type="button" class="tb" id="menubtn" aria-label="Menu" aria-expanded="false">
     <svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="l">Menu</span>
   </button>
-  <a class="brand" href="#browse">The Outpost</a>
+  <a class="brand" href="#home">The Outpost</a>
   <div id="topnav" hidden style="display:contents">
     <button type="button" class="tb" data-soon="Messenger">
       <svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="l">Messenger</span>
@@ -206,7 +206,6 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   <!-- ===== Left: main menu ===== -->
   <nav class="side" id="side" aria-label="Main menu" hidden>
     <a href="#home" data-v="home">Home</a>
-    <a href="#browse" data-v="browse">Browse</a>
     <a href="#new" data-v="new">New members</a>
     <a href="#search" data-v="search">Search</a>
     <button type="button" data-soon="Messenger">Messenger <span class="soon">Soon</span></button>
@@ -277,7 +276,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 
     <!-- One member -->
     <section class="view" id="v-member">
-      <a href="#browse" class="btn-out" id="mback">← Back</a>
+      <a href="#search" class="btn-out" id="mback">← Back</a>
       <div id="member" style="margin-top:24px"></div>
     </section>
 
@@ -609,12 +608,13 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   // ---------- routing ----------
   // #browse · #new · #search · #m/<id> · #settings/<item>[/<tab>]
   const SETTINGS = ['profile', 'edit', 'account', 'location', 'friends', 'likes', 'blocklist', 'notes', 'saved', 'privacy', 'notifications', 'services', 'bug', 'hide'];
-  let lastList = '#browse';
+  let lastList = '#search';
   const show = () => {
     const parts = (location.hash.slice(1) || 'home').split('/');
     let [v, a, b] = parts;
     if (!mine || !mine.completed) { if (v !== 'settings') { location.hash = 'settings/edit'; return; } }
     if (v === 'settings' && !SETTINGS.includes(a)) { location.hash = 'settings/profile'; return; }
+    if (v === 'browse') { location.replace('#search'); return; }   // Browse was merged into Search
     const page = v === 'home' ? 'home' : ['hour', 'plans'].includes(v) ? 'posts' : ['browse', 'new', 'search'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'home';
     document.querySelectorAll('main > .view').forEach(s => s.classList.toggle('on', s.id === 'v-' + page));
     const sideKey = page === 'home' ? 'home' : page === 'posts' ? v : page === 'browse' ? v : page === 'settings' ? (a === 'profile' ? (b === 'vals' ? 'vals' : '') : a) : '';
