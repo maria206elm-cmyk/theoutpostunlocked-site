@@ -145,7 +145,8 @@ create or replace function public.video_review_lock()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
   if not public.is_admin() then
-    if tg_op = 'INSERT' then new.review := 'ok'; else new.review := old.review; end if;
+    if tg_op = 'INSERT' then new.review := 'ok';
+    elsif not (coalesce(current_setting('outpost.flagging', true), '') = '1' and new.review = 'flagged') then new.review := old.review; end if;
   end if;
   return new;
 end $$;
@@ -171,10 +172,13 @@ create policy "member videos delete" on storage.objects for delete to authentica
 
 -- Members can report a video; the admin sees flagged ones
 create or replace function public.flag_video(vid uuid)
-returns void language sql security definer set search_path = public as $$
-  update public.profile_videos set review = 'flagged'
-  where id = vid and public.is_approved() and user_id <> auth.uid();
-$$;
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_approved() then return; end if;
+  perform set_config('outpost.flagging', '1', true);
+  update public.profile_videos set review = 'flagged' where id = vid and user_id <> auth.uid();
+  perform set_config('outpost.flagging', '', true);
+end $$;
 grant execute on function public.flag_video(uuid) to authenticated;
 
 -- ===================== Mia's Must-Haves =====================
