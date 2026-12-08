@@ -38,6 +38,17 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 .side hr{border:0;border-top:1px solid var(--line);margin:12px 20px}
 .main{padding:30px 32px 70px}
 .scrim{display:none}
+.msgr{display:grid;grid-template-columns:260px minmax(0,1fr);gap:0 26px;margin-top:20px;min-height:60vh}
+.mconv{border-right:1px solid var(--line)}
+.mconv a{display:flex;gap:10px;align-items:center;padding:12px 10px 12px 0;border-bottom:1px solid var(--line)}
+.mconv a.on .mu{color:var(--gold)}
+.mconv .mu{font-size:15px}.mconv .ms{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mconv .mt{flex:1;min-width:0}.mconv .ct{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--gold);color:var(--bg);font-size:11px;line-height:20px;text-align:center}
+.mthread{display:flex;flex-direction:column;gap:10px;max-height:55vh;overflow-y:auto;padding:6px 2px 12px}
+.bub{max-width:78%;padding:10px 14px;border:1px solid var(--gold-soft);border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.mine{align-self:flex-end;background:rgba(217,183,122,.14)}
+.bub .t{display:block;margin-top:4px;font-size:11px;color:var(--muted)}
+@media(max-width:700px){.msgr{grid-template-columns:minmax(0,1fr)}.mconv{border-right:0}.msgr.chat .mconv{display:none}.msgr:not(.chat) .mchat{display:none}}
 @media(max-width:900px){
   .shell{grid-template-columns:minmax(0,1fr)}
   .side{position:fixed;z-index:8;top:68px;right:0;width:260px;background:var(--bg2);transform:translateX(100%);transition:transform .25s}
@@ -185,9 +196,10 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   </button>
   <a class="brand" href="#home">The Outpost</a>
   <div id="topnav" hidden style="display:contents">
-    <button type="button" class="tb" data-soon="Messenger">
+    <a class="tb" href="#messenger" data-top="messenger">
       <svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="l">Messenger</span>
-    </button>
+      <span class="badge" id="mbadge" hidden></span>
+    </a>
     <button type="button" class="tb" id="nbtn" aria-haspopup="true" aria-expanded="false">
       <svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4"/></svg><span class="l">Notifications</span>
       <span class="badge" id="nbadge" hidden></span>
@@ -205,7 +217,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <a href="#home" data-v="home">Home</a>
     <a href="#new" data-v="new">New members</a>
     <a href="#search" data-v="search">Search</a>
-    <button type="button" data-soon="Messenger">Messenger <span class="soon">Soon</span></button>
+    <a href="#messenger" data-v="messenger">Messenger <span class="ct" id="c-msg" hidden></span></a>
     <a href="#hour" data-v="hour">The Eleventh Hour</a>
     <hr>
     <a href="#settings/likes" data-v="likes">Likes <span class="ct" id="c-likes" hidden></span></a>
@@ -511,6 +523,14 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
         </nav>
       </div>
     </section>
+    <!-- Messenger -->
+    <section class="view" id="v-messenger">
+      <h1>Messenger</h1>
+      <div class="msgr" id="msgr">
+        <div class="mconv" id="mconv"></div>
+        <div class="mchat" id="mchat"><p class="lead">Choose a conversation.</p></div>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -617,14 +637,16 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (!mine || !mine.completed) { if (v !== 'settings') { location.hash = 'settings/edit'; return; } }
     if (v === 'settings' && !SETTINGS.includes(a)) { location.hash = 'settings/profile'; return; }
     if (v === 'browse') { location.replace('#search'); return; }   // Browse was merged into Search
-    const page = v === 'home' ? 'home' : ['hour', 'plans'].includes(v) ? 'posts' : ['browse', 'new', 'search'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'home';
+    const page = v === 'messenger' ? 'messenger' : v === 'home' ? 'home' : ['hour', 'plans'].includes(v) ? 'posts' : ['browse', 'new', 'search'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'home';
     document.querySelectorAll('main > .view').forEach(s => s.classList.toggle('on', s.id === 'v-' + page));
-    const sideKey = page === 'home' ? 'home' : page === 'posts' ? v : page === 'browse' ? v : page === 'settings' ? (a === 'profile' ? (b === 'vals' ? 'vals' : '') : a) : '';
+    const sideKey = page === 'messenger' ? 'messenger' : page === 'home' ? 'home' : page === 'posts' ? v : page === 'browse' ? v : page === 'settings' ? (a === 'profile' ? (b === 'vals' ? 'vals' : '') : a) : '';
     document.querySelectorAll('#side a').forEach(x => x.classList.toggle('on', x.dataset.v === sideKey));
-    document.querySelectorAll('[data-top]').forEach(x => x.classList.toggle('on', (x.dataset.top === 'search' && v === 'search') || (x.dataset.top === 'settings' && v === 'settings')));
+    document.querySelectorAll('[data-top]').forEach(x => x.classList.toggle('on', (x.dataset.top === 'search' && v === 'search') || (x.dataset.top === 'settings' && v === 'settings') || (x.dataset.top === 'messenger' && v === 'messenger')));
     closeMenu(); $('ndrop').hidden = true;
     if (page === 'browse') { lastList = '#' + v; $('mback').href = lastList; openBrowse(v); }
     if (page === 'home') openHome();
+    chatWith = page === 'messenger' ? (a || null) : null;
+    if (page === 'messenger') openMessenger(a);
     if (page === 'posts') openPosts(v);
     if (page === 'member' && a) member(a);
     if (page === 'settings') openSettings(a, b);
@@ -649,7 +671,93 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     buildForm();
     await loadMyPhotos();
     refreshCounts();
+    listenMessages();
     show();
+  }
+
+  // ---------- messenger ----------
+  let chatWith = null;
+  const mtime = d => new Date(d).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  async function refreshUnread() {
+    const { data } = await sb.rpc('my_conversations');
+    const n = (data || []).reduce((t, c) => t + (c.unread || 0), 0);
+    $('mbadge').textContent = n; $('mbadge').hidden = !n;
+    $('c-msg').textContent = n; $('c-msg').hidden = !n;
+    return data || [];
+  }
+  async function openMessenger(other) {
+    $('msgr').classList.toggle('chat', !!other);
+    const convs = await refreshUnread();
+    if (other && !convs.some(c => c.other_id === other)) {
+      const c = await cards([other]);
+      convs.unshift({ other_id: other, username: c[other] ? c[other].username : 'Member', last_body: '', unread: 0 });
+    }
+    renderConvs(convs, other);
+    if (other) openChat(other, convs.find(c => c.other_id === other));
+    else $('mchat').innerHTML = '<p class="lead">Choose a conversation.</p>';
+  }
+  function renderConvs(convs, other) {
+    $('mconv').innerHTML = convs.length ? convs.map(c => `<a href="#messenger/${c.other_id}" class="${c.other_id === other ? 'on' : ''}">
+        <div class="mt"><div class="mu">${esc(c.username)}</div><div class="ms">${c.last_body ? (c.last_mine ? 'You: ' : '') + esc(c.last_body) : 'New conversation'}</div></div>
+        ${c.unread ? `<span class="ct">${c.unread}</span>` : ''}</a>`).join('')
+      : '<p class="lead">No messages yet. Open a member\'s profile and press Message to say hello.</p>';
+  }
+  async function openChat(other, conv) {
+    const name = conv ? conv.username : 'Member';
+    $('mchat').innerHTML = `<p style="margin:0 0 10px"><a href="#messenger" class="btn-out" style="min-height:34px;padding:0 14px">Back</a> <a href="#m/${other}" class="u" style="margin-left:10px;color:var(--gold)">${esc(name)}</a></p>
+      <div class="mthread" id="mthread"><p class="lead">Loading…</p></div>
+      <textarea id="mbody" rows="3" maxlength="2000" placeholder="Write a message…"></textarea>
+      <div class="row-btns"><button type="button" class="btn" id="msend">Send</button></div>
+      <p class="note" id="mnote2" role="status"></p>`;
+    const { data, error } = await sb.from('messages').select('*')
+      .or(`and(sender_id.eq.${me.id},recipient_id.eq.${other}),and(sender_id.eq.${other},recipient_id.eq.${me.id})`)
+      .order('created_at', { ascending: true }).limit(300);
+    if (error) { $('mthread').innerHTML = '<p class="lead">Could not load messages.</p>'; console.error(error); return; }
+    $('mthread').innerHTML = (data || []).length ? '' : `<p class="lead">Say hello to ${esc(name)}.</p>`;
+    (data || []).forEach(addBubble);
+    if ((data || []).some(m => m.recipient_id === me.id && !m.read_at)) { await sb.rpc('mark_read', { other }); refreshUnread(); }
+    const send = async () => {
+      const body = $('mbody').value.trim(), n = $('mnote2');
+      if (!body) return;
+      $('msend').disabled = true;
+      const { data: m, error: e } = await sb.from('messages').insert({ sender_id: me.id, recipient_id: other, body }).select().single();
+      $('msend').disabled = false;
+      if (e) { say(n, 'Could not send. This member may not be available.', true); console.error(e); return; }
+      say(n, ''); $('mbody').value = '';
+      if ($('mthread').querySelector('.lead')) $('mthread').innerHTML = '';
+      addBubble(m);
+    };
+    $('msend').addEventListener('click', send);
+    $('mbody').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+    $('mbody').focus();
+  }
+  function addBubble(m) {
+    const t = $('mthread'); if (!t) return;
+    const d = document.createElement('div'); d.className = 'bub' + (m.sender_id === me.id ? ' mine' : '');
+    d.textContent = m.body; const ts = document.createElement('span'); ts.className = 't'; ts.textContent = mtime(m.created_at); d.append(ts);
+    t.append(d); t.scrollTop = t.scrollHeight;
+  }
+  function listenMessages() {
+    sb.channel('inbox-' + me.id)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: 'recipient_id=eq.' + me.id }, async ({ new: m }) => {
+        if (chatWith === m.sender_id) {
+          if ($('mthread') && $('mthread').querySelector('.lead')) $('mthread').innerHTML = '';
+          addBubble(m); await sb.rpc('mark_read', { other: m.sender_id });
+        }
+        if (location.hash.startsWith('#messenger')) openMessengerList(); else refreshUnread();
+      }).subscribe();
+  }
+  async function openMessengerList() {
+    const convs = await refreshUnread();
+    if (!$('mconv')) return;
+    $('mconv').querySelectorAll('a').forEach(a => {
+      const c = convs.find(x => a.getAttribute('href') === '#messenger/' + x.other_id);
+      if (!c) return;
+      a.querySelector('.ms').textContent = (c.last_mine ? 'You: ' : '') + c.last_body;
+      const old = a.querySelector('.ct'); if (old) old.remove();
+      if (c.unread && c.other_id !== chatWith) a.insertAdjacentHTML('beforeend', `<span class="ct">${c.unread}</span>`);
+    });
+    if (convs.some(c => !$('mconv').querySelector(`a[href="#messenger/${c.other_id}"]`))) renderConvs(convs, chatWith);
   }
 
   // ---------- counts + notifications ----------
@@ -661,6 +769,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       sb.from('validations').select('author_username,created_at').eq('about_id', me.id).eq('status', 'pending').order('created_at', { ascending: false }),
     ]);
     const setC = (id, n) => { $(id).textContent = n; $(id).hidden = !n; };
+    refreshUnread();
     setC('c-likes', (lk || []).length); setC('c-friends', (fr || []).length); setC('c-vals', (vs || []).length);
     const names = await cards([...(lk || []).map(x => x.liker_id), ...(fr || []).map(x => x.requester_id)]);
     const nm = id => names[id] ? names[id].username : 'A member';
@@ -852,6 +961,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
         <button type="button" class="btn-out${disliked ? ' on' : ''}" data-a="dislike">${disliked ? 'Disliked' : 'Dislike'}</button>
         <button type="button" class="btn-out${sv ? ' on' : ''}" data-a="save">${sv ? '★ Saved' : '☆ Save'}</button>
         <button type="button" class="btn-out${fr && fr.status === 'accepted' ? ' on' : ''}" data-a="friend">${frLabel}</button>
+        <a class="btn-out" href="#messenger/${id}">Message</a>
         <button type="button" class="btn-out" data-a="block">Block</button>
         <button type="button" class="btn-out" data-a="report">Report</button>
       </div>
