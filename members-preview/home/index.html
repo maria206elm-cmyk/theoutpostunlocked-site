@@ -355,7 +355,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
               <h2>The basics</h2>
               <div class="grid2">
                 <div><label for="pcity">City</label><input id="pcity" required maxlength="60"></div>
-                <div class="grid2" style="gap:0 14px"><div><label for="pcountry">State</label><input id="pcountry" required maxlength="40" placeholder="TX"></div><div><label for="pzip">ZIP code</label><input id="pzip" required maxlength="5" inputmode="numeric" placeholder="77386"></div></div>
+                <div class="grid2" style="gap:0 14px"><div><label for="pcountry">State</label><input id="pcountry" maxlength="40" placeholder="TX"></div><div><label for="pzip">ZIP code</label><input id="pzip" maxlength="5" inputmode="numeric" placeholder="Or your city"></div></div>
               </div>
               <label>Looking for</label>
               <div class="chips" id="plook">
@@ -407,7 +407,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
             <div class="grid3">
               <div><label for="lcity">City</label><input id="lcity" maxlength="60"></div>
               <div><label for="lcountry">State</label><input id="lcountry" maxlength="60"></div>
-              <div><label for="lzip">ZIP code</label><input id="lzip" required maxlength="5" inputmode="numeric" placeholder="77386"></div>
+              <div><label for="lzip">ZIP code</label><input id="lzip" maxlength="5" inputmode="numeric" placeholder="Or your city"></div>
             </div>
             <h2>Second location</h2>
             <p class="lead">A second home or a city you spend time in.</p>
@@ -699,17 +699,23 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     show();
     seen(); setInterval(() => { if (!document.hidden) seen(); }, 120000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) seen(); });
-    if (mine && mine.zip && mine.lat == null) { const g = await geo(mine.zip); if (g) { const { data } = await sb.from('profiles').update(g).eq('id', me.id).select().single(); if (data) mine = data; } }
+    if (mine && (mine.zip || mine.city) && mine.lat == null) { const g = await geo(mine.zip, mine.city, mine.country); if (g) { const { data } = await sb.from('profiles').update({ lat: g.lat, lng: g.lng }).eq('id', me.id).select().single(); if (data) mine = data; } }
   }
   const seen = () => sb.rpc('touch_seen', { visible: settings.privacy.show_online !== false });
   // ZIP code -> centre of that ZIP (used only to show miles between members)
-  async function geo(zip) {
+  const STATES = { alabama:'AL', alaska:'AK', arizona:'AZ', arkansas:'AR', california:'CA', colorado:'CO', connecticut:'CT', delaware:'DE', florida:'FL', georgia:'GA', hawaii:'HI', idaho:'ID', illinois:'IL', indiana:'IN', iowa:'IA', kansas:'KS', kentucky:'KY', louisiana:'LA', maine:'ME', maryland:'MD', massachusetts:'MA', michigan:'MI', minnesota:'MN', mississippi:'MS', missouri:'MO', montana:'MT', nebraska:'NE', nevada:'NV', 'new hampshire':'NH', 'new jersey':'NJ', 'new mexico':'NM', 'new york':'NY', 'north carolina':'NC', 'north dakota':'ND', ohio:'OH', oklahoma:'OK', oregon:'OR', pennsylvania:'PA', 'rhode island':'RI', 'south carolina':'SC', 'south dakota':'SD', tennessee:'TN', texas:'TX', utah:'UT', vermont:'VT', virginia:'VA', washington:'WA', 'west virginia':'WV', wisconsin:'WI', wyoming:'WY', 'district of columbia':'DC' };
+  async function geo(zip, city, state) {
     const z = String(zip || '').replace(/\D/g, '').slice(0, 5);
-    if (z.length !== 5) return null;
+    let url = z.length === 5 ? 'https://api.zippopotam.us/us/' + z : null;
+    if (!url && city && state) {
+      const st = String(state).trim(), ab = st.length === 2 ? st.toUpperCase() : STATES[st.toLowerCase()];
+      if (ab) url = 'https://api.zippopotam.us/us/' + ab.toLowerCase() + '/' + encodeURIComponent(String(city).trim().toLowerCase());
+    }
+    if (!url) return null;
     try {
-      const r = await fetch('https://api.zippopotam.us/us/' + z); if (!r.ok) return null;
+      const r = await fetch(url); if (!r.ok) return null;
       const j = await r.json(), pl = j.places && j.places[0];
-      return pl ? { lat: +pl.latitude, lng: +pl.longitude } : null;
+      return pl ? { lat: +pl.latitude, lng: +pl.longitude, city: pl['place name'] || '', state: pl['state abbreviation'] || j['state abbreviation'] || '' } : null;
     } catch (e) { return null; }
   }
 
@@ -1195,8 +1201,9 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const grab = who => Object.fromEntries(FIELDS.map(([k]) => [k, $(`${who}-${k}`).value]).concat([['lang', $(`${who}-lang`).value.trim()]]));
     const her = { ...grab('her'), born: born(x.dob) }, him = couple ? { ...grab('him'), born: born(x.partner1 && x.partner1.dob) } : {};
     const missing = [];
-    if (!$('pcity').value.trim() || !$('pcountry').value.trim()) missing.push('your city and state');
-    if (!/^\d{5}$/.test($('pzip').value.trim())) missing.push('your 5-digit ZIP code');
+    const zipOk = /^\d{5}$/.test($('pzip').value.trim());
+    if (!zipOk && (!$('pcity').value.trim() || !$('pcountry').value.trim())) missing.push('your ZIP code, or your city and state');
+    else if ($('pzip').value.trim() && !zipOk) missing.push('a 5-digit ZIP code');
     if (!pick('look').length) missing.push('who you are looking for');
     if (FIELDS.some(([k]) => !her[k]) || (couple && FIELDS.some(([k]) => !him[k]))) missing.push('every profile question');
     if (myPhotos.filter(p => p.id && !p.is_private).length < 2) missing.push('at least 2 public photos (under Pictures)');
@@ -1205,7 +1212,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       about: $('pabout').value.trim(), looking_for: pick('look'), connection: pick('conn'), her, him, completed: !missing.length,
     };
     const btn = $('save'); btn.disabled = true;
-    if (row.zip !== (mine && mine.zip) || (row.zip && mine && mine.lat == null)) { const g = await geo(row.zip); row.lat = g ? g.lat : null; row.lng = g ? g.lng : null; }
+    if (!mine || row.zip !== mine.zip || row.city !== mine.city || row.country !== mine.country || mine.lat == null) { const g = await geo(row.zip, row.city, row.country); row.lat = g ? g.lat : null; row.lng = g ? g.lng : null; if (g && !row.city) { row.city = g.city; row.country = g.state; } }
     const { data, error } = await sb.from('profiles').upsert(row).select().single();
     btn.disabled = false;
     if (error) { say(n, 'Could not save. Please try again.', true); console.error(error); return; }
@@ -1338,14 +1345,14 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   });
   $('saveloc').addEventListener('click', async () => {
     const n = $('lnote');
-    if (!$('lcity').value.trim() || !$('lcountry').value.trim()) return say(n, 'Please fill in your city and state.', true);
     const zip = $('lzip').value.trim();
-    if (!/^\d{5}$/.test(zip)) return say(n, 'Please enter your 5-digit ZIP code.', true);
+    if (zip && !/^\d{5}$/.test(zip)) return say(n, 'Please enter a 5-digit ZIP code.', true);
+    if (!zip && (!$('lcity').value.trim() || !$('lcountry').value.trim())) return say(n, 'Please enter your ZIP code, or your city and state.', true);
     const b = $('saveloc'); b.disabled = true;
     let ok = true;
     if (mine) {
-      const upd = { city: $('lcity').value.trim(), country: $('lcountry').value.trim(), zip, city2: $('lcity2').value.trim() || null, country2: $('lcountry2').value.trim() || null };
-      if (zip !== mine.zip || mine.lat == null) { const g = await geo(zip); upd.lat = g ? g.lat : null; upd.lng = g ? g.lng : null; }
+      const upd = { city: $('lcity').value.trim(), country: $('lcountry').value.trim(), zip: zip || null, city2: $('lcity2').value.trim() || null, country2: $('lcountry2').value.trim() || null };
+      if (upd.zip !== mine.zip || upd.city !== mine.city || upd.country !== mine.country || mine.lat == null) { const g = await geo(upd.zip, upd.city, upd.country); upd.lat = g ? g.lat : null; upd.lng = g ? g.lng : null; if (g && !upd.city) { upd.city = g.city; upd.country = g.state; } }
       const { data, error } = await sb.from('profiles').update(upd).eq('id', me.id).select().single();
       if (error) { ok = false; say(n, 'Could not save. Please try again.', true); console.error(error); } else mine = data;
     } else ok = false, say(n, 'Please finish your profile first.', true);
