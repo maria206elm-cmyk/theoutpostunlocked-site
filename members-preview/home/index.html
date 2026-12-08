@@ -687,7 +687,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 
   // ---------- you liked (top of the right menu) ----------
   async function loadYouLiked() {
-    const { data } = await sb.from('member_likes').select('liked_id,created_at').eq('liker_id', me.id).eq('is_like', true).order('created_at', { ascending: false }).limit(10);
+    const { data } = await sb.from('member_likes').select('liked_id,created_at').eq('liker_id', me.id).eq('is_like', true).order('created_at', { ascending: false }).limit(6);
     const rows = data || [], box = $('ylk');
     if (!rows.length) { box.hidden = true; box.innerHTML = ''; return; }
     const c = await cards(rows.map(r => r.liked_id));
