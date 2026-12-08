@@ -261,9 +261,9 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <section class="view" id="v-browse">
       <h1 id="btitle">Browse</h1>
       <div class="filters" id="filters" style="margin-top:10px">
-        <div id="fuserwrap"><label for="fuser">Username</label><input id="fuser" placeholder="Any" maxlength="40"></div>
-        <div><label for="fshow">Show</label><select id="fshow"><option value="">Women &amp; couples</option><option value="women">Women</option><option value="couples">Couples</option></select></div>
+                <div><label for="fshow">Show</label><select id="fshow"><option value="">Women &amp; couples</option><option value="women">Women</option><option value="couples">Couples</option></select></div>
         <div><label for="fcountry">State</label><input id="fcountry" placeholder="Any"></div>
+        <div id="fzipwrap"><label for="fzip">Zip code</label><input id="fzip" placeholder="Any" inputmode="numeric" maxlength="5"></div>
         <div class="grid2" style="gap:0 10px"><div><label for="fmin">Age from</label><input id="fmin" type="number" min="21" max="99" value="21"></div><div><label for="fmax">To</label><input id="fmax" type="number" min="21" max="99" value="80"></div></div>
         <div class="chips"><label class="chip"><input type="checkbox" id="fme" checked><span>Looking for me</span></label></div>
       </div>
@@ -291,7 +291,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
               <a href="#settings/profile/album" data-t="album">Album</a>
             </nav>
             <div class="tp" id="tp-view">
-              <div class="phead"><p class="lead" style="margin:0">This is how other members see you.</p><a class="btn-out" href="#settings/edit">✎ Edit profile</a></div>
+              <div class="phead"><p class="lead" style="margin:0">This is how other members see you.</p><a class="btn" href="#settings/edit" style="min-height:36px;padding:0 18px;font-size:12px;flex:none">Edit my profile</a></div>
               <div id="myprofile" style="margin-top:20px"></div>
               <h2 id="vals">Validations about you</h2>
               <p class="lead">Members you have met can write a few words about you. Nothing shows on your profile until you publish it.</p>
@@ -680,13 +680,12 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 
   // ---------- browse / new / search ----------
   let timer, mode = 'browse';
-  ['fuser', 'fshow', 'fcountry', 'fmin', 'fmax', 'fme'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(browse, 350); }));
+  ['fzip', 'fshow', 'fcountry', 'fmin', 'fmax', 'fme'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(browse, 350); }));
   function openBrowse(v) {
     mode = v;
     $('btitle').textContent = v === 'new' ? 'New members' : v === 'search' ? 'Search' : 'Browse';
-    $('fuserwrap').hidden = v !== 'search';
+    $('fzipwrap').hidden = v !== 'search';
     $('filters').hidden = v === 'new';
-    if (v === 'search') setTimeout(() => $('fuser').focus(), 50);
     browse();
   }
   async function browse() {
@@ -700,7 +699,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (showv === 'couples') q = q.eq('is_couple', true);
     if (!nf && $('fme').checked) q = q.contains('looking_for', [mine.is_couple ? 'couples' : 'women']);
     const c = nf ? '' : $('fcountry').value.trim(); if (c) q = q.ilike('country', '%' + c + '%');
-    const u = mode === 'search' ? $('fuser').value.trim().replace(/[%_,()]/g, '') : ''; if (u) q = q.ilike('username', '%' + u + '%');
+    const z = mode === 'search' ? $('fzip').value.replace(/\D/g, '').slice(0, 5) : ''; if (z.length >= 3) q = q.like('zip', z + '%');
     const [{ data, error }, { data: dis }] = await Promise.all([q, sb.from('member_likes').select('liked_id').eq('liker_id', me.id).eq('is_like', false)]);
     if (error) { n.textContent = 'Could not load members.'; console.error(error); return; }
     const hide = new Set((dis || []).map(x => x.liked_id));
