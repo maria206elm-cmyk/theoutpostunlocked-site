@@ -113,6 +113,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .mcard .meta{padding:12px 8px 8px}
 .mcard .u{font:400 19px 'Playfair Display',serif}
 .mcard .s{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.mcard .ph{position:relative}
+.mcard .dot{position:absolute;top:8px;right:8px;width:12px;height:12px;border-radius:50%;background:#5fd38d;box-shadow:0 0 0 2px var(--bg2)}
+.mcard .mi{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(28,9,24,.8);color:var(--gold);font-size:11px;letter-spacing:.08em}
+.mcard .st{display:flex;gap:10px;margin-top:8px;font-size:11px;color:var(--muted);letter-spacing:.04em}
+.ptag{position:absolute;left:6px;top:6px;padding:2px 8px;border-radius:999px;background:rgba(28,9,24,.85);color:var(--gold);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .tag{padding:6px 14px;border:1px solid var(--gold-soft);border-radius:999px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 dl{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:8px 14px;margin:12px 0 0;font-size:15px}
@@ -225,10 +230,11 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   <!-- ===== Left: main menu ===== -->
   <nav class="side" id="side" aria-label="Main menu" hidden>
     <div class="ylk" id="ylk" hidden></div>
-    <a href="#new" data-v="new">New members</a>
+    <a href="#new" data-v="new">New members <span class="ct" id="c-new" hidden></span></a>
+    <a href="#online" data-v="online">Online now <span class="ct" id="c-online" hidden></span></a>
     <a href="#search" data-v="search">Search</a>
     <a href="#messenger" data-v="messenger">Messenger <span class="ct" id="c-msg" hidden></span></a>
-    <a href="#hour" data-v="hour">The Eleventh Hour</a>
+    <a href="#hour" data-v="hour">The Eleventh Hour <span class="ct" id="c-hour" hidden></span></a>
     <hr>
     <a href="#settings/likes" data-v="likes">Likes <span class="ct" id="c-likes" hidden></span></a>
     <a href="#settings/friends" data-v="friends">Friends <span class="ct" id="c-friends" hidden></span></a>
@@ -250,6 +256,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       <h2>Who viewed you</h2>
       <p class="lead" id="hcredits"></p>
       <div id="hviews"></div>
+      <h2>Near you</h2>
+      <div class="results" id="hnear"></div>
       <h2>Check out our newest members, say hello</h2>
       <div class="results" id="hnew"></div>
       <h2>The Eleventh Hour · today</h2>
@@ -320,7 +328,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
               <div id="myvals"></div>
             </div>
             <div class="tp" id="tp-pictures">
-              <p class="lead" style="margin-top:0">Public photos — at least 2, with your face clearly shown. Couples show both partners.</p>
+              <p class="lead" style="margin-top:0">Public photos — at least 2, with your face clearly shown. Couples show both partners. Your first vanilla photo is your cover. Mark nude or suggestive photos Adult: adult photos show on the website only, never in the app.</p>
               <div class="photos" id="pubphotos"></div>
               <label class="drop" for="addpub">+ Add pictures<input id="addpub" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
               <button type="button" class="btn-out" id="useapp" style="margin-top:14px" hidden>Use my application photos</button>
@@ -619,12 +627,18 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (!ids.length) return {};
     const [{ data: ps }, { data: ph }] = await Promise.all([
       sb.from('profiles').select('id,username,is_couple,city,country,her,him').in('id', ids),
-      sb.from('profile_photos').select('user_id,path,sort').in('user_id', ids).eq('is_private', false).order('sort'),
+      sb.from('profile_photos').select('user_id,path,sort,is_adult').in('user_id', ids).eq('is_private', false).order('sort'),
     ]);
-    const first = {}; (ph || []).forEach(p => { if (!first[p.user_id]) first[p.user_id] = p.path; });
+    const { data: sts } = await sb.rpc('card_stats', { ids });
+    const st = Object.fromEntries((sts || []).map(x => [x.id, x]));
+    const first = {}; (ph || []).forEach(p => { if (!p.is_adult && !first[p.user_id]) first[p.user_id] = p.path; });
     const urls = await signed(Object.values(first));
-    return Object.fromEntries((ps || []).map(p => [p.id, { ...p, cover: urls[first[p.id]] || '' }]));
+    return Object.fromEntries((ps || []).map(p => [p.id, { ...p, cover: urls[first[p.id]] || '', st: st[p.id] || {} }]));
   }
+  const mcard = (p, c) => { c = c || {}; const st = c.st || {};
+    return `<a class="mcard" href="#m/${p.id}"><div class="ph">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(p.username)}" loading="lazy">` : ''}${st.online ? '<span class="dot" title="Online now"></span>' : ''}${st.miles != null ? `<span class="mi">${st.miles < 1 ? '< 1' : st.miles} mi</span>` : ''}</div>
+      <div class="meta"><div class="u">${esc(p.username)}</div><div class="s">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''}</div><div class="s">${esc(p.city)}, ${esc(p.country)}</div>
+      <div class="st"><span title="Photos">${st.photos || 0} photos</span><span title="Profile views">${st.views || 0} views</span><span title="Friends">${st.friends || 0} friends</span><span title="Validations">${st.vals || 0} validations</span></div></div></a>`; };
   const line = p => `${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''} · ${esc(p.city)}, ${esc(p.country)}`;
   const item = (id, c, extra = '', acts = '', fallback = 'A member') => c
     ? `<div class="item"><a class="thumb" href="#m/${id}">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(c.username)}" loading="lazy">` : ''}</a>
@@ -647,7 +661,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (!mine || !mine.completed) { if (v !== 'settings') { location.hash = 'settings/edit'; return; } }
     if (v === 'settings' && !SETTINGS.includes(a)) { location.hash = 'settings/profile'; return; }
     if (v === 'browse') { location.replace('#search'); return; }   // Browse was merged into Search
-    const page = v === 'messenger' ? 'messenger' : v === 'home' ? 'home' : ['hour', 'plans'].includes(v) ? 'posts' : ['browse', 'new', 'search'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'home';
+    const page = v === 'messenger' ? 'messenger' : v === 'home' ? 'home' : ['hour', 'plans'].includes(v) ? 'posts' : ['browse', 'new', 'search', 'online'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'home';
     document.querySelectorAll('main > .view').forEach(s => s.classList.toggle('on', s.id === 'v-' + page));
     const sideKey = page === 'messenger' ? 'messenger' : page === 'home' ? 'home' : page === 'posts' ? v : page === 'browse' ? v : page === 'settings' ? (a === 'profile' ? (b === 'vals' ? 'vals' : '') : a) : '';
     document.querySelectorAll('#side a').forEach(x => x.classList.toggle('on', x.dataset.v === sideKey));
@@ -683,6 +697,20 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     refreshCounts();
     listenMessages();
     show();
+    seen(); setInterval(() => { if (!document.hidden) seen(); }, 120000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) seen(); });
+    if (mine && mine.zip && mine.lat == null) { const g = await geo(mine.zip); if (g) { const { data } = await sb.from('profiles').update(g).eq('id', me.id).select().single(); if (data) mine = data; } }
+  }
+  const seen = () => sb.rpc('touch_seen', { visible: settings.privacy.show_online !== false });
+  // ZIP code -> centre of that ZIP (used only to show miles between members)
+  async function geo(zip) {
+    const z = String(zip || '').replace(/\D/g, '').slice(0, 5);
+    if (z.length !== 5) return null;
+    try {
+      const r = await fetch('https://api.zippopotam.us/us/' + z); if (!r.ok) return null;
+      const j = await r.json(), pl = j.places && j.places[0];
+      return pl ? { lat: +pl.latitude, lng: +pl.longitude } : null;
+    } catch (e) { return null; }
   }
 
   // ---------- you liked (top of the right menu) ----------
@@ -801,6 +829,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     ]);
     const setC = (id, n) => { $(id).textContent = n; $(id).hidden = !n; };
     refreshUnread(); loadYouLiked();
+    sb.rpc('menu_counts').then(({ data }) => { const m = (data || [])[0] || {}; setC('c-online', m.online || 0); setC('c-new', m.new_week || 0); setC('c-hour', m.hour_today || 0); });
     setC('c-likes', (lk || []).length); setC('c-friends', (fr || []).length); setC('c-vals', (vs || []).length);
     const names = await cards([...(lk || []).map(x => x.liker_id), ...(fr || []).map(x => x.requester_id)]);
     const nm = id => names[id] ? names[id].username : 'A member';
@@ -828,9 +857,9 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   ['fzip', 'fshow', 'fcountry', 'fmin', 'fmax', 'fme'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(browse, 350); }));
   function openBrowse(v) {
     mode = v;
-    $('btitle').textContent = v === 'new' ? 'New members' : v === 'search' ? 'Search' : 'Browse';
+    $('btitle').textContent = v === 'new' ? 'New members' : v === 'search' ? 'Search' : v === 'online' ? 'Online now' : 'Browse';
     $('fzipwrap').hidden = v !== 'search';
-    $('filters').hidden = v === 'new';
+    $('filters').hidden = v === 'new' || v === 'online';
     browse();
   }
   async function browse() {
@@ -838,7 +867,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     n.textContent = 'Loading…';
     let q = sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for').eq('completed', true).neq('id', me.id)
       .order(mode === 'new' ? 'created_at' : 'updated_at', { ascending: false }).limit(mode === 'new' ? 60 : 120);
-    const nf = mode === 'new';   // New members: no filters
+    const nf = mode === 'new' || mode === 'online';   // New members / Online now: no filters
+    if (mode === 'online') { const { data: on } = await sb.rpc('online_ids'); q = q.in('id', (on || []).length ? on : ['00000000-0000-0000-0000-000000000000']); }
     const showv = nf ? '' : $('fshow').value;
     if (showv === 'women') q = q.eq('is_couple', false);
     if (showv === 'couples') q = q.eq('is_couple', true);
@@ -851,9 +881,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const lo = nf ? 0 : (+$('fmin').value || 21), hi = nf ? 200 : (+$('fmax').value || 99);
     const list = (data || []).filter(p => !hide.has(p.id)).filter(p => { const a = ageFrom(p.her && p.her.born); return !a || (a >= lo && a <= hi); });
     const cv = await cards(list.map(p => p.id));
-    out.innerHTML = list.map(p => `<a class="mcard" href="#m/${p.id}"><div class="ph">${cv[p.id] && cv[p.id].cover ? `<img src="${esc(cv[p.id].cover)}" alt="${esc(p.username)}" loading="lazy">` : ''}</div>
-      <div class="meta"><div class="u">${esc(p.username)}</div><div class="s">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''}</div><div class="s">${esc(p.city)}, ${esc(p.country)}</div></div></a>`).join('');
-    n.textContent = list.length ? '' : 'No members match yet. Try widening your search.';
+    out.innerHTML = list.map(p => mcard(p, cv[p.id])).join('');
+    n.textContent = list.length ? '' : mode === 'online' ? 'No one else is online right now. Check back soon.' : 'No members match yet. Try widening your search.';
   }
 
   // ---------- a profile, as members see it ----------
@@ -885,14 +914,22 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
         `<div class="s">Viewed ${fdate(v.last_at)}${v.unlocked ? ' · ' + v.views + ' time' + (v.views === 1 ? '' : 's') : ''}</div>`,
         v.unlocked ? '' : `<button type="button" class="btn-out" data-unlock="${v.viewer_id}">How many times? · 1 credit</button>`)).join('')
       : none('No one yet. A complete profile with great photos gets noticed.');
+    // Near you: closest members by ZIP code
+    if (!mine || mine.lat == null) $('hnear').innerHTML = '<p class="lead">Add your ZIP code to your profile to see members near you. <a href="#settings/edit" style="color:var(--gold)">Edit my profile</a></p>';
+    else {
+      const { data: nr } = await sb.rpc('near_me', { lim: 12 });
+      const ids = (nr || []).map(x => x.id);
+      const [{ data: np }, ncard] = ids.length ? await Promise.all([sb.from('profiles').select('id,username,is_couple,city,country,her,him').in('id', ids), cards(ids)]) : [{ data: [] }, {}];
+      const byId = Object.fromEntries((np || []).map(p => [p.id, p]));
+      $('hnear').innerHTML = ids.filter(i => byId[i]).map(i => mcard(byId[i], ncard[i])).join('') || '<p class="lead">No members near you yet. Check back soon.</p>';
+    }
     // New for you: everyone who joined this week, no filters
     const since = new Date(Date.now() - 7 * 864e5).toISOString();
     const { data: nw } = await sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for')
       .eq('completed', true).neq('id', me.id).gte('created_at', since).order('created_at', { ascending: false }).limit(24);
     const fit = nw || [];
     const nc = await cards(fit.map(p => p.id));
-    $('hnew').innerHTML = fit.map(p => `<a class="mcard" href="#m/${p.id}"><div class="ph">${nc[p.id] && nc[p.id].cover ? `<img src="${esc(nc[p.id].cover)}" alt="${esc(p.username)}" loading="lazy">` : ''}</div>
-      <div class="meta"><div class="u">${esc(p.username)}</div><div class="s">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''}</div><div class="s">${esc(p.city)}, ${esc(p.country)}</div></div></a>`).join('')
+    $('hnew').innerHTML = fit.map(p => mcard(p, nc[p.id])).join('')
       || '<p class="lead">No new members this week yet. Check back soon.</p>';
   }
   $('hviews').addEventListener('click', async e => {
@@ -1113,7 +1150,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     settings = { ...settings, ...patch };
     const { error } = await sb.from('member_settings').upsert({ id: me.id, privacy: settings.privacy, notify: settings.notify, unit: settings.unit, updated_at: new Date().toISOString() });
     if (error) { say(noteEl, 'Could not save. Please try again.', true); console.error(error); return false; }
-    say(noteEl, 'Saved.'); return true;
+    say(noteEl, 'Saved.'); seen(); return true;
   }
 
   // Profile tab: how others see me
@@ -1166,6 +1203,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       about: $('pabout').value.trim(), looking_for: pick('look'), connection: pick('conn'), her, him, completed: !missing.length,
     };
     const btn = $('save'); btn.disabled = true;
+    if (row.zip !== (mine && mine.zip) || (row.zip && mine && mine.lat == null)) { const g = await geo(row.zip); row.lat = g ? g.lat : null; row.lng = g ? g.lng : null; }
     const { data, error } = await sb.from('profiles').upsert(row).select().single();
     btn.disabled = false;
     if (error) { say(n, 'Could not save. Please try again.', true); console.error(error); return; }
@@ -1180,17 +1218,18 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const { data } = await sb.from('profile_photos').select('*').eq('user_id', me.id).order('sort');
     myPhotos = data || [];
     const urls = await signed(myPhotos.map(p => p.path));
-    const fig = p => `<figure><img src="${esc(urls[p.path] || '')}" alt="Your photo">
-      <figcaption><button type="button" data-t="${p.id}">${p.is_private ? 'Make public' : 'Move to album'}</button><button type="button" data-d="${p.id}">Remove</button></figcaption></figure>`;
+    const fig = p => `<figure style="position:relative"><img src="${esc(urls[p.path] || '')}" alt="Your photo">${p.is_adult ? '<span class="ptag">Adult</span>' : ''}
+      <figcaption><button type="button" data-t="${p.id}">${p.is_private ? 'Make public' : 'Move to album'}</button>${p.is_private ? '' : `<button type="button" data-a="${p.id}">${p.is_adult ? 'Mark vanilla' : 'Mark adult'}</button>`}<button type="button" data-d="${p.id}">Remove</button></figcaption></figure>`;
     const pub = myPhotos.filter(p => !p.is_private), priv = myPhotos.filter(p => p.is_private);
     $('pubphotos').innerHTML = pub.length ? pub.map(fig).join('') : '<p class="lead">No pictures yet.</p>';
     $('privphotos').innerHTML = priv.length ? priv.map(fig).join('') : '<p class="lead">No private photos yet.</p>';
   }
   const photoClick = async e => {
     const b = e.target.closest('button'); if (!b) return;
-    const p = myPhotos.find(x => x.id === (b.dataset.t || b.dataset.d)); if (!p) return;
+    const p = myPhotos.find(x => x.id === (b.dataset.t || b.dataset.d || b.dataset.a)); if (!p) return;
     b.disabled = true;
-    if (b.dataset.t) await sb.from('profile_photos').update({ is_private: !p.is_private }).eq('id', p.id);
+    if (b.dataset.a) await sb.from('profile_photos').update({ is_adult: !p.is_adult }).eq('id', p.id);
+    else if (b.dataset.t) await sb.from('profile_photos').update({ is_private: !p.is_private }).eq('id', p.id);
     else { await sb.from('profile_photos').delete().eq('id', p.id); await sb.storage.from('member-photos').remove([p.path]); }
     await loadMyPhotos();
   };
