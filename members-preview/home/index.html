@@ -55,6 +55,17 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 .bub{max-width:78%;padding:10px 14px;border:1px solid var(--gold-soft);border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .bub.mine{align-self:flex-end;background:rgba(217,183,122,.14)}
 .bub .t{display:block;margin-top:4px;font-size:11px;color:var(--muted)}
+.bub .pv{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--gold);border-radius:999px;background:none;color:var(--gold);font:inherit;font-size:13px;cursor:pointer}
+.mtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mtools .btn-out{min-height:34px;padding:0 14px;font-size:11px}
+.vview,.callbox{position:fixed;inset:0;z-index:50;background:rgba(10,3,9,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
+.vview img{max-width:92vw;max-height:76vh;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.vview .cd,.callbox .cs{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+.callbox .rv{width:min(92vw,900px);max-height:70vh;background:#000;border:1px solid var(--gold-soft)}
+.callbox .lv{position:absolute;right:24px;bottom:110px;width:160px;border:1px solid var(--gold);background:#000}
+.callbox .cn{font:400 28px 'Playfair Display',serif;color:var(--ink)}
+.callbox .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.callbox .end{background:#b3394a;color:#fff}
 @media(max-width:700px){.msgr{grid-template-columns:minmax(0,1fr)}.mconv{border-right:0}.msgr.chat .mconv{display:none}.msgr:not(.chat) .mchat{display:none}}
 @media(max-width:900px){
   .shell{grid-template-columns:minmax(0,1fr)}
@@ -607,6 +618,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   });
 
   // ---------- photos ----------
+  const PRIV = 'For everyone\'s privacy, phone numbers, emails, social handles and links stay off The Outpost. Keep it here: share photos and call right in Messenger.';
+  const isContact = e => !!e && /contact_details/.test(e.message || '');
   const shrink = async f => {
     try {
       const bm = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(bm.width, bm.height));
@@ -763,16 +776,19 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   }
   function renderConvs(convs, other) {
     $('mconv').innerHTML = convs.length ? convs.map(c => `<a href="#messenger/${c.other_id}" class="${c.other_id === other ? 'on' : ''}">
-        <div class="mt"><div class="mu">${esc(c.username)}</div><div class="ms">${c.last_body ? (c.last_mine ? 'You: ' : '') + esc(c.last_body) : 'New conversation'}</div></div>
+        <div class="mt"><div class="mu">${esc(c.username)}</div><div class="ms">${c.last_at ? (c.last_mine ? 'You: ' : '') + (c.last_body ? esc(c.last_body) : 'Photo') : 'New conversation'}</div></div>
         ${c.unread ? `<span class="ct">${c.unread}</span>` : ''}</a>`).join('')
       : '<p class="lead">No messages yet. Open a member\'s profile and press Message to say hello.</p>';
   }
   async function openChat(other, conv) {
     const name = conv ? conv.username : 'Member';
-    $('mchat').innerHTML = `<p style="margin:0 0 10px"><a href="#messenger" class="btn-out" style="min-height:34px;padding:0 14px">Back</a> <a href="#m/${other}" class="u" style="margin-left:10px;color:var(--gold)">${esc(name)}</a></p>
+    $('mchat').innerHTML = `<div class="mtools" style="margin:0 0 10px"><a href="#messenger" class="btn-out">Back</a> <a href="#m/${other}" class="u" style="margin:0 auto 0 6px;color:var(--gold)">${esc(name)}</a>
+        <button type="button" class="btn-out" id="mcallv">Voice call</button><button type="button" class="btn-out" id="mcallc">Video call</button></div>
       <div class="mthread" id="mthread"><p class="lead">Loading…</p></div>
       <textarea id="mbody" rows="3" maxlength="2000" placeholder="Write a message…"></textarea>
-      <div class="row-btns"><button type="button" class="btn" id="msend">Send</button></div>
+      <div class="row-btns mtools"><button type="button" class="btn" id="msend">Send</button>
+        <label class="btn-out" style="cursor:pointer">Send a private photo<input type="file" id="mphoto" accept="image/*" hidden></label>
+        <span class="lead" style="margin:0;font-size:12px">Private photos disappear 10 seconds after they're opened.</span></div>
       <p class="note" id="mnote2" role="status"></p>`;
     const { data, error } = await sb.from('messages').select('*')
       .or(`and(sender_id.eq.${me.id},recipient_id.eq.${other}),and(sender_id.eq.${other},recipient_id.eq.${me.id})`)
@@ -787,21 +803,136 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       $('msend').disabled = true;
       const { data: m, error: e } = await sb.from('messages').insert({ sender_id: me.id, recipient_id: other, body }).select().single();
       $('msend').disabled = false;
-      if (e) { say(n, 'Could not send. This member may not be available.', true); console.error(e); return; }
+      if (e) { say(n, isContact(e) ? PRIV : 'Could not send. This member may not be available.', true); console.error(e); return; }
       say(n, ''); $('mbody').value = '';
       if ($('mthread').querySelector('.lead')) $('mthread').innerHTML = '';
       addBubble(m);
     };
     $('msend').addEventListener('click', send);
     $('mbody').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+    $('mcallv').addEventListener('click', () => startCall(other, name, false));
+    $('mcallc').addEventListener('click', () => startCall(other, name, true));
+    $('mphoto').addEventListener('change', async e => {
+      const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      const n = $('mnote2'); say(n, 'Sending photo…');
+      const b = await shrink(f), path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const up = await sb.storage.from('message-photos').upload(path, b, { contentType: 'image/jpeg' });
+      if (up.error) { say(n, 'Could not send the photo. Please try again.', true); console.error(up.error); return; }
+      const { data: m, error: e2 } = await sb.from('messages').insert({ sender_id: me.id, recipient_id: other, body: '', photo_path: path }).select().single();
+      if (e2) { await sb.storage.from('message-photos').remove([path]); say(n, 'Could not send the photo. This member may not be available.', true); console.error(e2); return; }
+      say(n, ''); if ($('mthread').querySelector('.lead')) $('mthread').innerHTML = '';
+      addBubble(m);
+    });
     $('mbody').focus();
   }
   function addBubble(m) {
     const t = $('mthread'); if (!t) return;
-    const d = document.createElement('div'); d.className = 'bub' + (m.sender_id === me.id ? ' mine' : '');
-    d.textContent = m.body; const ts = document.createElement('span'); ts.className = 't'; ts.textContent = mtime(m.created_at); d.append(ts);
+    const d = document.createElement('div'); d.className = 'bub' + (m.sender_id === me.id ? ' mine' : ''); d.dataset.mid = m.id;
+    if (m.photo_path) {
+      if (m.sender_id === me.id) d.textContent = m.viewed_at ? 'Private photo · viewed' : 'Private photo sent · disappears after it is opened';
+      else if (m.viewed_at) d.textContent = 'Private photo · viewed';
+      else { const b = document.createElement('button'); b.type = 'button'; b.className = 'pv'; b.textContent = 'Tap to view private photo · 10 seconds'; b.addEventListener('click', () => viewPhoto(m, d)); d.append(b); }
+    } else d.textContent = m.body;
+    const ts = document.createElement('span'); ts.className = 't'; ts.textContent = mtime(m.created_at); d.append(ts);
     t.append(d); t.scrollTop = t.scrollHeight;
   }
+  async function viewPhoto(m, bubble) {
+    const { data: at, error } = await sb.rpc('open_photo', { msg: m.id });
+    if (error || !at) { bubble.textContent = 'This photo is no longer available.'; return; }
+    const { data: su } = await sb.storage.from('message-photos').createSignedUrl(m.photo_path, 15);
+    const left = Math.max(0, 10 - Math.floor((Date.now() - new Date(at).getTime()) / 1000));
+    if (!su || !left) { bubble.textContent = 'Private photo · viewed'; return; }
+    const v = document.createElement('div'); v.className = 'vview';
+    v.innerHTML = `<img alt="Private photo" src="${esc(su.signedUrl)}"><div class="cd"></div><button type="button" class="btn-out">Close</button>`;
+    v.addEventListener('contextmenu', e => e.preventDefault());
+    document.body.append(v);
+    let t = left; const tick = () => { v.querySelector('.cd').textContent = `Disappears in ${t} second${t === 1 ? '' : 's'}`; };
+    tick();
+    const done = async () => { clearInterval(iv); v.remove(); bubble.firstChild && bubble.firstChild.remove(); bubble.prepend('Private photo · viewed'); await sb.storage.from('message-photos').remove([m.photo_path]); };
+    const iv = setInterval(() => { t--; if (t <= 0) done(); else tick(); }, 1000);
+    v.querySelector('button').addEventListener('click', done);
+  }
+
+  // ---------- voice + video calls (peer to peer; signaling through call_signals) ----------
+  let call = null;
+  const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }];
+  const signal = (c, kind, payload) => sb.from('call_signals').insert({ call_id: c.id, sender_id: me.id, recipient_id: c.other, kind, payload: payload || null });
+  function callUI(c, status, incoming) {
+    let box = $('callbox');
+    if (!box) { box = document.createElement('div'); box.id = 'callbox'; box.className = 'callbox'; document.body.append(box); }
+    box.innerHTML = `<div class="cn">${esc(c.name)}</div><div class="cs">${esc(status)}</div>
+      <video class="rv" id="rvid" autoplay playsinline ${c.video ? '' : 'hidden'}></video><audio id="raud" autoplay></audio>
+      <video class="lv" id="lvid" autoplay playsinline muted ${c.video ? '' : 'hidden'}></video>
+      <div class="row">${incoming ? '<button type="button" class="btn" id="cans">Answer</button><button type="button" class="btn end" id="cdec">Decline</button>'
+        : '<button type="button" class="btn-out" id="cmute">Mute</button>' + (c.video ? '<button type="button" class="btn-out" id="ccam">Camera off</button>' : '') + '<button type="button" class="btn end" id="cend">Hang up</button>'}</div>`;
+    if (incoming) { $('cans').onclick = () => answerCall(); $('cdec').onclick = () => { signal(c, 'decline'); endCall(false); }; }
+    else {
+      $('cend').onclick = () => endCall(true);
+      $('cmute').onclick = e => { const tr = c.local && c.local.getAudioTracks()[0]; if (tr) { tr.enabled = !tr.enabled; e.target.textContent = tr.enabled ? 'Mute' : 'Unmute'; } };
+      if ($('ccam')) $('ccam').onclick = e => { const tr = c.local && c.local.getVideoTracks()[0]; if (tr) { tr.enabled = !tr.enabled; e.target.textContent = tr.enabled ? 'Camera off' : 'Camera on'; } };
+      if (c.local) $('lvid').srcObject = c.local;
+      if (c.remote) { $('rvid').srcObject = c.remote; $('raud').srcObject = c.remote; }
+    }
+  }
+  function makePeer(c) {
+    const pc = new RTCPeerConnection({ iceServers: ICE });
+    c.remote = new MediaStream();
+    pc.ontrack = e => { e.streams[0].getTracks().forEach(t => c.remote.addTrack(t)); if ($('rvid')) { $('rvid').srcObject = c.remote; $('raud').srcObject = c.remote; } };
+    pc.onicecandidate = e => { if (e.candidate) signal(c, 'ice', e.candidate.toJSON()); };
+    pc.onconnectionstatechange = () => {
+      if (pc.connectionState === 'connected') { const st = document.querySelector('#callbox .cs'); if (st) st.textContent = c.video ? 'Video call' : 'Voice call'; }
+      if (['failed', 'disconnected'].includes(pc.connectionState)) { const st = document.querySelector('#callbox .cs'); if (st) st.textContent = 'Connection lost'; }
+    };
+    c.local.getTracks().forEach(t => pc.addTrack(t, c.local));
+    c.pc = pc; return pc;
+  }
+  async function startCall(other, name, video) {
+    if (call) return;
+    const c = call = { id: crypto.randomUUID(), other, name, video, pending: [] };
+    try { c.local = await navigator.mediaDevices.getUserMedia({ audio: true, video }); }
+    catch (e) { call = null; pop('Please allow your ' + (video ? 'camera and microphone' : 'microphone') + ' to make a call.'); return; }
+    callUI(c, 'Calling…', false);
+    const pc = makePeer(c);
+    const offer = await pc.createOffer(); await pc.setLocalDescription(offer);
+    const { error } = await signal(c, 'offer', { sdp: offer, video });
+    if (error) { endCall(false); pop('This member is not available for calls.'); return; }
+    c.timer = setTimeout(() => { if (call === c && !c.answered) { endCall(true); pop(name + ' didn\'t answer.'); } }, 45000);
+  }
+  async function answerCall() {
+    const c = call; if (!c) return;
+    try { c.local = await navigator.mediaDevices.getUserMedia({ audio: true, video: c.video }); }
+    catch (e) { signal(c, 'decline'); endCall(false); pop('Please allow your ' + (c.video ? 'camera and microphone' : 'microphone') + ' to take calls.'); return; }
+    callUI(c, 'Connecting…', false);
+    const pc = makePeer(c);
+    await pc.setRemoteDescription(c.offer);
+    const ans = await pc.createAnswer(); await pc.setLocalDescription(ans);
+    await signal(c, 'answer', { sdp: ans });
+    for (const ice of c.pending) { try { await pc.addIceCandidate(ice); } catch (e) {} }
+    c.pending = [];
+  }
+  function endCall(notify) {
+    const c = call; if (!c) return;
+    if (notify) signal(c, 'end');
+    clearTimeout(c.timer);
+    if (c.pc) c.pc.close();
+    if (c.local) c.local.getTracks().forEach(t => t.stop());
+    call = null; const box = $('callbox'); if (box) box.remove();
+  }
+  async function onSignal(sg) {
+    if (sg.kind === 'offer') {
+      if (call) { sb.from('call_signals').insert({ call_id: sg.call_id, sender_id: me.id, recipient_id: sg.sender_id, kind: 'decline' }); return; }
+      if (Date.now() - new Date(sg.created_at).getTime() > 40000) return;
+      const c = await cards([sg.sender_id]);
+      call = { id: sg.call_id, other: sg.sender_id, name: c[sg.sender_id] ? c[sg.sender_id].username : 'A member', video: !!(sg.payload && sg.payload.video), offer: sg.payload.sdp, pending: [] };
+      callUI(call, (call.video ? 'Video' : 'Voice') + ' call', true);
+      return;
+    }
+    const c = call; if (!c || c.id !== sg.call_id) return;
+    if (sg.kind === 'answer' && c.pc) { c.answered = true; clearTimeout(c.timer); await c.pc.setRemoteDescription(sg.payload.sdp); for (const ice of c.pending) { try { await c.pc.addIceCandidate(ice); } catch (e) {} } c.pending = []; }
+    else if (sg.kind === 'ice') { if (c.pc && c.pc.remoteDescription) { try { await c.pc.addIceCandidate(sg.payload); } catch (e) {} } else c.pending.push(sg.payload); }
+    else if (sg.kind === 'end' || sg.kind === 'decline') { const nm = c.name, wasOut = !c.offer; endCall(false); if (sg.kind === 'decline' && wasOut) pop(nm + ' can\'t talk right now.'); }
+  }
+
   function listenMessages() {
     sb.channel('inbox-' + me.id)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: 'recipient_id=eq.' + me.id }, async ({ new: m }) => {
@@ -810,7 +941,9 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
           addBubble(m); await sb.rpc('mark_read', { other: m.sender_id });
         }
         if (location.hash.startsWith('#messenger')) openMessengerList(); else refreshUnread();
-      }).subscribe();
+      })
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'call_signals', filter: 'recipient_id=eq.' + me.id }, ({ new: sg }) => onSignal(sg))
+      .subscribe();
   }
   async function openMessengerList() {
     const convs = await refreshUnread();
@@ -818,7 +951,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     $('mconv').querySelectorAll('a').forEach(a => {
       const c = convs.find(x => a.getAttribute('href') === '#messenger/' + x.other_id);
       if (!c) return;
-      a.querySelector('.ms').textContent = (c.last_mine ? 'You: ' : '') + c.last_body;
+      a.querySelector('.ms').textContent = (c.last_mine ? 'You: ' : '') + (c.last_body || 'Photo');
       const old = a.querySelector('.ct'); if (old) old.remove();
       if (c.unread && c.other_id !== chatWith) a.insertAdjacentHTML('beforeend', `<span class="ct">${c.unread}</span>`);
     });
@@ -993,7 +1126,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     $('psend').disabled = true;
     const { error } = await sb.from('date_posts').insert({ user_id: me.id, kind: postKind, starts_at: start.toISOString(), ends_at: end.toISOString(), note: $('pnote').value.trim(), place: $('pwhere').value.trim() });
     $('psend').disabled = false;
-    if (error) { say(n, 'Could not post. Please try again.', true); console.error(error); return; }
+    if (error) { say(n, isContact(error) ? PRIV : 'Could not post. Please try again.', true); console.error(error); return; }
     $('pnote').value = ''; $('pwhere').value = ''; say(n, 'Posted.'); openPosts(postKind);
   });
   async function homeHour() {
@@ -1110,7 +1243,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
         const body = $('vbody').value.trim(), vn = $('vnote');
         if (body.length < 10) { say(vn, 'Please write at least a sentence.', true); b.disabled = false; return; }
         r = myVal ? await sb.from('validations').update({ body }).eq('id', myVal.id) : await sb.from('validations').insert({ about_id: id, author_id: me.id, body });
-        if (r.error) { say(vn, 'Could not send. Please try again.', true); console.error(r.error); b.disabled = false; return; }
+        if (r.error) { say(vn, isContact(r.error) ? PRIV : 'Could not send. Please try again.', true); console.error(r.error); b.disabled = false; return; }
       }
       if (a === 'note') {
         const body = $('mnotebody').value.trim(), mn = $('mnote');
@@ -1215,7 +1348,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (!mine || row.zip !== mine.zip || row.city !== mine.city || row.country !== mine.country || mine.lat == null) { const g = await geo(row.zip, row.city, row.country); row.lat = g ? g.lat : null; row.lng = g ? g.lng : null; if (g && !row.city) { row.city = g.city; row.country = g.state; } }
     const { data, error } = await sb.from('profiles').upsert(row).select().single();
     btn.disabled = false;
-    if (error) { say(n, 'Could not save. Please try again.', true); console.error(error); return; }
+    if (error) { say(n, isContact(error) ? PRIV : 'Could not save. Please try again.', true); console.error(error); return; }
     mine = data;
     if (missing.length) { say(n, 'Saved. To start browsing, please add ' + missing.join(', ') + '.', true); return; }
     say(n, 'Saved.');
@@ -1227,7 +1360,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const { data } = await sb.from('profile_photos').select('*').eq('user_id', me.id).order('sort');
     myPhotos = data || [];
     const urls = await signed(myPhotos.map(p => p.path));
-    const fig = p => `<figure style="position:relative"><img src="${esc(urls[p.path] || '')}" alt="Your photo">${p.is_adult ? '<span class="ptag">Adult</span>' : ''}
+    const fig = p => `<figure style="position:relative"><img src="${esc(urls[p.path] || '')}" alt="Your photo">${p.review === 'flagged' ? '<span class="ptag" style="color:#ffb4b4">Hidden</span>' : p.review === 'pending' ? '<span class="ptag">Checking</span>' : p.is_adult ? '<span class="ptag">Adult</span>' : ''}
       <figcaption><button type="button" data-t="${p.id}">${p.is_private ? 'Make public' : 'Move to album'}</button>${p.is_private ? '' : `<button type="button" data-a="${p.id}">${p.is_adult ? 'Mark vanilla' : 'Mark adult'}</button>`}<button type="button" data-d="${p.id}">Remove</button></figcaption></figure>`;
     const pub = myPhotos.filter(p => !p.is_private), priv = myPhotos.filter(p => p.is_private);
     $('pubphotos').innerHTML = pub.length ? pub.map(fig).join('') : '<p class="lead">No pictures yet.</p>';
@@ -1251,8 +1384,9 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       const b = await shrink(f), path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
       const { error } = await sb.storage.from('member-photos').upload(path, b, { contentType: 'image/jpeg' });
       if (error) { say(n, 'A photo could not be uploaded. Please try again.', true); console.error(error); continue; }
-      await sb.from('profile_photos').insert({ user_id: me.id, path, is_private: priv, sort: myPhotos.length + 1 });
+      const { data: row } = await sb.from('profile_photos').insert({ user_id: me.id, path, is_private: priv, sort: myPhotos.length + 1 }).select().single();
       myPhotos.push({});
+      if (row) { n.textContent = 'Checking photo…'; const { data: chk } = await sb.functions.invoke('check-member-photo', { body: { photo_id: row.id } }); if (chk && chk.review === 'flagged') say(n, 'One photo is hidden: ' + (chk.notes || 'it breaks our photo rules') + '. Please remove it and choose another.', true); }
     }
     if (!n.classList.contains('err')) n.textContent = '';
     await loadMyPhotos();

@@ -83,6 +83,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       <button class="tab" data-s="declined">Declined</button>
       <button class="tab" data-s="all">All</button>
       <button class="tab" data-s="reports">Reports</button>
+      <button class="tab" data-s="mphotos">Flagged photos</button>
     </div>
     <p class="note" id="dn"></p>
     <div id="list"></div>
@@ -152,6 +153,33 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 
   const RL = { fake:'Fake or catfish', harassment:'Rude or harassing', nudity:'Nudity in public photos', underage:'Underage', other:'Other' };
   const RS = { open:'Open', dismissed:'Dismissed', suspended:'Member suspended' };
+  async function loadFlaggedPhotos() {
+    const { data, error } = await sb.from('profile_photos').select('*').eq('review', 'flagged').order('created_at', { ascending: false });
+    if (error) { $('dn').textContent = 'Could not load photos.'; console.error(error); return; }
+    $('dn').textContent = data.length ? data.length + ' flagged photo' + (data.length === 1 ? '' : 's') + ' (hidden from members)' : 'No flagged photos.';
+    const ids = [...new Set(data.map(p => p.user_id))];
+    const { data: apps } = ids.length ? await sb.from('applications').select('id,username').in('id', ids) : { data: [] };
+    const nm = Object.fromEntries((apps || []).map(a => [a.id, a.username]));
+    for (const p of data) {
+      const { data: su } = await sb.storage.from('member-photos').createSignedUrl(p.path, 600);
+      const el = document.createElement('article'); el.className = 'card';
+      el.innerHTML = `<h2 class="name">${esc(nm[p.user_id] || 'Member')}</h2>
+        <p>${esc(p.review_notes || 'Flagged')}${p.is_private ? ' · private album' : ''}</p>
+        ${su ? `<img src="${esc(su.signedUrl)}" alt="" style="max-width:260px;max-height:320px;display:block;margin-top:10px;border:1px solid var(--gold-soft)">` : ''}
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn-out" type="button" data-p="ok">Allow photo</button><button class="btn-out" type="button" data-p="del">Delete photo</button></div>
+        <p class="note"></p>`;
+      el.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', async () => {
+        const out = el.querySelector('.note'); el.querySelectorAll('button').forEach(x => x.disabled = true);
+        let err;
+        if (b.dataset.p === 'ok') ({ error: err } = await sb.from('profile_photos').update({ review: 'ok', review_notes: null }).eq('id', p.id));
+        else { ({ error: err } = await sb.from('profile_photos').delete().eq('id', p.id)); if (!err) await sb.storage.from('member-photos').remove([p.path]); }
+        if (err) { out.textContent = 'Could not save. Please try again.'; el.querySelectorAll('button').forEach(x => x.disabled = false); console.error(err); return; }
+        out.textContent = b.dataset.p === 'ok' ? 'Allowed. Members can see it now.' : 'Deleted.';
+      }));
+      $('list').append(el);
+    }
+  }
+
   async function loadReports() {
     const { data, error } = await sb.from('member_reports').select('*').order('status', { ascending: false }).order('created_at', { ascending: false });
     if (error) { $('dn').textContent = 'Could not load reports.'; console.error(error); return; }
@@ -183,6 +211,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
   async function load() {
     $('dn').textContent = 'Loading…'; $('list').innerHTML = '';
     if (filter === 'reports') return loadReports();
+    if (filter === 'mphotos') return loadFlaggedPhotos();
     let q = sb.from('applications').select('*').order('created_at', { ascending: true });
     if (filter === 'auto') q = q.eq('status', 'approved').eq('auto_approved', true);
     else if (filter !== 'all') q = q.eq('status', filter);
