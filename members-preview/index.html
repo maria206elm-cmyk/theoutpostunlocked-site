@@ -90,7 +90,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
     <h1 class="center">Accept your invitation.</h1>
     <p class="sub">Members 21 and over. Every application is reviewed.</p>
     <form id="f-join" novalidate>
-      <p class="verify-note"><b>Verification</b>After you apply, our secure verification partner will ask for a photo of your driver's license or passport and a quick selfie. Your ID is never shown to members. Couples: only one partner needs verification.</p>
+      <p class="verify-note"><b>Verification</b>After you apply, our secure verification partner will ask for a photo of your driver's license or passport and a quick selfie. Your ID is never shown to members. Couples: Here, she holds the keys. Her ID verifies you both.</p>
       <fieldset><legend>Your account</legend>
         <p class="q first">Your status</p><div class="chips"><label class="chip"><input type="radio" name="status" value="solo" required><span>Solo</span></label><label class="chip"><input type="radio" name="status" value="married" required><span>Married</span></label><label class="chip"><input type="radio" name="status" value="partnered" required><span>Partnered</span></label></div><p class="mini">Shown on your profile, so members can decide for themselves.</p>
         <div class="q-myinv"><p class="q">Your partner's involvement</p><div class="chips"><label class="chip chip-none"><input type="radio" name="myinv" value="none" required><span>No partner</span></label><label class="chip"><input type="radio" name="myinv" value="just_me" required><span>Just for me</span></label><label class="chip"><input type="radio" name="myinv" value="both" required><span>Both of us</span></label></div></div>
@@ -182,7 +182,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
     <h1>Welcome, <span id="uname"></span>.</h1>
     <p class="status" id="ustatus">Status · Pending approval</p>
     <p class="op-note" id="umsg"></p>
-    <div id="idbox" hidden><p class="status" id="idstat">ID · Not verified</p><p class="op-note" id="idmsg">One quick step: a photo of your driver's license or passport and a selfie. Your ID is never shown to members. Couples: only one partner needs verification.</p><button class="btn" type="button" id="idbtn">Verify my ID</button></div>
+    <div id="idbox" hidden><p class="status" id="idstat">ID · Not verified</p><p class="op-note" id="idmsg">One quick step: a photo of your driver's license or passport and a selfie. Your ID is never shown to members. Couples: Here, she holds the keys. Her ID verifies you both.</p><button class="btn" type="button" id="idbtn">Verify my ID</button></div>
     <button class="btn" type="button" id="logout">Sign out</button>
   </div></div>
 </section>
@@ -395,7 +395,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
     $('idbtn').textContent = ids === 'not_started' ? 'Verify my ID' : 'Continue ID check';
     $('idmsg').textContent = ids === 'approved' ? 'Thank you. Your ID is verified.'
       : ids === 'in_review' ? 'Your ID is being reviewed. No action needed.'
-      : "One quick step: a photo of your driver's license or passport and a selfie. Your ID is never shown to members. Couples: only one partner needs verification.";
+      : "One quick step: a photo of your driver's license or passport and a selfie. Your ID is never shown to members. Couples: Here, she holds the keys. Her ID verifies you both.";
   }
   $('idbtn').addEventListener('click', async () => {
     const b = $('idbtn'); b.disabled = true; b.textContent = 'Opening…';
