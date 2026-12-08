@@ -415,8 +415,6 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
               <div><label for="lcountry2">State</label><input id="lcountry2" maxlength="60"></div>
             </div>
             <div class="row-btns"><button type="button" class="btn-out" id="swaploc">⇅ Swap locations</button></div>
-            <h2>Show distances in</h2>
-            <div class="chips"><label class="chip"><input type="radio" name="unit" value="mi"><span>Miles</span></label><label class="chip"><input type="radio" name="unit" value="km"><span>Kilometers</span></label></div>
             <div style="margin-top:28px"><button type="button" class="btn" id="saveloc">Save</button></div>
             <p class="note" id="lnote" role="status"></p>
           </div>
@@ -888,11 +886,11 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 
   // ---------- a profile, as members see it ----------
   const details = d => `<dl>${FIELDS.map(([k, l]) => d[k] && d[k] !== PNS ? `<dt>${esc(l)}</dt><dd>${esc(d[k])}</dd>` : '').join('')}${d.lang ? `<dt>Languages</dt><dd>${esc(d.lang)}</dd>` : ''}</dl>`;
-  function profileHtml(p, pub, urls) {
+  function profileHtml(p, pub, urls, dist) {
     const img = x => `<figure><img src="${esc(urls[x.path] || '')}" alt="${esc(p.username)}" loading="lazy"></figure>`;
     const second = p.city2 ? ` · Also ${esc(p.city2)}${p.country2 ? ', ' + esc(p.country2) : ''}` : '';
     return `<h1>${esc(p.username)}</h1>
-      <p class="who">${line(p)}${second}</p>
+      <p class="who">${line(p)}${second}${dist ? ' · ' + esc(dist) : ''}</p>
       <div class="tags">${(p.looking_for || []).map(v => `<span class="tag">Seeking ${esc(v)}</span>`).join('')}${(p.connection || []).map(v => `<span class="tag">${esc(CONNL[v] || v)}</span>`).join('')}</div>
       <div class="photos">${pub.map(img).join('')}</div>
       ${p.about ? `<h2>About</h2><p class="about">${esc(p.about)}</p>` : ''}
@@ -1007,7 +1005,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     sb.rpc('record_view', { viewed: id }).then(() => {}, () => {});
     const { data: p } = await sb.from('profiles').select('*').eq('id', id).maybeSingle();
     if (!p) { box.innerHTML = '<p class="empty">This profile is not available.</p>'; return; }
-    const [{ data: ph }, { data: grants }, { data: vals }, { data: lk }, { data: sv }, { data: fr }, { data: nt }] = await Promise.all([
+    const [{ data: ph }, { data: grants }, { data: vals }, { data: lk }, { data: sv }, { data: fr }, { data: nt }, { data: cs }] = await Promise.all([
       sb.from('profile_photos').select('path,is_private,sort').eq('user_id', id).order('sort'),
       sb.from('album_access').select('owner_id,viewer_id').or(`and(owner_id.eq.${me.id},viewer_id.eq.${id}),and(owner_id.eq.${id},viewer_id.eq.${me.id})`),
       sb.from('validations').select('*').eq('about_id', id).order('created_at', { ascending: false }),
@@ -1015,6 +1013,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       sb.from('saved_profiles').select('saved_id').eq('owner_id', me.id).eq('saved_id', id).maybeSingle(),
       sb.from('friendships').select('*').or(`and(requester_id.eq.${me.id},addressee_id.eq.${id}),and(requester_id.eq.${id},addressee_id.eq.${me.id})`).maybeSingle(),
       sb.from('member_notes').select('body').eq('owner_id', me.id).eq('about_id', id).maybeSingle(),
+      sb.rpc('card_stats', { ids: [id] }),
     ]);
     const pubVals = (vals || []).filter(v => v.status === 'published'), myVal = (vals || []).find(v => v.author_id === me.id);
     const photos = ph || [], urls = await signed(photos.map(x => x.path));
@@ -1024,7 +1023,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const liked = lk && lk.is_like, disliked = lk && !lk.is_like;
     const frLabel = !fr ? '+ Add friend' : fr.status === 'accepted' ? '✓ Friends' : fr.requester_id === me.id ? 'Request sent' : 'Accept friend request';
     box.innerHTML = `
-      ${profileHtml(p, pub, urls)}
+      ${profileHtml(p, pub, urls, (() => { const mi = cs && cs[0] ? cs[0].miles : null; return mi == null ? 'Distance not available' : (mi < 1 ? 'Less than 1 mile away' : mi + ' mile' + (mi === 1 ? '' : 's') + ' away'); })())}
       <div class="actbar">
         <button type="button" class="btn-out${liked ? ' on' : ''}" data-a="like">${liked ? '♥ Liked' : '♡ Like'}</button>
         <button type="button" class="btn-out${disliked ? ' on' : ''}" data-a="dislike">${disliked ? 'Disliked' : 'Dislike'}</button>
@@ -1329,7 +1328,6 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const p = mine || {};
     $('lcity').value = p.city || ''; $('lcountry').value = p.country || '';
     $('lcity2').value = p.city2 || ''; $('lcountry2').value = p.country2 || '';
-    document.querySelectorAll('[name=unit]').forEach(i => i.checked = i.value === (settings.unit || 'mi'));
   }
   $('swaploc').addEventListener('click', () => {
     const a = [$('lcity').value, $('lcountry').value];
@@ -1340,13 +1338,12 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const n = $('lnote');
     if (!$('lcity').value.trim() || !$('lcountry').value.trim()) return say(n, 'Please fill in your city and state.', true);
     const b = $('saveloc'); b.disabled = true;
-    const unit = (document.querySelector('[name=unit]:checked') || {}).value || 'mi';
     let ok = true;
     if (mine) {
       const { data, error } = await sb.from('profiles').update({ city: $('lcity').value.trim(), country: $('lcountry').value.trim(), city2: $('lcity2').value.trim() || null, country2: $('lcountry2').value.trim() || null }).eq('id', me.id).select().single();
       if (error) { ok = false; say(n, 'Could not save. Please try again.', true); console.error(error); } else mine = data;
     } else ok = false, say(n, 'Please finish your profile first.', true);
-    if (ok) await saveSettings({ unit }, n);
+    if (ok) say(n, 'Saved.');
     b.disabled = false;
   });
 
