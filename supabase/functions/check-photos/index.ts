@@ -79,14 +79,15 @@ Be strict about anyone who may be under 18. Photos are numbered in order.`,
   return JSON.parse(text.text) as { photos: any[]; best_face_photo: number };
 }
 
-async function selfieUrl(sessionId: string) {
+async function idDecision(sessionId: string) {
   const r = await fetch(`https://verification.didit.me/v3/session/${sessionId}/decision/`, {
     headers: { "x-api-key": Deno.env.get("DIDIT_API_KEY")! },
   });
-  if (!r.ok) return null;
+  if (!r.ok) return { selfie: null, gender: null };
   const d = await r.json();
   const l = (d.liveness_checks || [])[0];
-  return (l && l.reference_image) || null;
+  const v = (d.id_verifications || [])[0];
+  return { selfie: (l && l.reference_image) || null, gender: (v && v.gender) ? String(v.gender).toUpperCase() : null };
 }
 
 async function faceMatch(photo: { type: string; bytes: Uint8Array }, selfie: Blob) {
@@ -158,7 +159,12 @@ Deno.serve(async (req) => {
       // Does the applicant's photo match their ID selfie?
       const best = photos[(rv.best_face_photo || 0) - 1];
       if (best && app.id_status === "approved" && app.id_session_id) {
-        const sUrl = await selfieUrl(app.id_session_id);
+        const dec = await idDecision(app.id_session_id);
+        // Women hold the keys: the verified ID must be a woman's (solo or couple).
+        result.id_gender = dec.gender;
+        if (!dec.gender) flags.add("photo_id_gender_unknown");
+        else if (!dec.gender.startsWith("F")) flags.add("photo_id_not_woman");
+        const sUrl = dec.selfie;
         const sRes = sUrl ? await fetch(sUrl) : null;
         if (sRes && sRes.ok) {
           const m = await faceMatch(best, await sRes.blob());
