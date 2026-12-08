@@ -405,9 +405,10 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
             <p class="note" id="pwnote" role="status"></p>
             <h2>Sign out</h2>
             <div class="row-btns"><button type="button" class="btn-out" id="out">Sign out</button></div>
-            <h2>Discreet photos</h2>
-            <p class="lead">Keep blurred photos on your profile for $10. With blurred photos, members who are searching can opt you out of their search, so you fall to the bottom while others rise to the top. Your profile shows a small Discreet label.</p>
-            <div class="row-btns"><button type="button" class="btn-out" id="discreetbtn" disabled>Coming soon</button></div>
+            <h2 id="discreet">Discreet photos</h2>
+            <p class="lead">Keep blurred photos on your profile for $2.50 a month. With blurred photos, members who are searching can opt you out of their search, so you fall to the bottom while others rise to the top. Your profile shows a small Discreet label.</p>
+            <div class="row-btns"><button type="button" class="btn" id="discreetbtn">Turn on Discreet · $2.50 a month</button></div>
+            <p class="note" id="discreetnote" role="status"></p>
             <h2>Delete my account</h2>
             <p class="lead">This permanently deletes your profile, photos and everything else. It cannot be undone.</p>
             <label for="delname">Type your username to confirm</label><input id="delname" autocomplete="off">
@@ -1391,7 +1392,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       if (error) { say(n, 'A photo could not be uploaded. Please try again.', true); console.error(error); continue; }
       const { data: row } = await sb.from('profile_photos').insert({ user_id: me.id, path, is_private: priv, sort: myPhotos.length + 1 }).select().single();
       myPhotos.push({});
-      if (row) { n.textContent = 'Checking photo…'; const { data: chk } = await sb.functions.invoke('check-member-photo', { body: { photo_id: row.id } }); if (chk && chk.review === 'flagged') say(n, 'One photo is hidden: ' + (chk.notes || 'it breaks our photo rules') + '. Please remove it and choose another.', true); }
+      if (row) { n.textContent = 'Checking photo…'; const { data: chk } = await sb.functions.invoke('check-member-photo', { body: { photo_id: row.id } }); if (chk && chk.review === 'flagged') { if (/Blurred or hidden face/.test(chk.notes || '') && !priv) { say(n, ''); askDiscreet(); } else say(n, 'One photo is hidden: ' + (chk.notes || 'it breaks our photo rules') + '. Please remove it and choose another.', true); } }
     }
     if (!n.classList.contains('err')) n.textContent = '';
     await loadMyPhotos();
@@ -1460,6 +1461,14 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     $('pw1').value = $('pw2').value = ''; say(n, 'Password saved.');
   });
   $('out').addEventListener('click', async () => { await sb.auth.signOut(); location.href = '../'; });
+  // Discreet add-on: blurred public photos for $2.50 a month
+  const DISCREET = 'Your photo is blurred. With blurred photos, members who are searching can opt you out of their search, so you fall to the bottom while others rise to the top. Keep blurred photos with Discreet for $2.50 a month.';
+  function askDiscreet() { pop(DISCREET, { ok: 'Proceed', onYes: () => goPayDiscreet() }); }
+  function goPayDiscreet() {
+    location.hash = 'settings/account';
+    setTimeout(() => { const h = $('discreet'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); say($('discreetnote'), 'Payments open very soon. Your blurred photo stays hidden until Discreet is on.'); }, 300);
+  }
+  $('discreetbtn').addEventListener('click', () => say($('discreetnote'), 'Payments open very soon. We will let you know the moment Discreet is available.'));
   $('delacct').addEventListener('click', () => {
     const n = $('delnote');
     if ($('delname').value.trim().toLowerCase() !== String(app.username).toLowerCase()) return say(n, 'Please type your username exactly.', true);
