@@ -130,6 +130,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .mcard .mi{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(28,9,24,.8);color:var(--gold);font-size:11px;letter-spacing:.08em}
 .mcard .st{display:flex;gap:10px;margin-top:8px;font-size:11px;color:var(--muted);letter-spacing:.04em}
 .dtag{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--gold-soft);border-radius:999px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);vertical-align:middle}
+.dtag.sig{background:var(--gold);color:var(--bg);border-color:var(--gold)}
 .ptag{position:absolute;left:6px;top:6px;padding:2px 8px;border-radius:999px;background:rgba(28,9,24,.85);color:var(--gold);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .tag{padding:6px 14px;border:1px solid var(--gold-soft);border-radius:999px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
@@ -655,7 +656,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   }
   const mcard = (p, c) => { c = c || {}; const st = c.st || {};
     return `<a class="mcard" href="#m/${p.id}"><div class="ph">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(p.username)}" loading="lazy">` : ''}${st.online ? '<span class="dot" title="Online now"></span>' : ''}${st.miles != null ? `<span class="mi">${st.miles < 1 ? '< 1' : st.miles} mi</span>` : ''}</div>
-      <div class="meta"><div class="u">${esc(p.username)}${p.discreet ? ' <span class="dtag" title="This member pays to keep blurred photos">Discreet</span>' : ''}</div><div class="s">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''}</div><div class="s">${esc(p.city)}, ${esc(p.country)}</div>
+      <div class="meta"><div class="u">${esc(p.username)}${p.discreet ? ' <span class="dtag" title="This member pays to keep blurred photos">Discreet</span>' : ' <span class="dtag sig" title="Shows their face in public photos">Skin in the game</span>'}</div><div class="s">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''}</div><div class="s">${esc(p.city)}, ${esc(p.country)}</div>
       <div class="st"><span title="Photos">${st.photos || 0} photos</span><span title="Profile views">${st.views || 0} views</span><span title="Friends">${st.friends || 0} friends</span><span title="Validations">${st.vals || 0} validations</span></div></div></a>`; };
   const line = p => `${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''} · ${esc(p.city)}, ${esc(p.country)}`;
   const item = (id, c, extra = '', acts = '', fallback = 'A member') => c
@@ -1036,7 +1037,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const img = x => `<figure><img src="${esc(urls[x.path] || '')}" alt="${esc(p.username)}" loading="lazy"></figure>`;
     const second = p.city2 ? ` · Also ${esc(p.city2)}${p.country2 ? ', ' + esc(p.country2) : ''}` : '';
     return `<h1>${esc(p.username)}</h1>
-      <p class="who">${line(p)}${second}${dist ? ' · ' + esc(dist) : ''}${p.discreet ? ' <span class="dtag">Discreet</span>' : ''}</p>
+      <p class="who">${line(p)}${second}${dist ? ' · ' + esc(dist) : ''}${p.discreet ? ' <span class="dtag">Discreet</span>' : ' <span class="dtag sig" title="Shows their face in public photos">Skin in the game</span>'}</p>
       <div class="tags">${(p.looking_for || []).map(v => `<span class="tag">Seeking ${esc(v)}</span>`).join('')}${(p.connection || []).map(v => `<span class="tag">${esc(CONNL[v] || v)}</span>`).join('')}</div>
       <div class="photos">${pub.map(img).join('')}</div>
       ${p.about ? `<h2>About</h2><p class="about">${esc(p.about)}</p>` : ''}
