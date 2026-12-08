@@ -22,10 +22,11 @@ const SCHEMA = {
     contact_info: { type: "boolean", description: "A phone number, email, social media handle or username, website, QR code, messaging-app logo with a name, or payment handle is visible" },
     watermark: { type: "boolean", description: "A watermark, logo overlay or stock-photo mark is visible" },
     minor_present: { type: "boolean", description: "Anyone who looks under 18 appears in the photo" },
+    face_hidden: { type: "boolean", description: "The main person's face is blurred, pixelated, covered by an emoji or sticker, cropped off, masked or turned fully away" },
     adult: { type: "boolean", description: "Nudity (exposed genitals, female nipples, fully exposed buttocks), a sexual act, or a clearly sexually suggestive pose" },
     notes: { type: "string", description: "One short sentence about any problem, or empty" },
   },
-  required: ["contact_info", "watermark", "minor_present", "adult", "notes"],
+  required: ["contact_info", "watermark", "minor_present", "face_hidden", "adult", "notes"],
   additionalProperties: false,
 };
 
@@ -79,6 +80,11 @@ Deno.serve(async (req) => {
     if (res.contact_info) problems.push("Contact details or a QR code");
     if (res.watermark) problems.push("Watermark or logo");
     if (res.minor_present) problems.push("Someone who may be under 18");
+    // Faces, not filters: public photos must show a face unless the member has the Discreet add-on
+    if (res.face_hidden && !photo.is_private) {
+      const { data: prof } = await admin.from("profiles").select("discreet").eq("id", photo.user_id).maybeSingle();
+      if (!prof || !prof.discreet) problems.push("Blurred or hidden face");
+    }
     const upd: Record<string, unknown> = {
       review: problems.length ? "flagged" : "ok",
       review_notes: problems.length ? problems.join(", ") + (res.notes ? ". " + res.notes : "") : null,

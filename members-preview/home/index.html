@@ -129,6 +129,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .mcard .dot{position:absolute;top:8px;right:8px;width:12px;height:12px;border-radius:50%;background:#5fd38d;box-shadow:0 0 0 2px var(--bg2)}
 .mcard .mi{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(28,9,24,.8);color:var(--gold);font-size:11px;letter-spacing:.08em}
 .mcard .st{display:flex;gap:10px;margin-top:8px;font-size:11px;color:var(--muted);letter-spacing:.04em}
+.dtag{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--gold-soft);border-radius:999px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);vertical-align:middle}
 .ptag{position:absolute;left:6px;top:6px;padding:2px 8px;border-radius:999px;background:rgba(28,9,24,.85);color:var(--gold);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .tag{padding:6px 14px;border:1px solid var(--gold-soft);border-radius:999px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
@@ -307,7 +308,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
         <div><label for="fcountry">State</label><input id="fcountry" placeholder="Any"></div>
         <div id="fzipwrap"><label for="fzip">Zip code</label><input id="fzip" placeholder="Any" inputmode="numeric" maxlength="5"></div>
         <div class="grid2" style="gap:0 10px"><div><label for="fmin">Age from</label><input id="fmin" type="number" min="21" max="99" value="21"></div><div><label for="fmax">To</label><input id="fmax" type="number" min="21" max="99" value="80"></div></div>
-        <div class="chips"><label class="chip"><input type="checkbox" id="fme" checked><span>Looking for me</span></label></div>
+        <div class="chips"><label class="chip"><input type="checkbox" id="fme" checked><span>Looking for me</span></label><label class="chip"><input type="checkbox" id="fdisc"><span>Hide Discreet profiles</span></label></div>
       </div>
       <div class="results" id="results"></div>
       <p class="note center" id="bnote"></p>
@@ -404,6 +405,9 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
             <p class="note" id="pwnote" role="status"></p>
             <h2>Sign out</h2>
             <div class="row-btns"><button type="button" class="btn-out" id="out">Sign out</button></div>
+            <h2>Discreet photos</h2>
+            <p class="lead">Keep blurred photos on your profile for $10. With blurred photos, members who are searching can opt you out of their search, so you fall to the bottom while others rise to the top. Your profile shows a small Discreet label.</p>
+            <div class="row-btns"><button type="button" class="btn-out" id="discreetbtn" disabled>Coming soon</button></div>
             <h2>Delete my account</h2>
             <p class="lead">This permanently deletes your profile, photos and everything else. It cannot be undone.</p>
             <label for="delname">Type your username to confirm</label><input id="delname" autocomplete="off">
@@ -639,7 +643,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     ids = [...new Set(ids)].filter(Boolean);
     if (!ids.length) return {};
     const [{ data: ps }, { data: ph }] = await Promise.all([
-      sb.from('profiles').select('id,username,is_couple,city,country,her,him').in('id', ids),
+      sb.from('profiles').select('id,username,is_couple,city,country,her,him,discreet').in('id', ids),
       sb.from('profile_photos').select('user_id,path,sort,is_adult').in('user_id', ids).eq('is_private', false).order('sort'),
     ]);
     const { data: sts } = await sb.rpc('card_stats', { ids });
@@ -650,7 +654,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   }
   const mcard = (p, c) => { c = c || {}; const st = c.st || {};
     return `<a class="mcard" href="#m/${p.id}"><div class="ph">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(p.username)}" loading="lazy">` : ''}${st.online ? '<span class="dot" title="Online now"></span>' : ''}${st.miles != null ? `<span class="mi">${st.miles < 1 ? '< 1' : st.miles} mi</span>` : ''}</div>
-      <div class="meta"><div class="u">${esc(p.username)}</div><div class="s">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''}</div><div class="s">${esc(p.city)}, ${esc(p.country)}</div>
+      <div class="meta"><div class="u">${esc(p.username)}${p.discreet ? ' <span class="dtag" title="This member pays to keep blurred photos">Discreet</span>' : ''}</div><div class="s">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''}</div><div class="s">${esc(p.city)}, ${esc(p.country)}</div>
       <div class="st"><span title="Photos">${st.photos || 0} photos</span><span title="Profile views">${st.views || 0} views</span><span title="Friends">${st.friends || 0} friends</span><span title="Validations">${st.vals || 0} validations</span></div></div></a>`; };
   const line = p => `${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''} · ${esc(p.city)}, ${esc(p.country)}`;
   const item = (id, c, extra = '', acts = '', fallback = 'A member') => c
@@ -993,7 +997,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 
   // ---------- browse / new / search ----------
   let timer, mode = 'browse';
-  ['fzip', 'fshow', 'fcountry', 'fmin', 'fmax', 'fme'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(browse, 350); }));
+  ['fzip', 'fshow', 'fcountry', 'fmin', 'fmax', 'fme', 'fdisc'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(browse, 350); }));
   function openBrowse(v) {
     mode = v;
     $('btitle').textContent = v === 'new' ? 'New members' : v === 'search' ? 'Search' : v === 'online' ? 'Online now' : 'Browse';
@@ -1004,13 +1008,14 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   async function browse() {
     const out = $('results'), n = $('bnote');
     n.textContent = 'Loading…';
-    let q = sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for').eq('completed', true).neq('id', me.id)
-      .order(mode === 'new' ? 'created_at' : 'updated_at', { ascending: false }).limit(mode === 'new' ? 60 : 120);
+    let q = sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for,discreet').eq('completed', true).neq('id', me.id)
+      .order('discreet', { ascending: true }).order(mode === 'new' ? 'created_at' : 'updated_at', { ascending: false }).limit(mode === 'new' ? 60 : 120);
     const nf = mode === 'new' || mode === 'online';   // New members / Online now: no filters
     if (mode === 'online') { const { data: on } = await sb.rpc('online_ids'); q = q.in('id', (on || []).length ? on : ['00000000-0000-0000-0000-000000000000']); }
     const showv = nf ? '' : $('fshow').value;
     if (showv === 'women') q = q.eq('is_couple', false);
     if (showv === 'couples') q = q.eq('is_couple', true);
+    if (!nf && $('fdisc').checked) q = q.eq('discreet', false);
     if (!nf && $('fme').checked) q = q.contains('looking_for', [mine.is_couple ? 'couples' : 'women']);
     const c = nf ? '' : $('fcountry').value.trim(); if (c) q = q.ilike('country', '%' + c + '%');
     const z = mode === 'search' ? $('fzip').value.replace(/\D/g, '').slice(0, 5) : ''; if (z.length >= 3) q = q.like('zip', z + '%');
@@ -1030,7 +1035,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const img = x => `<figure><img src="${esc(urls[x.path] || '')}" alt="${esc(p.username)}" loading="lazy"></figure>`;
     const second = p.city2 ? ` · Also ${esc(p.city2)}${p.country2 ? ', ' + esc(p.country2) : ''}` : '';
     return `<h1>${esc(p.username)}</h1>
-      <p class="who">${line(p)}${second}${dist ? ' · ' + esc(dist) : ''}</p>
+      <p class="who">${line(p)}${second}${dist ? ' · ' + esc(dist) : ''}${p.discreet ? ' <span class="dtag">Discreet</span>' : ''}</p>
       <div class="tags">${(p.looking_for || []).map(v => `<span class="tag">Seeking ${esc(v)}</span>`).join('')}${(p.connection || []).map(v => `<span class="tag">${esc(CONNL[v] || v)}</span>`).join('')}</div>
       <div class="photos">${pub.map(img).join('')}</div>
       ${p.about ? `<h2>About</h2><p class="about">${esc(p.about)}</p>` : ''}
@@ -1058,13 +1063,13 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     else {
       const { data: nr } = await sb.rpc('near_me', { lim: 12 });
       const ids = (nr || []).map(x => x.id);
-      const [{ data: np }, ncard] = ids.length ? await Promise.all([sb.from('profiles').select('id,username,is_couple,city,country,her,him').in('id', ids), cards(ids)]) : [{ data: [] }, {}];
+      const [{ data: np }, ncard] = ids.length ? await Promise.all([sb.from('profiles').select('id,username,is_couple,city,country,her,him,discreet').in('id', ids), cards(ids)]) : [{ data: [] }, {}];
       const byId = Object.fromEntries((np || []).map(p => [p.id, p]));
       $('hnear').innerHTML = ids.filter(i => byId[i]).map(i => mcard(byId[i], ncard[i])).join('') || '<p class="lead">No members near you yet. Check back soon.</p>';
     }
     // New for you: everyone who joined this week, no filters
     const since = new Date(Date.now() - 7 * 864e5).toISOString();
-    const { data: nw } = await sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for')
+    const { data: nw } = await sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for,discreet')
       .eq('completed', true).neq('id', me.id).gte('created_at', since).order('created_at', { ascending: false }).limit(24);
     const fit = nw || [];
     const nc = await cards(fit.map(p => p.id));
