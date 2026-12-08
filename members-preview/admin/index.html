@@ -82,6 +82,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       <button class="tab" data-s="approved">Approved</button>
       <button class="tab" data-s="declined">Declined</button>
       <button class="tab" data-s="all">All</button>
+      <button class="tab" data-s="reports">Reports</button>
     </div>
     <p class="note" id="dn"></p>
     <div id="list"></div>
@@ -149,8 +150,39 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     filter = b.dataset.s; document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t === b)); load();
   });
 
+  const RL = { fake:'Fake or catfish', harassment:'Rude or harassing', nudity:'Nudity in public photos', underage:'Underage', other:'Other' };
+  const RS = { open:'Open', dismissed:'Dismissed', suspended:'Member suspended' };
+  async function loadReports() {
+    const { data, error } = await sb.from('member_reports').select('*').order('status', { ascending: false }).order('created_at', { ascending: false });
+    if (error) { $('dn').textContent = 'Could not load reports.'; console.error(error); return; }
+    const open = data.filter(r => r.status === 'open').length;
+    $('dn').textContent = data.length ? open + ' open report' + (open === 1 ? '' : 's') : 'No reports.';
+    for (const r of data) {
+      const el = document.createElement('article'); el.className = 'card';
+      el.innerHTML = `<div><span class="pill">${esc(RS[r.status] || r.status)}</span> <span class="pill">${esc(RL[r.reason] || r.reason)}</span></div>
+        <h2 class="name" style="margin-top:12px">${esc(r.reported_username || 'Member')}</h2>
+        <p>Reported by ${esc(r.reporter_username || 'a member')} · ${new Date(r.created_at).toLocaleString()}</p>
+        ${r.note ? `<p>${esc(r.note)}</p>` : ''}
+        ${r.status === 'open' ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn-out" type="button" data-r="dismissed">Dismiss</button><button class="btn-out" type="button" data-r="suspended">Suspend ${esc(r.reported_username || 'member')}</button></div>` : ''}
+        <p class="note"></p>`;
+      el.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', async () => {
+        const act = b.dataset.r, out = el.querySelector('.note'), now = new Date().toISOString();
+        el.querySelectorAll('button').forEach(x => x.disabled = true);
+        if (act === 'suspended') {
+          const { error: e1 } = await sb.from('applications').update({ status: 'declined', reviewed_at: now, auto_approved: false }).eq('id', r.reported_id);
+          if (e1) { out.textContent = 'Could not suspend. Please try again.'; el.querySelectorAll('button').forEach(x => x.disabled = false); console.error(e1); return; }
+        }
+        const { error: e2 } = await sb.from('member_reports').update({ status: act, reviewed_at: now }).eq('id', r.id);
+        if (e2) { out.textContent = 'Could not save. Please try again.'; el.querySelectorAll('button').forEach(x => x.disabled = false); console.error(e2); return; }
+        out.textContent = act === 'suspended' ? 'Member suspended. You can approve them again from the Declined tab.' : 'Dismissed.';
+      }));
+      $('list').append(el);
+    }
+  }
+
   async function load() {
     $('dn').textContent = 'Loading…'; $('list').innerHTML = '';
+    if (filter === 'reports') return loadReports();
     let q = sb.from('applications').select('*').order('created_at', { ascending: true });
     if (filter === 'auto') q = q.eq('status', 'approved').eq('auto_approved', true);
     else if (filter !== 'all') q = q.eq('status', filter);

@@ -848,6 +848,15 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
         <button type="button" class="btn-out${sv ? ' on' : ''}" data-a="save">${sv ? '★ Saved' : '☆ Save'}</button>
         <button type="button" class="btn-out${fr && fr.status === 'accepted' ? ' on' : ''}" data-a="friend">${frLabel}</button>
         <button type="button" class="btn-out" data-a="block">Block</button>
+        <button type="button" class="btn-out" data-a="report">Report</button>
+      </div>
+      <div id="repbox" hidden style="margin-top:18px;max-width:460px">
+        <label for="repwhy">Why are you reporting ${esc(p.username)}?</label>
+        <select id="repwhy"><option value="">Choose…</option><option value="fake">Fake or catfish</option><option value="harassment">Rude or harassing</option><option value="nudity">Nudity in public photos</option><option value="underage">Underage</option><option value="other">Other</option></select>
+        <label for="repnote">Note (optional)</label>
+        <textarea id="repnote" rows="3" maxlength="500" placeholder="Anything we should know."></textarea>
+        <p class="lead" style="margin:10px 0 0">Reporting also blocks ${esc(p.username)} for you.</p>
+        <div class="actbar"><button type="button" class="btn-out" data-a="repsend">Send report</button><button type="button" class="btn-out" data-a="repcancel">Cancel</button></div>
       </div>
       <p class="note" id="anote2"></p>
       <h2>Private album</h2>
@@ -868,6 +877,20 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const fail = (el, err) => { say(el, 'Could not update. Please try again.', true); console.error(err); };
     box.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', async () => {
       const a = b.dataset.a, n = $('anote2');
+      if (a === 'report' || a === 'repcancel') { $('repbox').hidden = a === 'repcancel'; if (a === 'report') $('repwhy').focus(); return; }
+      if (a === 'repsend') {
+        const why = $('repwhy').value;
+        if (!why) return say(n, 'Please choose a reason.', true);
+        if (why === 'other' && !$('repnote').value.trim()) return say(n, 'Please add a short note.', true);
+        b.disabled = true;
+        const { error } = await sb.from('member_reports').insert({ reporter_id: me.id, reported_id: id, reason: why, note: $('repnote').value.trim() || null });
+        if (error) { b.disabled = false; return fail(n, error); }
+        await sb.from('member_blocks').insert({ blocker_id: me.id, blocked_id: id });
+        refreshCounts();
+        pop(`Thank you. We'll review your report. You won't see ${p.username} again.`);
+        location.hash = lastList.slice(1);
+        return;
+      }
       if (a === 'block') {
         pop(`Block ${p.username}? They won't see you, and you won't see them.`, { ok: 'Block', onYes: async () => {
           const { error } = await sb.from('member_blocks').insert({ blocker_id: me.id, blocked_id: id });
