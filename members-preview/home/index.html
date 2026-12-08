@@ -114,6 +114,21 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .photos figcaption button{flex:1;min-height:36px;border:1px solid var(--gold-soft);border-radius:999px;background:rgba(28,9,24,.8);color:var(--gold);font-size:10px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
 .drop{position:relative;display:flex;align-items:center;justify-content:center;min-height:90px;margin-top:14px;border:1px dashed var(--gold);cursor:pointer;letter-spacing:.3em;font-size:12px;color:var(--gold);text-transform:uppercase}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.vids figure{position:relative;margin:0;border:1px solid var(--gold-soft);background:#140611}
+.vids video{width:100%;aspect-ratio:9/16;max-height:420px;object-fit:cover;display:block;background:#000}
+.vids figcaption{display:flex;gap:6px;padding:6px;flex-wrap:wrap}
+.vids figcaption button{flex:1;min-height:34px;border:1px solid var(--gold-soft);border-radius:999px;background:transparent;color:var(--gold);font-size:10px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+.ev{border:1px solid var(--gold-soft);padding:18px 20px;margin-top:14px}
+.ev h3{font:400 22px 'Playfair Display',serif;margin:0}
+.ev .fly{width:100%;max-width:420px;max-height:520px;object-fit:contain;display:block;margin:0 0 14px;border:1px solid var(--gold-soft);background:#140611}
+.ev .w{color:var(--gold);margin-top:6px}
+.ev .d{margin-top:10px;white-space:pre-wrap}
+.ev .actbar{margin-top:14px}
+.mh{border:1px solid var(--gold-soft);padding:20px 22px;margin-top:14px}
+.mh .cat{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.mh h3{font:400 24px 'Playfair Display',serif;margin:6px 0 0}
+.mh p{white-space:pre-wrap}
 .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 18px;align-items:end}
 @media(max-width:1000px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .results{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;margin-top:26px}
@@ -257,8 +272,10 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <a href="#settings/saved" data-v="saved">Saved</a>
     <a href="#settings/profile/vals" data-v="vals">Validations <span class="ct" id="c-vals" hidden></span></a>
     <hr>
-    <button type="button" data-soon="Parties &amp; Events">Parties &amp; Events <span class="soon">Soon</span></button>
+    <a href="#events" data-v="events">Parties &amp; Events <span class="ct" id="c-events" hidden></span></a>
     <a href="#plans" data-v="plans">Let's Make Plans</a>
+    <hr>
+    <a href="#musthaves" data-v="musthaves">Mia's Must-Haves</a>
   </nav>
   <div class="scrim" id="scrim"></div>
 
@@ -279,7 +296,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       <h2>The Eleventh Hour · today</h2>
       <div class="carousel" id="hhour"></div>
       <h2>This week near you</h2>
-      <p class="lead">Parties &amp; Events are coming soon.</p>
+      <div id="hevents"></div>
     </section>
 
     <!-- The Eleventh Hour (today) and Let's Make Plans (tomorrow on) -->
@@ -301,6 +318,44 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       </form>
       <h2 id="plisth">Today's postings</h2>
       <div id="plist"></div>
+    </section>
+
+    <!-- Parties & Events -->
+    <section class="view" id="v-events">
+      <h1>Parties &amp; Events</h1>
+      <p class="lead">Upcoming parties and events. Hosting one? Post it below and it goes live right away.</p>
+      <div id="evlist"></div>
+      <div id="evminewrap" hidden><h2>My events</h2><div id="evmine"></div></div>
+      <h2>Host an event</h2>
+      <form id="f-event" novalidate>
+        <label for="etitle">Event name</label>
+        <input id="etitle" maxlength="80" required placeholder="e.g. Winter White Night">
+        <div class="grid3">
+          <div><label for="edate">Date</label><input id="edate" type="date" required></div>
+          <div><label for="efrom">From</label><input id="efrom" type="time" required></div>
+          <div><label for="eto">Until</label><input id="eto" type="time" required></div>
+        </div>
+        <label for="evenue">Venue</label>
+        <input id="evenue" maxlength="120" required placeholder="Venue name">
+        <div class="grid2">
+          <div><label for="ecity">City</label><input id="ecity" maxlength="60" required></div>
+          <div><label for="estate">State</label><input id="estate" maxlength="30" required></div>
+        </div>
+        <label for="edress">Dress code or theme (optional)</label>
+        <input id="edress" maxlength="80" placeholder="e.g. All white">
+        <label for="edetails">Details</label>
+        <textarea id="edetails" rows="5" maxlength="2000" required placeholder="What to expect, who it's for, how to join."></textarea>
+        <label class="drop" for="eflyer" id="eflyerlbl">+ Add a flyer or photo (optional)<input id="eflyer" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <div style="margin-top:20px"><button class="btn" id="esend" type="submit">Post event</button></div>
+        <p class="note" id="enote"></p>
+      </form>
+    </section>
+
+    <!-- Mia's Must-Haves -->
+    <section class="view" id="v-musthaves">
+      <h1>Mia's Must-Haves</h1>
+      <p class="lead">Products and services Mia has tried herself. Members only.</p>
+      <div id="mhlist"></div>
     </section>
 
     <!-- Browse / New members / Search -->
@@ -350,7 +405,13 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
               <button type="button" class="btn-out" id="useapp" style="margin-top:14px" hidden>Use my application photos</button>
               <p class="note" id="pnote" role="status"></p>
             </div>
-            <div class="tp" id="tp-videos"><p class="empty">Videos are coming soon.</p></div>
+            <div class="tp" id="tp-videos">
+              <p class="lead" style="margin-top:0">Short videos, up to 50 MB each (10 max). Public videos show on your profile. Private videos open only for members you share your album with. Mark nude or suggestive videos Adult.</p>
+              <div class="vids" id="myvids"></div>
+              <label class="drop" for="addvid">+ Add a video<input id="addvid" type="file" accept="video/mp4,video/quicktime,video/webm"></label>
+              <label class="chip" style="margin-top:10px;display:inline-flex"><input type="checkbox" id="vidpriv"><span>Add to private album</span></label>
+              <p class="note" id="vnote3" role="status"></p>
+            </div>
             <div class="tp" id="tp-album">
               <p class="lead" style="margin-top:0">Your private album opens only for members you choose. Share it from their profile.</p>
               <div class="photos" id="privphotos"></div>
@@ -682,9 +743,9 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (!mine || !mine.completed) { if (v !== 'settings') { location.hash = 'settings/edit'; return; } }
     if (v === 'settings' && !SETTINGS.includes(a)) { location.hash = 'settings/profile'; return; }
     if (v === 'browse') { location.replace('#search'); return; }   // Browse was merged into Search
-    const page = v === 'messenger' ? 'messenger' : v === 'home' ? 'home' : ['hour', 'plans'].includes(v) ? 'posts' : ['browse', 'new', 'search', 'online'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'home';
+    const page = v === 'messenger' ? 'messenger' : v === 'home' ? 'home' : v === 'events' ? 'events' : v === 'musthaves' ? 'musthaves' : ['hour', 'plans'].includes(v) ? 'posts' : ['browse', 'new', 'search', 'online'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'home';
     document.querySelectorAll('main > .view').forEach(s => s.classList.toggle('on', s.id === 'v-' + page));
-    const sideKey = page === 'messenger' ? 'messenger' : page === 'home' ? 'home' : page === 'posts' ? v : page === 'browse' ? v : page === 'settings' ? (a === 'profile' ? (b === 'vals' ? 'vals' : '') : a) : '';
+    const sideKey = page === 'messenger' ? 'messenger' : page === 'home' ? 'home' : page === 'events' ? 'events' : page === 'musthaves' ? 'musthaves' : page === 'posts' ? v : page === 'browse' ? v : page === 'settings' ? (a === 'profile' ? (b === 'vals' ? 'vals' : '') : a) : '';
     document.querySelectorAll('#side a').forEach(x => x.classList.toggle('on', x.dataset.v === sideKey));
     document.querySelectorAll('[data-top]').forEach(x => x.classList.toggle('on', (x.dataset.top === 'search' && v === 'search') || (x.dataset.top === 'settings' && v === 'settings') || (x.dataset.top === 'messenger' && v === 'messenger') || (x.dataset.top === 'home' && v === 'home')));
     closeMenu(); $('ndrop').hidden = true;
@@ -693,6 +754,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     chatWith = page === 'messenger' ? (a || null) : null;
     if (page === 'messenger') openMessenger(a);
     if (page === 'posts') openPosts(v);
+    if (page === 'events') openEvents();
+    if (page === 'musthaves') openMustHaves();
     if (page === 'member' && a) member(a);
     if (page === 'settings') openSettings(a, b);
     window.scrollTo(0, 0);
@@ -1050,6 +1113,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   async function openHome() {
     $('hname').textContent = ', ' + app.username;
     homeHour();
+    homeEvents();
     const [{ data: cr }, { data: vw, error: vwErr }] = await Promise.all([
       sb.from('member_credits').select('balance').eq('user_id', me.id).maybeSingle(),
       sb.rpc('my_viewers'),
@@ -1111,12 +1175,21 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     $('plisth').textContent = hour ? "Today's postings" : 'Upcoming plans';
     $('pnote2').textContent = '';
     const list = await livePosts(kind), cv = await cards(list.map(p => p.user_id));
+    if (kind === 'plans') { const { data: sp } = await sb.from('saved_posts').select('post_id').eq('owner_id', me.id); savedPosts = new Set((sp || []).map(r => r.post_id)); }
     $('plist').innerHTML = list.length ? list.map(p => item(p.user_id, cv[p.user_id] || (p.user_id === me.id ? { username: app.username, city: mine.city, country: mine.country, is_couple: mine.is_couple, her: mine.her, him: mine.him } : null),
         `<div class="s" style="color:var(--gold)">${esc(when(p))}${p.place ? ' · ' + esc(p.place) : ''}</div>${p.note ? `<div style="margin-top:4px">${esc(p.note)}</div>` : ''}`,
-        p.user_id === me.id ? `<button type="button" class="btn-out" data-del="${p.id}">Remove</button>` : '')).join('')
+        p.user_id === me.id ? `<button type="button" class="btn-out" data-del="${p.id}">Remove</button>`
+          : kind === 'plans' ? `<button type="button" class="btn-out${savedPosts.has(p.id) ? ' on' : ''}" data-savepost="${p.id}">${savedPosts.has(p.id) ? '★ Saved' : '☆ Save'}</button>` : '')).join('')
       : none(hour ? 'No one has posted for today yet. Be the first.' : 'No plans posted yet.');
   }
+  let savedPosts = new Set();
   $('plist').addEventListener('click', async e => {
+    const sv = e.target.closest('[data-savepost]');
+    if (sv) {
+      sv.disabled = true; const id = sv.dataset.savepost;
+      const { error } = savedPosts.has(id) ? await sb.from('saved_posts').delete().eq('owner_id', me.id).eq('post_id', id) : await sb.from('saved_posts').insert({ owner_id: me.id, post_id: id });
+      if (error) console.error(error); openPosts(postKind); return;
+    }
     const b = e.target.closest('[data-del]'); if (!b) return;
     b.disabled = true; await sb.from('date_posts').delete().eq('id', b.dataset.del); openPosts(postKind);
   });
@@ -1147,6 +1220,165 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     }).join('') || '<p class="lead">No one has posted for today yet. <a href="#hour" style="color:var(--gold)">Post your window</a>.</p>';
   }
 
+  // ---------- Parties & Events ----------
+  const evWhen = e => { const a = new Date(e.starts_at), b = new Date(e.ends_at);
+    return dfmt(a) + ' · ' + tfmt(a) + '–' + (a.toDateString() === b.toDateString() ? tfmt(b) : dfmt(b) + ' ' + tfmt(b)); };
+  async function eventCards(evs, opts = {}) {
+    if (!evs.length) return '';
+    const ids = evs.map(e => e.id);
+    const [{ data: rs }, { data: se }] = await Promise.all([
+      sb.from('event_rsvps').select('event_id,user_id,status').in('event_id', ids),
+      sb.from('saved_events').select('event_id').eq('owner_id', me.id).in('event_id', ids),
+    ]);
+    const hosts = await cards(evs.map(e => e.host_id));
+    const fp = evs.map(e => e.flyer_path).filter(Boolean);
+    const { data: fu } = fp.length ? await sb.storage.from('event-flyers').createSignedUrls(fp, 3600) : { data: [] };
+    const fly = Object.fromEntries((fu || []).filter(d => d.signedUrl).map(d => [d.path, d.signedUrl]));
+    const savedSet = new Set((se || []).map(r => r.event_id));
+    return evs.map(e => {
+      const r = (rs || []).filter(x => x.event_id === e.id), going = r.filter(x => x.status === 'going').length, int = r.filter(x => x.status === 'interested').length;
+      const mineR = r.find(x => x.user_id === me.id), h = hosts[e.host_id];
+      const host = e.host_id === me.id ? 'You' : h ? `<a href="#m/${e.host_id}" style="color:var(--gold)">${esc(h.username)}</a>` : 'A member';
+      const status = e.status === 'approved' ? '' : `<span class="dtag">Taken down</span> `;
+      const acts = e.status !== 'approved' || e.host_id === me.id
+        ? (e.host_id === me.id ? `<button type="button" class="btn-out" data-ev="del" data-id="${e.id}">Remove</button>` : '')
+        : `<button type="button" class="btn-out${mineR && mineR.status === 'going' ? ' on' : ''}" data-ev="going" data-id="${e.id}">${mineR && mineR.status === 'going' ? '✓ Going' : 'Going'}</button>
+           <button type="button" class="btn-out${mineR && mineR.status === 'interested' ? ' on' : ''}" data-ev="interested" data-id="${e.id}">${mineR && mineR.status === 'interested' ? '✓ Interested' : 'Interested'}</button>
+           <button type="button" class="btn-out${savedSet.has(e.id) ? ' on' : ''}" data-ev="save" data-id="${e.id}" data-saved="${savedSet.has(e.id) ? 1 : ''}">${savedSet.has(e.id) ? '★ Saved' : '☆ Save'}</button>`;
+      const flyNote = e.flyer_path && e.host_id === me.id && e.flyer_review !== 'ok' ? `<p class="note${e.flyer_review === 'flagged' ? ' err' : ''}" style="margin:0 0 10px">${e.flyer_review === 'flagged' ? 'Your flyer is hidden: ' + esc(e.flyer_notes || 'it breaks our image rules') + '. Mia will take a look.' : 'Your flyer is being checked. Members see it once it passes.'}</p>` : '';
+      return `<div class="ev">${flyNote}${e.flyer_path && fly[e.flyer_path] && (e.flyer_review === 'ok' || e.host_id === me.id) ? `<img class="fly" src="${esc(fly[e.flyer_path])}" alt="${esc(e.title)} flyer" loading="lazy">` : ''}${status}<h3>${esc(e.title)}</h3>
+        <div class="w">${esc(evWhen(e))}</div>
+        <div class="s">${esc(e.venue)} · ${esc(e.city)}, ${esc(e.state)}${e.dress_code ? ' · Dress code: ' + esc(e.dress_code) : ''}</div>
+        ${opts.short ? '' : `<div class="d">${esc(e.details)}</div>`}
+        <div class="s" style="margin-top:8px">Hosted by ${host} · ${going} going · ${int} interested</div>
+        <div class="actbar">${acts}</div></div>`;
+    }).join('');
+  }
+  async function eventAction(b) {
+    const id = b.dataset.id, a = b.dataset.ev; b.disabled = true; let error;
+    if (a === 'del') { const ev = await sb.from('events').select('flyer_path').eq('id', id).maybeSingle(); ({ error } = await sb.from('events').delete().eq('id', id)); if (!error && ev.data && ev.data.flyer_path) await sb.storage.from('event-flyers').remove([ev.data.flyer_path]); }
+    else if (a === 'save') ({ error } = b.dataset.saved ? await sb.from('saved_events').delete().eq('owner_id', me.id).eq('event_id', id) : await sb.from('saved_events').insert({ owner_id: me.id, event_id: id }));
+    else {
+      const on = b.classList.contains('on');
+      ({ error } = on ? await sb.from('event_rsvps').delete().eq('event_id', id).eq('user_id', me.id)
+        : await sb.from('event_rsvps').upsert({ event_id: id, user_id: me.id, status: a }));
+    }
+    if (error) console.error(error);
+  }
+  async function openEvents() {
+    $('edate').min = ymd(new Date()); $('edate').max = ymd(new Date(Date.now() + 180 * 864e5));
+    if (!$('ecity').value && mine) { $('ecity').value = mine.city || ''; $('estate').value = mine.country || ''; }
+    const now = new Date().toISOString();
+    const [{ data: all }, { data: my }] = await Promise.all([
+      sb.from('events').select('*').eq('status', 'approved').gt('ends_at', now).order('starts_at').limit(60),
+      sb.from('events').select('*').eq('host_id', me.id).gt('ends_at', now).order('starts_at'),
+    ]);
+    const st = ((mine && mine.country) || '').toLowerCase();
+    const list = (all || []).sort((a, b) => ((b.state || '').toLowerCase() === st) - ((a.state || '').toLowerCase() === st));
+    $('evlist').innerHTML = list.length ? await eventCards(list) : none('No upcoming events yet. Be the first to host one.');
+    const pend = (my || []).filter(e => e.status !== 'approved');
+    $('evminewrap').hidden = !pend.length;
+    $('evmine').innerHTML = pend.length ? await eventCards(pend) : '';
+  }
+  $('eflyer').addEventListener('change', e => { const f = e.target.files[0]; $('eflyerlbl').firstChild.textContent = f ? '✓ ' + f.name : '+ Add a flyer or photo (optional)'; });
+  $('evlist').addEventListener('click', async e => { const b = e.target.closest('[data-ev]'); if (!b) return; await eventAction(b); openEvents(); });
+  $('evmine').addEventListener('click', async e => { const b = e.target.closest('[data-ev]'); if (!b) return; await eventAction(b); openEvents(); });
+  $('f-event').addEventListener('submit', async e => {
+    e.preventDefault();
+    const n = $('enote'), v = id => $(id).value.trim();
+    for (const [id, msg] of [['etitle', 'Please name your event.'], ['edate', 'Please choose a date.'], ['efrom', 'Please choose a start time.'], ['eto', 'Please choose an end time.'], ['evenue', 'Please add the venue.'], ['ecity', 'Please add the city.'], ['estate', 'Please add the state.'], ['edetails', 'Please add a few details.']])
+      if (!v(id)) { $(id).focus(); return say(n, msg, true); }
+    if (v('edetails').length < 10) { $('edetails').focus(); return say(n, 'Please add a little more detail.', true); }
+    const start = new Date(v('edate') + 'T' + v('efrom')), end = new Date(v('edate') + 'T' + v('eto'));
+    if (end <= start) end.setDate(end.getDate() + 1);
+    if (start <= new Date()) return say(n, 'Please pick a time in the future.', true);
+    $('esend').disabled = true;
+    let flyer_path = null; const ff = $('eflyer').files[0];
+    if (ff) {
+      say(n, 'Uploading flyer…');
+      const b = await shrink(ff), path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const { error: ue } = await sb.storage.from('event-flyers').upload(path, b, { contentType: 'image/jpeg' });
+      if (ue) { $('esend').disabled = false; say(n, 'The flyer could not be uploaded. Please try again.', true); console.error(ue); return; }
+      flyer_path = path;
+    }
+    const { data: evRow, error } = await sb.from('events').insert({ host_id: me.id, title: v('etitle'), starts_at: start.toISOString(), ends_at: end.toISOString(),
+      venue: v('evenue'), city: v('ecity'), state: v('estate'), dress_code: v('edress') || null, details: v('edetails'), flyer_path }).select('id').single();
+    $('esend').disabled = false;
+    if (error) { if (flyer_path) await sb.storage.from('event-flyers').remove([flyer_path]); say(n, isContact(error) ? PRIV : 'Could not post. Please try again.', true); console.error(error); return; }
+    ['etitle', 'edate', 'efrom', 'eto', 'evenue', 'edress', 'edetails', 'eflyer'].forEach(id => $(id).value = '');
+    $('eflyerlbl').firstChild.textContent = '+ Add a flyer or photo (optional)';
+    if (flyer_path && evRow) {
+      say(n, 'Your event is live. Checking your flyer…');
+      const { data: chk } = await sb.functions.invoke('check-event-flyer', { body: { event_id: evRow.id } });
+      say(n, chk && chk.review === 'ok' ? 'Your event and flyer are live.' : chk && chk.review === 'flagged' ? 'Your event is live, but the flyer is hidden: ' + (chk.notes || 'it breaks our image rules') + '.' : 'Your event is live. Your flyer shows once it passes our check.', !!(chk && chk.review === 'flagged'));
+    } else say(n, 'Your event is live.');
+    openEvents();
+  });
+  async function homeEvents() {
+    const now = new Date(), wk = new Date(Date.now() + 7 * 864e5);
+    const { data } = await sb.from('events').select('*').eq('status', 'approved').gt('ends_at', now.toISOString()).lte('starts_at', wk.toISOString()).order('starts_at').limit(20);
+    const st = ((mine && mine.country) || '').toLowerCase();
+    const list = (data || []).filter(e => !st || (e.state || '').toLowerCase() === st);
+    $('hevents').innerHTML = list.length ? await eventCards(list.slice(0, 6), { short: true }) + '<p style="margin-top:14px"><a href="#events" style="color:var(--gold)">See all Parties &amp; Events</a></p>'
+      : '<p class="lead">No events near you this week. <a href="#events" style="color:var(--gold)">Host one</a>.</p>';
+  }
+  $('hevents').addEventListener('click', async e => { const b = e.target.closest('[data-ev]'); if (!b) return; await eventAction(b); homeEvents(); });
+
+  // ---------- Videos ----------
+  const signedVids = async paths => {
+    if (!paths.length) return {};
+    const { data } = await sb.storage.from('member-videos').createSignedUrls(paths, 3600);
+    return Object.fromEntries((data || []).filter(d => d.signedUrl).map(d => [d.path, d.signedUrl]));
+  };
+  let myVids = [];
+  async function loadMyVideos() {
+    const { data } = await sb.from('profile_videos').select('*').eq('user_id', me.id).order('created_at');
+    myVids = data || [];
+    const urls = await signedVids(myVids.map(v => v.path));
+    $('myvids').innerHTML = myVids.length ? myVids.map(v => `<figure><video src="${esc(urls[v.path] || '')}" controls playsinline preload="metadata"></video>
+      ${v.review === 'flagged' ? '<p class="note err" style="padding:0 8px">Hidden after a report. Contact support.</p>' : ''}
+      <figcaption><button type="button" data-vt="${v.id}">${v.is_private ? 'Make public' : 'Move to album'}</button><button type="button" data-va="${v.id}">${v.is_adult ? 'Mark vanilla' : 'Mark adult'}</button><button type="button" data-vd="${v.id}">Remove</button></figcaption></figure>`).join('')
+      : '<p class="lead">No videos yet.</p>';
+  }
+  $('myvids').addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const v = myVids.find(x => x.id === (b.dataset.vt || b.dataset.va || b.dataset.vd)); if (!v) return;
+    b.disabled = true;
+    if (b.dataset.vt) await sb.from('profile_videos').update({ is_private: !v.is_private }).eq('id', v.id);
+    else if (b.dataset.va) await sb.from('profile_videos').update({ is_adult: !v.is_adult }).eq('id', v.id);
+    else { await sb.from('profile_videos').delete().eq('id', v.id); await sb.storage.from('member-videos').remove([v.path]); }
+    loadMyVideos();
+  });
+  $('addvid').addEventListener('change', async e => {
+    const f = e.target.files[0], n = $('vnote3'); e.target.value = ''; if (!f) return;
+    if (f.size > 50 * 1024 * 1024) return say(n, 'That video is over 50 MB. Please trim it and try again.', true);
+    if (myVids.length >= 10) return say(n, 'You can have up to 10 videos. Remove one to add another.', true);
+    const ext = f.type === 'video/quicktime' ? 'mov' : f.type === 'video/webm' ? 'webm' : 'mp4';
+    const path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    say(n, 'Uploading… please keep this page open.');
+    const { error } = await sb.storage.from('member-videos').upload(path, f, { contentType: f.type || 'video/mp4' });
+    if (error) { say(n, 'The video could not be uploaded. Please try again.', true); console.error(error); return; }
+    const { error: e2 } = await sb.from('profile_videos').insert({ user_id: me.id, path, is_private: $('vidpriv').checked });
+    if (e2) { await sb.storage.from('member-videos').remove([path]); say(n, 'The video could not be saved. Please try again.', true); console.error(e2); return; }
+    say(n, 'Video added.'); loadMyVideos();
+  });
+  $('member').addEventListener('click', async e => {
+    const b = e.target.closest('[data-flagvid]'); if (!b) return;
+    pop('Report this video? It will be hidden until reviewed.', { ok: 'Report', onYes: async () => {
+      b.disabled = true; const { error } = await sb.rpc('flag_video', { vid: b.dataset.flagvid });
+      b.textContent = error ? 'Try again later' : 'Reported';
+    } });
+  });
+
+  // ---------- Mia's Must-Haves ----------
+  async function openMustHaves() {
+    const { data } = await sb.from('must_haves').select('*').eq('live', true).order('sort');
+    const list = data || [];
+    $('mhlist').innerHTML = list.length ? list.map(m => `<div class="mh">${m.category ? `<div class="cat">${esc(m.category)}</div>` : ''}<h3>${esc(m.name)}</h3>
+      ${m.blurb ? `<p>${esc(m.blurb)}</p>` : ''}${m.link ? `<a class="btn" href="${esc(m.link)}" target="_blank" rel="noopener sponsored" style="margin-top:12px;display:inline-flex">Shop ${esc(m.name)}</a>` : ''}</div>`).join('')
+      : none('Mia is adding her first picks. Check back soon.');
+  }
+
   // ---------- one member ----------
   async function member(id) {
     const box = $('member'); box.innerHTML = '<p class="empty">One moment…</p>';
@@ -1154,7 +1386,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     sb.rpc('record_view', { viewed: id }).then(() => {}, () => {});
     const { data: p } = await sb.from('profiles').select('*').eq('id', id).maybeSingle();
     if (!p) { box.innerHTML = '<p class="empty">This profile is not available.</p>'; return; }
-    const [{ data: ph }, { data: grants }, { data: vals }, { data: lk }, { data: sv }, { data: fr }, { data: nt }, { data: cs }] = await Promise.all([
+    const [{ data: ph }, { data: grants }, { data: vals }, { data: lk }, { data: sv }, { data: fr }, { data: nt }, { data: cs }, { data: vd }] = await Promise.all([
       sb.from('profile_photos').select('path,is_private,sort').eq('user_id', id).order('sort'),
       sb.from('album_access').select('owner_id,viewer_id').or(`and(owner_id.eq.${me.id},viewer_id.eq.${id}),and(owner_id.eq.${id},viewer_id.eq.${me.id})`),
       sb.from('validations').select('*').eq('about_id', id).order('created_at', { ascending: false }),
@@ -1163,12 +1395,17 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       sb.from('friendships').select('*').or(`and(requester_id.eq.${me.id},addressee_id.eq.${id}),and(requester_id.eq.${id},addressee_id.eq.${me.id})`).maybeSingle(),
       sb.from('member_notes').select('body').eq('owner_id', me.id).eq('about_id', id).maybeSingle(),
       sb.rpc('card_stats', { ids: [id] }),
+      sb.from('profile_videos').select('id,path,is_private,is_adult').eq('user_id', id).order('created_at'),
     ]);
     const pubVals = (vals || []).filter(v => v.status === 'published'), myVal = (vals || []).find(v => v.author_id === me.id);
     const photos = ph || [], urls = await signed(photos.map(x => x.path));
     const iShare = (grants || []).some(g => g.owner_id === me.id), theyShare = (grants || []).some(g => g.owner_id === id);
     const pub = photos.filter(x => !x.is_private), priv = photos.filter(x => x.is_private);
     const img = x => `<figure><img src="${esc(urls[x.path] || '')}" alt="${esc(p.username)}" loading="lazy"></figure>`;
+    const vids = vd || [], vurls = await signedVids(vids.map(x => x.path));
+    const vfig = x => `<figure><video src="${esc(vurls[x.path] || '')}" controls playsinline preload="metadata"></video><figcaption><button type="button" data-flagvid="${x.id}">Report video</button></figcaption></figure>`;
+    const pubV = vids.filter(x => !x.is_private), privV = vids.filter(x => x.is_private);
+    const vidsHtml = (pubV.length || privV.length) ? `<h2>Videos</h2>${pubV.length ? `<div class="vids">${pubV.map(vfig).join('')}</div>` : ''}${privV.length ? (theyShare ? `<div class="vids">${privV.map(vfig).join('')}</div>` : `<div class="lock">${privV.length} private video${privV.length > 1 ? 's' : ''}. Opens when ${esc(p.username)} shares their album with you.</div>`) : ''}` : '';
     const liked = lk && lk.is_like, disliked = lk && !lk.is_like;
     const frLabel = !fr ? '+ Add friend' : fr.status === 'accepted' ? '✓ Friends' : fr.requester_id === me.id ? 'Request sent' : 'Accept friend request';
     box.innerHTML = `
@@ -1191,6 +1428,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
         <div class="actbar"><button type="button" class="btn-out" data-a="repsend">Send report</button><button type="button" class="btn-out" data-a="repcancel">Cancel</button></div>
       </div>
       <p class="note" id="anote2"></p>
+      ${vidsHtml}
       <h2>Private album</h2>
       ${priv.length ? (theyShare ? `<div class="photos">${priv.map(img).join('')}</div>` : `<div class="lock">${priv.length} private photo${priv.length > 1 ? 's' : ''}. Opens when ${esc(p.username)} shares it with you.</div>`) : `<p class="lead">No private photos.</p>`}
       <div style="margin-top:22px"><button class="btn-out" data-a="share" type="button">${iShare ? 'Stop sharing my private album' : 'Share my private album with ' + esc(p.username)}</button></div>
@@ -1281,6 +1519,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       document.querySelectorAll('#sp-profile .tp').forEach(x => x.hidden = x.id !== 'tp-' + t);
       if (t === 'view') { myProfile(); loadMyVals(); if (b === 'vals') setTimeout(() => $('vals').scrollIntoView({ behavior: 'smooth' }), 150); }
       if (t === 'pictures' || t === 'album') { loadMyPhotos(); if (t === 'album') sharedWith(); }
+      if (t === 'videos') loadMyVideos();
     }
     if (a === 'edit') { buildForm(); $('goback').hidden = !(mine && mine.completed); }
     if (a === 'account') account();
@@ -1586,12 +1825,32 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   // ---------- saved ----------
   async function saved(t) {
     const box = $('savedbox');
-    if (t !== 'profiles') { box.innerHTML = `<p class="empty">${t === 'parties' ? 'Parties & Events are' : "Saved Let's Make Plans posts are"} coming soon.</p>`; return; }
+    if (t === 'parties') {
+      const { data } = await sb.from('saved_events').select('event_id').eq('owner_id', me.id).order('created_at', { ascending: false });
+      const ids = (data || []).map(r => r.event_id);
+      const { data: evs } = ids.length ? await sb.from('events').select('*').in('id', ids) : { data: [] };
+      box.innerHTML = (evs || []).length ? await eventCards(evs) : none('No saved events yet. Tap ☆ Save on any event.');
+      return;
+    }
+    if (t === 'classifieds') {
+      const { data } = await sb.from('saved_posts').select('post_id').eq('owner_id', me.id).order('created_at', { ascending: false });
+      const ids = (data || []).map(r => r.post_id);
+      const { data: ps } = ids.length ? await sb.from('date_posts').select('*').in('id', ids).gt('ends_at', new Date().toISOString()) : { data: [] };
+      const list = ps || [], cv = await cards(list.map(p => p.user_id));
+      box.innerHTML = `<div class="list">${list.length ? list.map(p => item(p.user_id, cv[p.user_id],
+          `<div class="s" style="color:var(--gold)">${esc(when(p))}${p.place ? ' · ' + esc(p.place) : ''}</div>${p.note ? `<div style="margin-top:4px">${esc(p.note)}</div>` : ''}`,
+          `<button type="button" class="btn-out" data-unsavepost="${p.id}">Remove</button>`)).join('') : none("No saved plans. Tap ☆ Save on any Let's Make Plans post. Past plans drop off on their own.")}</div>`;
+      return;
+    }
     const { data } = await sb.from('saved_profiles').select('*').eq('owner_id', me.id).order('created_at', { ascending: false });
     const rows = data || [], c = await cards(rows.map(r => r.saved_id));
     box.innerHTML = `<div class="list">${rows.length ? rows.map(r => item(r.saved_id, c[r.saved_id], '', `<button type="button" class="btn-out" data-unsave="${r.saved_id}">Remove</button>`)).join('') : none('Nothing saved yet. Tap ☆ Save on any profile.')}</div>`;
   }
   $('savedbox').addEventListener('click', async e => {
+    const bp = e.target.closest('[data-unsavepost]');
+    if (bp) { bp.disabled = true; await sb.from('saved_posts').delete().eq('owner_id', me.id).eq('post_id', bp.dataset.unsavepost); saved('classifieds'); return; }
+    const be = e.target.closest('[data-ev]');
+    if (be) { await eventAction(be); saved('parties'); return; }
     const b = e.target.closest('[data-unsave]'); if (!b) return;
     b.disabled = true; await sb.from('saved_profiles').delete().eq('owner_id', me.id).eq('saved_id', b.dataset.unsave); saved('profiles');
   });

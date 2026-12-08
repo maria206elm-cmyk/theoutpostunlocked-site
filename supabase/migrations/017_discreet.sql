@@ -1,4 +1,4 @@
--- Discreet add-on (paid, $10): lets a member keep blurred photos.
+-- Discreet add-on (paid, $2.50/month): lets a member keep blurred photos.
 -- Discreet profiles carry a badge, sort after members who show their faces, and can be hidden in Search.
 alter table public.profiles add column if not exists discreet boolean not null default false;
 
