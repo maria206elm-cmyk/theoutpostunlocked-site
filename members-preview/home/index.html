@@ -362,6 +362,11 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
             <p class="note" id="pwnote" role="status"></p>
             <h2>Sign out</h2>
             <div class="row-btns"><button type="button" class="btn-out" id="out">Sign out</button></div>
+            <h2>Delete my account</h2>
+            <p class="lead">This permanently deletes your profile, photos and everything else. It cannot be undone.</p>
+            <label for="delname">Type your username to confirm</label><input id="delname" autocomplete="off">
+            <div class="row-btns"><button type="button" class="btn-out" id="delacct">Delete my account</button></div>
+            <p class="note" id="delnote" role="status"></p>
           </div>
 
           <!-- LOCATION -->
@@ -1126,6 +1131,16 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     $('pw1').value = $('pw2').value = ''; say(n, 'Password saved.');
   });
   $('out').addEventListener('click', async () => { await sb.auth.signOut(); location.href = '../'; });
+  $('delacct').addEventListener('click', () => {
+    const n = $('delnote');
+    if ($('delname').value.trim().toLowerCase() !== String(app.username).toLowerCase()) return say(n, 'Please type your username exactly.', true);
+    pop('Delete your account forever? This cannot be undone.', { ok: 'Delete', onYes: async () => {
+      $('delacct').disabled = true; say(n, 'Deleting…');
+      const { data, error } = await sb.functions.invoke('delete-account', { body: {} });
+      if (error || !data || !data.deleted) { $('delacct').disabled = false; return say(n, 'Could not delete your account. Please try again.', true); }
+      await sb.auth.signOut(); location.href = '../';
+    } });
+  });
 
   // ---------- location ----------
   function location_() {
