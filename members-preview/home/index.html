@@ -355,7 +355,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
               <h2>The basics</h2>
               <div class="grid2">
                 <div><label for="pcity">City</label><input id="pcity" required maxlength="60"></div>
-                <div class="grid2" style="gap:0 14px"><div><label for="pcountry">State</label><input id="pcountry" required maxlength="40" placeholder="TX"></div><div><label for="pzip">ZIP code</label><input id="pzip" maxlength="10" inputmode="numeric" placeholder="Optional"></div></div>
+                <div class="grid2" style="gap:0 14px"><div><label for="pcountry">State</label><input id="pcountry" required maxlength="40" placeholder="TX"></div><div><label for="pzip">ZIP code</label><input id="pzip" required maxlength="5" inputmode="numeric" placeholder="77386"></div></div>
               </div>
               <label>Looking for</label>
               <div class="chips" id="plook">
@@ -404,9 +404,10 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
           <div class="sp" id="sp-location">
             <h1>Location</h1>
             <h2>Your location</h2>
-            <div class="grid2">
+            <div class="grid3">
               <div><label for="lcity">City</label><input id="lcity" maxlength="60"></div>
               <div><label for="lcountry">State</label><input id="lcountry" maxlength="60"></div>
+              <div><label for="lzip">ZIP code</label><input id="lzip" required maxlength="5" inputmode="numeric" placeholder="77386"></div>
             </div>
             <h2>Second location</h2>
             <p class="lead">A second home or a city you spend time in.</p>
@@ -1195,6 +1196,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const her = { ...grab('her'), born: born(x.dob) }, him = couple ? { ...grab('him'), born: born(x.partner1 && x.partner1.dob) } : {};
     const missing = [];
     if (!$('pcity').value.trim() || !$('pcountry').value.trim()) missing.push('your city and state');
+    if (!/^\d{5}$/.test($('pzip').value.trim())) missing.push('your 5-digit ZIP code');
     if (!pick('look').length) missing.push('who you are looking for');
     if (FIELDS.some(([k]) => !her[k]) || (couple && FIELDS.some(([k]) => !him[k]))) missing.push('every profile question');
     if (myPhotos.filter(p => p.id && !p.is_private).length < 2) missing.push('at least 2 public photos (under Pictures)');
@@ -1326,7 +1328,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   // ---------- location ----------
   function location_() {
     const p = mine || {};
-    $('lcity').value = p.city || ''; $('lcountry').value = p.country || '';
+    $('lcity').value = p.city || ''; $('lcountry').value = p.country || ''; $('lzip').value = p.zip || '';
     $('lcity2').value = p.city2 || ''; $('lcountry2').value = p.country2 || '';
   }
   $('swaploc').addEventListener('click', () => {
@@ -1337,10 +1339,14 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   $('saveloc').addEventListener('click', async () => {
     const n = $('lnote');
     if (!$('lcity').value.trim() || !$('lcountry').value.trim()) return say(n, 'Please fill in your city and state.', true);
+    const zip = $('lzip').value.trim();
+    if (!/^\d{5}$/.test(zip)) return say(n, 'Please enter your 5-digit ZIP code.', true);
     const b = $('saveloc'); b.disabled = true;
     let ok = true;
     if (mine) {
-      const { data, error } = await sb.from('profiles').update({ city: $('lcity').value.trim(), country: $('lcountry').value.trim(), city2: $('lcity2').value.trim() || null, country2: $('lcountry2').value.trim() || null }).eq('id', me.id).select().single();
+      const upd = { city: $('lcity').value.trim(), country: $('lcountry').value.trim(), zip, city2: $('lcity2').value.trim() || null, country2: $('lcountry2').value.trim() || null };
+      if (zip !== mine.zip || mine.lat == null) { const g = await geo(zip); upd.lat = g ? g.lat : null; upd.lng = g ? g.lng : null; }
+      const { data, error } = await sb.from('profiles').update(upd).eq('id', me.id).select().single();
       if (error) { ok = false; say(n, 'Could not save. Please try again.', true); console.error(error); } else mine = data;
     } else ok = false, say(n, 'Please finish your profile first.', true);
     if (ok) say(n, 'Saved.');
