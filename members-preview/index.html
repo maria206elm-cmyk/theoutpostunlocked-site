@@ -108,7 +108,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
         <div><label for="jpa2">Second partner's date of birth</label><input id="jpa2" type="date"></div></div>
         <div class="two"><div><label for="jc">City</label><input id="jc" autocomplete="address-level2" required></div>
         <div><label for="jco">Country</label><input id="jco" autocomplete="country-name" required></div></div>
-        <label for="jref">Referral member ID <span class="opt">(optional)</span></label><input id="jref" maxlength="24">
+        <input type="hidden" id="jref"><p class="opt" id="jrefnote" hidden>You were invited by a member.</p>
       </fieldset>
       <fieldset class="after-status"><legend>Your arrangement</legend>
         <div class="q-who"><p class="q">Who are you willing to meet?</p><p class="mini">Choose all that apply.</p><div class="chips"><label class="chip"><input type="checkbox" name="who" value="single_woman"><span>A single woman</span></label><label class="chip"><input type="checkbox" name="who" value="ptn_woman"><span>A married or partnered woman</span></label><label class="chip"><input type="checkbox" name="who" value="couple"><span>A couple</span></label><label class="chip"><input type="checkbox" name="who" value="curious"><span>Curious about couples</span></label></div></div>
@@ -211,7 +211,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
 
   // Invite links carry ?ref=USERNAME: fill in the referral box for them.
   const refParam = new URLSearchParams(location.search).get('ref');
-  if (refParam && $('jref')) $('jref').value = refParam.slice(0, 24);
+  if (refParam && $('jref')) { $('jref').value = refParam.slice(0, 24); $('jrefnote').hidden = false; }
 
   // --- join form behaviour ---
   const fj = $('f-join'), jn = $('jnote');
