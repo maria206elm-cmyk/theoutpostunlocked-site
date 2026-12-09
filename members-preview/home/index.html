@@ -98,6 +98,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px}
 @media(max-width:700px){.grid3{grid-template-columns:minmax(0,1fr)}}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.limits{display:grid;gap:8px;margin-top:10px}.lim{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(217,183,122,.18);padding:6px 0}.lim select{max-width:220px;margin:0}
 .chip{margin:0;font-size:12px;letter-spacing:.2em}
 .chip input{position:absolute;opacity:0;width:1px;height:1px}
 .chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--gold-soft);border-radius:999px;color:var(--ink);cursor:pointer;text-transform:uppercase}
@@ -469,6 +470,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
               <div class="chips" id="phost"></div>
               <label>Best times (choose all that apply)</label>
               <div class="chips" id="ptimes"></div>
+              <label>Soft and hard limits (private, used only for matching)</label>
+              <div id="plimits" class="limits"></div>
               <label for="pabout">About <span id="pyou">you</span></label>
               <textarea id="pabout" rows="5" maxlength="1200" placeholder="A few lines about what makes a great connection for you."></textarea>
               <div class="cols">
@@ -696,6 +699,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   const PLAYL = Object.fromEntries(PLAY);
   const HOST = [['host', 'We can host'], ['travel', 'We travel'], ['hotel', 'Hotel only']];
   const TIMES = [['weeknights', 'Weeknights'], ['weekends', 'Weekends'], ['daytime', 'Daytime'], ['travel', 'Travel dates']];
+  const LIMITS = ['Kissing', 'Same room', 'Separate room', 'Full swap', 'Girl/girl', 'Guy/guy', 'More than 2 couples', 'Overnight stays', 'Photos or video', 'Watching only'];
   const TAGL = { ...PLAYL, ...Object.fromEntries(HOST), ...Object.fromEntries(TIMES.map(([v, l]) => ['t_' + v, l])) };
   const ALERTS = [['message', 'New message'], ['like', 'New like'], ['validation', 'New validation'], ['friend', 'New friend request']];
 
@@ -1630,6 +1634,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     document.querySelectorAll('[name=host]').forEach(i => i.checked = ((p.her || {}).host || []).includes(i.value));
     $('ptimes').innerHTML = TIMES.map(([v, l]) => `<label class="chip"><input type="checkbox" name="times" value="${v}"><span>${esc(l)}</span></label>`).join('');
     document.querySelectorAll('[name=times]').forEach(i => i.checked = ((p.her || {}).times || []).includes(i.value));
+    const lim = (p.her || {}).limits || {};
+    $('plimits').innerHTML = LIMITS.map((l, n) => `<div class="lim"><span>${esc(l)}</span><select id="lim-${n}" aria-label="${esc(l)}"><option value="">Open to it</option><option value="soft"${lim[l] === 'soft' ? ' selected' : ''}>Maybe (soft limit)</option><option value="hard"${lim[l] === 'hard' ? ' selected' : ''}>Never (hard limit)</option></select></div>`).join('');
     for (const who of ['her', 'him']) {
       const d = p[who] || {};
       FIELDS.forEach(([k]) => { if (d[k]) $(`${who}-${k}`).value = d[k]; });
@@ -1645,7 +1651,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const n = $('enote'), couple = app.partner_involvement === 'both', x = app.answers || {};
     const pick = name => [...document.querySelectorAll(`[name=${name}]:checked`)].map(i => i.value);
     const grab = who => Object.fromEntries(FIELDS.map(([k]) => [k, $(`${who}-${k}`).value]).concat([['lang', $(`${who}-lang`).value.trim()]]));
-    const her = { ...grab('her'), born: born(x.dob), play: pick('play'), host: pick('host'), times: pick('times') }, him = couple ? { ...grab('him'), born: born(x.partner1 && x.partner1.dob) } : {};
+    const her = { ...grab('her'), born: born(x.dob), play: pick('play'), host: pick('host'), times: pick('times'), limits: Object.fromEntries(LIMITS.map((l, n) => [l, $(`lim-${n}`).value]).filter(([, v]) => v)) }, him = couple ? { ...grab('him'), born: born(x.partner1 && x.partner1.dob) } : {};
     const missing = [];
     const zipOk = /^\d{5}$/.test($('pzip').value.trim());
     if (!zipOk && (!$('pcity').value.trim() || !$('pcountry').value.trim())) missing.push('your ZIP code, or your city and state');
