@@ -266,6 +266,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   <!-- ===== Left: main menu ===== -->
   <nav class="side" id="side" aria-label="Main menu" hidden>
     <div class="ylk" id="ylk" hidden></div>
+    <a href="#settings/profile" data-v="myprofile">My Profile</a>
     <a href="#new" data-v="new">New members <span class="ct" id="c-new" hidden></span></a>
     <a href="#online" data-v="online">Online now <span class="ct" id="c-online" hidden></span></a>
     <a href="#search" data-v="search">Search</a>
@@ -754,7 +755,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (v === 'browse') { location.replace('#search'); return; }   // Browse was merged into Search
     const page = v === 'messenger' ? 'messenger' : v === 'home' ? 'home' : v === 'events' ? 'events' : v === 'musthaves' ? 'musthaves' : ['hour', 'plans'].includes(v) ? 'posts' : ['browse', 'new', 'search', 'online'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'home';
     document.querySelectorAll('main > .view').forEach(s => s.classList.toggle('on', s.id === 'v-' + page));
-    const sideKey = page === 'messenger' ? 'messenger' : page === 'home' ? 'home' : page === 'events' ? 'events' : page === 'musthaves' ? 'musthaves' : page === 'posts' ? v : page === 'browse' ? v : page === 'settings' ? (a === 'profile' ? (b === 'vals' ? 'vals' : '') : a) : '';
+    const sideKey = page === 'messenger' ? 'messenger' : page === 'home' ? 'home' : page === 'events' ? 'events' : page === 'musthaves' ? 'musthaves' : page === 'posts' ? v : page === 'browse' ? v : page === 'settings' ? (a === 'profile' ? (b === 'vals' ? 'vals' : 'myprofile') : a) : '';
     document.querySelectorAll('#side a').forEach(x => x.classList.toggle('on', x.dataset.v === sideKey));
     document.querySelectorAll('[data-top]').forEach(x => x.classList.toggle('on', (x.dataset.top === 'search' && v === 'search') || (x.dataset.top === 'settings' && v === 'settings') || (x.dataset.top === 'messenger' && v === 'messenger') || (x.dataset.top === 'home' && v === 'home')));
     closeMenu(); $('ndrop').hidden = true;
