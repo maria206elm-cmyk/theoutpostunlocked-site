@@ -65,6 +65,53 @@ button.lnk:hover,button.lnk:focus-visible,.links a:hover{filter:none;outline:non
 .gent .lnk{color:var(--gold)}
 #f[hidden]{display:none}
 .title{margin-top:20px}
+
+.intro-p{margin:16px auto 0;max-width:560px;font-size:clamp(15px,1.7vw,17px);font-weight:300;line-height:1.7;color:var(--ink)}
+.intro-p b{font-weight:500;color:var(--gold)}
+.lucky-a{margin:0;font-size:clamp(14px,1.6vw,16px);font-weight:300;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lucky-q{margin:10px 0 0}
+.keybtn{display:inline-flex;align-items:center;gap:14px;margin:26px auto 0;min-height:56px;padding:0 30px 0 22px}
+.keybtn svg{width:34px;height:20px;transition:transform .6s ease}
+.keybtn:hover svg{transform:rotate(-20deg)}
+#doors{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;background:#140805}
+#doors.on{display:block}
+.wall{position:absolute;inset:0;background:
+ radial-gradient(ellipse 16vmin 30vmin at 14% 38%,rgba(255,190,110,.42),transparent 70%),
+ radial-gradient(ellipse 16vmin 30vmin at 86% 38%,rgba(255,190,110,.42),transparent 70%),
+ radial-gradient(ellipse 60% 50% at 50% 40%,rgba(255,170,90,.12),transparent 75%),
+ repeating-linear-gradient(90deg,transparent 0 calc(12.5vw - 3px),rgba(0,0,0,.55) calc(12.5vw - 3px) 12.5vw),
+ linear-gradient(180deg,#3a1b0c 0%,#4a2411 40%,#2c1308 78%,#120705 78.2%,#1b0b06 100%)}
+.wall::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .55' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .1 0 0 0 0 .05 0 0 0 1.4 -.4'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)'/%3E%3C/svg%3E")}
+.sconce{position:absolute;top:31%;width:4.2vmin;height:5vmin;transform:translateX(-50%)}
+.sconce::before{content:"";position:absolute;inset:0;background:linear-gradient(#fff6e6,#f1d9b0);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);box-shadow:0 0 30px 10px rgba(255,200,120,.6);filter:drop-shadow(0 0 14px rgba(255,205,130,.9))}
+.sconce::after{content:"";position:absolute;left:50%;top:100%;width:1.4vmin;height:3.4vmin;margin-left:-.7vmin;border:2px solid #c9a05a;border-top:0;border-radius:0 0 1vmin 1vmin}
+.frame{position:absolute;left:50%;bottom:22%;width:min(46vmin,430px);height:min(68vmin,640px);transform:translateX(-50%);padding:2.2vmin 2.2vmin 0;background:linear-gradient(90deg,#2a1308,#4b2512 15%,#3a1c0d 85%,#24100a);box-shadow:0 0 0 1.4vmin #321809,0 0 0 1.6vmin rgba(0,0,0,.6),0 30px 60px rgba(0,0,0,.7);perspective:1600px}
+.opening{position:relative;width:100%;height:100%;background:radial-gradient(ellipse at 50% 45%,#5a2350 0%,#2a0f24 60%,#140712 100%);overflow:visible}
+.leaf{position:absolute;top:0;width:50%;height:100%;display:flex;flex-direction:column;gap:5%;padding:9% 11% 10%;transition:transform 2.2s cubic-bezier(.6,.05,.25,1);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='600'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .35' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .07 0 0 0 0 .03 0 0 0 1.2 -.35'/%3E%3C/filter%3E%3Crect width='300' height='600' filter='url(%23w)'/%3E%3C/svg%3E"),linear-gradient(90deg,#4a2410,#6b3518 35%,#55290f 65%,#6a3418)}
+.leaf.l{left:0;transform-origin:left center;box-shadow:inset -2px 0 0 rgba(0,0,0,.6)}
+.leaf.r{right:0;transform-origin:right center;box-shadow:inset 2px 0 0 rgba(0,0,0,.6)}
+#doors.open .leaf.l{transform:rotateY(-80deg)}
+#doors.open .leaf.r{transform:rotateY(80deg)}
+.panel{flex:1;border-radius:2px;background:linear-gradient(135deg,rgba(255,210,150,.06),rgba(0,0,0,.18));box-shadow:inset 0 0 0 .6vmin rgba(60,25,8,.9),inset .5vmin .5vmin 0 .9vmin rgba(255,215,160,.14),inset -.5vmin -.5vmin 0 .9vmin rgba(0,0,0,.45),0 0 0 2px rgba(0,0,0,.35)}
+.panel.sm{flex:.32}.panel.tall{flex:1.5}
+.handle{position:absolute;top:50%;width:.8vmin;height:7vmin;margin-top:-3.5vmin;border-radius:1vmin;background:linear-gradient(90deg,#8a6a2e,#e6c27d,#9c7a38);box-shadow:0 2px 4px rgba(0,0,0,.6)}
+.leaf.l .handle{right:7%}.leaf.r .handle{left:7%}
+.floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,rgba(0,0,0,.6),transparent 30%),repeating-linear-gradient(90deg,#2a1209 0 9vw,#22100a 9vw calc(9vw + 2px));}
+.sheet{position:absolute;inset:4% 9%;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;transform:scale(.92);transition:opacity 1s ease 1.4s,transform 1s ease 1.4s;overflow:auto}
+#doors.open .sheet{opacity:1;transform:none}
+.sheet .hook{font-size:clamp(26px,4.4vmin,42px)}
+.count{display:flex;gap:2.2vmin;justify-content:center;margin:14px 0 4px}
+.count div{display:flex;flex-direction:column;align-items:center;min-width:6.5vmin}
+.count b{font:400 clamp(24px,4.6vmin,42px)/1 'Playfair Display',Georgia,serif;color:var(--gold)}
+.count small{margin-top:6px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.sheet .offer{font-size:clamp(13px,1.9vmin,16px);margin-top:8px}
+.sheet .who{margin-top:16px}.sheet .who span{min-height:40px;padding:0 16px;font-size:11px}
+.sheet .go{min-height:46px;margin-top:12px}
+.sheet .note{min-height:18px;margin-top:8px;font-size:13px}
+.closex{position:absolute;top:18px;right:22px;z-index:3;min-height:40px;padding:0 14px;background:transparent;color:var(--gold);border:1px solid var(--gold-soft);font-size:11px}
+@media(max-width:600px){.frame{width:78vw;height:118vw;bottom:20%}.sconce{display:none}}
+@media(prefers-reduced-motion:reduce){.leaf,.sheet{transition:none}}
 </style>
 </head>
 <body>
@@ -85,12 +132,14 @@ button.lnk:hover,button.lnk:focus-visible,.links a:hover{filter:none;outline:non
 <h1 class="title">The Outpost<span>Unlocked</span></h1>
 <p class="sub">Dating curated for every arrangement:<br>ladies, gentlemen &amp; those in the lifestyle</p>
 <div class="rule"></div>
-<p class="hook">You weren't supposed to find us. Yet.</p><p class="offer">Founding membership is limited. Apply today and enjoy free membership until launch, plus your first month.</p>
-<div class="who" role="radiogroup" aria-label="I am">
-  <label><input type="radio" name="who" value="woman"><span>A woman</span></label>
-  <label><input type="radio" name="who" value="couple"><span>A couple</span></label>
-</div>
-<a class="go" id="go" href="#" aria-disabled="true">Apply Now</a>
+<p class="hook">You weren't supposed to find us. Yet.</p>
+<p class="intro-p">A private dating community for couples in the lifestyle, and the men and women who catch their eye. Every member is ID-verified. No fakes, no time wasters.</p>
+<p class="intro-p"><b>Faces, not filters.</b> Members who show theirs rise to the top.</p>
+<div class="rule"></div>
+<p class="lucky-a">You already got lucky finding us.</p>
+<p class="hook lucky-q">Feeling lucky again?</p>
+<button type="button" class="keybtn" id="keybtn"><svg viewBox="0 0 60 30" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="15" r="9"/><circle cx="12" cy="15" r="3.5" stroke-width="1.6"/><path d="M21 15 H56 M48 15 V22 M41 15 V20"/></svg>Take the key. Open the door.</button>
+
 <p class="gent">Gentlemen: open enrollment begins January 1. <button type="button" class="lnk" data-email="gentleman">Request early access</button></p>
 <p class="links">Not ready yet? <button type="button" class="lnk" data-email="">Leave your email.</button><br>Already a member? <a href="/members-preview/#login">Sign in.</a></p>
 <form id="f" novalidate hidden>
@@ -100,13 +149,42 @@ button.lnk:hover,button.lnk:focus-visible,.links a:hover{filter:none;outline:non
 </form>
 <p class="note" id="note" role="status"></p>
 <p class="fine">Adults 21+ only · Private &amp; verified</p>
+<div id="doors" role="dialog" aria-modal="true" aria-label="Apply to The Outpost">
+<div class="wall"></div><i class="sconce" style="left:9%"></i><i class="sconce" style="left:19%"></i><i class="sconce" style="left:81%"></i><i class="sconce" style="left:91%"></i><div class="floor"></div>
+<button type="button" class="closex" id="closex">Close</button>
+<div class="frame"><div class="opening">
+<div class="sheet">
+<p class="hook">Worth the risk.</p>
+<p class="offer">Enjoy The Outpost on us for</p>
+<div class="count" id="count"><div><b id="cd">00</b><small>Days</small></div><div><b id="ch">00</b><small>Hours</small></div><div><b id="cm">00</b><small>Min</small></div><div><b id="cs">00</b><small>Sec</small></div></div>
+<p class="offer">Plus one more month free when you verify today.</p>
+<div class="who" role="radiogroup" aria-label="I am">
+  <label><input type="radio" name="who" value="woman"><span>A woman</span></label>
+  <label><input type="radio" name="who" value="couple"><span>A couple</span></label>
+</div>
+<a class="go" id="go" href="#" aria-disabled="true">Apply Now</a>
+<p class="note" id="note2" role="status"></p>
+</div>
+<div class="leaf l"><div class="panel tall"></div><div class="panel sm"></div><div class="panel"></div><span class="handle"></span></div><div class="leaf r"><div class="panel tall"></div><div class="panel sm"></div><div class="panel"></div><span class="handle"></span></div>
+</div></div></div>
 <script>
 (()=>{const intro=document.getElementById('intro');const src=document.querySelector('body > .emblem');const c=src.cloneNode(true);
 c.querySelectorAll('[id]').forEach(n=>{const o=n.id;n.id='i-'+o;c.querySelectorAll('[href="#'+o+'"]').forEach(u=>u.setAttribute('href','#i-'+o))});
 intro.append(c);const go=()=>{intro.classList.add('gone');setTimeout(()=>intro.remove(),900)};const t=setTimeout(go,4200);intro.addEventListener('click',()=>{clearTimeout(t);go()})})();
 const SUPABASE_URL = 'https://vrecuusytqnomclezbeo.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZyZWN1dXN5dHFub21jbGV6YmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzODgyMjgsImV4cCI6MjExMTk2NDIyOH0.Adldn1Q5BLm4CfD4O4aC6dWFTaCbi5K2zhYwdPOD5mM';
-const note = document.getElementById('note');
+const note = document.getElementById('note2') || document.getElementById('note');
+
+const doors = document.getElementById('doors');
+document.getElementById('keybtn').addEventListener('click', () => { doors.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => doors.classList.add('open'))); });
+document.getElementById('closex').addEventListener('click', () => { doors.classList.remove('open'); setTimeout(() => doors.classList.remove('on'), 2200); });
+const END = new Date('2027-02-01T00:00:00-06:00').getTime(), pad = n => String(n).padStart(2, '0');
+const tick = () => { let s = Math.max(0, Math.floor((END - Date.now()) / 1000));
+  document.getElementById('cd').textContent = pad(Math.floor(s / 86400)); s %= 86400;
+  document.getElementById('ch').textContent = pad(Math.floor(s / 3600)); s %= 3600;
+  document.getElementById('cm').textContent = pad(Math.floor(s / 60)); document.getElementById('cs').textContent = pad(s % 60); };
+tick(); setInterval(tick, 1000);
+
 const go = document.getElementById('go');
 const ref = null;
 document.querySelectorAll('input[name=who]').forEach(r => r.addEventListener('change', () => {
@@ -114,27 +192,27 @@ document.querySelectorAll('input[name=who]').forEach(r => r.addEventListener('ch
   go.href = '/members-preview/?' + q.toString() + '#join'; go.setAttribute('aria-disabled', 'false'); note.textContent = '';
 }));
 go.addEventListener('click', e => { if (go.getAttribute('aria-disabled') === 'true') { e.preventDefault(); note.textContent = 'Please choose: a woman or a couple.'; } });
-const f = document.getElementById('f'), em = document.getElementById('em');
+const f = document.getElementById('f'), em = document.getElementById('em'), enote = document.getElementById('note');
 let emailType = '';
 document.querySelectorAll('[data-email]').forEach(b => b.addEventListener('click', () => {
-  emailType = b.dataset.email; f.hidden = false; note.textContent = emailType ? 'Gentlemen: leave your email for priority review.' : ''; em.focus();
+  emailType = b.dataset.email; f.hidden = false; enote.textContent = emailType ? 'Gentlemen: leave your email for priority review.' : ''; em.focus();
 }));
 if (f) f.addEventListener('submit', async e => {
   e.preventDefault();
   const v = em.value.trim();
   const who = emailType || (document.querySelector('input[name=who]:checked') || {}).value;
-  if (!who) { note.textContent = 'Please choose: a woman or a couple.'; return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { note.textContent = 'Please enter a valid email.'; return; }
-  note.textContent = 'Saving…';
+  if (!who) { enote.textContent = 'Please choose: a woman or a couple.'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { enote.textContent = 'Please enter a valid email.'; return; }
+  enote.textContent = 'Saving…';
   try {
     const r = await fetch(SUPABASE_URL + '/rest/v1/waitlist', {
       method: 'POST',
       headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify({ email: v, member_type: who })
     });
-    if (r.ok || r.status === 409) { note.textContent = "Thank you. You're on the list."; f.reset(); }
-    else note.textContent = 'Something went wrong. Please try again.';
-  } catch { note.textContent = 'Something went wrong. Please try again.'; }
+    if (r.ok || r.status === 409) { enote.textContent = "Thank you. You're on the list."; f.reset(); }
+    else enote.textContent = 'Something went wrong. Please try again.';
+  } catch { enote.textContent = 'Something went wrong. Please try again.'; }
 });
 </script>
 </body>

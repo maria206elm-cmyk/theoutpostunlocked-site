@@ -95,13 +95,15 @@ button.lnk:hover,button.lnk:focus-visible,.links a:hover{filter:none;outline:non
 
 <p class="note" id="note" role="status"></p>
 <p class="fine">Adults 21+ only · Private &amp; verified</p>
+
 <script>
 (()=>{const intro=document.getElementById('intro');const src=document.querySelector('body > .emblem');const c=src.cloneNode(true);
 c.querySelectorAll('[id]').forEach(n=>{const o=n.id;n.id='i-'+o;c.querySelectorAll('[href="#'+o+'"]').forEach(u=>u.setAttribute('href','#i-'+o))});
 intro.append(c);const go=()=>{intro.classList.add('gone');setTimeout(()=>intro.remove(),900)};const t=setTimeout(go,4200);intro.addEventListener('click',()=>{clearTimeout(t);go()})})();
 const SUPABASE_URL = 'https://vrecuusytqnomclezbeo.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZyZWN1dXN5dHFub21jbGV6YmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzODgyMjgsImV4cCI6MjExMTk2NDIyOH0.Adldn1Q5BLm4CfD4O4aC6dWFTaCbi5K2zhYwdPOD5mM';
-const note = document.getElementById('note');
+const note = document.getElementById('note2') || document.getElementById('note');
+
 const go = document.getElementById('go');
 const ref = new URLSearchParams(location.search).get("ref");
 document.querySelectorAll('input[name=who]').forEach(r => r.addEventListener('change', () => {
@@ -109,27 +111,27 @@ document.querySelectorAll('input[name=who]').forEach(r => r.addEventListener('ch
   go.href = '/members-preview/?' + q.toString() + '#join'; go.setAttribute('aria-disabled', 'false'); note.textContent = '';
 }));
 go.addEventListener('click', e => { if (go.getAttribute('aria-disabled') === 'true') { e.preventDefault(); note.textContent = 'Please choose: a woman or a couple.'; } });
-const f = document.getElementById('f'), em = document.getElementById('em');
+const f = document.getElementById('f'), em = document.getElementById('em'), enote = document.getElementById('note');
 let emailType = '';
 document.querySelectorAll('[data-email]').forEach(b => b.addEventListener('click', () => {
-  emailType = b.dataset.email; f.hidden = false; note.textContent = emailType ? 'Gentlemen: leave your email for priority review.' : ''; em.focus();
+  emailType = b.dataset.email; f.hidden = false; enote.textContent = emailType ? 'Gentlemen: leave your email for priority review.' : ''; em.focus();
 }));
 if (f) f.addEventListener('submit', async e => {
   e.preventDefault();
   const v = em.value.trim();
   const who = emailType || (document.querySelector('input[name=who]:checked') || {}).value;
-  if (!who) { note.textContent = 'Please choose: a woman or a couple.'; return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { note.textContent = 'Please enter a valid email.'; return; }
-  note.textContent = 'Saving…';
+  if (!who) { enote.textContent = 'Please choose: a woman or a couple.'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { enote.textContent = 'Please enter a valid email.'; return; }
+  enote.textContent = 'Saving…';
   try {
     const r = await fetch(SUPABASE_URL + '/rest/v1/waitlist', {
       method: 'POST',
       headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify({ email: v, member_type: who })
     });
-    if (r.ok || r.status === 409) { note.textContent = "Thank you. You're on the list."; f.reset(); }
-    else note.textContent = 'Something went wrong. Please try again.';
-  } catch { note.textContent = 'Something went wrong. Please try again.'; }
+    if (r.ok || r.status === 409) { enote.textContent = "Thank you. You're on the list."; f.reset(); }
+    else enote.textContent = 'Something went wrong. Please try again.';
+  } catch { enote.textContent = 'Something went wrong. Please try again.'; }
 });
 </script>
 </body>
