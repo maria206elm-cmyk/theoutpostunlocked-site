@@ -70,9 +70,14 @@ button.lnk:hover,button.lnk:focus-visible,.links a:hover{filter:none;outline:non
 .intro-p b{font-weight:500}
 .lucky-a{margin:0;font-size:clamp(14px,1.6vw,16px);font-weight:300;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .lucky-q{margin:10px 0 0}
-.keybtn{display:inline-flex;align-items:center;gap:14px;margin:26px auto 0;min-height:56px;padding:0 30px 0 22px}
-.keybtn svg{width:34px;height:20px;transition:transform .6s ease}
-.keybtn:hover svg{transform:rotate(-20deg)}
+.keybtn{display:block;flex-shrink:0;margin:22px auto 0;padding:6px;background:none;border-radius:12px;min-height:0;cursor:pointer}
+.keybtn:hover,.keybtn:focus-visible{filter:none;outline:none}
+.keybtn:focus-visible{outline:1px solid var(--gold-soft)}
+.fob{display:block;width:min(420px,86vw);height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+.fob .tag,.fob .k{transform-box:view-box;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.fob .tag{transform-origin:236px 85px}.fob .k{transform-origin:170px 85px}
+.keybtn:hover .tag{transform:rotate(6deg)}.keybtn:hover .k{transform:rotate(-8deg)}
+.keybtn:active .fob{transform:scale(.98)}
 #doors{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;background:#140805}
 #doors.on{display:block}
 .wall{position:absolute;inset:0;background:
@@ -138,7 +143,31 @@ button.lnk:hover,button.lnk:focus-visible,.links a:hover{filter:none;outline:non
 <div class="rule"></div>
 <p class="lucky-a">You already got lucky finding us.</p>
 <p class="hook lucky-q">Feeling lucky again?</p>
-<button type="button" class="keybtn" id="keybtn"><svg viewBox="0 0 60 30" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="15" r="9"/><circle cx="12" cy="15" r="3.5" stroke-width="1.6"/><path d="M21 15 H56 M48 15 V22 M41 15 V20"/></svg>Take the key. Open the door.</button>
+<button type="button" class="keybtn" id="keybtn" aria-label="Take the key. Open the door."><svg class="fob" viewBox="0 0 420 170" aria-hidden="true">
+<defs>
+<linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dca0"/><stop offset=".45" stop-color="#c9a05a"/><stop offset="1" stop-color="#7d5a24"/></linearGradient>
+<linearGradient id="plum" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a2a5c"/><stop offset=".55" stop-color="#3d1235"/><stop offset="1" stop-color="#24091f"/></linearGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<g class="k">
+<path d="M22 80 H124 V90 H112 V100 H104 V90 H96 V97 H88 V90 H22 Z" fill="url(#brass)" stroke="#6b4b1c" stroke-width="1.2"/>
+<rect x="18" y="80" width="10" height="10" rx="2" fill="url(#brass)"/>
+<circle cx="146" cy="85" r="24" fill="url(#brass)" stroke="#6b4b1c" stroke-width="1.2"/>
+<circle cx="146" cy="85" r="15" fill="none" stroke="#7d5a24" stroke-width="1.4" opacity=".7"/>
+<circle cx="156" cy="85" r="6" fill="#1c0918"/>
+</g>
+<circle cx="170" cy="85" r="15" fill="none" stroke="url(#brass)" stroke-width="3.2"/>
+<g fill="none" stroke="url(#brass)" stroke-width="3"><ellipse cx="193" cy="85" rx="9" ry="5"/><ellipse cx="208" cy="85" rx="5" ry="8"/><ellipse cx="223" cy="85" rx="9" ry="5"/></g>
+<g class="tag">
+<path d="M244 85 L326 16 L408 85 L326 154 Z" fill="url(#plum)" stroke="url(#brass)" stroke-width="5" stroke-linejoin="round"/>
+<path d="M262 85 L326 31 L390 85 L326 139 Z" fill="none" stroke="#d9b77a" stroke-width="1" stroke-linejoin="round" opacity=".7"/>
+<path d="M244 85 L326 16 L408 85 Z" fill="url(#shine)"/>
+<circle cx="236" cy="85" r="5" fill="none" stroke="url(#brass)" stroke-width="2.5"/>
+<text x="326" y="66" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="9" font-weight="500" letter-spacing="2.5" fill="#d9b77a">THE OUTPOST</text>
+<text x="326" y="92" text-anchor="middle" font-family="'Playfair Display',serif" font-size="22" letter-spacing="1.5" fill="#f4ece0">TAKE ME</text>
+<text x="326" y="110" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" font-weight="500" letter-spacing="2.2" fill="#d9b77a">OPEN THE DOOR</text>
+</g>
+</svg></button>
 
 <p class="gent">Gentlemen: open enrollment begins January 1. <button type="button" class="lnk" data-email="gentleman">Request early access</button></p>
 <p class="links">Not ready yet? <button type="button" class="lnk" data-email="">Leave your email.</button><br>Already a member? <a href="/members-preview/#login">Sign in.</a></p>
