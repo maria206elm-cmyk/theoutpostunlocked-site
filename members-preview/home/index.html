@@ -23,6 +23,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 .brand{font:400 19px 'Playfair Display',serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-right:auto;white-space:nowrap}
 .tb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:60px;min-height:56px;padding:0 6px;border:0;background:none;color:var(--ink);font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .tb:hover,.tb.on{color:var(--gold)}
+.tb .av{width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);background:#140611 center/cover no-repeat;display:block}
 .badge{position:absolute;top:4px;right:10px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--gold);color:var(--bg);font:500 11px/18px Montserrat,sans-serif;letter-spacing:0;text-align:center}
 #menubtn{margin-right:2px}
 @media(max-width:560px){.tb span.l{display:none}.tb{min-width:46px}.brand{font-size:14px;letter-spacing:.22em}}
@@ -257,6 +258,9 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     </a>
     <a class="tb" href="#home" data-top="home">
       <svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span class="l">Home</span>
+    </a>
+    <a class="tb" href="#settings/profile" id="avbtn" aria-label="My profile" title="My profile">
+      <span class="av" id="avimg"></span><span class="l">Profile</span>
     </a>
   </div>
 </header>
@@ -714,6 +718,9 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     return Object.fromEntries((data || []).filter(d => d.signedUrl).map(d => [d.path, d.signedUrl]));
   };
   // first public photo + basic info for a set of members (only those visible to me come back)
+  async function setAvatar() {
+    try { const c = (await cards([me.id]))[me.id]; if (c && c.cover) $('avimg').style.backgroundImage = `url("${c.cover}")`; } catch (e) { console.error(e); }
+  }
   async function cards(ids) {
     ids = [...new Set(ids)].filter(Boolean);
     if (!ids.length) return {};
@@ -785,6 +792,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       sb.from('member_settings').select('*').eq('id', me.id).maybeSingle(),
     ]);
     mine = p; if (st) settings = st;
+    setAvatar();
     { const cpl = mine ? mine.is_couple : app && app.is_couple; $('fmelbl').textContent = cpl ? 'Into us' : 'Into me';
       $('fmehelp').textContent = 'Mutual matches only'; }
     $('topnav').hidden = false; $('side').hidden = false;
