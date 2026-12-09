@@ -177,6 +177,14 @@ dt{color:var(--muted)}dd{margin:0}
 .postit:nth-child(3n){background:#e9dcc4;transform:rotate(-.6deg)}
 .postit p{font:400 16px/1.5 'Playfair Display',serif;margin:0;white-space:pre-wrap}
 .postit .by{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6b4a5e;margin-top:14px}
+.vform{margin-top:18px}
+.vlabel{font:400 22px 'Playfair Display',serif;color:var(--gold)}
+.vsub{display:block;margin-top:16px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.vchips .chip{letter-spacing:.06em}.vchips .chip span{text-transform:none;font-size:16px}
+.vcallout{margin-top:16px;border-left:2px solid var(--gold);padding:10px 14px;background:rgba(217,183,122,.08);font-size:14px;line-height:1.6}
+.vcallout b{font-weight:400;color:var(--gold)}
+.vtags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.vtags span{font-size:12px;padding:4px 10px;border:1px solid currentColor;border-radius:999px;opacity:.85}
 .val{border-top:1px solid var(--gold-soft);padding:16px 0}
 .val:first-of-type{border-top:0}
 .val p{font:400 17px/1.6 'Playfair Display',serif;margin:0;white-space:pre-wrap}
@@ -679,6 +687,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   const ageFrom = born => { if (!born) return null; const [y, m] = born.split('-').map(Number), t = new Date(); let a = t.getFullYear() - y; if (t.getMonth() + 1 < m) a--; return a; };
   const born = dob => dob ? dob.slice(0, 7) : null;   // keep year + month only, never the full birth date
   const ages = p => [ageFrom(p.her && p.her.born), p.is_couple ? ageFrom(p.him && p.him.born) : null].filter(Boolean).join(' & ');
+  const VAL_TAGS = ['Respectful of boundaries', 'Great hosts', 'Fun from the first drink', 'Classy and polished', 'Communicates clearly', 'Felt completely safe', "We'd meet them again"];
+  const valTags = v => (v.tags || []).length ? `<div class="vtags">${v.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : '';
   const fdate = d => new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
   const say = (el, txt, err) => { el.textContent = txt; el.classList.toggle('err', !!err); };
 
@@ -1055,7 +1065,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const [{ data: lk }, { data: fr }, { data: vs }] = await Promise.all([
       sb.from('member_likes').select('liker_id,created_at').eq('liked_id', me.id).eq('is_like', true).order('created_at', { ascending: false }).limit(50),
       sb.from('friendships').select('requester_id,created_at').eq('addressee_id', me.id).eq('status', 'pending').order('created_at', { ascending: false }),
-      sb.from('validations').select('author_username,created_at').eq('about_id', me.id).eq('status', 'pending').order('created_at', { ascending: false }),
+      sb.from('validations').select('created_at').eq('about_id', me.id).eq('status', 'pending').order('created_at', { ascending: false }),
     ]);
     const setC = (id, n) => { $(id).textContent = n; $(id).hidden = !n; };
     refreshUnread(); loadYouLiked();
@@ -1065,7 +1075,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const nm = id => names[id] ? names[id].username : 'A member';
     notes = [
       ...(fr || []).map(x => ({ at: x.created_at, href: '#settings/friends', txt: nm(x.requester_id) + ' sent you a friend request' })),
-      ...(vs || []).map(x => ({ at: x.created_at, href: '#settings/profile/vals', txt: (x.author_username || 'A member') + ' wrote you a validation' })),
+      ...(vs || []).map(x => ({ at: x.created_at, href: '#settings/profile/vals', txt: 'A verified member wrote you a validation' })),
       ...(lk || []).slice(0, 15).map(x => ({ at: x.created_at, href: '#m/' + x.liker_id, txt: nm(x.liker_id) + ' likes your profile' })),
     ].sort((a, b) => b.at.localeCompare(a.at));
     const fresh = (fr || []).length + (vs || []).length;
@@ -1413,7 +1423,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const [{ data: ph }, { data: grants }, { data: vals }, { data: lk }, { data: sv }, { data: fr }, { data: nt }, { data: cs }, { data: vd }] = await Promise.all([
       sb.from('profile_photos').select('path,is_private,sort').eq('user_id', id).order('sort'),
       sb.from('album_access').select('owner_id,viewer_id').or(`and(owner_id.eq.${me.id},viewer_id.eq.${id}),and(owner_id.eq.${id},viewer_id.eq.${me.id})`),
-      sb.from('validations').select('*').eq('about_id', id).order('created_at', { ascending: false }),
+      sb.rpc('validations_for', { p_about: id }),
       sb.from('member_likes').select('is_like').eq('liker_id', me.id).eq('liked_id', id).maybeSingle(),
       sb.from('saved_profiles').select('saved_id').eq('owner_id', me.id).eq('saved_id', id).maybeSingle(),
       sb.from('friendships').select('*').or(`and(requester_id.eq.${me.id},addressee_id.eq.${id}),and(requester_id.eq.${id},addressee_id.eq.${me.id})`).maybeSingle(),
@@ -1421,7 +1431,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       sb.rpc('card_stats', { ids: [id] }),
       sb.from('profile_videos').select('id,path,is_private,is_adult').eq('user_id', id).order('created_at'),
     ]);
-    const pubVals = (vals || []).filter(v => v.status === 'published'), myVal = (vals || []).find(v => v.author_id === me.id);
+    const pubVals = (vals || []).filter(v => v.status === 'published'), myVal = (vals || []).find(v => v.mine);
     const photos = ph || [], urls = await signed(photos.map(x => x.path));
     const iShare = (grants || []).some(g => g.owner_id === me.id), theyShare = (grants || []).some(g => g.owner_id === id);
     const pub = photos.filter(x => !x.is_private), priv = photos.filter(x => x.is_private);
@@ -1462,10 +1472,16 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       <div style="margin-top:14px"><button class="btn-out" data-a="note" type="button">Save note</button></div>
       <p class="note" id="mnote"></p>
       <h2>Validations</h2>
-      ${pubVals.length ? `<div class="postits">${pubVals.map(v => `<div class="postit"><p>${esc(v.body)}</p><div class="by">${esc(v.author_username || 'Member')} · ${fdate(v.created_at)}</div></div>`).join('')}</div>` : '<p class="lead">No validations yet.</p>'}
-      <label for="vbody">${myVal ? 'Your validation' + (myVal.status === 'published' ? '' : ' (waiting for ' + esc(p.username) + ' to publish)') : 'Met ' + esc(p.username) + '? Leave a validation'}</label>
-      <textarea id="vbody" rows="4" maxlength="1000" placeholder="A few honest words about meeting them.">${esc(myVal ? myVal.body : '')}</textarea>
-      <div style="margin-top:14px"><button class="btn-out" data-a="val" type="button">${myVal ? 'Update my validation' : 'Send validation'}</button></div>
+      ${pubVals.length ? `<div class="postits">${pubVals.map(v => `<div class="postit">${valTags(v)}${v.body ? `<p>${esc(v.body)}</p>` : ''}<div class="by">A verified member</div></div>`).join('')}</div>` : '<p class="lead">No validations yet.</p>'}
+      <div class="vform">
+      <div class="vlabel">${myVal ? 'Your validation' + (myVal.status === 'published' ? '' : ' (waiting for ' + esc(p.username) + ' to publish)') : 'Met ' + esc(p.username) + '? Leave a validation'}</div>
+      <div class="vsub">Tap all that apply</div>
+      <div class="chips vchips">${VAL_TAGS.map((t, i) => `<label class="chip"><input type="checkbox" name="vtag" value="${esc(t)}"${myVal && (myVal.tags || []).includes(t) ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div>
+      <label for="vbody" class="vsub">Add a note (optional)</label>
+      <textarea id="vbody" rows="3" maxlength="1000" placeholder="A few words, if you like.">${esc(myVal ? myVal.body : '')}</textarea>
+      <div class="vcallout">Your name will never be shown. You'll appear as <b>a verified member</b>, with no date. ${esc(p.username)} approve it before it goes on their profile.</div>
+      <div style="margin-top:16px"><button class="btn" data-a="val" type="button">${myVal ? 'Update for approval' : 'Send for approval'}</button></div>
+      </div>
       <p class="note" id="vnote"></p>`;
 
     const fail = (el, err) => { say(el, 'Could not update. Please try again.', true); console.error(err); };
@@ -1512,8 +1528,10 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
         : await sb.from('album_access').insert({ owner_id: me.id, viewer_id: id });
       if (a === 'val') {
         const body = $('vbody').value.trim(), vn = $('vnote');
-        if (body.length < 10) { say(vn, 'Please write at least a sentence.', true); b.disabled = false; return; }
-        r = myVal ? await sb.from('validations').update({ body }).eq('id', myVal.id) : await sb.from('validations').insert({ about_id: id, author_id: me.id, body });
+        const tags = [...box.querySelectorAll('input[name=vtag]:checked')].map(x => x.value);
+        if (!tags.length && body.length < 10) { say(vn, 'Tap at least one, or write a sentence.', true); b.disabled = false; return; }
+        if (body && body.length < 10) { say(vn, 'Make the note at least a sentence, or leave it empty.', true); b.disabled = false; return; }
+        r = myVal ? await sb.from('validations').update({ body, tags }).eq('id', myVal.id) : await sb.from('validations').insert({ about_id: id, author_id: me.id, body, tags });
         if (r.error) { say(vn, isContact(r.error) ? PRIV : 'Could not send. Please try again.', true); console.error(r.error); b.disabled = false; return; }
       }
       if (a === 'note') {
@@ -1687,10 +1705,10 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 
   // ---------- validations about me ----------
   async function loadMyVals() {
-    const { data } = await sb.from('validations').select('*').eq('about_id', me.id).order('created_at', { ascending: false });
+    const { data } = await sb.rpc('validations_for', { p_about: me.id });
     const list = data || [], L = { pending: 'Waiting for you', published: 'Published', hidden: 'Hidden' };
-    $('myvals').innerHTML = list.length ? list.map(v => `<div class="val"><p>${esc(v.body)}</p>
-      <div class="by">${esc(v.author_username || 'Member')} · ${fdate(v.created_at)} · ${L[v.status]}</div>
+    $('myvals').innerHTML = list.length ? list.map(v => `<div class="val">${valTags(v)}${v.body ? `<p>${esc(v.body)}</p>` : ''}
+      <div class="by">A verified member · ${L[v.status]}</div>
       <div class="acts">${v.status !== 'published' ? `<button type="button" class="btn-out" data-pub="${v.id}">Publish</button>` : ''}${v.status !== 'hidden' ? `<button type="button" class="btn-out" data-hide="${v.id}">Hide</button>` : ''}</div></div>`).join('')
       : none('None yet.');
   }
