@@ -367,7 +367,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
         <div id="fzipwrap"><label for="fzip">Zip code</label><input id="fzip" placeholder="Any" inputmode="numeric" maxlength="5"></div>
         <div class="grid2" style="gap:0 10px"><div><label for="fmin">Age from</label><input id="fmin" type="number" min="21" max="99" value="21"></div><div><label for="fmax">To</label><input id="fmax" type="number" min="21" max="99" value="80"></div></div>
         <div class="chips"><label class="chip" title="Only shows members looking for your type"><input type="checkbox" id="fme" checked><span id="fmelbl">Into us</span></label><label class="chip"><input type="checkbox" id="fdisc"><span>Hide Discreet profiles</span></label></div>
-        <p class="note" id="fmehelp" style="margin-top:6px;font-style:normal">Into us: only shows members looking for couples.</p>
+        <p class="note" id="fmehelp" style="margin-top:6px;font-style:normal">Mutual matches only</p>
       </div>
       <div class="results" id="results"></div>
       <p class="note center" id="bnote"></p>
@@ -777,7 +777,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     ]);
     mine = p; if (st) settings = st;
     { const cpl = mine ? mine.is_couple : app && app.is_couple; $('fmelbl').textContent = cpl ? 'Into us' : 'Into me';
-      $('fmehelp').textContent = cpl ? 'Into us: only shows members looking for couples.' : 'Into me: only shows members looking for women.'; }
+      $('fmehelp').textContent = 'Mutual matches only'; }
     $('topnav').hidden = false; $('side').hidden = false;
     buildForm();
     await loadMyPhotos();

@@ -113,7 +113,6 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
       <fieldset class="after-status"><legend>Your arrangement</legend>
         <div class="q-who"><p class="q">Who are you willing to meet?</p><p class="mini">Choose all that apply.</p><div class="chips"><label class="chip"><input type="checkbox" name="who" value="single_woman"><span>A single woman</span></label><label class="chip"><input type="checkbox" name="who" value="ptn_woman"><span>A married or partnered woman</span></label><label class="chip"><input type="checkbox" name="who" value="couple"><span>A couple</span></label><label class="chip"><input type="checkbox" name="who" value="curious"><span>Curious about couples</span></label></div></div>
         <p class="q">How you'd like to meet</p><div class="chips meet-ptn"><label class="chip"><input type="radio" name="meet" value="two_women" required><span>Just the two women</span></label><label class="chip"><input type="radio" name="meet" value="couples_only" required><span>Only as couples</span></label><label class="chip"><input type="radio" name="meet" value="either" required><span>Either works</span></label></div><div class="chips meet-solo"><label class="chip m-one_on_one"><input type="radio" name="meet" value="one_on_one" required><span>One-on-one with her</span></label><label class="chip m-with_couple"><input type="radio" name="meet" value="with_couple" required><span>With her and her partner</span></label><label class="chip"><input type="radio" name="meet" value="either" required><span>Either works</span></label></div>
-        <p class="mini">How firm is this?</p><div class="chips"><label class="chip"><input type="radio" name="meetfirm" value="absolute" required><span>Absolute</span></label><label class="chip"><input type="radio" name="meetfirm" value="preferred" required><span>Preferred</span></label><label class="chip"><input type="radio" name="meetfirm" value="open" required><span>Open to discussing</span></label></div>
       </fieldset>
       <fieldset class="after-status"><legend>What you're looking for</legend>
         <p class="q first">Choose all that apply</p><div class="cards"><label class="ocard"><input type="checkbox" name="open" value="dinner"><span><b>Dinner &amp; drinks</b><i>Great company over a good table.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="casual"><span><b>Casual</b><i>Chemistry without commitment.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="ongoing"><span><b>Ongoing</b><i>Someone to see again and again.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="longterm"><span><b>Long-term connection</b><i>A lasting bond, built over time.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="friendship"><span><b>Friendship</b><i>Women who simply get it.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="travel"><span><b>Travel</b><i>A companion for weekends away and trips abroad.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="adventure"><span><b>Adventure</b><i>Let's get lost together!</i></span></label></div>
@@ -277,7 +276,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
   function validate() {
     let msg = '';
     if (!fj.checkValidity()) msg = 'Please complete every field.';
-    if (['status','myinv','meet','meetfirm'].some(n => !pick(n))) msg = 'Please answer every question in Your arrangement.';
+    if (['status','myinv','meet'].some(n => !pick(n))) msg = 'Please answer every question in Your arrangement.';
     if (fj.classList.contains('is-solo') && !picks('who').length) msg = 'Please choose who you are willing to meet.';
     if (!picks('open').length) msg = msg || "Choose at least one under What you're looking for.";
     if (!/^[A-Za-z0-9_.]{3,24}$/.test(v('ju'))) msg = 'Username: 3–24 letters, numbers, dots or underscores.';
@@ -321,7 +320,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
         first_name: v('jn'), dob: v('ja'), city: v('jc'), country: v('jco'), referral: v('jref') || null,
         partner1: isPtn ? { first_name: v('jpn'), dob: v('jpa') } : null,
         partner2: isPtn && two ? { first_name: v('jpn2'), dob: v('jpa2') } : null,
-        willing_to_meet: picks('who'), meet: pick('meet'), meet_firm: pick('meetfirm'),
+        willing_to_meet: picks('who'), meet: pick('meet'),
         looking_for: picks('open'), age_min: +v('jmin'), age_max: +v('jmax'),
         agreed_terms_at: new Date().toISOString(), side: 'women'
       };

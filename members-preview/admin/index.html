@@ -337,7 +337,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
         ${x.partner2 ? `<dt>Second partner</dt><dd>${p(x.partner2)}</dd>` : ''}
         <dt>Partner involvement</dt><dd>${esc(nice(a.partner_involvement))}</dd>
         ${x.willing_to_meet && x.willing_to_meet.length ? `<dt>Willing to meet</dt><dd>${esc(nice(x.willing_to_meet))}</dd>` : ''}
-        <dt>How to meet</dt><dd>${esc(nice(x.meet))} · ${esc(nice(x.meet_firm))}</dd>
+        <dt>How to meet</dt><dd>${esc(nice(x.meet))}${x.meet_firm ? ' · ' + esc(nice(x.meet_firm)) : ''}</dd>
         <dt>Looking for</dt><dd>${esc(nice(x.looking_for))}</dd>
         <dt>Age range</dt><dd>${esc(x.age_min)}–${esc(x.age_max)}</dd>
         ${x.referral ? `<dt>Referral</dt><dd>${esc(x.referral)}</dd>` : ''}
