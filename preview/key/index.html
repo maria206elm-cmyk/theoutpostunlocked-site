@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Outpost Unlocked · Someone Vouched for You</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2a0f24;--bg2:#1c0918;--ink:#f4ece0;--gold:#d9b77a;--gold-soft:rgba(217,183,122,.55);--muted:#c7aebd}
+*{box-sizing:border-box;font-style:normal!important}
+html,body{margin:0;height:100%}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4a1c3f 0%,var(--bg) 45%,var(--bg2) 100%) fixed;color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:40px 20px}
+.emblem{display:block;flex-shrink:0;width:clamp(240px,30vw,320px);height:auto;margin:0 auto}
+body>.emblem{margin-top:auto}body>.fine{margin-bottom:auto}
+.emblem .spin,.emblem .orb-a,.emblem .orb-b,.emblem .compass{transform-box:view-box;transform-origin:250px 250px}
+.emblem .spin{animation:spin 40s linear infinite}.emblem .orb-a{animation:spin 16s linear infinite reverse}.emblem .orb-b{animation:spin 24s linear infinite}.emblem .compass{animation:spin 80s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:480px){.emblem .fine-ticks{display:none}}
+@media(prefers-reduced-motion:reduce){.emblem .spin,.emblem .orb-a,.emblem .orb-b,.emblem .compass{animation:none}}
+.title{margin:28px 0 0;font:400 clamp(40px,8vw,84px)/1 'Playfair Display',Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.title span{display:block;margin-top:14px;font-size:.42em;letter-spacing:.42em;color:var(--gold)}
+.sub{margin:18px 0 0;font-size:clamp(14px,1.6vw,17px);font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.rule{width:120px;height:1px;background:var(--gold);margin:30px auto}
+.soon{margin:0;font:400 clamp(28px,4vw,44px) 'Playfair Display',Georgia,serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.offer{margin:16px auto 0;max-width:520px;font-size:clamp(16px,1.8vw,18px);line-height:1.6;color:var(--ink)}
+form{display:flex;gap:10px;max-width:460px;margin:28px auto 0;width:100%}
+input{flex:1;min-width:0;min-height:50px;padding:0 18px;border:1px solid var(--gold-soft);border-radius:999px;background:transparent;color:var(--ink);font:16px Montserrat,sans-serif}
+input::placeholder{color:var(--muted)}
+input:focus{outline:none;border-color:var(--gold)}
+button{min-height:50px;padding:0 26px;border:0;border-radius:999px;background:var(--gold);color:var(--bg);font:600 13px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+button:hover,button:focus-visible{filter:brightness(1.08);outline:2px solid var(--ink);outline-offset:3px}
+.note{min-height:22px;margin:14px 0 0;font-size:14px;color:var(--gold)}
+.fine{margin:40px 0 0;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:480px){form{flex-direction:column}}
+.who{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px auto 0}
+.who label{cursor:pointer}
+.who input{position:absolute;opacity:0;width:1px;height:1px}
+.who span{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--gold-soft);border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);transition:.2s}
+.who span:hover{border-color:var(--gold)}
+.who input:checked+span{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.who input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.who+form{margin-top:16px}
+#intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#4a1c3f 0%,#2a0f24 55%,#1c0918 100%);transition:opacity .8s ease,visibility .8s;cursor:pointer}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .emblem{width:min(62vw,360px);animation:introIn .9s ease both}
+#intro .key{transform-box:view-box;transform-origin:250px 250px;animation:clink 1.2s ease-in-out 2.7s both}
+@keyframes introIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes clink{0%{transform:scaleX(1)}20%{transform:scaleX(.1)}26%{transform:scaleX(.1)}44%{transform:scaleX(1)}50%{transform:scaleX(1)}70%{transform:scaleX(.1)}76%{transform:scaleX(.1)}94%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#intro .emblem,#intro .key{animation:none}}
+
+html{background:#1c0918}
+.hook{margin:0;font:400 clamp(30px,4.6vw,52px)/1.15 'Playfair Display',Georgia,serif;letter-spacing:.03em;color:var(--ink)}
+.hook-sub{margin:14px auto 0;max-width:560px;font-size:clamp(15px,1.7vw,18px);font-weight:300;letter-spacing:.06em;color:var(--gold)}
+body>.hook-top{margin:auto 0 34px}body>.hook-top+.emblem{margin-top:0}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;margin:16px auto 0;border-radius:999px;background:var(--gold);color:var(--bg);font:600 13px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}.go:hover,.go:focus-visible{filter:brightness(1.08);outline:2px solid var(--ink);outline-offset:3px}
+.go[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.links{margin:26px 0 0;font-size:14px;font-weight:300;color:var(--muted);line-height:2}
+.links a,button.lnk{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-soft);background:none;border-radius:0;min-height:0;padding:0;font:inherit;letter-spacing:normal;text-transform:none;cursor:pointer}
+button.lnk:hover,button.lnk:focus-visible,.links a:hover{filter:none;outline:none;border-bottom-color:var(--gold)}
+.gent{margin:22px 0 0;font-size:14px;font-weight:300;letter-spacing:.04em;color:var(--ink)}
+.gent .lnk{color:var(--gold)}
+#f[hidden]{display:none}
+.title{margin-top:20px}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"></div>
+<div class="hook-top"><p class="hook">Someone vouched for you.</p><p class="hook-sub">Clearly, you left an impression.</p></div>
+<svg class="emblem" role="img" aria-label="The Outpost emblem" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+<defs><path id="hTop" d="M 60,250 A 190,190 0 0,1 440,250"/><path id="hBot" d="M 40,250 A 210,210 0 0,0 460,250"/></defs>
+<g class="spin"><g fill="none" stroke="#d9b77a"><circle cx="250" cy="250" r="238" stroke-width="3"/><circle cx="250" cy="250" r="230" stroke-width="1.3"/><circle cx="250" cy="250" r="168" stroke-width="1.3"/><circle cx="250" cy="250" r="161" stroke-width="3"/></g>
+<g fill="#d9b77a" font-family="Montserrat, sans-serif" font-size="20" font-weight="400" letter-spacing="4.5" text-anchor="middle"><text><textPath href="#hTop" startOffset="19%">VERIFIED</textPath></text><text><textPath href="#hTop" startOffset="50.4%">DISCREET</textPath></text><text><textPath href="#hTop" startOffset="81.5%">TOP SHELF</textPath></text></g>
+<g fill="#d9b77a"><path d="M 153.3,73.4 l 4.5,4.5 l -4.5,4.5 l -4.5,-4.5 Z" transform="rotate(-29.4 153.3 77.9)"/><path d="M 346.7,73.4 l 4.5,4.5 l -4.5,4.5 l -4.5,-4.5 Z" transform="rotate(29.4 346.7 77.9)"/></g>
+<text fill="#d9b77a" font-family="'Playfair Display', serif" font-size="36" font-weight="500" letter-spacing="14" text-anchor="middle"><textPath href="#hBot" startOffset="51.06%">UNLOCKED</textPath></text>
+<g fill="#d9b77a"><path d="M 50,244 L 56,250 L 50,256 L 44,250 Z"/><path d="M 450,244 L 456,250 L 450,256 L 444,250 Z"/></g></g>
+<g class="orb-a"><g transform="rotate(28 250 250)"><path d="M 400,244 L 404,250 L 400,256 L 396,250 Z" fill="#d9b77a"/></g></g><g class="orb-b"><g transform="rotate(-28 250 250)"><path d="M 100,244 L 104,250 L 100,256 L 96,250 Z" fill="#d9b77a"/></g></g>
+<g class="compass" opacity="0.7" fill="none" stroke="#d9b77a"><circle class="fine-ticks" cx="250" cy="250" r="152" stroke-width="5" stroke-dasharray="0.9 12.364" stroke-dashoffset="0.45"/><circle cx="250" cy="250" r="149" stroke-width="11" stroke-dasharray="1.6 76.42" stroke-dashoffset="0.8"/><circle cx="250" cy="250" r="141" stroke-width="0.9"/><circle cx="250" cy="250" r="100" stroke-width="0.7"/></g>
+<g class="key" fill="none" stroke="#d9b77a" stroke-width="2.6" stroke-linecap="square"><circle cx="250" cy="136" r="17"/><circle cx="250" cy="136" r="6.5" stroke-width="1.6"/><path d="M 250,153 V 194 M 250,239 V 372"/><path d="M 250,334 H 266 V 343 M 250,353 H 261 V 362"/></g>
+<g fill="#d9b77a" stroke="#2a0f24" stroke-width="5" paint-order="stroke" font-family="'Playfair Display', serif" font-weight="500" text-anchor="middle"><text x="293.8" y="232" font-size="40">E</text><text x="250" y="232" font-size="40">H</text><text x="205.8" y="232" font-size="40">T</text><text x="253" y="292" font-size="54" letter-spacing="6">OUTPOST</text></g>
+</svg>
+<h1 class="title">The Outpost<span>Unlocked</span></h1>
+<p class="sub">Dating curated for every arrangement: ladies, gentlemen &amp; those in the lifestyle</p>
+<div class="rule"></div>
+<p class="offer">Referred members arrive with their first vouch already in hand, plus free membership until launch and your first month.</p>
+<div class="who" role="radiogroup" aria-label="I am">
+  <label><input type="radio" name="who" value="woman"><span>A woman</span></label>
+  <label><input type="radio" name="who" value="couple"><span>A couple</span></label>
+</div>
+<a class="go" id="go" href="#" aria-disabled="true">Use My Key</a>
+
+
+<p class="note" id="note" role="status"></p>
+<p class="fine">Adults 21+ only · Private &amp; verified</p>
+<script>
+(()=>{const intro=document.getElementById('intro');const src=document.querySelector('body > .emblem');const c=src.cloneNode(true);
+c.querySelectorAll('[id]').forEach(n=>{const o=n.id;n.id='i-'+o;c.querySelectorAll('[href="#'+o+'"]').forEach(u=>u.setAttribute('href','#i-'+o))});
+intro.append(c);const go=()=>{intro.classList.add('gone');setTimeout(()=>intro.remove(),900)};const t=setTimeout(go,4200);intro.addEventListener('click',()=>{clearTimeout(t);go()})})();
+const SUPABASE_URL = 'https://vrecuusytqnomclezbeo.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZyZWN1dXN5dHFub21jbGV6YmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzODgyMjgsImV4cCI6MjExMTk2NDIyOH0.Adldn1Q5BLm4CfD4O4aC6dWFTaCbi5K2zhYwdPOD5mM';
+const note = document.getElementById('note');
+const go = document.getElementById('go');
+const ref = new URLSearchParams(location.search).get("ref");
+document.querySelectorAll('input[name=who]').forEach(r => r.addEventListener('change', () => {
+  const q = new URLSearchParams(); q.set('as', r.value); if (ref) q.set('ref', ref.slice(0, 24));
+  go.href = '/members-preview/?' + q.toString() + '#join'; go.setAttribute('aria-disabled', 'false'); note.textContent = '';
+}));
+go.addEventListener('click', e => { if (go.getAttribute('aria-disabled') === 'true') { e.preventDefault(); note.textContent = 'Please choose: a woman or a couple.'; } });
+const f = document.getElementById('f'), em = document.getElementById('em');
+let emailType = '';
+document.querySelectorAll('[data-email]').forEach(b => b.addEventListener('click', () => {
+  emailType = b.dataset.email; f.hidden = false; note.textContent = emailType ? 'Gentlemen: leave your email for priority review.' : ''; em.focus();
+}));
+if (f) f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = em.value.trim();
+  const who = emailType || (document.querySelector('input[name=who]:checked') || {}).value;
+  if (!who) { note.textContent = 'Please choose: a woman or a couple.'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { note.textContent = 'Please enter a valid email.'; return; }
+  note.textContent = 'Saving…';
+  try {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/waitlist', {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ email: v, member_type: who })
+    });
+    if (r.ok || r.status === 409) { note.textContent = "Thank you. You're on the list."; f.reset(); }
+    else note.textContent = 'Something went wrong. Please try again.';
+  } catch { note.textContent = 'Something went wrong. Please try again.'; }
+});
+</script>
+</body>
+</html>
