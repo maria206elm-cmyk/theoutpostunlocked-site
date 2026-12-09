@@ -463,6 +463,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
               </div>
               <label>Interested in</label>
               <div class="chips" id="pconn"></div>
+              <label>Play style (choose all that apply)</label>
+              <div class="chips" id="pplay"></div>
               <label for="pabout">About <span id="pyou">you</span></label>
               <textarea id="pabout" rows="5" maxlength="1200" placeholder="A few lines about what makes a great connection for you."></textarea>
               <div class="cols">
@@ -678,9 +680,12 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     ['experience', 'Experience', ['Curious', 'Newbie', 'Intermediate', 'Advanced']],
     ['looks', 'How much does chemistry on sight matter?', ['Not important', 'Somewhat', 'Very']],
     ['mind', 'How much does great conversation matter?', ['Not important', 'Somewhat', 'Very']],
+    ['role', 'What best describes me?', { her: ['Lifestyle wife', 'Hotwife', 'Vixen', 'Bi-curious wife', 'Unicorn', 'Third', 'Switch'], him: ['Stag', 'Cuckold', 'Bull', 'Third', 'Switch'] }],
   ];
   const CONN = [['dinner', 'Dinner & drinks'], ['casual', 'Casual'], ['ongoing', 'Ongoing'], ['longterm', 'Long-term connection'], ['friendship', 'Friendship'], ['travel', 'Travel'], ['adventure', 'Adventure']];
   const CONNL = Object.fromEntries(CONN);
+  const PLAY = [['soft', 'Soft swap'], ['full', 'Full swap'], ['same', 'Same room'], ['separate', 'Separate room']];
+  const PLAYL = Object.fromEntries(PLAY);
   const ALERTS = [['message', 'New message'], ['like', 'New like'], ['validation', 'New validation'], ['friend', 'New friend request']];
 
   let me = null, app = null, mine = null, myPhotos = [], settings = { privacy: {}, notify: {}, unit: 'mi' };
@@ -1134,7 +1139,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const second = p.city2 ? ` · Also ${esc(p.city2)}${p.country2 ? ', ' + esc(p.country2) : ''}` : '';
     return `<h1>${esc(p.username)}</h1>
       <p class="who">${line(p)}${second}${dist ? ' · ' + esc(dist) : ''}${p.discreet ? ' <span class="dtag">Discreet</span>' : ' <span class="dtag sig" title="Shows their face in public photos">Skin in the game</span>'}</p>
-      <div class="tags">${(p.looking_for || []).map(v => `<span class="tag">Seeking ${esc(v)}</span>`).join('')}${(p.connection || []).map(v => `<span class="tag">${esc(CONNL[v] || v)}</span>`).join('')}</div>
+      <div class="tags">${(p.looking_for || []).map(v => `<span class="tag">Seeking ${esc(v)}</span>`).join('')}${(p.connection || []).map(v => `<span class="tag">${esc(CONNL[v] || v)}</span>`).join('')}${((p.her || {}).play || []).map(v => `<span class="tag">${esc(PLAYL[v] || v)}</span>`).join('')}</div>
       <div class="photos">${pub.map(img).join('')}</div>
       ${p.about ? `<h2>About</h2><p class="about">${esc(p.about)}</p>` : ''}
       <div class="cols"><div><h2>${p.is_couple ? 'Her' : 'Details'}</h2>${details(p.her || {})}</div>${p.is_couple ? `<div><h2>Him</h2>${details(p.him || {})}</div>` : ''}</div>`;
@@ -1608,6 +1613,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     $('pcity').value = p.city || ''; $('pcountry').value = p.country || ''; $('pzip').value = p.zip || ''; $('pabout').value = p.about || '';
     document.querySelectorAll('[name=look]').forEach(i => i.checked = (p.looking_for || []).includes(i.value));
     document.querySelectorAll('[name=conn]').forEach(i => i.checked = (p.connection || []).includes(i.value));
+    $('pplay').innerHTML = PLAY.map(([v, l]) => `<label class="chip"><input type="checkbox" name="play" value="${v}"><span>${esc(l)}</span></label>`).join('');
+    document.querySelectorAll('[name=play]').forEach(i => i.checked = ((p.her || {}).play || []).includes(i.value));
     for (const who of ['her', 'him']) {
       const d = p[who] || {};
       FIELDS.forEach(([k]) => { if (d[k]) $(`${who}-${k}`).value = d[k]; });
@@ -1623,7 +1630,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const n = $('enote'), couple = app.partner_involvement === 'both', x = app.answers || {};
     const pick = name => [...document.querySelectorAll(`[name=${name}]:checked`)].map(i => i.value);
     const grab = who => Object.fromEntries(FIELDS.map(([k]) => [k, $(`${who}-${k}`).value]).concat([['lang', $(`${who}-lang`).value.trim()]]));
-    const her = { ...grab('her'), born: born(x.dob) }, him = couple ? { ...grab('him'), born: born(x.partner1 && x.partner1.dob) } : {};
+    const her = { ...grab('her'), born: born(x.dob), play: pick('play') }, him = couple ? { ...grab('him'), born: born(x.partner1 && x.partner1.dob) } : {};
     const missing = [];
     const zipOk = /^\d{5}$/.test($('pzip').value.trim());
     if (!zipOk && (!$('pcity').value.trim() || !$('pcountry').value.trim())) missing.push('your ZIP code, or your city and state');
