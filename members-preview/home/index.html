@@ -285,7 +285,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 
     <!-- Home: who viewed me, new for you, this week -->
     <section class="view" id="v-home">
-      <h1>Welcome back<span id="hname"></span>.</h1>
+      <h1><span id="hgreet">Welcome back</span><span id="hname"></span><span id="hbadges"></span></h1>
       <h2>Who viewed you</h2>
       <p class="lead" id="hcredits"></p>
       <div id="hviews"></div>
@@ -1111,7 +1111,11 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 
   // ---------- home ----------
   async function openHome() {
+    const hr = new Date().getHours();
+    $('hgreet').textContent = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
     $('hname').textContent = ', ' + app.username;
+    $('hbadges').innerHTML = mine && mine.discreet ? ' <span class="dtag" title="You pay to keep blurred photos">Discreet</span>'
+      : ' <span class="dtag sig" title="You show your face in public photos">Skin in the game</span>';
     homeHour();
     homeEvents();
     const [{ data: cr }, { data: vw, error: vwErr }] = await Promise.all([
