@@ -32,6 +32,10 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 .side{order:2;border-left:1px solid var(--line);padding:18px 0;position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto}
 .side a,.side button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 20px;border:0;background:none;color:var(--ink);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:left;cursor:pointer;border-left:2px solid transparent}
 .side a:hover,.side button:hover{color:var(--gold)}
+.side a .hl{display:block;flex-basis:100%;margin-top:-10px;padding-bottom:8px;font-size:10px;letter-spacing:.06em;text-transform:none;color:var(--muted,#b9a7b3);font-style:normal}
+.side a:has(.hl){flex-wrap:wrap;row-gap:0;padding-top:8px}
+.fhelp{display:flex;flex-wrap:wrap;gap:16px 28px}
+.fhelp .note{margin:6px 0 0;font-style:normal}
 .side a.on{color:var(--gold);border-left-color:var(--gold);background:rgba(217,183,122,.06)}
 .side .ct{margin-left:auto;min-width:22px;height:20px;padding:0 6px;border-radius:999px;border:1px solid var(--gold-soft);color:var(--gold);font-size:11px;line-height:18px;letter-spacing:0;text-align:center}
 .side .soon{margin-left:auto;font-size:9px;letter-spacing:.14em;color:var(--muted)}
@@ -265,15 +269,15 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <a href="#online" data-v="online">Online now <span class="ct" id="c-online" hidden></span></a>
     <a href="#search" data-v="search">Search</a>
     <a href="#messenger" data-v="messenger">Messenger <span class="ct" id="c-msg" hidden></span></a>
-    <a href="#hour" data-v="hour">The Eleventh Hour <span class="ct" id="c-hour" hidden></span></a>
+    <a href="#hour" data-v="hour">The Eleventh Hour <span class="ct" id="c-hour" hidden></span><span class="hl">Same-day dates. Posts vanish when your time is up.</span></a>
     <hr>
     <a href="#settings/likes" data-v="likes">Likes <span class="ct" id="c-likes" hidden></span></a>
     <a href="#settings/friends" data-v="friends">Friends <span class="ct" id="c-friends" hidden></span></a>
     <a href="#settings/saved" data-v="saved">Saved</a>
-    <a href="#settings/profile/vals" data-v="vals">Validations <span class="ct" id="c-vals" hidden></span></a>
+    <a href="#settings/profile/vals" data-v="vals">Validations <span class="ct" id="c-vals" hidden></span><span class="hl">Reviews from members you've met.</span></a>
     <hr>
     <a href="#events" data-v="events">Parties &amp; Events <span class="ct" id="c-events" hidden></span></a>
-    <a href="#plans" data-v="plans">Let's Make Plans</a>
+    <a href="#plans" data-v="plans">Let's Make Plans<span class="hl">Post a date for tomorrow or later.</span></a>
     <hr>
     <a href="#musthaves" data-v="musthaves">Mia's Must-Haves</a>
   </nav>
@@ -366,8 +370,10 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
         <div><label for="fcountry">State</label><input id="fcountry" placeholder="Any"></div>
         <div id="fzipwrap"><label for="fzip">Zip code</label><input id="fzip" placeholder="Any" inputmode="numeric" maxlength="5"></div>
         <div class="grid2" style="gap:0 10px"><div><label for="fmin">Age from</label><input id="fmin" type="number" min="21" max="99" value="21"></div><div><label for="fmax">To</label><input id="fmax" type="number" min="21" max="99" value="80"></div></div>
-        <div class="chips"><label class="chip" title="Only shows members looking for your type"><input type="checkbox" id="fme" checked><span id="fmelbl">Into us</span></label><label class="chip"><input type="checkbox" id="fdisc"><span>Hide Discreet profiles</span></label></div>
-        <p class="note" id="fmehelp" style="margin-top:6px;font-style:normal">Mutual matches only</p>
+        <div class="fhelp">
+          <div><label class="chip" title="Only shows members looking for your type"><input type="checkbox" id="fme" checked><span id="fmelbl">Into us</span></label><p class="note" id="fmehelp">Mutual matches only</p></div>
+          <div><label class="chip"><input type="checkbox" id="fdisc"><span>Hide Discreet profiles</span></label><p class="note">Hides members who pay to keep blurred photos.</p></div>
+        </div>
       </div>
       <div class="results" id="results"></div>
       <p class="note center" id="bnote"></p>
@@ -411,6 +417,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
               <div class="vids" id="myvids"></div>
               <label class="drop" for="addvid">+ Add a video<input id="addvid" type="file" accept="video/mp4,video/quicktime,video/webm"></label>
               <label class="chip" style="margin-top:10px;display:inline-flex"><input type="checkbox" id="vidpriv"><span>Add to private album</span></label>
+              <p class="note" style="margin-top:6px;font-style:normal">Only members you share your album with can see it.</p>
               <p class="note" id="vnote3" role="status"></p>
             </div>
             <div class="tp" id="tp-album">
