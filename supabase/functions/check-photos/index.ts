@@ -6,6 +6,9 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 import { encodeBase64 } from "jsr:@std/encoding@1/base64";
 
 const SITE = "https://theoutpostunlocked.com";
+// OFF until card payments (CCBill) are live: people can apply, but only the admin can let anyone in.
+const AUTO_APPROVE = false;
+
 const cors = {
   "Access-Control-Allow-Origin": SITE,
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -196,7 +199,7 @@ Deno.serve(async (req) => {
   const photoFlags = [...flags].filter((f) => f.startsWith("photo_"));
   const photo_status = photoFlags.length ? "flagged" : "passed";
   // Auto-approve: ID verified, photos passed, nothing flagged, still waiting.
-  const auto = photo_status === "passed" && app.id_status === "approved" && app.status === "pending" && flags.size === 0
+  const auto = AUTO_APPROVE && photo_status === "passed" && app.id_status === "approved" && app.status === "pending" && flags.size === 0
     && !!app.id_session_id && result.match?.status === "Approved" && ageOk === true;
   const now = new Date().toISOString();
   await admin.from("applications").update({
