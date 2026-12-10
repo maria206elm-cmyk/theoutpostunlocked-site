@@ -24,6 +24,31 @@ async function wipeFolder(admin: any, bucket: string, uid: string) {
   throw new Error("could not empty " + bucket);
 }
 
+const DIDIT = "https://verification.didit.me/v3";
+const didit = (path: string, method = "GET") =>
+  fetch(DIDIT + path, { method, headers: { "x-api-key": Deno.env.get("DIDIT_API_KEY")! }, signal: AbortSignal.timeout(10000) });
+
+// Permanently erases one ID check (ID photos, selfie, face data) at Didit. true = gone.
+async function eraseSession(id: string) {
+  try {
+    const r = await didit(`/session/${encodeURIComponent(id)}/delete/`, "DELETE");
+    await r.body?.cancel();
+    return r.ok || r.status === 404;
+  } catch (e) { console.error(e); return false; }
+}
+
+// Every ID check this member ever started, including unfinished tries.
+async function idSessions(uid: string, saved: string | null) {
+  const ids = new Set<string>(saved ? [saved] : []);
+  try {
+    const r = await didit(`/sessions/?vendor_data=${encodeURIComponent(uid)}&page_size=50`);
+    if (r.ok) for (const s of (await r.json()).results || []) {
+      if (s && s.vendor_data === uid && s.session_id) ids.add(s.session_id); // never anyone else's
+    } else console.error("didit list", r.status);
+  } catch (e) { console.error(e); }
+  return [...ids];
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "method" }, 405);
@@ -38,6 +63,18 @@ Deno.serve(async (req) => {
   const uid = u.user.id;
 
   try {
+    // ID photos and face scan at Didit. Anything Didit can't erase right now is queued and retried later.
+    const { data: app } = await admin.from("applications").select("id_session_id").eq("id", uid).maybeSingle();
+    for (const id of await idSessions(uid, app?.id_session_id || null)) {
+      if (await eraseSession(id)) continue;
+      const { error: qe } = await admin.from("id_erase_queue").upsert({ session_id: id });
+      if (qe) throw qe;
+    }
+    const { data: late } = await admin.from("id_erase_queue").select("session_id").order("queued_at").limit(5);
+    for (const q of late || []) {
+      if (await eraseSession(q.session_id)) await admin.from("id_erase_queue").delete().eq("session_id", q.session_id);
+    }
+
     for (const b of ["member-photos", "application-photos", "member-videos", "event-flyers", "message-photos"]) await wipeFolder(admin, b, uid);
     // Private photos other members sent to this member
     const { data: got, error: ge } = await admin.from("messages").select("photo_path").eq("recipient_id", uid).not("photo_path", "is", null);

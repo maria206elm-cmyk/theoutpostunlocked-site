@@ -1729,6 +1729,62 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const { data } = await sb.storage.from('member-videos').createSignedUrls(paths, 900);
     return Object.fromEntries((data || []).filter(d => d.signedUrl).map(d => [d.path, d.signedUrl]));
   };
+  // Removes hidden location and other camera data from a video before it leaves the member's device.
+  // Boxes are blanked in place, so sound and picture are untouched. Throws if the file can't be made safe.
+  async function stripVideo(f) {
+    const u8 = new Uint8Array(await f.arrayBuffer()), dv = new DataView(u8.buffer), td = new TextDecoder('latin1');
+    const kind = p => td.decode(u8.subarray(p, p + 4));
+    const boxes = (s, e) => {
+      const out = [];
+      for (let p = s; p + 8 <= e;) {
+        let n = dv.getUint32(p), h = 8;
+        if (n === 1) { if (p + 16 > e) break; n = Number(dv.getBigUint64(p + 8)); h = 16; } else if (n === 0) n = e - p;
+        if (n < h || p + n > e) { if (s === 0) throw new Error('bad box'); break; }
+        out.push({ p, t: kind(p + 4), s: p + h, e: p + n }); p += n;
+      }
+      return out;
+    };
+    const blank = b => { u8.set([102, 114, 101, 101], b.p + 4); u8.fill(0, b.s, b.e); };
+    const holds = (s, e) => /©xyz|iso6709|com\.apple\.quicktime\.location/i.test(td.decode(u8.subarray(s, e)));
+    if (dv.byteLength > 4 && dv.getUint32(0) === 0x1A45DFA3) { // WebM
+      for (let i = 0; i < u8.length; i += 1 << 20) if (/location|iso6709/i.test(td.decode(u8.subarray(i, i + (1 << 20) + 16)))) throw new Error('webm location');
+      return f;
+    }
+    const top = boxes(0, u8.length), moov = top.find(b => b.t === 'moov');
+    if (!moov) throw new Error('no moov');
+    top.filter(b => ['uuid', 'meta', 'udta', 'free', 'skip'].includes(b.t)).forEach(blank);
+    const kids = boxes(moov.s, moov.e);
+    if (kids.some(b => b.t === 'cmov')) throw new Error('compressed header');
+    for (const b of kids) {
+      if (['udta', 'meta', 'uuid'].includes(b.t)) { blank(b); continue; }
+      if (b.t !== 'trak') continue;
+      const tk = boxes(b.s, b.e), sub = (l, t) => { const x = l.find(y => y.t === t); return x ? boxes(x.s, x.e) : []; };
+      tk.filter(x => ['udta', 'meta', 'uuid'].includes(x.t)).forEach(blank);
+      const mdia = sub(tk, 'mdia'), hd = mdia.find(x => x.t === 'hdlr');
+      mdia.filter(x => ['udta', 'meta'].includes(x.t)).forEach(blank);
+      if (!hd) throw new Error('no handler');
+      if (['vide', 'soun'].includes(kind(hd.s + 8))) continue;
+      // Not picture or sound (e.g. a GPS track): erase its samples, then the track itself.
+      if (top.some(x => x.t === 'moof')) throw new Error('fragmented data track');
+      const st = sub(sub(mdia, 'minf'), 'stbl'), get = t => st.find(x => x.t === t);
+      const sz = get('stsz'), sc = get('stsc'), co = get('stco') || get('co64');
+      if (!sz || !sc || !co) throw new Error('data track');
+      const wide = co.t === 'co64', fixed = dv.getUint32(sz.s + 4), total = dv.getUint32(sz.s + 8);
+      const runs = dv.getUint32(sc.s + 4), chunks = dv.getUint32(co.s + 4);
+      let i = 0, r = 0;
+      for (let c = 1; c <= chunks; c++) {
+        while (r + 1 < runs && dv.getUint32(sc.s + 8 + (r + 1) * 12) <= c) r++;
+        let at = wide ? Number(dv.getBigUint64(co.s + 8 + (c - 1) * 8)) : dv.getUint32(co.s + 8 + (c - 1) * 4);
+        for (let k = dv.getUint32(sc.s + 8 + r * 12 + 4); k > 0 && i < total; k--, i++) {
+          const n = fixed || dv.getUint32(sz.s + 12 + i * 4); u8.fill(0, at, at + n); at += n;
+        }
+      }
+      if (i < total) throw new Error('data track samples');
+      blank(b);
+    }
+    if (holds(moov.s, moov.e)) throw new Error('location left');
+    return new Blob([u8], { type: f.type || 'video/mp4' });
+  }
   // Other members' photos: the viewer's username tiles over the picture, so a leaked screenshot points back to them.
   function watermark(name) {
     if (!name) return;
@@ -1778,8 +1834,11 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (myVids.length >= 10) return say(n, 'You can have up to 10 videos. Remove one to add another.', true);
     const ext = f.type === 'video/quicktime' ? 'mov' : f.type === 'video/webm' ? 'webm' : 'mp4';
     const path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    say(n, 'Removing hidden location…');
+    let clean;
+    try { clean = await stripVideo(f); } catch (err) { console.error(err); return say(n, 'We couldn\'t remove the hidden location from that video. Please try another one.', true); }
     say(n, 'Uploading… please keep this page open.');
-    const { error } = await sb.storage.from('member-videos').upload(path, f, { contentType: f.type || 'video/mp4' });
+    const { error } = await sb.storage.from('member-videos').upload(path, clean, { contentType: f.type || 'video/mp4' });
     if (error) { say(n, 'The video could not be uploaded. Please try again.', true); console.error(error); return; }
     const { error: e2 } = await sb.from('profile_videos').insert({ user_id: me.id, path, is_private: $('vidpriv').checked });
     if (e2) { await sb.storage.from('member-videos').remove([path]); say(n, 'The video could not be saved. Please try again.', true); console.error(e2); return; }
