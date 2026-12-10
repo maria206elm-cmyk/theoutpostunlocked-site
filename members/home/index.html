@@ -223,6 +223,7 @@ a.lr-c:hover{border-color:var(--gold)}.lr-k{font:400 12px Montserrat,sans-serif;
 .mcard img{width:100%;height:100%;object-fit:cover;display:block}
 .mcard .meta{padding:12px 8px 8px}
 .mcard .u{font:400 19px 'Playfair Display',serif}
+.ncard .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .mcard .s{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .mcard .ph{position:relative}
 .results>.lead{grid-column:1/-1}
@@ -521,6 +522,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <!-- Browse / New members / Search -->
     <section class="view" id="v-browse">
       <h1 id="btitle">Browse</h1>
+      <p class="lead" id="blead" hidden>Check out our newest members, say hello</p>
       <div class="filters" id="filters" style="margin-top:10px">
                 <div><label for="fshow">Show</label><select id="fshow"><option value="">Women &amp; couples</option><option value="women">Women</option><option value="couples">Couples</option></select></div>
         <div><label for="fcountry">State</label><input id="fcountry" placeholder="Any"></div>
@@ -941,6 +943,11 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     return `<a class="mcard" href="#m/${p.id}"><div class="ph">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(p.username)}" loading="lazy">` : ''}${st.online ? '<span class="dot" title="Online now"></span>' : ''}${st.miles != null ? `<span class="mi">${st.miles < 1 ? '< 1' : st.miles} mi</span>` : ''}</div>
       <div class="meta"><div class="u">${esc(p.username)}${p.discreet ? ' <span class="dtag" title="This member pays to keep blurred photos">Discreet</span>' : ' <span class="dtag sig" title="Shows their face in public photos">Skin in the game</span>'}</div><div class="s">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''}</div><div class="s">${esc(p.city)}, ${esc(p.country)}</div>
       <div class="st"><span title="Photos">${st.photos || 0} photos</span><span title="Profile views">${st.views || 0} views</span><span title="Friends">${st.friends || 0} friends</span><span title="Validations">${st.vals || 0} validations</span></div></div></a>`; };
+  const SEEKL = { women: 'Women', couples: 'Couples', men: 'Men' };
+  const ncard = (p, c) => { c = c || {}; const st = c.st || {};
+    return `<a class="mcard ncard" href="#m/${p.id}"><div class="ph">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(p.username)}" loading="lazy">` : ''}${st.online ? '<span class="dot" title="Online now"></span>' : ''}</div>
+      <div class="meta"><div class="u">${esc(p.username)}</div><div class="s">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''}</div><div class="s">${esc(p.city)}, ${esc(p.country)}</div>
+      ${(p.looking_for || []).length ? `<div class="tags">${p.looking_for.map(v => `<span class="tag">Seeking ${esc(SEEKL[v] || v)}</span>`).join('')}</div>` : ''}</div></a>`; };
   const line = p => `${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''} · ${esc(p.city)}, ${esc(p.country)}`;
   const item = (id, c, extra = '', acts = '', fallback = 'A member') => c
     ? `<div class="item"><a class="thumb" href="#m/${id}">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(c.username)}" loading="lazy">` : ''}</a>
@@ -1611,13 +1618,15 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     $('btitle').textContent = v === 'new' ? 'New members' : v === 'search' ? 'Search' : v === 'online' ? 'Online now' : 'Browse';
     $('fzipwrap').hidden = v !== 'search';
     $('filters').hidden = v === 'new' || v === 'online';
+    $('blead').hidden = v !== 'new';
     browse();
   }
   async function browse() {
     const out = $('results'), n = $('bnote');
     n.textContent = 'Loading…';
     let q = sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for,discreet').eq('completed', true).neq('id', me.id)
-      .order('discreet', { ascending: true }).order(mode === 'new' ? 'created_at' : 'updated_at', { ascending: false }).limit(mode === 'new' ? 60 : 120);
+    q = mode === 'new' ? q.order('created_at', { ascending: false }).limit(1000)   // New members: everyone, newest first
+      : q.order('discreet', { ascending: true }).order('updated_at', { ascending: false }).limit(120);
     const nf = mode === 'new' || mode === 'online';   // New members / Online now: no filters
     if (mode === 'online') { const { data: on } = await sb.rpc('online_ids'); q = q.in('id', (on || []).length ? on : ['00000000-0000-0000-0000-000000000000']); }
     const showv = nf ? '' : $('fshow').value;
@@ -1633,8 +1642,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const lo = nf ? 0 : (+$('fmin').value || 21), hi = nf ? 200 : (+$('fmax').value || 99);
     const list = (data || []).filter(p => !hide.has(p.id)).filter(p => { const a = ageOf(p.her); return !a || (a >= lo && a <= hi); });
     const cv = await cards(list.map(p => p.id));
-    out.innerHTML = list.map(p => mcard(p, cv[p.id])).join('');
-    n.textContent = list.length ? '' : mode === 'online' ? 'No one else is online right now. Check back soon.' : 'No members match yet. Try widening your search.';
+    out.innerHTML = list.map(p => (mode === 'new' ? ncard : mcard)(p, cv[p.id])).join('');
+    n.textContent = list.length ? '' : mode === 'online' ? 'No one else is online right now. Check back soon.' : mode === 'new' ? 'No new members yet. Check back soon.' : 'No members match yet. Try widening your search.';
   }
 
   // ---------- a profile, as members see it ----------
