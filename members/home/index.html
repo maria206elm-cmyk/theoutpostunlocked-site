@@ -135,6 +135,13 @@ body.lounge .lg-bg{display:block}
 .lg-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(18,8,6,.1),rgba(18,8,6,.2) 45%,rgba(18,8,6,.5))}
 @keyframes lgglow{0%{opacity:.75}35%{opacity:1}55%{opacity:.85}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.lg-bg::before{animation:none}}
+.lg-rail{display:none}
+@media(min-width:901px){body.lounge .side{order:0;border-left:0;border-right:1px solid var(--line)}body.lounge .shell{grid-template-columns:230px minmax(0,1fr)}body.lounge .lg-bg{inset:68px 0 0 230px}}
+body.lounge #v-lounge.on{display:flex;gap:28px;align-items:flex-start;justify-content:center}#v-lounge .fd{flex:1 1 600px;margin:0}
+body.lounge .lg-rail{display:flex;flex-direction:column;gap:16px;order:2;flex:0 0 270px;position:sticky;top:98px;margin-top:clamp(40px,9vh,90px)}
+.lr-c{display:block;border:1px solid rgba(226,170,84,.55);border-radius:14px;padding:16px;background:linear-gradient(160deg,rgba(34,17,14,.82),rgba(14,9,12,.9));color:var(--ink);text-decoration:none;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+a.lr-c:hover{border-color:var(--gold)}.lr-k{font:400 12px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}.lr-im{height:150px;margin-top:12px;border-radius:10px;background:#140611 center/cover}.lr-n{margin-top:10px;font:400 22px/1.2 'Playfair Display',serif}.lr-s{font-size:15px;color:#e6d3de;margin-top:2px}.lr-p{font-size:15px;margin-top:8px;line-height:1.45}.lr-e{margin:8px 0 0;font-size:15px;color:#e6d3de;line-height:1.45}
+@media(max-width:1210px){body.lounge #v-lounge.on{flex-direction:column;align-items:center}body.lounge .lg-rail{position:static;order:0;flex:none;width:100%;max-width:600px;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin:clamp(24px,5vh,50px) 0 0;scrollbar-width:none}body.lounge #v-lounge .lg-top{height:22px}body.lounge .lg-rail .lr-c{flex:0 0 min(250px,72vw);scroll-snap-align:start}.lr-im{height:110px}#v-lounge .fd{flex:none;width:100%;max-width:600px}}
 .lg-top{height:clamp(40px,9vh,90px)}.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #v-lounge .fd{max-width:600px}#v-lounge h1{margin:0 0 22px;color:#f6dfb4;font-size:clamp(44px,6vw,56px);text-shadow:0 0 26px rgba(255,180,90,.55),0 2px 10px #000}#v-lounge .fd-sub{color:#ffeedd;font-size:20px;text-shadow:0 1px 8px #000,0 0 3px #000}
 #v-lounge .fd-c{background:linear-gradient(160deg,rgba(34,17,14,.80),rgba(14,9,12,.88));border-color:rgba(226,170,84,.55);box-shadow:0 10px 40px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
@@ -367,17 +374,16 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   <nav class="side" id="side" aria-label="Main menu" hidden>
     <div class="ylk" id="ylk" hidden></div>
     <a href="#lounge" data-v="lounge" id="navlounge" hidden>The Lounge</a>
-    <a href="#settings/profile" data-v="myprofile">My Profile</a>
+    <a href="#settings/profile" data-v="myprofile" hidden>My Profile</a>
     <a href="#new" data-v="new">New members <span class="ct" id="c-new" hidden></span></a>
     <a href="#online" data-v="online">Online now <span class="ct" id="c-online" hidden></span></a>
     <a href="#search" data-v="search">Search</a>
     <a href="#messenger" data-v="messenger">Messenger <span class="ct" id="c-msg" hidden></span></a>
     <a href="#hour" data-v="hour">The Eleventh Hour <span class="ct" id="c-hour" hidden></span><span class="hl">Same-day dates. Posts vanish when your time is up.</span></a>
-    <hr>
-    <a href="#settings/likes" data-v="likes">Likes <span class="ct" id="c-likes" hidden></span></a>
-    <a href="#settings/friends" data-v="friends">Friends <span class="ct" id="c-friends" hidden></span></a>
-    <a href="#settings/saved" data-v="saved">Saved</a>
-    <a href="#settings/profile/vals" data-v="vals">Validations <span class="ct" id="c-vals" hidden></span><span class="hl">Reviews from members you've met.</span></a>
+    <a href="#settings/likes" data-v="likes" hidden>Likes <span class="ct" id="c-likes" hidden></span></a>
+    <a href="#settings/friends" data-v="friends" hidden>Friends <span class="ct" id="c-friends" hidden></span></a>
+    <a href="#settings/saved" data-v="saved" hidden>Saved</a>
+    <a href="#settings/profile/vals" data-v="vals" hidden>Validations <span class="ct" id="c-vals" hidden></span><span class="hl">Reviews from members you've met.</span></a>
     <hr>
     <a href="#events" data-v="events">Parties &amp; Events <span class="ct" id="c-events" hidden></span></a>
     <a href="#partners" data-v="partners" id="navpartners" hidden>The Little Black Book</a>
@@ -409,6 +415,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 
     <!-- Members' feed (hidden until it opens) -->
     <section class="view" id="v-lounge">
+      <aside class="lg-rail" id="lgrail" aria-label="This week"></aside>
       <div class="fd">
         <div class="lg-top"></div>
         <h1 class="vh">The Lounge</h1>
@@ -952,7 +959,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     document.querySelectorAll('main > .view').forEach(s => s.classList.toggle('on', s.id === 'v-' + page));
     const sideKey = page === 'lounge' ? 'lounge' : page === 'messenger' ? 'messenger' : page === 'home' ? 'home' : page === 'events' ? 'events' : page === 'partners' ? 'partners' : page === 'musthaves' ? 'musthaves' : page === 'posts' ? v : page === 'browse' ? v : page === 'settings' ? (a === 'profile' ? (b === 'vals' ? 'vals' : 'myprofile') : a) : '';
     document.querySelectorAll('#side a').forEach(x => x.classList.toggle('on', x.dataset.v === sideKey));
-    document.querySelectorAll('[data-top]').forEach(x => x.classList.toggle('on', (x.dataset.top === 'search' && v === 'search') || (x.dataset.top === 'settings' && v === 'settings') || (x.dataset.top === 'messenger' && v === 'messenger') || (x.dataset.top === 'home' && v === 'home')));
+    document.querySelectorAll('[data-top]').forEach(x => x.classList.toggle('on', (x.dataset.top === 'search' && v === 'search') || (x.dataset.top === 'settings' && v === 'settings') || (x.dataset.top === 'messenger' && v === 'messenger') || (x.dataset.top === 'home' && (v === 'home' || v === 'lounge'))));
     closeMenu(); $('ndrop').hidden = true;
     if (page === 'browse') { lastList = '#' + v; $('mback').href = lastList; openBrowse(v); }
     if (page === 'home') openHome();
@@ -989,7 +996,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     $('topnav').hidden = false; $('side').hidden = false;
     buildForm();
     await loadMyPhotos();
-    try { const { data } = await sb.rpc('feed_ok'); feedOn = data === true; $('navlounge').hidden = !feedOn; } catch (e) { console.error(e); }
+    try { const { data } = await sb.rpc('feed_ok'); feedOn = data === true; $('navlounge').hidden = !feedOn; if (feedOn) document.querySelector('[data-top=home]').href = '#lounge'; } catch (e) { console.error(e); }
     refreshCounts();
     loadPartners();
     listenMessages();
@@ -1958,7 +1965,23 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   });
   $('fdscope').addEventListener('click', e => { const b = e.target.closest('[data-fs]'); if (!b) return; fdScope = b.dataset.fs; document.querySelectorAll('[data-fs]').forEach(x => x.classList.toggle('on', x === b)); loadFeed(); });
   $('fdmore').addEventListener('click', () => loadFeed(true));
+  // ---------- Lounge side panel ----------
+  async function loungeRail() {
+    const box = (lbl, body, href) => `<a class="lr-c" href="${href}"><div class="lr-k">${lbl}</div>${body}</a>`;
+    const empty = (lbl, t) => `<div class="lr-c"><div class="lr-k">${lbl}</div><p class="lr-e">${t}</p></div>`;
+    const [{ data: hot }, parts, { data: mh }] = await Promise.all([sb.rpc('feed_hot_couple'), loadPartners(), sb.from('must_haves').select('*').eq('live', true).order('sort')]);
+    const h = (hot || [])[0], day = Math.floor(Date.now() / 864e5), week = Math.floor((day + 3) / 7);
+    const pt = parts.length ? parts[day % parts.length] : null, af = (mh || []).length ? mh[week % mh.length] : null;
+    const paths = [h && h.photo_path].filter(Boolean), pp = pt && pt.photos[0] ? [pt.photos[0].path] : [];
+    const [a, b] = await Promise.all([paths.length ? sb.storage.from('feed-photos').createSignedUrls(paths, 3600) : { data: [] }, pp.length ? sb.storage.from('partner-photos').createSignedUrls(pp, 3600) : { data: [] }]);
+    const hu = ((a.data || [])[0] || {}).signedUrl, pu = ((b.data || [])[0] || {}).signedUrl;
+    $('lgrail').innerHTML =
+      (h ? box('Hottest couple this week', `<div class="lr-im"${hu ? ` style="background-image:url('${esc(hu)}')"` : ''}></div><div class="lr-n">${esc(h.username)}</div><div class="lr-s">${plural(h.keys, 'key')}</div>`, '#m/' + h.user_id) : empty('Hottest couple this week', 'The couple whose photo gets the most keys this week shows here.'))
+      + (pt ? box('Business spotlight', `<div class="lr-im"${pu ? ` style="background-image:url('${esc(pu)}')"` : ''}></div><div class="lr-n">${esc(pt.name)}</div><div class="lr-s">${esc(pt.city)}, ${esc(pt.state)}</div>${pt.perk ? `<div class="lr-p">For our members: ${esc(pt.perk)}</div>` : ''}`, '#partners/' + pt.id) : empty('Business spotlight', 'A place from The Little Black Book shows here.'))
+      + (af ? box('Affiliate of the week', `<div class="lr-n">${esc(af.name)}</div>${af.category ? `<div class="lr-s">${esc(af.category)}</div>` : ''}${af.blurb ? `<div class="lr-p">${esc(af.blurb.length > 140 ? af.blurb.slice(0, 137) + '…' : af.blurb)}</div>` : ''}`, '#musthaves') : empty('Affiliate of the week', "One of Mia's Must-Haves shows here."));
+  }
   function openLounge() {
+    loungeRail().catch(e => console.error(e));
     cards([me.id]).then(c => { const x = c[me.id]; $('fdme').style.backgroundImage = x && x.cover ? `url("${x.cover}")` : ''; $('fdme').textContent = x && x.cover ? '' : ((app && app.username) || '?')[0].toUpperCase(); });
     loadFeed();
   }
