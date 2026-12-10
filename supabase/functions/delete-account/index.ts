@@ -75,7 +75,7 @@ Deno.serve(async (req) => {
       if (await eraseSession(q.session_id)) await admin.from("id_erase_queue").delete().eq("session_id", q.session_id);
     }
 
-    for (const b of ["member-photos", "application-photos", "member-videos", "event-flyers", "message-photos", "feed-photos"]) await wipeFolder(admin, b, uid);
+    for (const b of ["member-photos", "application-photos", "member-videos", "event-flyers", "message-photos", "feed-photos", "partner-photos"]) await wipeFolder(admin, b, uid);
     // Private photos other members sent to this member
     const { data: got, error: ge } = await admin.from("messages").select("photo_path").eq("recipient_id", uid).not("photo_path", "is", null);
     if (ge) throw ge;

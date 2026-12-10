@@ -25,6 +25,13 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
 .btn:disabled,.out:disabled{opacity:.55;cursor:wait}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.note{min-height:24px;margin:12px 0 0;font-size:16px;color:var(--muted)}.note.err{color:#f2b3b3}.sm{font-size:15px;color:var(--muted)}
 .tabs{display:flex;justify-content:center;gap:10px;margin:28px 0 0;flex-wrap:wrap}.tabs .on{background:var(--gold);color:var(--bg)}.center{text-align:center}.card{max-width:480px;margin:34px auto 0}
 .ev{margin-top:14px}.nums{display:flex;gap:26px;margin-top:12px;flex-wrap:wrap}.nums b{display:block;font:400 30px 'Playfair Display',serif;color:var(--gold)}.nums span{font-size:15px}.pill{display:inline-block;border:1px solid var(--gs);border-radius:99px;padding:3px 12px;font-size:14px;color:var(--gold)}.check{display:flex;gap:12px;align-items:flex-start;color:var(--ink);font-size:16px;font-weight:300}.check input{width:22px;min-height:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#d9b77a}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.chips label{margin:0;position:relative}.chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--gs);border-radius:99px;color:var(--ink);font-size:16px;font-weight:300;cursor:pointer}.chips input:checked+span{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:400}.chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}.lg{margin:18px 0 0;font-size:16px;color:var(--gold);font-weight:400}.sec{border-top:1px solid var(--gs);margin-top:30px;padding-top:24px}
+.phs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:16px}.phs img{width:100%;height:140px;object-fit:cover;border-radius:10px;border:1px solid var(--gs);display:block;background:#140611}.phs .row{margin-top:8px;gap:6px}.phs .out{min-height:40px;padding:0 13px;font-size:14px}.phs p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.ex{margin:18px 0 44px;border:1px solid var(--gs);border-radius:18px;padding:24px;background:radial-gradient(ellipse at 50% -5%,#4a1c3f,var(--bg) 55%,var(--bg2));font-size:17px}.ex .h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.ex .h h3{font-size:clamp(34px,6vw,46px);color:var(--ink);margin-right:auto}.ex .pill{font-size:15px;border-color:var(--gold)}.ex .a{margin:6px 0 16px;color:var(--muted)}
+.ex .top{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:150px 150px;gap:10px}.ex .ph{border:1px solid rgba(217,183,122,.4);border-radius:14px;background:#140611 center/cover}.ex .top .ph:first-child{grid-row:span 2}.ex .car{position:relative;margin-top:10px}.ex .roll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ex .roll::-webkit-scrollbar{display:none}.ex .roll .ph{flex:0 0 min(210px,60vw);height:150px;scroll-snap-align:start}
+.ex .ar{position:absolute;top:52px;width:46px;height:46px;border:0;border-radius:50%;background:var(--gold);color:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0}.ex .ar.l{left:-12px}.ex .ar.r{right:-12px}
+.ex .perk{display:flex;flex-wrap:wrap;gap:4px 18px;border:1px solid var(--gold);border-radius:14px;padding:13px 18px;margin-top:18px;background:rgba(217,183,122,.12)}.ex .perk b,.ex dt{color:var(--gold);font-weight:400}.ex dl{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:18px 0 0;border-top:1px solid rgba(217,183,122,.4)}.ex dl div{padding:11px 0;border-bottom:1px solid rgba(217,183,122,.28)}.ex dt{font-size:15px}.ex dd{margin:0}.ex .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ex .acts span{border:1px solid var(--gold);border-radius:99px;padding:9px 18px;color:var(--gold);font-size:16px}.ex .acts .go{background:var(--gold);color:var(--bg);margin-left:auto;font-weight:400}
+@media(max-width:560px){.ex{padding:18px}.ex .top{grid-template-columns:1fr 1fr;grid-template-rows:190px 110px}.ex .top .ph:first-child{grid-row:auto;grid-column:span 2}.ex dl{grid-template-columns:1fr}.ex .acts .go{margin:0;width:100%;text-align:center}}
 .link{background:none;border:0;color:var(--gold);font:inherit;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:10px 0}footer{margin-top:60px;border-top:1px solid var(--gs);padding-top:18px;text-align:center;font-size:15px}footer a{margin:0 10px}
 </style>
 </head>
@@ -36,9 +43,19 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
   <p class="lead">The Outpost Unlocked is a private community of couples, ladies and gentlemen who love to travel, dine and stay out late. We'd love to send them to you.</p>
   <p class="off">25 places. Free for 6 months.</p>
   <div class="gets">
-    <div class="box"><h3>Your page</h3><p>Who you are, what you offer and a link to your site.</p></div>
+    <div class="box"><h3>Your page</h3><p>Your photos, your hours and a link that brings our members to you.</p></div>
     <div class="box"><h3>Your events</h3><p>Post them in a minute. Members see them and tell you they're coming.</p></div>
     <div class="box"><h3>Kind words</h3><p>Members share the places they love. We keep it kind.</p></div>
+  </div>
+  <h2 class="center">What our members will see</h2>
+  <div class="ex" aria-label="Example of a partner page">
+    <div class="h"><h3>Your Place Here</h3><span class="pill">Founding Partner</span></div>
+    <p class="a">A warm little club with a big dance floor and a kitchen that stays up late.</p>
+    <div class="top"><div class="ph" style="background-image:url(example/1.jpg)"></div><div class="ph" style="background-image:url(example/2.jpg)"></div><div class="ph" style="background-image:url(example/3.jpg)"></div></div>
+    <div class="car"><div class="roll" id="exroll"><div class="ph" style="background-image:url(example/5.jpg)"></div><div class="ph" style="background-image:url(example/4.jpg)"></div><div class="ph" style="background-image:url(example/6.jpg)"></div><div class="ph" style="background-image:url(example/7.jpg)"></div><div class="ph" style="background-image:url(example/8.jpg)"></div></div><button type="button" class="ar l" aria-label="Earlier photos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ar r" aria-label="More photos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="perk"><b>For our members</b><span>A welcome drink for each of you</span></div>
+    <dl><div><dt>Type</dt><dd>Off-premise club</dd></div><div><dt>Welcome</dt><dd>Couples, ladies, gentlemen</dd></div><div><dt>Open</dt><dd>Friday and Saturday, 9 PM to 2 AM</dd></div><div><dt>Cover</dt><dd>$60 a couple, $20 ladies</dd></div><div><dt>Dress</dt><dd>Black, or a little less</dd></div><div><dt>Inside</dt><dd>Dance floor, full bar, hot tub, late dinner</dd></div><div><dt>First time?</dt><dd>Ask for the 10 PM tour</dd></div><div><dt>Where</dt><dd>Houston, Texas</dd></div></dl>
+    <div class="acts" aria-hidden="true"><span>2 upcoming events</span><span>Visit their site</span><span class="go">Become a member</span></div>
   </div>
   <div class="box card">
     <form id="f-auth" novalidate>
@@ -81,15 +98,35 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
   </div>
 
   <div id="t-page" hidden>
+    <p class="lead" id="pstats" style="margin-top:24px" hidden></p>
     <form id="f-page" class="box" style="margin-top:34px" novalidate>
+      <h3>What members see</h3>
       <label for="pname">Business name</label><input id="pname" maxlength="80">
-      <div class="g2"><div><label for="pkind">What you are</label><select id="pkind"><option value="">Choose one</option><option>Resort</option><option>Club</option><option>Party host</option><option>Restaurant or bar</option><option>Hotel or house</option><option>Travel</option><option>Other</option></select></div><div><label for="pcontact">Your name (only we see it)</label><input id="pcontact" maxlength="80" autocomplete="name"></div></div>
-      <div class="g2"><div><label for="pcity">City</label><input id="pcity" maxlength="60"></div><div><label for="pstate">State or country</label><input id="pstate" maxlength="40"></div></div>
-      <label for="pweb">Website</label><input id="pweb" maxlength="200" inputmode="url" placeholder="https://">
+      <label for="pkind">What you are</label><select id="pkind"><option value="">Choose one</option><option value="On-premise club">Club, on-premise</option><option value="Off-premise club">Club, off-premise</option><option>Resort</option><option>Hotel or house</option><option>Party host</option><option>Restaurant or bar</option><option>Travel</option><option>Other</option></select>
       <label for="pabout">About you</label><textarea id="pabout" maxlength="600" placeholder="What makes your place worth the trip?"></textarea>
+      <div role="group" aria-labelledby="lwel"><p class="lg" id="lwel">Who's welcome</p><div class="chips"><label><input type="checkbox" name="welcome" value="Couples"><span>Couples</span></label><label><input type="checkbox" name="welcome" value="Ladies"><span>Ladies</span></label><label><input type="checkbox" name="welcome" value="Gentlemen"><span>Gentlemen</span></label></div></div>
+      <label for="phours">Days and hours</label><input id="phours" maxlength="160" placeholder="Friday and Saturday, 9 PM to 2 AM">
+      <div class="g2"><div><label for="pcover">Cover or prices (optional)</label><input id="pcover" maxlength="160" placeholder="$60 a couple, $20 ladies"></div><div><label for="pdress">Dress code (optional)</label><input id="pdress" maxlength="160" placeholder="Black, or a little less"></div></div>
+      <div role="group" aria-labelledby="lins"><p class="lg" id="lins">What's inside</p><div class="chips"><label><input type="checkbox" name="inside" value="Dance floor"><span>Dance floor</span></label><label><input type="checkbox" name="inside" value="Full bar"><span>Full bar</span></label><label><input type="checkbox" name="inside" value="BYOB"><span>BYOB</span></label><label><input type="checkbox" name="inside" value="Food"><span>Food</span></label><label><input type="checkbox" name="inside" value="Pool"><span>Pool</span></label><label><input type="checkbox" name="inside" value="Hot tub"><span>Hot tub</span></label><label><input type="checkbox" name="inside" value="Private rooms"><span>Private rooms</span></label><label><input type="checkbox" name="inside" value="Overnight rooms"><span>Overnight rooms</span></label><label><input type="checkbox" name="inside" value="Live music or shows"><span>Live music or shows</span></label><label><input type="checkbox" name="inside" value="Themed nights"><span>Themed nights</span></label><label><input type="checkbox" name="inside" value="Outdoor space"><span>Outdoor space</span></label><label><input type="checkbox" name="inside" value="Dressing room"><span>Dressing room</span></label></div></div>
+      <label for="pfirst">First visit (optional)</label><textarea id="pfirst" maxlength="300" style="min-height:80px" placeholder="Ask for the 10 PM tour. House rules, what to bring."></textarea>
       <label for="pperk">A treat for our members (optional)</label><input id="pperk" maxlength="160" placeholder="A welcome drink, 10% off, skip the line">
+      <div class="g2"><div><label for="pcity">City</label><input id="pcity" maxlength="60"></div><div><label for="pstate">State or country</label><input id="pstate" maxlength="40"></div></div>
+      <label for="paddr">Street address (optional)</label><input id="paddr" maxlength="160" autocomplete="street-address">
+      <label class="check"><input type="checkbox" id="pshow"><span>Show the street address to members</span></label>
+      <label for="pweb">Website</label><input id="pweb" maxlength="200" inputmode="url" placeholder="https://">
+      <label for="pjoin">Your membership page (optional)</label><input id="pjoin" maxlength="300" inputmode="url" placeholder="https://yoursite.com/join">
+      <p class="sm" style="margin:6px 0 0">Members get a "Become a member" button. Every visit carries our name, theoutpostunlocked, so you'll see who sent them.</p>
+      <div class="sec"><h3>Just between us</h3><p class="sm" style="margin:6px 0 0">Members never see this part.</p>
+      <div class="g2"><div><label for="pcontact">Owner or manager</label><input id="pcontact" maxlength="80" autocomplete="name"></div><div><label for="pphone">Phone</label><input id="pphone" type="tel" maxlength="25" autocomplete="tel"></div></div>
+      <div class="g2"><div><label for="pyears">Years in business (optional)</label><input id="pyears" maxlength="40"></div><div><label for="psoc">Facebook or Instagram (optional)</label><input id="psoc" maxlength="200"></div></div></div>
       <div class="row"><button class="btn" id="pgb" type="submit">Save</button></div><p class="note" id="pgn" role="status"></p>
     </form>
+    <div class="box" id="phbox" style="margin-top:24px" hidden><h3>Your photos</h3>
+      <p class="sm" style="margin:6px 0 0">At least 3, up to 12. The first 3 sit at the top and the rest go in a carousel. Please leave out guests' faces and nudity.</p>
+      <div class="phs" id="phs"></div>
+      <label for="pfile">Add photos</label><input id="pfile" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+      <p class="note" id="phn" role="status"></p>
+    </div>
   </div>
 
   <div id="t-acct" hidden><div class="box" style="margin-top:34px"><p id="acctem" style="margin-top:0"></p><div class="row"><button type="button" class="out" id="signout">Sign out</button><button type="button" class="out" id="delacct">Delete my account</button></div><p class="note" id="acctn" role="status"></p><p class="sm">Need help? <a href="mailto:support@theoutpostunlocked.com">support@theoutpostunlocked.com</a></p></div></div>
@@ -109,6 +146,9 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
   let me = null, p = null, evs = [], mode = 'up', edit = null, copyFly = null, recovering = false;
   const show = id => { ['s-out', 's-pw', 's-in', 'loading'].forEach(x => $(x).hidden = x !== id); };
   const pad = n => String(n).padStart(2, '0'), ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, hm = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
+
+  // The example page's photos flip through, round and round
+  document.querySelectorAll('.ex .ar').forEach(b => b.addEventListener('click', () => { const x = $('exroll'), d = b.classList.contains('l') ? -1 : 1, end = x.scrollWidth - x.clientWidth; x.scrollTo({ left: d > 0 && x.scrollLeft > end - 8 ? 0 : d < 0 && x.scrollLeft < 8 ? end : x.scrollLeft + d * 220, behavior: 'smooth' }); }));
 
   // ---------- sign in ----------
   function setMode(m) {
@@ -159,10 +199,13 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
     p = data; show('s-in'); header(); fillPage();
     tab(p && p.status === 'approved' ? 'events' : 'page');
   }
+  const goodPh = () => ((p && p.photos) || []).filter(h => h.review !== 'flagged').length;
   function header() {
+    const ck = (p && p.clicks) || {}, sent = (ck.join || 0) + (ck.site || 0);
+    $('pstats').hidden = !p || p.status !== 'approved'; $('pstats').textContent = `${sent} visit${sent === 1 ? '' : 's'} sent to you in the last 30 days. Saved by ${(p && p.saves) || 0}.`;
     $('hname').textContent = p ? p.name : 'Tell us about your place';
     const free = p && p.free_until ? new Date(p.free_until + 'T12:00:00').toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) : '';
-    $('hstat').textContent = !p ? 'A few details and we\'ll take a look.' : p.status === 'approved' ? 'Founding partner' + (free ? ' · free until ' + free : '') : p.status === 'pending' ? 'Thank you. We\'re looking over your page. Once we approve it, you can post events here.' : 'Your page isn\'t active. Please email support@theoutpostunlocked.com.';
+    $('hstat').textContent = !p ? 'A few details and we\'ll take a look.' : p.status === 'approved' ? 'Founding partner' + (free ? ' · free until ' + free : '') : p.status === 'pending' ? (goodPh() < 3 ? 'Almost there. Add at least 3 photos of your place.' : 'Thank you. We\'re looking over your page. Once we approve it, you can post events here.') : 'Your page isn\'t active. Please email support@theoutpostunlocked.com.';
     $('tabs').hidden = !p || p.status !== 'approved';
   }
   function tab(t) {
@@ -172,26 +215,75 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
     if (ok && t === 'events') loadEvs();
   }
   $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) tab(b.dataset.t); });
-  const PF = [['pname', 'name'], ['pkind', 'kind'], ['pcontact', 'contact_name'], ['pcity', 'city'], ['pstate', 'state'], ['pweb', 'website'], ['pabout', 'about'], ['pperk', 'perk']];
-  function fillPage() { PF.forEach(([i, k]) => $(i).value = (p && p[k]) || ''); $('pgb').textContent = p ? 'Save' : 'Send for approval'; }
+  const PF = [['pname', 'name'], ['pkind', 'kind'], ['pcontact', 'contact_name'], ['pcity', 'city'], ['pstate', 'state'], ['pweb', 'website'], ['pabout', 'about'], ['pperk', 'perk'], ['phours', 'hours'], ['pcover', 'cover'], ['pdress', 'dress'], ['pfirst', 'first_time'], ['paddr', 'address'], ['pjoin', 'join_url'], ['pphone', 'phone'], ['pyears', 'years'], ['psoc', 'socials']];
+  const picks = n => [...document.querySelectorAll(`[name=${n}]`)];
+  function fillPage() {
+    PF.forEach(([i, k]) => $(i).value = (p && p[k]) || ''); ['welcome', 'inside'].forEach(n => picks(n).forEach(x => x.checked = !!p && (p[n] || []).includes(x.value))); $('pshow').checked = !!(p && p.show_address);
+    $('pgb').textContent = p ? 'Save' : 'Save and add photos'; photos();
+  }
+  const url = (i, what) => { let w = v(i); if (w && !/^https?:\/\//i.test(w)) w = 'https://' + w; if (w && !/^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/i.test(w)) { $(i).focus(); say('pgn', 'Please check your ' + what + '.', true); return null; } return w; };
+  // Asks for the check, which approves most pages on the spot, then reads the page again
+  async function check() {
+    try { await sb.functions.invoke('check-partner', { body: {} }); } catch (er) { console.error(er); }
+    const { data, error } = await sb.rpc('partner_me'); if (error) throw error; const was = p && p.status; p = data; header(); photos(); return was !== 'approved' && p.status === 'approved';
+  }
   $('f-page').addEventListener('submit', async e => {
-    e.preventDefault();
-    for (const [i, n, m] of [['pname', 2, 'Please add your business name.'], ['pkind', 1, 'Please choose what you are.'], ['pcontact', 2, 'Please add your name.'], ['pcity', 2, 'Please add your city.'], ['pstate', 2, 'Please add your state or country.'], ['pabout', 20, 'Please tell us a little more about your place.']]) if (v(i).length < n) { $(i).focus(); return say('pgn', m, true); }
-    let web = v('pweb'); if (web && !/^https?:\/\//i.test(web)) web = 'https://' + web;
-    if (web && !/^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/i.test(web)) { $('pweb').focus(); return say('pgn', 'Please check your website address.', true); }
+    e.preventDefault(); if ($('pgb').disabled) return;
+    for (const [i, n, m] of [['pname', 2, 'Please add your business name.'], ['pkind', 1, 'Please choose what you are.'], ['pabout', 20, 'Please tell us a little more about your place.']]) if (v(i).length < n) { $(i).focus(); return say('pgn', m, true); }
+    if (!picks('welcome').some(x => x.checked)) { picks('welcome')[0].focus(); return say('pgn', 'Please choose who\'s welcome.', true); }
+    for (const [i, n, m] of [['phours', 2, 'Please add your days and hours.'], ['pcity', 2, 'Please add your city.'], ['pstate', 2, 'Please add your state or country.'], ['pcontact', 2, 'Please add the owner or manager\'s name.'], ['pphone', 7, 'Please add a phone number.']]) if (v(i).length < n) { $(i).focus(); return say('pgn', m, true); }
+    const web = url('pweb', 'website address'); if (web === null) return; const join = url('pjoin', 'membership page address'); if (join === null) return;
     $('pgb').disabled = true; say('pgn', 'Saving…');
-    const { error } = await sb.rpc('partner_save', { p_name: v('pname'), p_kind: v('pkind'), p_city: v('pcity'), p_state: v('pstate'), p_website: web, p_contact: v('pcontact'), p_about: v('pabout'), p_perk: v('pperk') });
-    $('pgb').disabled = false;
-    if (error) { console.error(error); return say('pgn', /member_account/.test(error.message) ? 'This email belongs to a member account. Please use a different email for your business.' : 'Could not save. Please try again.', true); }
-    const was = p && p.status; let { data } = await sb.rpc('partner_me');
-    if (data && data.status === 'pending') {   // most pages are approved on the spot
-      $('pgb').disabled = true; say('pgn', 'Checking your page…');
-      try { const { data: c } = await sb.functions.invoke('check-partner', { body: {} }); if (c && c.status === 'approved') ({ data } = await sb.rpc('partner_me')); } catch (er) { console.error(er); }
-      $('pgb').disabled = false;
+    try {
+      const body = Object.fromEntries(PF.map(([i, k]) => [k, v(i)])); Object.assign(body, { website: web, join_url: join, show_address: $('pshow').checked, welcome: picks('welcome').filter(x => x.checked).map(x => x.value), inside: picks('inside').filter(x => x.checked).map(x => x.value) });
+      const { error } = await sb.rpc('partner_save', { p: body }); if (error) throw error;
+      const was = p && p.status; let { data, error: e2 } = await sb.rpc('partner_me'); if (e2) throw e2; p = data;
+      if (goodPh() < 3) { header(); fillPage(); say('pgn', 'Saved.'); tab('page'); say('phn', 'Now add at least 3 photos.'); return $('phbox').scrollIntoView({ behavior: 'smooth' }); }
+      if (p.status === 'pending') { say('pgn', 'Checking your page…'); await check(); }
+      header(); fillPage();
+      say('pgn', p.status === 'approved' ? (was === 'approved' ? 'Saved. Members see it now.' : 'You\'re in. Tap My events to add your first one.') : was === 'approved' ? 'Saved. We\'ll take a quick look at your changes.' : 'Got it. We\'ll be in touch soon.');
+      tab('page'); scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (error) { console.error(error); say('pgn', /member_account/.test(error.message) ? 'This email belongs to a member account. Please use a different email for your business.' : 'Could not save. Please try again.', true); }
+    finally { $('pgb').disabled = false; }
+  });
+
+  // ---------- photos ----------
+  let phUrls = {};
+  async function photos() {
+    const l = (p && p.photos) || []; $('phbox').hidden = !p; if (!p) return;
+    const need = l.map(h => h.path).filter(x => !phUrls[x]);
+    if (need.length) { const { data } = await sb.storage.from('partner-photos').createSignedUrls(need, 3600); (data || []).forEach(x => { if (x.signedUrl) phUrls[x.path] = x.signedUrl; }); }
+    $('phs').innerHTML = l.map((h, i) => `<div data-id="${h.id}"><img alt="Photo ${i + 1}" src="${esc(phUrls[h.path] || '')}">${h.review === 'flagged' ? `<p>Members can't see this one: ${esc(h.notes || '')}</p>` : h.review === 'pending' ? '<p>Being checked</p>' : i < 3 ? '<p>Top of your page</p>' : '<p>Carousel</p>'}<div class="row">${i ? '<button type="button" class="out" data-p="first">Make first</button>' : ''}<button type="button" class="out" data-p="del">Remove</button></div></div>`).join('');
+    $('pfile').disabled = l.length >= 12;
+  }
+  const reload = async () => { const { data, error } = await sb.rpc('partner_me'); if (error) throw error; p = data; header(); await photos(); };
+  $('pfile').addEventListener('change', async () => {
+    const room = 12 - p.photos.length, all = [...$('pfile').files], fs = all.slice(0, room); $('pfile').value = ''; if (!fs.length) return;
+    $('pfile').disabled = true; let bad = 0;
+    for (const [i, f] of fs.entries()) {
+      say('phn', `Adding photo ${i + 1} of ${fs.length}…`); let path = null;
+      try {
+        const img = await shrink(f); path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+        let { error } = await sb.storage.from('partner-photos').upload(path, img, { contentType: 'image/jpeg' }); if (error) { path = null; throw error; }
+        ({ error } = await sb.rpc('partner_photo_add', { p_path: path })); if (error) throw error;
+      } catch (er) { console.error(er); bad++; if (path) await sb.storage.from('partner-photos').remove([path]); }
     }
-    p = data; header(); fillPage();
-    say('pgn', p.status === 'approved' ? (was === 'approved' ? 'Saved. Members see it now.' : 'You\'re in. Tap My events to add your first one.') : was === 'approved' ? 'Saved. We\'ll take a quick look at your changes.' : 'Got it. We\'ll be in touch soon.');
-    tab('page'); scrollTo({ top: 0, behavior: 'smooth' });
+    try {
+      await reload(); $('pfile').disabled = true; say('phn', 'Checking your photos…'); const now = await check(), fl = p.photos.filter(h => h.review === 'flagged').length;
+      if (now) tab('page');
+      say('phn', bad ? (bad === 1 ? 'One photo' : bad + ' photos') + ' could not be added. Please try another.' : fl ? 'Some photos can\'t be shown. See the notes under them.' : goodPh() < 3 ? 'Add ' + (3 - goodPh()) + ' more.' : p.status === 'approved' ? (now ? 'You\'re in. Tap My events at the top to add your first one.' : 'Your photos are live.') : 'Got it. We\'re looking over your page.', !!bad || !!fl);
+      if (all.length > room && !bad && !fl) say('phn', 'You have 12 photos, which is the most a page can hold.');
+    } catch (er) { console.error(er); say('phn', 'Could not refresh. Please reload the page.', true); }
+    $('pfile').disabled = p.photos.length >= 12;
+  });
+  $('phs').addEventListener('click', async e => {
+    const b = e.target.closest('[data-p]'); if (!b) return; const id = b.closest('[data-id]').dataset.id;
+    if (b.dataset.p === 'del' && b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again'; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'Remove'; }, 4000); return; }
+    b.disabled = true; say('phn', '');
+    const { data, error } = await sb.rpc(b.dataset.p === 'del' ? 'partner_photo_remove' : 'partner_photo_first', { p_id: id });
+    if (error) { console.error(error); b.disabled = false; return say('phn', /min_photos/.test(error.message) ? 'Your page needs at least 3 photos. Add another first.' : 'Could not save. Please try again.', true); }
+    if (data) await sb.storage.from('partner-photos').remove([data]);
+    try { await reload(); } catch (er) { console.error(er); }
   });
 
   // ---------- events ----------

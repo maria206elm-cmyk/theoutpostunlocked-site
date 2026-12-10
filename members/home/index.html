@@ -175,6 +175,19 @@ body.lounge .lg-bg{display:block}
 .vids figure.big .vwrap{flex:1;min-height:0}.vids figure.big video{height:100%;max-height:none;aspect-ratio:auto;object-fit:contain}
 .vids figcaption{display:flex;gap:6px;padding:6px;flex-wrap:wrap}
 .vids figcaption button{flex:1;min-height:34px;border:1px solid var(--gold-soft);border-radius:999px;background:transparent;color:var(--gold);font-size:10px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+.pt-f{display:flex;gap:10px;margin-top:18px}.pt-f [aria-pressed=true]{background:var(--gold);color:var(--bg)}
+.pt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px;margin-top:22px}
+.pt-c{display:block;border:1px solid var(--gold-soft);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;background:rgba(28,9,24,.45)}.pt-c .im{height:190px;background:#140611 center/cover}.pt-c .tx{padding:16px 18px}.pt-c h3{font:400 26px/1.2 'Playfair Display',serif;margin:0}.pt-c .w{color:var(--gold);font-size:16px;margin-top:4px}.pt-c .d{font-size:16px;margin-top:8px}
+#ptone{max-width:940px;font-size:18px;line-height:1.5}.pt-back{color:var(--gold);font-size:16px;display:inline-flex;min-height:44px;align-items:center}
+.pt-h{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}.pt-h h1{font-size:clamp(36px,6vw,54px);margin-right:auto}.pt-b{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--gold);border-radius:99px;color:var(--gold);font-size:15px;padding:5px 15px}.pt-about{color:#e6d3de;margin:8px 0 18px;white-space:pre-line;overflow-wrap:anywhere}
+.pt-top{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:176px 176px;gap:12px}.pt-ph{padding:0;border:1px solid rgba(217,183,122,.4);border-radius:14px;background:#140611 center/cover;cursor:pointer;min-height:0}.pt-top .pt-ph:first-child{grid-row:span 2}.pt-top.one{grid-template-columns:1fr}
+.pt-car{position:relative;margin-top:12px}.pt-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pt-row::-webkit-scrollbar{display:none}.pt-row .pt-ph{flex:0 0 min(238px,62vw);height:168px;scroll-snap-align:start}
+.pt-ar{position:absolute;top:60px;width:48px;height:48px;border:0;border-radius:50%;background:var(--gold);color:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0}.pt-ar.l{left:-14px}.pt-ar.r{right:-14px}.pt-dots{display:flex;gap:9px;justify-content:center;margin-top:13px}.pt-dots i{width:9px;height:9px;border-radius:50%;background:rgba(217,183,122,.35)}.pt-dots i.on{background:var(--gold)}
+.pt-perk{display:flex;flex-wrap:wrap;gap:4px 20px;border:1px solid var(--gold);border-radius:14px;padding:15px 20px;margin-top:22px;background:rgba(217,183,122,.12)}.pt-perk b,.pt-g dt{color:var(--gold);font-weight:400}
+.pt-g{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;border-top:1px solid rgba(217,183,122,.4);margin:22px 0 0}.pt-g div{padding:13px 0;border-bottom:1px solid rgba(217,183,122,.28);overflow-wrap:anywhere}.pt-g dt{font-size:15px}.pt-g dd{margin:0;white-space:pre-line}
+.pt-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.pt-act>*{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid var(--gold);border-radius:99px;background:none;color:var(--gold);font:400 17px Montserrat,sans-serif;cursor:pointer;text-decoration:none}.pt-act .go{background:var(--gold);color:var(--bg);margin-left:auto}
+.pt-big{position:fixed;inset:0;z-index:40;background:rgba(12,4,10,.94);display:grid;place-items:center;padding:20px;border:0;width:100%;cursor:zoom-out}.pt-big img{max-width:100%;max-height:92vh;border-radius:10px}
+@media(max-width:700px){.pt-top{grid-template-columns:1fr 1fr;grid-template-rows:210px 120px}.pt-top .pt-ph:first-child{grid-row:auto;grid-column:span 2}.pt-g{grid-template-columns:1fr}.pt-act .go{margin-left:0;width:100%;justify-content:center}.pt-ar.l{left:-6px}.pt-ar.r{right:-6px}}
 .ev{border:1px solid var(--gold-soft);padding:18px 20px;margin-top:14px}
 .ev h3{font:400 22px 'Playfair Display',serif;margin:0}
 .ev .fly{width:100%;max-width:420px;max-height:520px;object-fit:contain;display:block;margin:0 0 14px;border:1px solid var(--gold-soft);background:#140611}
@@ -473,9 +486,11 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 
     <!-- Partners: clubs, resorts and hosts (hidden until there is one) -->
     <section class="view" id="v-partners">
-      <h1>The Little Black Book</h1>
+      <div id="ptall"><h1>The Little Black Book</h1>
       <p class="lead">Places that welcome our members.</p>
-      <div id="ptlist"></div>
+      <div class="pt-f" id="ptf" hidden><button type="button" class="fd-chip" data-on="" aria-pressed="true">All</button><button type="button" class="fd-chip" data-on="1" aria-pressed="false">Saved</button></div>
+      <div id="ptlist"></div></div>
+      <div id="ptone" hidden></div>
     </section>
 
     <!-- Mia's Must-Haves -->
@@ -940,7 +955,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (page === 'messenger') openMessenger(a);
     if (page === 'posts') openPosts(v);
     if (page === 'events') openEvents();
-    if (page === 'partners') openPartners();
+    if (page === 'partners') openPartners(a);
     if (page === 'musthaves') openMustHaves();
     if (page === 'member' && a) member(a);
     if (page === 'settings') openSettings(a, b);
@@ -1709,11 +1724,58 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (!ptRows || fresh) { const { data, error } = await sb.rpc('partner_list'); if (error) console.error(error); ptRows = data || []; $('navpartners').hidden = !ptRows.length; }
     return ptRows;
   }
-  async function openPartners() {
-    const list = await loadPartners(true);
-    $('ptlist').innerHTML = list.length ? list.map(p => `<div class="ev"><h3>${esc(p.name)}</h3><div class="w">${esc(p.kind)} · ${esc(p.city)}, ${esc(p.state)}</div><div class="d">${esc(p.about)}</div>
-      ${p.perk ? `<div class="s" style="margin-top:10px;color:var(--gold)">For our members: ${esc(p.perk)}</div>` : ''}
-      <div class="actbar">${/^https?:\/\//i.test(p.website || '') ? `<a class="btn-out" href="${esc(p.website)}" target="_blank" rel="noopener noreferrer">Visit their site</a>` : ''}${p.upcoming ? `<a class="btn-out" href="#events">${p.upcoming} upcoming event${p.upcoming === 1 ? '' : 's'}</a>` : ''}</div></div>`).join('') : none('New places are on their way.');
+  const ptUrls = async list => { const ps = list.flatMap(p => p.photos.map(h => h.path)), { data } = ps.length ? await sb.storage.from('partner-photos').createSignedUrls(ps, 3600) : { data: [] }; return Object.fromEntries((data || []).map(x => [x.path, x.signedUrl])); };
+  // Every link out carries our name, so the business can see who sent the visit. Nothing about the member goes along.
+  const ptLink = u => { try { const x = new URL(u); if (!/^https?:$/.test(x.protocol)) return ''; x.searchParams.set('ref', 'theoutpostunlocked'); x.searchParams.set('utm_source', 'theoutpostunlocked'); x.searchParams.set('utm_medium', 'referral'); x.searchParams.set('utm_campaign', 'little_black_book'); return x.href; } catch { return ''; } };
+  const bg = u => u ? ` style="background-image:url('${esc(u)}')"` : '';
+  let ptSaved = false;
+  async function openPartners(id) {
+    $('ptall').hidden = !!id; $('ptone').hidden = !id;
+    const list = await loadPartners(true), urls = await ptUrls(id ? list.filter(p => p.id === id) : list.map(p => ({ photos: p.photos.slice(0, 1) })));
+    if ((location.hash.slice(1).split('/')[1] || '') !== (id || '')) return;   // moved on meanwhile
+    if (id) return openPartner(list.find(p => p.id === id), urls);
+    $('ptf').hidden = !list.some(p => p.saved); if ($('ptf').hidden) ptSaved = false;
+    const draw = () => {
+      $('ptf').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(!!b.dataset.on === ptSaved)));
+      const l = list.filter(p => !ptSaved || p.saved);
+      $('ptlist').innerHTML = l.length ? '<div class="pt-grid">' + l.map(p => `<a class="pt-c" href="#partners/${p.id}"><div class="im"${bg(p.photos[0] && urls[p.photos[0].path])}></div><div class="tx"><h3>${esc(p.name)}</h3><div class="w">${esc(p.kind)} · ${esc(p.city)}, ${esc(p.state)}</div>${p.perk ? `<div class="d">For our members: ${esc(p.perk)}</div>` : ''}</div></a>`).join('') + '</div>' : none('New places are on their way.');
+    };
+    $('ptf').onclick = e => { const b = e.target.closest('button'); if (b) { ptSaved = !!b.dataset.on; draw(); } };
+    draw();
+  }
+  async function openPartner(p, urls) {
+    const el = $('ptone');
+    if (!p) { el.innerHTML = '<a class="pt-back" href="#partners">All places</a>' + none('This place isn\'t listed right now.'); return; }
+    const ph = p.photos.filter(h => urls[h.path]), pic = h => `<button type="button" class="pt-ph" data-big="${esc(urls[h.path])}" aria-label="See photo larger"${bg(urls[h.path])}></button>`;
+    const top = ph.slice(0, 3), more = ph.slice(3), site = ptLink(p.website), join = ptLink(p.join_url);
+    const arrow = (c, d, t) => `<button type="button" class="pt-ar ${c}" aria-label="${t}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${d}"/></svg></button>`;
+    const rows = [['Type', p.kind], ['Welcome', p.welcome.join(', ')], ['Open', p.hours], ['Cover', p.cover], ['Dress', p.dress], ['Inside', p.inside.join(', ')], ['First time?', p.first_time], ['Where', p.address ? p.address + '\n' + p.city + ', ' + p.state : p.city + ', ' + p.state]].filter(x => x[1]);
+    el.innerHTML = `<a class="pt-back" href="#partners">The Little Black Book</a>
+      <div class="pt-h"><h1>${esc(p.name)}</h1>${p.founding ? '<span class="pt-b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="6" r="4"/><circle cx="12" cy="6" r="1.2"/><path d="M12 10V22M12 17h4v3M12 21h3"/></svg>Founding Partner</span>' : ''}</div>
+      <p class="pt-about">${esc(p.about)}</p>
+      ${top.length ? `<div class="pt-top${top.length < 3 ? ' one' : ''}">${(top.length < 3 ? top.slice(0, 1) : top).map(pic).join('')}</div>` : ''}
+      ${more.length ? `<div class="pt-car"><div class="pt-row">${more.map(pic).join('')}</div>${arrow('l', 'M15 5l-7 7 7 7', 'Earlier photos')}${arrow('r', 'M9 5l7 7-7 7', 'More photos')}<div class="pt-dots"></div></div>` : ''}
+      ${p.perk ? `<div class="pt-perk"><b>For our members</b><span>${esc(p.perk)}</span></div>` : ''}
+      <dl class="pt-g">${rows.map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
+      <div class="pt-act">${p.upcoming ? `<button type="button" data-a="evs">${p.upcoming} upcoming event${p.upcoming === 1 ? '' : 's'}</button>` : ''}${site ? `<a href="${esc(site)}" data-go="site" target="_blank" rel="noopener" referrerpolicy="origin">Visit their site</a>` : ''}<button type="button" data-a="keep">${p.saved ? 'Saved' : 'Save'}</button>${join ? `<a class="go" href="${esc(join)}" data-go="join" target="_blank" rel="noopener" referrerpolicy="origin">Become a member at ${esc(p.name)}</a>` : ''}</div>
+      <div id="ptevs"></div>`;
+    const row = el.querySelector('.pt-row');
+    if (row) {
+      const car = row.parentNode, dots = car.querySelector('.pt-dots'), pages = () => Math.max(1, Math.ceil((row.scrollWidth - 4) / row.clientWidth));
+      const mark = () => { const n = pages(), end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4, i = n > 1 && end ? n - 1 : Math.round(row.scrollLeft / row.clientWidth); dots.innerHTML = n > 1 ? Array.from({ length: n }, (_, k) => `<i${k === i ? ' class="on"' : ''}></i>`).join('') : ''; car.querySelector('.l').hidden = n < 2 || row.scrollLeft < 4; car.querySelector('.r').hidden = n < 2 || end; };
+      car.querySelector('.l').onclick = () => row.scrollBy({ left: -row.clientWidth * .9, behavior: 'smooth' }); car.querySelector('.r').onclick = () => row.scrollBy({ left: row.clientWidth * .9, behavior: 'smooth' });
+      row.addEventListener('scroll', mark, { passive: true }); new ResizeObserver(mark).observe(row);
+    }
+    el.onclick = async e => {
+      const big = e.target.closest('[data-big]'), go = e.target.closest('[data-go]'), a = e.target.closest('[data-a]');
+      if (big) { const b = document.createElement('button'); b.type = 'button'; b.className = 'pt-big'; b.setAttribute('aria-label', 'Close photo'); const im = new Image(); im.alt = ''; im.src = big.dataset.big; b.append(im); b.onclick = () => b.remove(); b.onkeydown = k => { if (k.key === 'Escape') b.remove(); }; document.body.append(b); b.focus(); }
+      if (go) sb.rpc('partner_click', { p_id: p.id, p_kind: go.dataset.go }).then(({ error }) => error && console.error(error));
+      const ev = e.target.closest('[data-ev]'); if (ev) { await eventAction(ev); showEvs(); }
+      if (a && a.dataset.a === 'evs') $('ptevs').scrollIntoView({ behavior: 'smooth' });
+      if (a && a.dataset.a === 'keep') { const { error } = await sb.rpc('partner_keep', { p_id: p.id, p_on: !p.saved }); if (error) { console.error(error); return; } p.saved = !p.saved; a.textContent = p.saved ? 'Saved' : 'Save'; }
+    };
+    const showEvs = async () => { const { data } = await sb.from('events').select('*').eq('host_id', p.id).eq('status', 'approved').gt('ends_at', new Date().toISOString()).order('starts_at').limit(20), h = data && data.length ? '<h2>Upcoming</h2>' + await eventCards(data) : ''; if ($('ptevs')) $('ptevs').innerHTML = h; };
+    if (p.upcoming) showEvs();
   }
 
   // ---------- Parties & Events ----------
@@ -1734,7 +1796,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     return evs.map(e => {
       const r = (rs || []).filter(x => x.event_id === e.id), going = r.filter(x => x.status === 'going').length, int = r.filter(x => x.status === 'interested').length;
       const mineR = r.find(x => x.user_id === me.id), h = hosts[e.host_id];
-      const host = e.host_id === me.id ? 'You' : h ? `<a href="#m/${e.host_id}" style="color:var(--gold)">${esc(h.username)}</a>` : partners[e.host_id] ? `<a href="#partners" style="color:var(--gold)">${esc(partners[e.host_id])}</a>` : 'A member';
+      const host = e.host_id === me.id ? 'You' : h ? `<a href="#m/${e.host_id}" style="color:var(--gold)">${esc(h.username)}</a>` : partners[e.host_id] ? `<a href="#partners/${e.host_id}" style="color:var(--gold)">${esc(partners[e.host_id])}</a>` : 'A member';
       const status = e.status === 'approved' ? '' : `<span class="dtag">Taken down</span> `;
       const acts = e.status !== 'approved' || e.host_id === me.id
         ? (e.host_id === me.id ? `<button type="button" class="btn-out" data-ev="del" data-id="${e.id}">Remove</button>` : '')

@@ -200,13 +200,25 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     if (error) { $('dn').textContent = 'Could not load partners.'; console.error(error); return; }
     const w = data.filter(p => p.status === 'pending').length;
     $('dn').textContent = data.length ? data.filter(p => p.status === 'approved').length + ' partner' + (data.filter(p => p.status === 'approved').length === 1 ? '' : 's') + (w ? ' · ' + w + ' waiting for you' : '') : 'No partners yet.';
+    const paths = data.flatMap(p => p.photos.map(h => h.path)), { data: su } = paths.length ? await sb.storage.from('partner-photos').createSignedUrls(paths, 900) : { data: [] };
+    const urls = Object.fromEntries((su || []).map(x => [x.path, x.signedUrl]));
     const PS = { pending: 'Waiting for you', approved: 'Approved', suspended: 'Suspended', declined: 'Declined' };
     for (const p of data) {
       const el = document.createElement('article'); el.className = 'card';
       el.innerHTML = `<div><span class="pill">${PS[p.status]}</span></div><h2 class="name" style="margin-top:12px">${esc(p.name)}</h2><p>${esc(p.kind)} · ${esc(p.city)}, ${esc(p.state)}</p>
         <p>${esc(p.contact_name)} · ${esc(p.email)}${/^https?:\/\//i.test(p.website || '') ? ` · <a href="${esc(p.website)}" target="_blank" rel="noopener noreferrer">${esc(p.website)}</a>` : ''}</p>
-        <p style="white-space:pre-wrap">${esc(p.about)}</p>${p.perk ? `<p>For members: ${esc(p.perk)}</p>` : ''}${p.review_notes ? `<p>${p.status === 'pending' ? 'Why it\'s waiting: ' : ''}${esc(p.review_notes)}</p>` : ''}${p.free_until ? `<p>Free until ${esc(p.free_until)}</p>` : ''}
+        <p>${esc([p.phone, p.years && 'In business: ' + p.years, p.socials].filter(Boolean).join(' · '))}</p>
+        <p style="white-space:pre-wrap">${esc(p.about)}</p>
+        ${[['For members', p.perk], ['Welcome', p.welcome.join(', ')], ['Open', p.hours], ['Cover', p.cover], ['Dress', p.dress], ['Inside', p.inside.join(', ')], ['First time?', p.first_time], ['Address', p.address && p.address + (p.show_address ? '' : ' (members don\'t see it)')], ['Membership link', p.join_url], ['Visits we sent', p.clicks || '']].filter(x => x[1]).map(x => `<p>${x[0]}: ${esc(x[1])}</p>`).join('')}
+        ${p.photos.length ? `<div style="display:flex;flex-wrap:wrap;gap:12px">${p.photos.map(h => `<div data-ph="${h.id}" style="width:220px"><img alt="" src="${esc(urls[h.path] || '')}" style="width:220px;height:150px;object-fit:cover;border-radius:10px;display:block">${h.review === 'ok' ? '' : `<p class="note">${h.review === 'pending' ? 'Not checked yet' : 'Held back: ' + esc(h.notes || '')}</p><button class="btn-out" type="button" data-po="1">Allow</button> `}<button class="btn-out" type="button" data-po="">Remove</button></div>`).join('')}</div>` : ''}
+        ${p.review_notes ? `<p>${p.status === 'pending' ? 'Why it\'s waiting: ' : ''}${esc(p.review_notes)}</p>` : ''}${p.free_until ? `<p>Free until ${esc(p.free_until)}</p>` : ''}
         ${btnRow(p.status === 'approved' ? '<button class="btn-out" type="button" data-pt="suspended">Suspend</button>' : '<button class="btn-out" type="button" data-pt="approved">Approve</button>' + (p.status === 'pending' ? '<button class="btn-out" type="button" data-pt="declined">Decline</button>' : ''))}<p class="note"></p>`;
+      el.querySelectorAll('[data-po]').forEach(b => b.addEventListener('click', async () => {
+        const box = b.closest('[data-ph]'); b.disabled = true;
+        const { data: gone, error: err } = await sb.rpc('partner_photo_review', { p_id: box.dataset.ph, p_ok: !!b.dataset.po });
+        if (err) { console.error(err); b.disabled = false; return; }
+        if (gone) { await sb.storage.from('partner-photos').remove([gone]); box.remove(); } else box.querySelectorAll('.note,[data-po="1"]').forEach(x => x.remove());
+      }));
       el.querySelectorAll('[data-pt]').forEach(b => b.addEventListener('click', async () => {
         const out = el.querySelector('.note'); el.querySelectorAll('button').forEach(x => x.disabled = true);
         const { error: err } = await sb.rpc('partner_set_status', { p_id: p.id, p_status: b.dataset.pt });
