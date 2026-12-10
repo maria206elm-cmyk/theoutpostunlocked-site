@@ -45,11 +45,14 @@ button:hover,button:focus-visible{filter:brightness(1.08);outline:2px solid var(
 .who+form{margin-top:16px}
 #intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#4a1c3f 0%,#2a0f24 55%,#1c0918 100%);transition:opacity .8s ease,visibility .8s;cursor:pointer}
 #intro.gone{opacity:0;visibility:hidden}
-#intro .emblem{width:min(62vw,360px);animation:introIn .9s ease both}
-#intro .key{transform-box:view-box;transform-origin:250px 250px;animation:clink 1.2s ease-in-out 2.7s both}
+#intro .emblem{width:min(62vw,360px)}
+#intro .key{transform-box:view-box;transform-origin:250px 250px;animation:turn 1.3s cubic-bezier(.6,0,.3,1) 1.2s both}
+#intro svg{animation:introIn .9s ease both,unlock .7s ease-out 2.5s}
 @keyframes introIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-@keyframes clink{0%{transform:scaleX(1)}20%{transform:scaleX(.1)}26%{transform:scaleX(.1)}44%{transform:scaleX(1)}50%{transform:scaleX(1)}70%{transform:scaleX(.1)}76%{transform:scaleX(.1)}94%{transform:scaleX(1)}100%{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){#intro .emblem,#intro .key{animation:none}}
+/* The key turns in the lock, then the whole emblem clicks open */
+@keyframes turn{0%{transform:none}50%{transform:scaleX(.08)}92%{transform:scaleX(1.04)}100%{transform:none}}
+@keyframes unlock{0%{transform:none;filter:none}12%{transform:translateY(4px) scale(.985)}26%{transform:scale(1.03);filter:drop-shadow(0 0 26px rgba(233,200,140,.95))}100%{transform:none;filter:drop-shadow(0 0 6px rgba(233,200,140,.2))}}
+@media(prefers-reduced-motion:reduce){#intro svg,#intro .key{animation:none}}
 
 .sub{text-wrap:balance}
 html{background:#1c0918}
@@ -158,7 +161,9 @@ button.lnk:hover,button.lnk:focus-visible,.links a:hover{filter:none;outline:non
 <script>
 (()=>{const intro=document.getElementById('intro');const src=document.querySelector('body > .emblem');const c=src.cloneNode(true);
 c.querySelectorAll('[id]').forEach(n=>{const o=n.id;n.id='i-'+o;c.querySelectorAll('[href="#'+o+'"]').forEach(u=>u.setAttribute('href','#i-'+o))});
-intro.append(c);const go=()=>{intro.classList.add('gone');document.body.classList.add('found');setTimeout(()=>intro.remove(),900)};const t=setTimeout(go,4200);intro.addEventListener('click',()=>{clearTimeout(t);go()})})();
+intro.append(c);const go=()=>{intro.classList.add('gone');document.body.classList.add('found');setTimeout(()=>intro.remove(),900)};// Lock-click sound: only when the visitor taps the emblem, so a discreet visit stays silent
+const clickSound=()=>{try{const x=new (window.AudioContext||window.webkitAudioContext)();[0,.1].forEach((at,n)=>{const len=x.sampleRate*.05,b=x.createBuffer(1,len,x.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,12);const q=x.createBufferSource(),f=x.createBiquadFilter(),g=x.createGain();q.buffer=b;f.type='bandpass';f.frequency.value=n?1500:2600;f.Q.value=2;g.gain.value=n?.9:.5;q.connect(f).connect(g).connect(x.destination);q.start(x.currentTime+at)})}catch(e){}};
+const t=setTimeout(go,3300);intro.addEventListener('click',()=>{clearTimeout(t);clickSound();go()})})();
 const SUPABASE_URL = 'https://vrecuusytqnomclezbeo.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZyZWN1dXN5dHFub21jbGV6YmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzODgyMjgsImV4cCI6MjExMTk2NDIyOH0.Adldn1Q5BLm4CfD4O4aC6dWFTaCbi5K2zhYwdPOD5mM';
 const note = document.getElementById('note2') || document.getElementById('note');
