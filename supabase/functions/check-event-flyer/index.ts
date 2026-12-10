@@ -75,7 +75,9 @@ Deno.serve(async (req) => {
     const text = (out.content || []).find((c: any) => c.type === "text");
     const res = JSON.parse(text.text);
     const problems: string[] = [];
-    if (res.contact_info) problems.push("Contact details, a link or a QR code");
+    // A partner business may show its website or phone on its own flyer; members may not
+    const { data: partner } = await admin.from("partners").select("id").eq("id", ev.host_id).eq("status", "approved").maybeSingle();
+    if (res.contact_info && !partner) problems.push("Contact details, a link or a QR code");
     if (res.adult) problems.push("Nudity or sexual content");
     if (res.minor_present) problems.push("Someone who may be under 18");
     const upd = {

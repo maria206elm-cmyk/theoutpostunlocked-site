@@ -86,6 +86,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       <button class="tab" data-s="mphotos">Photos to review</button>
       <button class="tab" data-s="mvideos">Videos to review</button>
       <button class="tab" data-s="feed">Feed to review</button>
+      <button class="tab" data-s="partners">Partners</button>
       <button class="tab" data-s="events">Events</button>
       <button class="tab" data-s="musthaves">Must-Haves</button>
     </div>
@@ -193,6 +194,29 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     document.querySelector('[data-s="mphotos"]').textContent = 'Photos to review' + (count ? ' (' + count + ')' : '');
   }
 
+  // Clubs, resorts and hosts
+  async function loadPartners() {
+    const { data, error } = await sb.rpc('partner_admin_list');
+    if (error) { $('dn').textContent = 'Could not load partners.'; console.error(error); return; }
+    const w = data.filter(p => p.status === 'pending').length;
+    $('dn').textContent = data.length ? data.filter(p => p.status === 'approved').length + ' partner' + (data.filter(p => p.status === 'approved').length === 1 ? '' : 's') + (w ? ' · ' + w + ' waiting for you' : '') : 'No partners yet.';
+    const PS = { pending: 'Waiting for you', approved: 'Approved', suspended: 'Suspended', declined: 'Declined' };
+    for (const p of data) {
+      const el = document.createElement('article'); el.className = 'card';
+      el.innerHTML = `<div><span class="pill">${PS[p.status]}</span></div><h2 class="name" style="margin-top:12px">${esc(p.name)}</h2><p>${esc(p.kind)} · ${esc(p.city)}, ${esc(p.state)}</p>
+        <p>${esc(p.contact_name)} · ${esc(p.email)}${/^https?:\/\//i.test(p.website || '') ? ` · <a href="${esc(p.website)}" target="_blank" rel="noopener noreferrer">${esc(p.website)}</a>` : ''}</p>
+        <p style="white-space:pre-wrap">${esc(p.about)}</p>${p.perk ? `<p>For members: ${esc(p.perk)}</p>` : ''}${p.free_until ? `<p>Free until ${esc(p.free_until)}</p>` : ''}
+        ${btnRow(p.status === 'approved' ? '<button class="btn-out" type="button" data-pt="suspended">Suspend</button>' : '<button class="btn-out" type="button" data-pt="approved">Approve</button>' + (p.status === 'pending' ? '<button class="btn-out" type="button" data-pt="declined">Decline</button>' : ''))}<p class="note"></p>`;
+      el.querySelectorAll('[data-pt]').forEach(b => b.addEventListener('click', async () => {
+        const out = el.querySelector('.note'); el.querySelectorAll('button').forEach(x => x.disabled = true);
+        const { error: err } = await sb.rpc('partner_set_status', { p_id: p.id, p_status: b.dataset.pt });
+        if (err) { out.textContent = 'Could not save. Please try again.'; el.querySelectorAll('button').forEach(x => x.disabled = false); console.error(err); return; }
+        out.textContent = b.dataset.pt === 'approved' ? 'Approved. Free for 6 months from today. They can post events now.' : b.dataset.pt === 'suspended' ? 'Suspended. Their page and events are hidden.' : 'Declined.';
+      }));
+      $('list').append(el);
+    }
+  }
+
   // Feed posts and comments held back by the check, reported, or not checked yet
   async function loadFeedReview() {
     const { data, error } = await sb.rpc('feed_review_list');
@@ -279,7 +303,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     const fl = data.filter(e => e.flyer_path && e.flyer_review !== 'ok').length;
     data.sort((a, b) => (b.flyer_review === 'flagged') - (a.flyer_review === 'flagged'));
     $('dn').textContent = data.length ? data.length + ' upcoming event' + (data.length === 1 ? '' : 's') + (fl ? ' · ' + fl + ' flyer' + (fl === 1 ? '' : 's') + ' waiting for you' : '') + '. Events go live right away; flyers show after they pass the check.' : 'No upcoming events.';
-    const nm = await names(data.map(e => e.host_id));
+    const nm = await names(data.map(e => e.host_id)); ((await sb.rpc('partner_admin_list')).data || []).forEach(p => { nm[p.id] = p.name + ' (partner)'; });
     for (const e of data) {
       let fly = '';
       if (e.flyer_path) { const { data: su } = await sb.storage.from('event-flyers').createSignedUrl(e.flyer_path, 600); if (su) fly = `<img src="${esc(su.signedUrl)}" alt="" style="max-width:260px;max-height:320px;display:block;margin-top:10px;border:1px solid var(--gold-soft)">`; }
@@ -343,6 +367,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     if (filter === 'mvideos') return loadFlaggedVideos();
     if (filter === 'events') return loadEvents();
     if (filter === 'feed') return loadFeedReview();
+    if (filter === 'partners') return loadPartners();
     if (filter === 'musthaves') return loadMustHaves();
     let q = sb.from('applications').select('*').order('created_at', { ascending: true });
     if (filter === 'auto') q = q.eq('status', 'approved').eq('auto_approved', true);
