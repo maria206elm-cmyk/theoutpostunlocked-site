@@ -124,6 +124,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
 .vids figure{position:relative;margin:0;border:1px solid var(--gold-soft);background:#140611}
 .vids video{width:100%;aspect-ratio:9/16;max-height:420px;object-fit:cover;display:block;background:#000}
+.vwrap{position:relative;overflow:hidden;-webkit-touch-callout:none}
+.wm{position:absolute;left:6%;top:8%;pointer-events:none;user-select:none;color:rgba(255,255,255,.5);font-size:14px;font-weight:300;letter-spacing:.08em;text-shadow:0 0 4px rgba(0,0,0,.8);animation:wm 24s ease-in-out infinite alternate}
+@keyframes wm{0%{left:6%;top:8%}25%{left:48%;top:30%}50%{left:10%;top:55%}75%{left:45%;top:72%}100%{left:20%;top:20%}}
+.vids figure.big{position:fixed;inset:0;z-index:9999;border:0;display:flex;flex-direction:column;background:#000}
+.vids figure.big .vwrap{flex:1;min-height:0}.vids figure.big video{height:100%;max-height:none;aspect-ratio:auto;object-fit:contain}
 .vids figcaption{display:flex;gap:6px;padding:6px;flex-wrap:wrap}
 .vids figcaption button{flex:1;min-height:34px;border:1px solid var(--gold-soft);border-radius:999px;background:transparent;color:var(--gold);font-size:10px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
 .ev{border:1px solid var(--gold-soft);padding:18px 20px;margin-top:14px}
@@ -1718,9 +1723,24 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   // ---------- Videos ----------
   const signedVids = async paths => {
     if (!paths.length) return {};
-    const { data } = await sb.storage.from('member-videos').createSignedUrls(paths, 3600);
+    const { data } = await sb.storage.from('member-videos').createSignedUrls(paths, 900);
     return Object.fromEntries((data || []).filter(d => d.signedUrl).map(d => [d.path, d.signedUrl]));
   };
+  // Other members' videos: no save menu, the viewer's username floats over the picture, and 15-minute links renew themselves.
+  $('member').addEventListener('contextmenu', e => { if (e.target.closest('.vwrap')) e.preventDefault(); });
+  $('member').addEventListener('webkitbeginfullscreen', e => { if (e.target.closest('.vwrap') && e.target.webkitExitFullscreen) e.target.webkitExitFullscreen(); }, true);
+  $('member').addEventListener('error', async e => {
+    const v = e.target; if (!v.matches || !v.matches('video[data-vpath]') || Date.now() - (+v.dataset.renewed || 0) < 60000) return;
+    v.dataset.renewed = Date.now();
+    const at = v.currentTime, url = (await signedVids([v.dataset.vpath]))[v.dataset.vpath]; if (!url) return;
+    v.src = url; v.addEventListener('loadedmetadata', () => { v.currentTime = at; if (at) v.play().catch(() => {}); }, { once: true });
+  }, true);
+  $('member').addEventListener('click', e => {
+    const b = e.target.closest('[data-vbig]'); if (!b) return;
+    const fig = b.closest('figure'), on = fig.classList.toggle('big');
+    b.textContent = on ? 'Close' : 'Expand'; document.body.style.overflow = on ? 'hidden' : '';
+  });
+  window.addEventListener('hashchange', () => { document.body.style.overflow = ''; });
   let myVids = [];
   async function loadMyVideos() {
     const { data } = await sb.from('profile_videos').select('*').eq('user_id', me.id).order('created_at');
@@ -1794,7 +1814,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const pub = photos.filter(x => !x.is_private), priv = photos.filter(x => x.is_private);
     const img = x => `<figure><img src="${esc(urls[x.path] || '')}" alt="${esc(p.username)}" loading="lazy"></figure>`;
     const vids = vd || [], vurls = await signedVids(vids.map(x => x.path));
-    const vfig = x => `<figure><video src="${esc(vurls[x.path] || '')}" controls playsinline preload="metadata"></video><figcaption><button type="button" data-flagvid="${x.id}">Report video</button></figcaption></figure>`;
+    const vfig = x => `<figure><div class="vwrap"><video src="${esc(vurls[x.path] || '')}" data-vpath="${esc(x.path)}" controls controlsList="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata"></video><span class="wm" aria-hidden="true">${esc((app && app.username) || 'member')}</span></div><figcaption><button type="button" data-vbig>Expand</button><button type="button" data-flagvid="${x.id}">Report video</button></figcaption></figure>`;
     const pubV = vids.filter(x => !x.is_private), privV = vids.filter(x => x.is_private);
     const vidsHtml = (pubV.length || privV.length) ? `<h2>Videos</h2>${pubV.length ? `<div class="vids">${pubV.map(vfig).join('')}</div>` : ''}${privV.length ? (theyShare ? `<div class="vids">${privV.map(vfig).join('')}</div>` : `<div class="lock">${privV.length} private video${privV.length > 1 ? 's' : ''}. Opens when ${esc(p.username)} shares their album with you.</div>`) : ''}` : '';
     const liked = lk && lk.is_like, disliked = lk && !lk.is_like;
