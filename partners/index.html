@@ -183,8 +183,14 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
     const { error } = await sb.rpc('partner_save', { p_name: v('pname'), p_kind: v('pkind'), p_city: v('pcity'), p_state: v('pstate'), p_website: web, p_contact: v('pcontact'), p_about: v('pabout'), p_perk: v('pperk') });
     $('pgb').disabled = false;
     if (error) { console.error(error); return say('pgn', /member_account/.test(error.message) ? 'This email belongs to a member account. Please use a different email for your business.' : 'Could not save. Please try again.', true); }
-    const was = p && p.status; const { data } = await sb.rpc('partner_me'); p = data; header(); fillPage();
-    say('pgn', p.status === 'approved' ? 'Saved. Members see it now.' : was === 'approved' ? 'Saved. We\'ll take a quick look at your new name or website.' : 'Got it. We\'ll be in touch soon.');
+    const was = p && p.status; let { data } = await sb.rpc('partner_me');
+    if (data && data.status === 'pending') {   // most pages are approved on the spot
+      $('pgb').disabled = true; say('pgn', 'Checking your page…');
+      try { const { data: c } = await sb.functions.invoke('check-partner', { body: {} }); if (c && c.status === 'approved') ({ data } = await sb.rpc('partner_me')); } catch (er) { console.error(er); }
+      $('pgb').disabled = false;
+    }
+    p = data; header(); fillPage();
+    say('pgn', p.status === 'approved' ? (was === 'approved' ? 'Saved. Members see it now.' : 'You\'re in. Tap My events to add your first one.') : was === 'approved' ? 'Saved. We\'ll take a quick look at your changes.' : 'Got it. We\'ll be in touch soon.');
     tab('page'); scrollTo({ top: 0, behavior: 'smooth' });
   });
 

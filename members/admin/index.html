@@ -205,7 +205,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       const el = document.createElement('article'); el.className = 'card';
       el.innerHTML = `<div><span class="pill">${PS[p.status]}</span></div><h2 class="name" style="margin-top:12px">${esc(p.name)}</h2><p>${esc(p.kind)} · ${esc(p.city)}, ${esc(p.state)}</p>
         <p>${esc(p.contact_name)} · ${esc(p.email)}${/^https?:\/\//i.test(p.website || '') ? ` · <a href="${esc(p.website)}" target="_blank" rel="noopener noreferrer">${esc(p.website)}</a>` : ''}</p>
-        <p style="white-space:pre-wrap">${esc(p.about)}</p>${p.perk ? `<p>For members: ${esc(p.perk)}</p>` : ''}${p.free_until ? `<p>Free until ${esc(p.free_until)}</p>` : ''}
+        <p style="white-space:pre-wrap">${esc(p.about)}</p>${p.perk ? `<p>For members: ${esc(p.perk)}</p>` : ''}${p.review_notes ? `<p>${p.status === 'pending' ? 'Why it\'s waiting: ' : ''}${esc(p.review_notes)}</p>` : ''}${p.free_until ? `<p>Free until ${esc(p.free_until)}</p>` : ''}
         ${btnRow(p.status === 'approved' ? '<button class="btn-out" type="button" data-pt="suspended">Suspend</button>' : '<button class="btn-out" type="button" data-pt="approved">Approve</button>' + (p.status === 'pending' ? '<button class="btn-out" type="button" data-pt="declined">Decline</button>' : ''))}<p class="note"></p>`;
       el.querySelectorAll('[data-pt]').forEach(b => b.addEventListener('click', async () => {
         const out = el.querySelector('.note'); el.querySelectorAll('button').forEach(x => x.disabled = true);
