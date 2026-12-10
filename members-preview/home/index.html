@@ -443,6 +443,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
             </div>
             <div class="tp" id="tp-pictures">
               <p class="lead" style="margin-top:0">Public photos — at least 2, with your face clearly shown. Couples show both partners. Your first vanilla photo is your cover. Mark nude or suggestive photos Adult: adult photos show on the website only, never in the app.</p>
+              <p class="lead" id="verhelp"></p>
               <div class="photos" id="pubphotos"></div>
               <label class="drop" for="addpub">+ Add pictures<input id="addpub" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
               <button type="button" class="btn-out" id="useapp" style="margin-top:14px" hidden>Use my application photos</button>
@@ -491,7 +492,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
               <div class="chips" id="phost"></div>
               <label>Best times (choose all that apply)</label>
               <div class="chips" id="ptimes"></div>
-              <label>Soft and hard limits (private, used only for matching)</label>
+              <label>Limits: please answer each one (shown on your profile)</label>
               <div id="plimits" class="limits"></div>
               <label for="pabout">About <span id="pyou">you</span></label>
               <textarea id="pabout" rows="5" maxlength="1200" placeholder="A few lines about what makes a great connection for you."></textarea>
@@ -752,8 +753,9 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   let me = null, app = null, mine = null, myPhotos = [], settings = { privacy: {}, notify: {}, unit: 'mi' };
 
   const ageFrom = born => { if (!born) return null; const [y, m] = born.split('-').map(Number), t = new Date(); let a = t.getFullYear() - y; if (t.getMonth() + 1 < m) a--; return a; };
-  const born = dob => dob ? dob.slice(0, 7) : null;   // keep year + month only, never the full birth date
-  const ages = p => [ageFrom(p.her && p.her.born), p.is_couple ? ageFrom(p.him && p.him.born) : null].filter(Boolean).join(' & ');
+  // The age shown is the one the member chose. (Profiles saved before this used birth year + month.)
+  const ageOf = d => d ? (Number(d.age) || ageFrom(d.born)) : null;
+  const ages = p => [ageOf(p.her), p.is_couple ? ageOf(p.him) : null].filter(Boolean).join(' & ');
   const VAL_TAGS = ['Respectful of boundaries', 'Great hosts', 'Fun from the first drink', 'Classy and polished', 'Communicates clearly', 'Felt completely safe', "We'd meet them again"];
   const valTags = v => (v.tags || []).length ? `<div class="vtags">${v.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : '';
   const fdate = d => new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
@@ -803,7 +805,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (!ids.length) return {};
     const [{ data: ps }, { data: ph }] = await Promise.all([
       sb.from('profiles').select('id,username,is_couple,city,country,her,him,discreet').in('id', ids),
-      sb.from('profile_photos').select('user_id,path,sort,is_adult').in('user_id', ids).eq('is_private', false).order('sort'),
+      sb.from('profile_photos').select('user_id,path,sort,is_adult').in('user_id', ids).eq('is_private', false).order('is_profile', { ascending: false }).order('sort'),
     ]);
     const { data: sts } = await sb.rpc('card_stats', { ids });
     const st = Object.fromEntries((sts || []).map(x => [x.id, x]));
@@ -834,7 +836,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   const show = () => {
     const parts = (location.hash.slice(1) || 'home').split('/');
     let [v, a, b] = parts;
-    if (!mine || !mine.completed) { if (v !== 'settings') { location.hash = 'settings/edit'; return; } }
+    if (!mine || !mine.completed || !answered(mine) || okPhotos() < 2) { if (v !== 'settings') { location.hash = 'settings/edit'; return; } }
     if (v === 'settings' && !SETTINGS.includes(a)) { location.hash = 'settings/profile'; return; }
     if (v === 'browse') { location.replace('#search'); return; }   // Browse was merged into Search
     const page = v === 'messenger' ? 'messenger' : v === 'home' ? 'home' : v === 'events' ? 'events' : v === 'musthaves' ? 'musthaves' : ['hour', 'plans'].includes(v) ? 'posts' : ['browse', 'new', 'search', 'online'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'home';
@@ -865,7 +867,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (!a || a.status !== 'approved') { location.href = '../#account'; return; }
     app = a;
     const [{ data: p }, { data: st }] = await Promise.all([
-      sb.from('profiles').select('*').eq('id', me.id).maybeSingle(),
+      myProfile(),
       sb.from('member_settings').select('*').eq('id', me.id).maybeSingle(),
     ]);
     mine = p; if (st) settings = st;
@@ -880,7 +882,26 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     show();
     seen(); setInterval(() => { if (!document.hidden) seen(); }, 120000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) seen(); });
-    if (mine && (mine.zip || mine.city) && mine.lat == null) { const g = await geo(mine.zip, mine.city, mine.country); if (g) { const { data } = await sb.from('profiles').update({ lat: g.lat, lng: g.lng }).eq('id', me.id).select().single(); if (data) mine = data; } }
+    if (mine && (mine.zip || mine.city) && mine.lat == null) { const g = await geo(mine.zip, mine.city, mine.country); if (g) { const { error } = await savePrivate({ lat: g.lat, lng: g.lng }); if (!error) Object.assign(mine, { lat: g.lat, lng: g.lng }); } }
+  }
+  // ZIP, map point and limits live in member_private, which only the member can read.
+  const savePrivate = row => sb.from('member_private').upsert({ id: me.id, ...row });
+  async function myProfile() {
+    const [r, { data: mp }] = await Promise.all([
+      sb.from('profiles').select('*').eq('id', me.id).maybeSingle(),
+      sb.from('member_private').select('*').eq('id', me.id).maybeSingle(),
+    ]);
+    if (r.data) Object.assign(r.data, mp || {});
+    return r;
+  }
+  async function saveProfile(row, isNew) {
+    const priv = {}, pub = { ...row };
+    for (const k of ['zip', 'lat', 'lng', 'limits']) if (k in pub) { priv[k] = pub[k]; delete pub[k]; }
+    const { error: pe } = await savePrivate(priv);
+    if (pe) return { error: pe };
+    const r = isNew ? await sb.from('profiles').upsert(pub).select().single() : await sb.from('profiles').update(pub).eq('id', me.id).select().single();
+    if (r.data) Object.assign(r.data, { zip: mine && mine.zip, lat: mine && mine.lat, lng: mine && mine.lng, limits: mine && mine.limits }, priv);
+    return r;
   }
   const seen = () => sb.rpc('touch_seen', { visible: settings.privacy.show_online !== false });
   // ZIP code -> centre of that ZIP (used only to show miles between members)
@@ -1438,12 +1459,12 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (!nf && $('fdisc').checked) q = q.eq('discreet', false);
     if (!nf && $('fme').checked) q = q.contains('looking_for', [mine.is_couple ? 'couples' : 'women']);
     const c = nf ? '' : $('fcountry').value.trim(); if (c) q = q.ilike('country', '%' + c + '%');
-    const z = mode === 'search' ? $('fzip').value.replace(/\D/g, '').slice(0, 5) : ''; if (z.length >= 3) q = q.like('zip', z + '%');
+    const z = mode === 'search' ? $('fzip').value.replace(/\D/g, '').slice(0, 5) : ''; if (z.length >= 3) { const { data: zi } = await sb.rpc('members_in_zip_area', { z }); q = q.in('id', (zi || []).length ? zi : ['00000000-0000-0000-0000-000000000000']); }
     const [{ data, error }, { data: dis }] = await Promise.all([q, sb.from('member_likes').select('liked_id').eq('liker_id', me.id).eq('is_like', false)]);
     if (error) { n.textContent = 'Could not load members.'; console.error(error); return; }
     const hide = new Set((dis || []).map(x => x.liked_id));
     const lo = nf ? 0 : (+$('fmin').value || 21), hi = nf ? 200 : (+$('fmax').value || 99);
-    const list = (data || []).filter(p => !hide.has(p.id)).filter(p => { const a = ageFrom(p.her && p.her.born); return !a || (a >= lo && a <= hi); });
+    const list = (data || []).filter(p => !hide.has(p.id)).filter(p => { const a = ageOf(p.her); return !a || (a >= lo && a <= hi); });
     const cv = await cards(list.map(p => p.id));
     out.innerHTML = list.map(p => mcard(p, cv[p.id])).join('');
     n.textContent = list.length ? '' : mode === 'online' ? 'No one else is online right now. Check back soon.' : 'No members match yet. Try widening your search.';
@@ -1451,6 +1472,19 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 
   // ---------- a profile, as members see it ----------
   const details = d => `<dl>${FIELDS.map(([k, l]) => d[k] && d[k] !== PNS ? `<dt>${esc(l)}</dt><dd>${esc(d[k])}</dd>` : '').join('')}${d.lang ? `<dt>Languages</dt><dd>${esc(d.lang)}</dd>` : ''}</dl>`;
+  const limitsHtml = p => {
+    const lims = (p.her || {}).lims || {}, of = k => LIMITS.filter(l => lims[l] === k);
+    const row = (k, t) => of(k).length ? `<dt>${t}</dt><dd>${of(k).map(esc).join(', ')}</dd>` : '';
+    const rows = row('yes', 'Yes') + row('soft', 'Maybe (soft limits)') + row('hard', 'Never (hard limits)');
+    return rows ? `<h2>Limits</h2><dl>${rows}</dl>` : '';
+  };
+  // Every profile question must be answered before a member can browse.
+  const okPhotos = () => myPhotos.filter(p => p.id && p.is_profile && !p.is_private && p.review === 'ok').length;
+  const answered = p => {
+    const h = p.her || {}, m = p.him || {}, full = d => FIELDS.every(([k]) => d[k]) && !!d.lang && +d.age >= 21;
+    return !!(p.about && (p.looking_for || []).length && (p.connection || []).length && (h.play || []).length && (h.host || []).length && (h.times || []).length
+      && LIMITS.every(l => (h.lims || {})[l]) && full(h) && (!p.is_couple || full(m)));
+  };
   function profileHtml(p, pub, urls, dist) {
     const img = x => `<figure><img src="${esc(urls[x.path] || '')}" alt="${esc(p.username)}" loading="lazy"></figure>`;
     const second = p.city2 ? ` · Also ${esc(p.city2)}${p.country2 ? ', ' + esc(p.country2) : ''}` : '';
@@ -1459,7 +1493,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       <div class="tags">${(p.looking_for || []).map(v => `<span class="tag">Seeking ${esc(v)}</span>`).join('')}${(p.connection || []).map(v => `<span class="tag">${esc(CONNL[v] || v)}</span>`).join('')}${[...((p.her || {}).play || []), ...((p.her || {}).host || []), ...((p.her || {}).times || []).map(v => 't_' + v)].map(v => `<span class="tag">${esc(TAGL[v] || v)}</span>`).join('')}</div>
       <div class="photos">${pub.map(img).join('')}</div>
       ${p.about ? `<h2>About</h2><p class="about">${esc(p.about)}</p>` : ''}
-      <div class="cols"><div><h2>${p.is_couple ? 'Her' : 'Details'}</h2>${details(p.her || {})}</div>${p.is_couple ? `<div><h2>Him</h2>${details(p.him || {})}</div>` : ''}</div>`;
+      <div class="cols"><div><h2>${p.is_couple ? 'Her' : 'Details'}</h2>${details(p.her || {})}</div>${p.is_couple ? `<div><h2>Him</h2>${details(p.him || {})}</div>` : ''}</div>${limitsHtml(p)}`;
   }
 
   // ---------- home ----------
@@ -1693,7 +1727,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     myVids = data || [];
     const urls = await signedVids(myVids.map(v => v.path));
     $('myvids').innerHTML = myVids.length ? myVids.map(v => `<figure><video src="${esc(urls[v.path] || '')}" controls playsinline preload="metadata"></video>
-      ${v.review === 'flagged' ? '<p class="note err" style="padding:0 8px">Hidden after a report. Contact support.</p>' : ''}
+      ${v.review === 'flagged' ? '<p class="note err" style="padding:0 8px">Hidden after a report. Contact support.</p>' : v.review === 'pending' ? '<p class="note" style="padding:0 8px">Waiting for approval. Only you can see it.</p>' : ''}
       <figcaption><button type="button" data-vt="${v.id}">${v.is_private ? 'Make public' : 'Move to album'}</button><button type="button" data-va="${v.id}">${v.is_adult ? 'Mark vanilla' : 'Mark adult'}</button><button type="button" data-vd="${v.id}">Remove</button></figcaption></figure>`).join('')
       : '<p class="lead">No videos yet.</p>';
   }
@@ -1717,7 +1751,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (error) { say(n, 'The video could not be uploaded. Please try again.', true); console.error(error); return; }
     const { error: e2 } = await sb.from('profile_videos').insert({ user_id: me.id, path, is_private: $('vidpriv').checked });
     if (e2) { await sb.storage.from('member-videos').remove([path]); say(n, 'The video could not be saved. Please try again.', true); console.error(e2); return; }
-    say(n, 'Video added.'); loadMyVideos();
+    say(n, 'Video added. Members will see it once it is approved.'); loadMyVideos();
   });
   $('member').addEventListener('click', async e => {
     const b = e.target.closest('[data-flagvid]'); if (!b) return;
@@ -1744,7 +1778,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const { data: p } = await sb.from('profiles').select('*').eq('id', id).maybeSingle();
     if (!p) { box.innerHTML = '<p class="empty">This profile is not available.</p>'; return; }
     const [{ data: ph }, { data: grants }, { data: vals }, { data: lk }, { data: sv }, { data: fr }, { data: nt }, { data: cs }, { data: vd }] = await Promise.all([
-      sb.from('profile_photos').select('path,is_private,sort').eq('user_id', id).order('sort'),
+      sb.from('profile_photos').select('path,is_private,sort').eq('user_id', id).order('is_profile', { ascending: false }).order('sort'),
       sb.from('album_access').select('owner_id,viewer_id').or(`and(owner_id.eq.${me.id},viewer_id.eq.${id}),and(owner_id.eq.${id},viewer_id.eq.${me.id})`),
       sb.rpc('validations_for', { p_about: id }),
       sb.from('member_likes').select('is_like').eq('liker_id', me.id).eq('liked_id', id).maybeSingle(),
@@ -1886,7 +1920,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       if (t === 'pictures' || t === 'album') { loadMyPhotos(); if (t === 'album') sharedWith(); }
       if (t === 'videos') loadMyVideos();
     }
-    if (a === 'edit') { buildForm(); $('goback').hidden = !(mine && mine.completed); }
+    if (a === 'edit') { buildForm(); $('goback').hidden = !(mine && mine.completed && answered(mine) && okPhotos() >= 2); }
     if (a === 'account') account();
     if (a === 'location') location_();
     if (a === 'friends') friends();
@@ -1922,9 +1956,10 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const couple = app.partner_involvement === 'both', x = app.answers || {};
     $('himwrap').hidden = !couple;
     $('herh').textContent = couple ? 'About her' : 'About you';
+    const ageHtml = w => `<label for="${w}-age">Age</label><input id="${w}-age" type="number" min="21" max="99" inputmode="numeric"><p class="note" style="margin-top:6px;font-style:normal">Show the age you like, 21 and up. The one on your ID stays our secret.</p>`;
     $('pyou').textContent = couple ? 'you two' : 'you';
-    $('herf').innerHTML = FIELDS.map(f => selectHtml('her', f)).join('') + `<label for="her-lang">Languages</label><input id="her-lang" maxlength="80" placeholder="English">`;
-    $('himf').innerHTML = FIELDS.map(f => selectHtml('him', f)).join('') + `<label for="him-lang">Languages</label><input id="him-lang" maxlength="80" placeholder="English">`;
+    $('herf').innerHTML = ageHtml('her') + FIELDS.map(f => selectHtml('her', f)).join('') + `<label for="her-lang">Languages</label><input id="her-lang" maxlength="80" placeholder="English">`;
+    $('himf').innerHTML = ageHtml('him') + FIELDS.map(f => selectHtml('him', f)).join('') + `<label for="him-lang">Languages</label><input id="him-lang" maxlength="80" placeholder="English">`;
     $('pconn').innerHTML = CONN.map(([v, l]) => `<label class="chip"><input type="checkbox" name="conn" value="${v}"><span>${esc(l)}</span></label>`).join('');
     const p = mine || { city: x.city, country: '', looking_for: [], connection: (x.looking_for || []).filter(v => CONNL[v]), her: {}, him: {} };
     $('pcity').value = p.city || ''; $('pcountry').value = p.country || ''; $('pzip').value = p.zip || ''; $('pabout').value = p.about || '';
@@ -1936,15 +1971,19 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     document.querySelectorAll('[name=host]').forEach(i => i.checked = ((p.her || {}).host || []).includes(i.value));
     $('ptimes').innerHTML = TIMES.map(([v, l]) => `<label class="chip"><input type="checkbox" name="times" value="${v}"><span>${esc(l)}</span></label>`).join('');
     document.querySelectorAll('[name=times]').forEach(i => i.checked = ((p.her || {}).times || []).includes(i.value));
-    const lim = (p.her || {}).limits || {};
-    $('plimits').innerHTML = LIMITS.map((l, n) => `<div class="lim"><span>${esc(l)}</span><select id="lim-${n}" aria-label="${esc(l)}"><option value="">Open to it</option><option value="soft"${lim[l] === 'soft' ? ' selected' : ''}>Maybe (soft limit)</option><option value="hard"${lim[l] === 'hard' ? ' selected' : ''}>Never (hard limit)</option></select></div>`).join('');
+    const lim = (p.her || {}).lims || p.limits || {};
+    $('plimits').innerHTML = LIMITS.map((l, n) => `<div class="lim"><span>${esc(l)}</span><select id="lim-${n}" aria-label="${esc(l)}"><option value="">Choose…</option><option value="yes"${lim[l] === 'yes' ? ' selected' : ''}>Yes</option><option value="soft"${lim[l] === 'soft' ? ' selected' : ''}>Maybe (soft limit)</option><option value="hard"${lim[l] === 'hard' ? ' selected' : ''}>Never (hard limit)</option></select></div>`).join('');
     for (const who of ['her', 'him']) {
       const d = p[who] || {};
       FIELDS.forEach(([k]) => { if (d[k]) $(`${who}-${k}`).value = d[k]; });
       $(`${who}-lang`).value = d.lang || '';
+      const src = who === 'her' ? x : x.partner1 || {};
+      $(`${who}-age`).value = ageOf(d) || src.age || (src.dob ? ageFrom(src.dob.slice(0, 7)) : '') || '';
     }
     $('ehead').textContent = mine && mine.completed ? 'Edit profile' : 'Welcome, ' + app.username + '.';
-    $('elead').hidden = !!(mine && mine.completed);
+    { const done = !!(mine && mine.completed && answered(mine)), ver = okPhotos() >= 2;
+      $('elead').hidden = done && ver;
+      $('elead').textContent = done && !ver ? 'Almost there. You need your 2 verified profile photos. Add them under Pictures, and once they match your ID, you can see other members.' : 'Finish your profile to start browsing.'; }
     $('useapp').hidden = !(app.photo_paths && app.photo_paths.length);
   }
 
@@ -1953,21 +1992,29 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const n = $('enote'), couple = app.partner_involvement === 'both', x = app.answers || {};
     const pick = name => [...document.querySelectorAll(`[name=${name}]:checked`)].map(i => i.value);
     const grab = who => Object.fromEntries(FIELDS.map(([k]) => [k, $(`${who}-${k}`).value]).concat([['lang', $(`${who}-lang`).value.trim()]]));
-    const her = { ...grab('her'), born: born(x.dob), play: pick('play'), host: pick('host'), times: pick('times'), limits: Object.fromEntries(LIMITS.map((l, n) => [l, $(`lim-${n}`).value]).filter(([, v]) => v)) }, him = couple ? { ...grab('him'), born: born(x.partner1 && x.partner1.dob) } : {};
+    const her = { ...grab('her'), age: +$('her-age').value || null, play: pick('play'), host: pick('host'), times: pick('times'), lims: Object.fromEntries(LIMITS.map((l, n) => [l, $(`lim-${n}`).value]).filter(([, v]) => v)) }, him = couple ? { ...grab('him'), age: +$('him-age').value || null } : {};
     const missing = [];
     const zipOk = /^\d{5}$/.test($('pzip').value.trim());
     if (!zipOk && (!$('pcity').value.trim() || !$('pcountry').value.trim())) missing.push('your ZIP code, or your city and state');
     else if ($('pzip').value.trim() && !zipOk) missing.push('a 5-digit ZIP code');
     if (!pick('look').length) missing.push('who you are looking for');
+    if (!pick('conn').length) missing.push('what you are interested in');
+    if (!pick('play').length) missing.push('your play style');
+    if (!pick('host').length) missing.push('hosting');
+    if (!pick('times').length) missing.push('your best times');
+    if (LIMITS.some(l => !her.lims[l])) missing.push('every limit');
+    if (!$('pabout').value.trim()) missing.push('a few lines about you');
+    if (!(her.age >= 21 && her.age <= 99) || (couple && !(him.age >= 21 && him.age <= 99))) missing.push('an age of 21 or over');
+    if (!her.lang || (couple && !him.lang)) missing.push('languages');
     if (FIELDS.some(([k]) => !her[k]) || (couple && FIELDS.some(([k]) => !him[k]))) missing.push('every profile question');
-    if (myPhotos.filter(p => p.id && !p.is_private).length < 2) missing.push('at least 2 public photos (under Pictures)');
+    if (okPhotos() < 2) missing.push('your 2 verified profile photos (under Pictures)');
     const row = {
       id: me.id, username: app.username, city: $('pcity').value.trim(), country: $('pcountry').value.trim(), zip: $('pzip').value.trim() || null,
       about: $('pabout').value.trim(), looking_for: pick('look'), connection: pick('conn'), her, him, completed: !missing.length,
     };
     const btn = $('save'); btn.disabled = true;
     if (!mine || row.zip !== mine.zip || row.city !== mine.city || row.country !== mine.country || mine.lat == null) { const g = await geo(row.zip, row.city, row.country); row.lat = g ? g.lat : null; row.lng = g ? g.lng : null; if (g && !row.city) { row.city = g.city; row.country = g.state; } }
-    const { data, error } = await sb.from('profiles').upsert(row).select().single();
+    const { data, error } = await saveProfile(row, true);
     btn.disabled = false;
     if (error) { say(n, isContact(error) ? PRIV : 'Could not save. Please try again.', true); console.error(error); return; }
     mine = data;
@@ -1981,38 +2028,46 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const { data } = await sb.from('profile_photos').select('*').eq('user_id', me.id).order('sort');
     myPhotos = data || [];
     const urls = await signed(myPhotos.map(p => p.path));
-    const fig = p => `<figure style="position:relative"><img src="${esc(urls[p.path] || '')}" alt="Your photo">${p.review === 'flagged' ? '<span class="ptag" style="color:#ffb4b4">Hidden</span>' : p.review === 'pending' ? '<span class="ptag">Checking</span>' : p.is_adult ? '<span class="ptag">Adult</span>' : ''}
-      <figcaption><button type="button" data-t="${p.id}">${p.is_private ? 'Make public' : 'Move to album'}</button>${p.is_private ? '' : `<button type="button" data-a="${p.id}">${p.is_adult ? 'Mark vanilla' : 'Mark adult'}</button>`}<button type="button" data-d="${p.id}">Remove</button></figcaption></figure>`;
-    const pub = myPhotos.filter(p => !p.is_private), priv = myPhotos.filter(p => p.is_private);
+    const fig = p => `<figure style="position:relative"><img src="${esc(urls[p.path] || '')}" alt="Your photo">${p.review === 'flagged' ? '<span class="ptag" style="color:#ffb4b4">Hidden</span>' : p.review === 'pending' ? '<span class="ptag">Waiting for approval</span>' : p.is_profile ? '<span class="ptag">Verified profile photo</span>' : p.is_adult ? '<span class="ptag">Adult</span>' : ''}
+      <figcaption>${p.is_profile ? `<button type="button" data-s="${p.id}">Swap</button>` : ''}${!p.is_profile && !p.is_private && !p.is_adult && p.review === 'ok' && okPhotos() < 2 ? `<button type="button" data-v="${p.id}">Verify</button>` : ''}${p.is_profile ? '' : `<button type="button" data-t="${p.id}">${p.is_private ? 'Make public' : 'Move to album'}</button>${p.is_private ? '' : `<button type="button" data-a="${p.id}">${p.is_adult ? 'Mark vanilla' : 'Mark adult'}</button>`}<button type="button" data-d="${p.id}">Remove</button>`}</figcaption></figure>`;
+    const pub = myPhotos.filter(p => !p.is_private).sort((a, b) => b.is_profile - a.is_profile), priv = myPhotos.filter(p => p.is_private);
+    $('verhelp').textContent = okPhotos() < 2
+      ? (app && app.partner_involvement === 'both' ? 'Verify 2 face photos that match her ID to see other members. One must show both of you.' : 'Verify 2 face photos that match your ID to see other members.')
+      : 'Every member sees your 2 verified profile photos. To change one, tap Swap. Your current photo stays up until the new one matches your ID.';
     $('pubphotos').innerHTML = pub.length ? pub.map(fig).join('') : '<p class="lead">No pictures yet.</p>';
     $('privphotos').innerHTML = priv.length ? priv.map(fig).join('') : '<p class="lead">No private photos yet.</p>';
   }
+  let swapId = null;   // the verified profile photo being swapped
   const photoClick = async e => {
     const b = e.target.closest('button'); if (!b) return;
-    const p = myPhotos.find(x => x.id === (b.dataset.t || b.dataset.d || b.dataset.a)); if (!p) return;
+    const p = myPhotos.find(x => x.id === (b.dataset.t || b.dataset.d || b.dataset.a || b.dataset.s || b.dataset.v)); if (!p) return;
+    if (b.dataset.s) { swapId = p.id; $('addpub').click(); return; }
+    if (b.dataset.v) { b.disabled = true; b.textContent = 'Checking…'; const { data: chk } = await sb.functions.invoke('check-member-photo', { body: { photo_id: p.id } }); if (!(chk && chk.profile)) say($('pnote'), chk && chk.need_both ? 'One verified photo must show both of you. Please choose another.' : 'That photo did not match your ID yet. It is waiting for approval.', true); await loadMyPhotos(); return; }
     b.disabled = true;
+    const keep = er => er && /keep_verified/.test(er.message || '');
     if (b.dataset.a) await sb.from('profile_photos').update({ is_adult: !p.is_adult }).eq('id', p.id);
-    else if (b.dataset.t) await sb.from('profile_photos').update({ is_private: !p.is_private }).eq('id', p.id);
-    else { await sb.from('profile_photos').delete().eq('id', p.id); await sb.storage.from('member-photos').remove([p.path]); }
+    else if (b.dataset.t) { const { error } = await sb.from('profile_photos').update({ is_private: !p.is_private }).eq('id', p.id); if (keep(error)) pop('Add your new photo first. Once it is approved, you can remove this one.'); else if (!error && p.is_private) await sb.functions.invoke('check-member-photo', { body: { photo_id: p.id } }); }
+    else { const { error } = await sb.from('profile_photos').delete().eq('id', p.id); if (keep(error)) pop('Add your new photo first. Once it is approved, you can remove this one.'); else if (!error) await sb.storage.from('member-photos').remove([p.path]); }
     await loadMyPhotos();
   };
   $('pubphotos').addEventListener('click', photoClick);
   $('privphotos').addEventListener('click', photoClick);
-  async function addPhotos(files, priv, n) {
+  async function addPhotos(files, priv, n, replace = null) {
     n.classList.remove('err');
-    for (const f of [...files].slice(0, 12)) {
+    for (const f of [...files].slice(0, replace ? 1 : 12)) {
       n.textContent = 'Uploading…';
       const b = await shrink(f), path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
       const { error } = await sb.storage.from('member-photos').upload(path, b, { contentType: 'image/jpeg' });
       if (error) { say(n, 'A photo could not be uploaded. Please try again.', true); console.error(error); continue; }
       const { data: row } = await sb.from('profile_photos').insert({ user_id: me.id, path, is_private: priv, sort: myPhotos.length + 1 }).select().single();
       myPhotos.push({});
-      if (row) { n.textContent = 'Checking photo…'; const { data: chk } = await sb.functions.invoke('check-member-photo', { body: { photo_id: row.id } }); if (chk && chk.review === 'flagged') { if (/Blurred or hidden face/.test(chk.notes || '') && !priv) { say(n, ''); askDiscreet(); } else say(n, 'One photo is hidden: ' + (chk.notes || 'it breaks our photo rules') + '. Please remove it and choose another.', true); } }
+      if (row) { n.textContent = 'Checking photo…'; const { data: chk } = await sb.functions.invoke('check-member-photo', { body: { photo_id: row.id, replace_id: replace } }); if (chk && chk.review === 'flagged') { if (/Blurred or hidden face/.test(chk.notes || '') && !priv) { say(n, ''); askDiscreet(); } else say(n, 'One photo is hidden: ' + (chk.notes || 'it breaks our photo rules') + '. Please remove it and choose another.', true); } else if (!priv && !(chk && chk.review === 'ok')) say(n, replace ? 'Your new photo is waiting for approval. Your current profile photo stays up until then.' : 'Your photo is waiting for approval.', true); else if (!priv && chk && chk.need_both) say(n, 'Photo added. One verified photo must show both of you, so please add one.', true); else if (replace && !(chk && chk.profile)) say(n, 'That photo was added, but a verified profile photo cannot be adult. Please choose another.', true); }
     }
     if (!n.classList.contains('err')) n.textContent = '';
     await loadMyPhotos();
   }
-  $('addpub').addEventListener('change', e => { addPhotos(e.target.files, false, $('pnote')); e.target.value = ''; });
+  $('addpub').addEventListener('change', e => { const r = swapId; swapId = null; addPhotos(e.target.files, false, $('pnote'), r); e.target.value = ''; });
+  $('addpub').addEventListener('cancel', () => { swapId = null; });
   $('addpriv').addEventListener('change', e => { addPhotos(e.target.files, true, $('anote')); e.target.value = ''; });
   $('useapp').addEventListener('click', async () => {
     const b = $('useapp'); b.disabled = true; b.textContent = 'Adding…';
@@ -2062,7 +2117,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     $('saveemail').disabled = true;
     const { error } = await sb.auth.updateUser({ email: v });
     $('saveemail').disabled = false;
-    if (error) { say(n, error.message || 'Could not change email.', true); return; }
+    if (error && !/already|exists/i.test(error.message || '')) { say(n, 'Could not change email. Please try again.', true); return; }
     say(n, 'Check both inboxes — we sent a link to confirm the change.');
   });
   $('savepw').addEventListener('click', async () => {
@@ -2116,7 +2171,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (mine) {
       const upd = { city: $('lcity').value.trim(), country: $('lcountry').value.trim(), zip: zip || null, city2: $('lcity2').value.trim() || null, country2: $('lcountry2').value.trim() || null };
       if (upd.zip !== mine.zip || upd.city !== mine.city || upd.country !== mine.country || mine.lat == null) { const g = await geo(upd.zip, upd.city, upd.country); upd.lat = g ? g.lat : null; upd.lng = g ? g.lng : null; if (g && !upd.city) { upd.city = g.city; upd.country = g.state; } }
-      const { data, error } = await sb.from('profiles').update(upd).eq('id', me.id).select().single();
+      const { data, error } = await saveProfile(upd, false);
       if (error) { ok = false; say(n, 'Could not save. Please try again.', true); console.error(error); } else mine = data;
     } else ok = false, say(n, 'Please finish your profile first.', true);
     if (ok) say(n, 'Saved.');
@@ -2271,7 +2326,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const { data, error } = await sb.from('profiles').update({ hidden: !mine.hidden }).eq('id', me.id).select().single();
     b.disabled = false;
     if (error) { say($('hidenote'), 'Could not update. Please try again.', true); console.error(error); return; }
-    mine = data; say($('hidenote'), mine.hidden ? 'Your profile is now hidden.' : 'Your profile is visible again.'); hideView();
+    Object.assign(mine, { hidden: data.hidden }); say($('hidenote'), mine.hidden ? 'Your profile is now hidden.' : 'Your profile is visible again.'); hideView();
   });
 
   // "Men" is not open yet: show a notice instead of selecting it.

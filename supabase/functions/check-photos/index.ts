@@ -83,11 +83,18 @@ async function idDecision(sessionId: string) {
   const r = await fetch(`https://verification.didit.me/v3/session/${sessionId}/decision/`, {
     headers: { "x-api-key": Deno.env.get("DIDIT_API_KEY")! },
   });
-  if (!r.ok) return { selfie: null, gender: null };
+  if (!r.ok) return { selfie: null, gender: null, over21: null as boolean | null };
   const d = await r.json();
   const l = (d.liveness_checks || [])[0];
   const v = (d.id_verifications || [])[0];
-  return { selfie: (l && l.reference_image) || null, gender: (v && v.gender) ? String(v.gender).toUpperCase() : null };
+  // 21+ is decided by the birth date on the ID (or the age Didit read), never by what the applicant typed.
+  let over21: boolean | null = null;
+  const dob = v && v.date_of_birth ? new Date(String(v.date_of_birth).slice(0, 10) + "T00:00:00Z") : null;
+  if (dob && !isNaN(dob.getTime())) {
+    const cutoff = new Date(); cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 21);
+    over21 = dob.getTime() <= cutoff.getTime();
+  } else if (v && typeof v.age === "number") over21 = v.age >= 21;
+  return { over21, selfie: (l && l.reference_image) || null, gender: (v && v.gender) ? String(v.gender).toUpperCase() : null };
 }
 
 async function faceMatch(photo: { type: string; bytes: Uint8Array }, selfie: Blob) {
@@ -131,8 +138,16 @@ Deno.serve(async (req) => {
   const couple = app.partner_involvement === "both";
   const flags = new Set<string>((app.flags || []).filter((f: string) => !f.startsWith("photo_")));
   const result: any = { checked: [], match: null, errors: [] };
+  let ageOk: boolean | null = null;
 
   try {
+    let dec: Awaited<ReturnType<typeof idDecision>> | null = null;
+    if (app.id_status === "approved" && app.id_session_id) {
+      dec = await idDecision(app.id_session_id);
+      ageOk = dec.over21;
+      if (ageOk === null) flags.add("photo_id_age_unknown");
+      else if (!ageOk) flags.add("photo_under_21");
+    }
     const photos: { type: string; bytes: Uint8Array }[] = [];
     for (const p of app.photo_paths || []) {
       const { data: blob, error } = await admin.storage.from("application-photos").download(p);
@@ -158,8 +173,7 @@ Deno.serve(async (req) => {
 
       // Does the applicant's photo match their ID selfie?
       const best = photos[(rv.best_face_photo || 0) - 1];
-      if (best && app.id_status === "approved" && app.id_session_id) {
-        const dec = await idDecision(app.id_session_id);
+      if (best && dec) {
         // Women hold the keys: the verified ID must be a woman's (solo or couple).
         result.id_gender = dec.gender;
         if (!dec.gender) flags.add("photo_id_gender_unknown");
@@ -183,10 +197,10 @@ Deno.serve(async (req) => {
   const photo_status = photoFlags.length ? "flagged" : "passed";
   // Auto-approve: ID verified, photos passed, nothing flagged, still waiting.
   const auto = photo_status === "passed" && app.id_status === "approved" && app.status === "pending" && flags.size === 0
-    && !!app.id_session_id && result.match?.status === "Approved";
+    && !!app.id_session_id && result.match?.status === "Approved" && ageOk === true;
   const now = new Date().toISOString();
   await admin.from("applications").update({
-    photo_status, photo_result: result, photo_checked_at: now, flags: [...flags],
+    photo_status, photo_result: result, photo_checked_at: now, flags: [...flags], ...(ageOk === null ? {} : { id_age_ok: ageOk }),
     ...(auto ? { status: "approved", auto_approved: true, reviewed_at: now } : {}),
   }).eq("id", app.id);
 

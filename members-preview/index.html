@@ -62,9 +62,9 @@ fieldset .q.first{margin-top:4px}
 @media(max-width:600px){.cards,.two{grid-template-columns:minmax(0,1fr)}}
 .rules{margin:0 0 6px;padding-left:20px;font-size:14px;line-height:1.9}
 .rules li::marker{color:var(--gold)}
-form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-solo .q-who{display:block}.meet-solo .hide{display:none}.chip-none{display:none}.meet-solo,form.is-solo .meet-ptn{display:none}form.is-solo .meet-solo{display:flex}.q-myinv{display:none}form.has-ptn .q-myinv{display:block}
+form.as-couple .q-myinv,form.as-couple .c-solo{display:none!important}form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-solo .q-who,form.has-ptn.inv-both .q-who{display:block}form.has-ptn.inv-both .w-solo,form.is-solo .w-cpl,form:not(.inv-both) .w-cpl{display:none}.meet-solo .hide{display:none}.chip-none{display:none}.meet-solo,form.is-solo .meet-ptn{display:none}form.is-solo .meet-solo{display:flex}.q-myinv{display:none}form.has-ptn .q-myinv{display:block}
 .r-cpl{display:none}form.has-ptn.inv-both .r-cpl{display:list-item}form.has-ptn.inv-both .r-solo{display:none}
-.ptn,.ptn2,.ptn-btn{display:none}form.has-ptn.inv-both .ptn,form.has-ptn.inv-both.two-ptn .ptn2{display:grid}form.has-ptn.inv-both:not(.two-ptn) .ptn-btn{display:inline-flex}
+.ptn,.ptn2,.ptn-btn{display:none}form.has-ptn.inv-both .ptn,form.has-ptn.inv-both.two-ptn .ptn2{display:grid}form:not(.has-ptn) .l-her,form:not(.inv-both) .l-her,form.has-ptn.inv-both .l-you{display:none}
 .addp{align-items:center;min-height:44px;margin-top:16px;padding:0 18px;border:1px dashed var(--gold-soft);border-radius:999px;background:transparent;color:var(--gold);font:400 12px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
 .opt{text-transform:none;letter-spacing:0;color:var(--muted)}
 .drop{display:flex;align-items:center;justify-content:center;min-height:110px;margin-top:18px;border:1px dashed var(--gold);cursor:pointer;letter-spacing:.3em;font-size:12px;color:var(--gold)}
@@ -90,32 +90,33 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
     <h1 class="center">Accept your invitation.</h1>
     <p class="sub">Members 21 and over. Every application is reviewed.</p>
     <form id="f-join" novalidate>
-      <p class="verify-note"><b>Verification</b>After you apply, our secure verification partner will ask for a photo of your driver's license or passport and a quick selfie. Your ID is never shown to members. Couples: Here, she holds the keys. Her ID verifies you both.</p>
+      <p class="verify-note"><b>Verification</b>After you apply, our secure verification partner will ask for a photo of your driver's license or passport and a quick selfie. Your ID is never shown to members. Couples: her ID is required.</p>
       <fieldset><legend>Your account</legend>
-        <p class="q first">Your status</p><div class="chips"><label class="chip"><input type="radio" name="status" value="solo" required><span>Solo</span></label><label class="chip"><input type="radio" name="status" value="married" required><span>Married</span></label><label class="chip"><input type="radio" name="status" value="partnered" required><span>Partnered</span></label></div><p class="mini">Shown on your profile, so members can decide for themselves.</p>
+        <p class="q first">Your status</p><div class="chips"><label class="chip c-solo"><input type="radio" name="status" value="solo" required><span>Solo</span></label><label class="chip"><input type="radio" name="status" value="married" required><span>Married</span></label><label class="chip"><input type="radio" name="status" value="partnered" required><span>Partnered</span></label></div><p class="mini">Shown on your profile, so members can decide for themselves.</p>
         <div class="q-myinv"><p class="q">Your partner's involvement</p><div class="chips"><label class="chip chip-none"><input type="radio" name="myinv" value="none" required><span>No partner</span></label><label class="chip"><input type="radio" name="myinv" value="just_me" required><span>Just for me</span></label><label class="chip"><input type="radio" name="myinv" value="both" required><span>Both of us</span></label></div></div>
         <label for="ju">Create username</label><input id="ju" autocomplete="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_.]+">
         <p class="mini">Username is shown to members. Real names stay private.</p>
         <label for="je">Email</label><input id="je" type="email" autocomplete="email" required>
         <div class="two"><div><label for="jp">Password</label><input id="jp" type="password" autocomplete="new-password" minlength="8" required></div>
         <div><label for="jp2">Confirm password</label><input id="jp2" type="password" autocomplete="new-password" required></div></div>
-        <div class="two"><div><label for="jn">Your first name <span class="opt">(private)</span></label><input id="jn" autocomplete="given-name" required></div>
-        <div><label for="ja">Your date of birth</label><input id="ja" type="date" required></div></div>
-        <div class="two ptn"><div><label for="jpn">First partner's first name <span class="opt">(private)</span></label><input id="jpn"></div>
-        <div><label for="jpa">First partner's date of birth</label><input id="jpa" type="date"></div></div>
+        <div class="two"><div><label for="jn"><span class="l-you">Your</span><span class="l-her">Her</span> first name <span class="opt">(private)</span></label><input id="jn" autocomplete="given-name" required></div>
+        <div><label for="ja"><span class="l-you">Your</span><span class="l-her">Her</span> age</label><input id="ja" type="number" min="21" max="99" inputmode="numeric" required></div></div>
+        <div class="two ptn"><div><label for="jpn">His first name <span class="opt">(private)</span></label><input id="jpn"></div>
+        <div><label for="jpa">His age</label><input id="jpa" type="number" min="21" max="99" inputmode="numeric"></div></div>
+        <p class="mini">Show the age you like, 21 and up. The one on your ID stays our secret.</p>
         <button type="button" class="addp ptn-btn" id="addp">+ Add a second partner</button>
         <div class="two ptn2"><div><label for="jpn2">Second partner's first name <span class="opt">(private)</span></label><input id="jpn2"></div>
-        <div><label for="jpa2">Second partner's date of birth</label><input id="jpa2" type="date"></div></div>
+        <div><label for="jpa2">Second partner's age</label><input id="jpa2" type="number" min="21" max="99" inputmode="numeric"></div></div>
         <div class="two"><div><label for="jc">City</label><input id="jc" autocomplete="address-level2" required></div>
-        <div><label for="jco">Country</label><input id="jco" autocomplete="country-name" required></div></div>
+        <div><label for="jco">State</label><input id="jco" autocomplete="address-level1" placeholder="TX" required></div></div>
         <input type="hidden" id="jref"><p class="opt" id="jrefnote" hidden>You were invited by a member.</p>
       </fieldset>
       <fieldset class="after-status"><legend>Your arrangement</legend>
-        <div class="q-who"><p class="q">Who are you willing to meet?</p><p class="mini">Choose all that apply.</p><div class="chips"><label class="chip"><input type="checkbox" name="who" value="single_woman"><span>A single woman</span></label><label class="chip"><input type="checkbox" name="who" value="ptn_woman"><span>A married or partnered woman</span></label><label class="chip"><input type="checkbox" name="who" value="couple"><span>A couple</span></label><label class="chip"><input type="checkbox" name="who" value="curious"><span>Curious about couples</span></label></div></div>
+        <div class="q-who"><p class="q">Who are you willing to meet?</p><p class="mini">Choose all that apply.</p><div class="chips"><label class="chip"><input type="checkbox" name="who" value="single_woman"><span>A single woman</span></label><label class="chip"><input type="checkbox" name="who" value="ptn_woman"><span>A married or partnered woman</span></label><label class="chip w-cpl"><input type="checkbox" name="who" value="two_single_women"><span>Two single women</span></label><label class="chip"><input type="checkbox" name="who" value="couple"><span>A couple</span></label><label class="chip w-solo"><input type="checkbox" name="who" value="curious"><span>Curious about couples</span></label></div></div>
         <p class="q">How you'd like to meet</p><div class="chips meet-ptn"><label class="chip"><input type="radio" name="meet" value="two_women" required><span>Just the two women</span></label><label class="chip"><input type="radio" name="meet" value="couples_only" required><span>Only as couples</span></label><label class="chip"><input type="radio" name="meet" value="either" required><span>Either works</span></label></div><div class="chips meet-solo"><label class="chip m-one_on_one"><input type="radio" name="meet" value="one_on_one" required><span>One-on-one with her</span></label><label class="chip m-with_couple"><input type="radio" name="meet" value="with_couple" required><span>With her and her partner</span></label><label class="chip"><input type="radio" name="meet" value="either" required><span>Either works</span></label></div>
       </fieldset>
       <fieldset class="after-status"><legend>What you're looking for</legend>
-        <p class="q first">Choose all that apply</p><div class="cards"><label class="ocard"><input type="checkbox" name="open" value="dinner"><span><b>Dinner &amp; drinks</b><i>Great company over a good table.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="casual"><span><b>Casual</b><i>Chemistry without commitment.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="ongoing"><span><b>Ongoing</b><i>Someone to see again and again.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="longterm"><span><b>Long-term connection</b><i>A lasting bond, built over time.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="friendship"><span><b>Friendship</b><i>Women who simply get it.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="travel"><span><b>Travel</b><i>A companion for weekends away and trips abroad.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="adventure"><span><b>Adventure</b><i>Let's get lost together!</i></span></label></div>
+        <p class="q first">Choose all that apply</p><div class="cards"><label class="ocard"><input type="checkbox" name="open" value="dinner"><span><b>Dinner &amp; drinks</b><i>Great company over a good table.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="casual"><span><b>Casual</b><i>Chemistry without commitment.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="ongoing"><span><b>Ongoing</b><i>Someone to see again and again.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="longterm"><span><b>Long-term connection</b><i>A lasting bond, built over time.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="friendship"><span><b>Friendship</b><i>People who simply get it.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="travel"><span><b>Travel</b><i>A companion for weekends away and trips abroad.</i></span></label><label class="ocard"><input type="checkbox" name="open" value="adventure"><span><b>Adventure</b><i>Let's get lost together!</i></span></label></div>
         <p class="q">Age range of the women and couples you'd like to meet</p>
         <div class="two"><div><label for="jmin">From</label><input id="jmin" type="number" min="21" max="99" value="21" inputmode="numeric" required></div>
         <div><label for="jmax">To</label><input id="jmax" type="number" min="21" max="99" value="80" inputmode="numeric" required></div></div>
@@ -143,7 +144,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
     <h1>Application received.</h1>
     <p class="sub">Thank you, <span id="aname"></span>.</p>
     <p class="q">Next: confirm your email</p>
-    <p class="op-note">We sent a link to your inbox. Tap it to confirm your email, then sign in to see your status.</p>
+    <p class="op-note">We sent a link to your inbox. Tap it to confirm your email, then sign in to see your status. Already have an account? Just sign in.</p>
     <p class="status">Status · Pending approval</p>
   </div></div>
 </section>
@@ -181,7 +182,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
     <h1>Welcome, <span id="uname"></span>.</h1>
     <p class="status" id="ustatus">Status · Pending approval</p>
     <p class="op-note" id="umsg"></p>
-    <div id="idbox" hidden><p class="status" id="idstat">ID · Not verified</p><p class="op-note" id="idmsg">One quick step: a photo of your driver's license or passport and a selfie. Your ID is never shown to members. Couples: Here, she holds the keys. Her ID verifies you both.</p><button class="btn" type="button" id="idbtn">Verify my ID</button></div>
+    <div id="idbox" hidden><p class="status" id="idstat">ID · Not verified</p><p class="op-note" id="idmsg">One quick step: a photo of your driver's license or passport and a selfie. Your ID is never shown to members. Couples: her ID is required.</p><button class="btn" type="button" id="idbtn">Verify my ID</button></div>
     <button class="btn" type="button" id="logout">Sign out</button>
   </div></div>
 </section>
@@ -220,6 +221,11 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
     ['jpn','jpa'].forEach(i => $(i).required = on);
     if (!on) { fj.classList.remove('two-ptn'); ['jpn2','jpa2'].forEach(i => $(i).required = false); }
   };
+  // Chose "A couple" on the welcome page: don't ask again.
+  if (new URLSearchParams(location.search).get('as') === 'couple') {
+    fj.classList.add('as-couple');
+    fj.querySelector('input[name=myinv][value=both]').checked = true; setBoth(true);
+  }
   fj.addEventListener('change', e => {
     if (e.target.name === 'status') {
       const on = e.target.value !== 'solo';
@@ -277,16 +283,22 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
     let msg = '';
     if (!fj.checkValidity()) msg = 'Please complete every field.';
     if (['status','myinv','meet'].some(n => !pick(n))) msg = 'Please answer every question in Your arrangement.';
-    if (fj.classList.contains('is-solo') && !picks('who').length) msg = 'Please choose who you are willing to meet.';
+    if ((fj.classList.contains('is-solo') || (fj.classList.contains('has-ptn') && fj.classList.contains('inv-both'))) && !picks('who').length) msg = 'Please choose who you are willing to meet.';
     if (!picks('open').length) msg = msg || "Choose at least one under What you're looking for.";
     if (!/^[A-Za-z0-9_.]{3,24}$/.test(v('ju'))) msg = 'Username: 3–24 letters, numbers, dots or underscores.';
     if (v('jp').length < 8) msg = 'Password must be at least 8 characters.';
     if (v('jp') !== v('jp2')) msg = 'Passwords do not match.';
     if (photos.length < 2) msg = msg || 'Please add at least 2 photos.';
-    if (!(age(v('ja')) >= 21) || (fj.classList.contains('has-ptn') && v('jpa') && age(v('jpa')) < 21) || (fj.classList.contains('two-ptn') && v('jpa2') && age(v('jpa2')) < 21)) msg = 'Members must be 21 or older.';
+    if (!(+v('ja') >= 21) || (fj.classList.contains('has-ptn') && v('jpa') && +v('jpa') < 21) || (fj.classList.contains('two-ptn') && v('jpa2') && +v('jpa2') < 21)) msg = 'Members must be 21 or older.';
     if (+v('jmin') < 21 || +v('jmax') < +v('jmin')) msg = 'Age range must start at 21 or above.';
     if (!$('jok').checked) msg = msg || 'Please confirm you are 21+ and agree to the Terms.';
     return msg;
+  }
+
+  // An email that already has an account gets the same screen, so no one can test who is a member.
+  async function quietDone(username) {
+    await new Promise(r => setTimeout(r, 900 * photos.length));
+    $('aname').textContent = username; location.hash = 'applied';
   }
 
   fj.addEventListener('submit', async e => {
@@ -303,7 +315,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
       const { data: su, error: sErr } = await sb.auth.signUp({ email: v('je'), password: v('jp'), options: { emailRedirectTo: HOME + '#login' } });
       if (sErr) throw sErr;
       const user = su.user;
-      if (!user || (user.identities && user.identities.length === 0)) { jn.textContent = 'That email is already registered. Please sign in instead.'; return; }
+      if (!user || (user.identities && user.identities.length === 0)) { await quietDone(username); return; }
       const uid = user.id;
 
       const paths = [];
@@ -317,9 +329,9 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
 
       const isPtn = fj.classList.contains('has-ptn') && fj.classList.contains('inv-both'), two = fj.classList.contains('two-ptn');
       const answers = {
-        first_name: v('jn'), dob: v('ja'), city: v('jc'), country: v('jco'), referral: v('jref') || null,
-        partner1: isPtn ? { first_name: v('jpn'), dob: v('jpa') } : null,
-        partner2: isPtn && two ? { first_name: v('jpn2'), dob: v('jpa2') } : null,
+        first_name: v('jn'), age: +v('ja'), city: v('jc'), country: v('jco'), referral: v('jref') || null,
+        partner1: isPtn ? { first_name: v('jpn'), age: +v('jpa') } : null,
+        partner2: isPtn && two ? { first_name: v('jpn2'), age: +v('jpa2') } : null,
         willing_to_meet: picks('who'), meet: pick('meet'),
         looking_for: picks('open'), age_min: +v('jmin'), age_max: +v('jmax'),
         agreed_terms_at: new Date().toISOString(), side: 'women'
@@ -336,8 +348,8 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
     } catch (err) {
       console.error(err);
       const m = (err && err.message) || '';
-      jn.textContent = /already registered/i.test(m) ? 'That email is already registered. Please sign in instead.'
-        : /rate limit/i.test(m) ? 'Too many tries just now. Please wait a minute and try again.'
+      if (/already (been )?registered|already exists/i.test(m)) { await quietDone(v('ju')); return; }
+      jn.textContent = /rate limit/i.test(m) ? 'Too many tries just now. Please wait a minute and try again.'
         : /password/i.test(m) ? m
         : 'Something went wrong sending your RSVP. Please try again.';
     } finally { btn.disabled = false; btn.textContent = 'Send My RSVP'; }
@@ -394,7 +406,7 @@ form:not(.has-status) .after-status{display:none}.q-who{display:none}form.is-sol
     $('idbtn').textContent = ids === 'not_started' ? 'Verify my ID' : 'Continue ID check';
     $('idmsg').textContent = ids === 'approved' ? 'Thank you. Your ID is verified.'
       : ids === 'in_review' ? 'Your ID is being reviewed. No action needed.'
-      : "One quick step: a photo of your driver's license or passport and a selfie. Your ID is never shown to members. Couples: Here, she holds the keys. Her ID verifies you both.";
+      : "One quick step: a photo of your driver's license or passport and a selfie. Your ID is never shown to members. Couples: her ID is required.";
   }
   $('idbtn').addEventListener('click', async () => {
     const b = $('idbtn'); b.disabled = true; b.textContent = 'Opening…';

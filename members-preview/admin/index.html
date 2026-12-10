@@ -83,8 +83,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       <button class="tab" data-s="declined">Declined</button>
       <button class="tab" data-s="all">All</button>
       <button class="tab" data-s="reports">Reports</button>
-      <button class="tab" data-s="mphotos">Flagged photos</button>
-      <button class="tab" data-s="mvideos">Flagged videos</button>
+      <button class="tab" data-s="mphotos">Photos to review</button>
+      <button class="tab" data-s="mvideos">Videos to review</button>
       <button class="tab" data-s="events">Events</button>
       <button class="tab" data-s="musthaves">Must-Haves</button>
     </div>
@@ -105,9 +105,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
   const PHL = { not_checked:'Not checked', passed:'Passed', flagged:'Flagged' };
   const PFL = { photo_none:'No photos', photo_nudity:'Nudity', photo_minor:'Possible minor', photo_contact_info:'Contact info or watermark',
     photo_face_covered:'Face covered', photo_no_face:'No clear face', photo_partner_missing:'Partner not shown', photo_other_people:'Other people shown',
-    photo_face_mismatch:'Photo does not match ID', photo_id_not_woman:'ID is not a woman\'s', photo_id_gender_unknown:'Could not read gender on ID', photo_check_error:'Check could not finish' };
+    photo_face_mismatch:'Photo does not match ID', photo_id_not_woman:'ID is not a woman\'s', photo_id_gender_unknown:'Could not read gender on ID', photo_under_21:'ID says under 21', photo_id_age_unknown:'Could not read age on ID', photo_check_error:'Check could not finish' };
   const NICE = { solo:'Solo', married:'Married', partnered:'Partnered', none:'No partner', just_me:'Just for me', both:'Both of us',
-    single_woman:'A single woman', ptn_woman:'A married or partnered woman', couple:'A couple', curious:'Curious about couples',
+    single_woman:'A single woman', ptn_woman:'A married or partnered woman', two_single_women:'Two single women', couple:'A couple', curious:'Curious about couples',
     two_women:'Just the two women', couples_only:'Only as couples', either:'Either works', one_on_one:'One-on-one with her', with_couple:'With her and her partner',
     absolute:'Absolute', preferred:'Preferred', open:'Open to discussing', dinner:'Dinner & drinks', casual:'Casual', ongoing:'Ongoing',
     longterm:'Long-term connection', friendship:'Friendship', travel:'Travel', cesoir:'The Eleventh Hour', classifieds:"Let's Make Plans" };
@@ -121,7 +121,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     if (!session) { $('v-login').hidden = false; $('v-dash').hidden = true; return; }
     const { data: isAdmin } = await sb.rpc('is_admin');
     if (!isAdmin) { await sb.auth.signOut(); $('ln').textContent = 'This account is not an admin.'; $('v-login').hidden = false; $('v-dash').hidden = true; return; }
-    $('v-login').hidden = true; $('v-dash').hidden = false; load();
+    $('v-login').hidden = true; $('v-dash').hidden = false; load(); photoCount();
   }
 
   $('f-login').addEventListener('submit', async e => {
@@ -157,9 +157,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
   const RL = { fake:'Fake or catfish', harassment:'Rude or harassing', nudity:'Nudity in public photos', underage:'Underage', other:'Other' };
   const RS = { open:'Open', dismissed:'Dismissed', suspended:'Member suspended' };
   async function loadFlaggedPhotos() {
-    const { data, error } = await sb.from('profile_photos').select('*').eq('review', 'flagged').order('created_at', { ascending: false });
+    const { data, error } = await sb.from('profile_photos').select('*').or(`review.in.(flagged,pending),and(review_notes.eq."Profile photo match",created_at.gte.${new Date(Date.now() - 7 * 864e5).toISOString()})`).order('review').order('created_at', { ascending: false });
     if (error) { $('dn').textContent = 'Could not load photos.'; console.error(error); return; }
-    $('dn').textContent = data.length ? data.length + ' flagged photo' + (data.length === 1 ? '' : 's') + ' (hidden from members)' : 'No flagged photos.';
+    const wait = data.filter(p => p.review !== 'ok').length;
+    $('dn').textContent = wait ? wait + ' photo' + (wait === 1 ? '' : 's') + ' waiting for you (hidden from members)' : 'No photos waiting.';
+    data.sort((a, b) => (a.review === 'ok') - (b.review === 'ok'));   // waiting first, then this week's automatic matches
     const ids = [...new Set(data.map(p => p.user_id))];
     const { data: apps } = ids.length ? await sb.from('applications').select('id,username').in('id', ids) : { data: [] };
     const nm = Object.fromEntries((apps || []).map(a => [a.id, a.username]));
@@ -167,20 +169,27 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       const { data: su } = await sb.storage.from('member-photos').createSignedUrl(p.path, 600);
       const el = document.createElement('article'); el.className = 'card';
       el.innerHTML = `<h2 class="name">${esc(nm[p.user_id] || 'Member')}</h2>
-        <p>${esc(p.review_notes || 'Flagged')}${p.is_private ? ' · private album' : ''}</p>
+        ${/^Profile photo/.test(p.review_notes || '') ? `<div style="margin-top:10px"><span class="pill">${esc(p.review_notes)}</span></div>` : ''}
+        <p>${/^Profile photo/.test(p.review_notes || '') ? p.review === 'ok' ? 'Approved automatically' : 'New photo compared with their ID' : esc(p.review_notes || (p.review === 'pending' ? 'Not checked yet' : 'Flagged'))}${p.is_private ? ' · private album' : ''}</p>
         ${su ? `<img src="${esc(su.signedUrl)}" alt="" style="max-width:260px;max-height:320px;display:block;margin-top:10px;border:1px solid var(--gold-soft)">` : ''}
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn-out" type="button" data-p="ok">Allow photo</button><button class="btn-out" type="button" data-p="del">Delete photo</button></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">${p.review === 'ok' ? '' : '<button class="btn-out" type="button" data-p="ok">Approve photo</button>'}<button class="btn-out" type="button" data-p="del">Delete photo</button></div>
         <p class="note"></p>`;
       el.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', async () => {
         const out = el.querySelector('.note'); el.querySelectorAll('button').forEach(x => x.disabled = true);
         let err;
-        if (b.dataset.p === 'ok') ({ error: err } = await sb.from('profile_photos').update({ review: 'ok', review_notes: null }).eq('id', p.id));
+        if (b.dataset.p === 'ok' && /^Profile photo/.test(p.review_notes || '')) ({ error: err } = await sb.rpc('approve_profile', { photo: p.id, replaces: p.replace_id }));
+        else if (b.dataset.p === 'ok') ({ error: err } = await sb.from('profile_photos').update({ review: 'ok', review_notes: null }).eq('id', p.id));
         else { ({ error: err } = await sb.from('profile_photos').delete().eq('id', p.id)); if (!err) await sb.storage.from('member-photos').remove([p.path]); }
         if (err) { out.textContent = 'Could not save. Please try again.'; el.querySelectorAll('button').forEach(x => x.disabled = false); console.error(err); return; }
-        out.textContent = b.dataset.p === 'ok' ? 'Allowed. Members can see it now.' : 'Deleted.';
+        out.textContent = b.dataset.p === 'ok' ? 'Approved. Members can see it now.' : 'Deleted.'; photoCount();
       }));
       $('list').append(el);
     }
+  }
+  // Number of photos waiting, on the tab itself
+  async function photoCount() {
+    const { count } = await sb.from('profile_photos').select('id', { count: 'exact', head: true }).in('review', ['flagged', 'pending']);
+    document.querySelector('[data-s="mphotos"]').textContent = 'Photos to review' + (count ? ' (' + count + ')' : '');
   }
 
   async function loadReports() {
@@ -218,14 +227,14 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     return Object.fromEntries((data || []).map(a => [a.id, a.username]));
   }
   async function loadFlaggedVideos() {
-    const { data, error } = await sb.from('profile_videos').select('*').eq('review', 'flagged').order('created_at', { ascending: false });
+    const { data, error } = await sb.from('profile_videos').select('*').in('review', ['flagged', 'pending']).order('created_at', { ascending: false });
     if (error) { $('dn').textContent = 'Could not load videos.'; console.error(error); return; }
-    $('dn').textContent = data.length ? data.length + ' reported video' + (data.length === 1 ? '' : 's') + ' (hidden from members)' : 'No reported videos.';
+    $('dn').textContent = data.length ? data.length + ' video' + (data.length === 1 ? '' : 's') + ' waiting for you (hidden from members)' : 'No videos waiting.';
     const nm = await names(data.map(v => v.user_id));
     for (const v of data) {
       const { data: su } = await sb.storage.from('member-videos').createSignedUrl(v.path, 600);
       const el = document.createElement('article'); el.className = 'card';
-      el.innerHTML = `<h2 class="name">${esc(nm[v.user_id] || 'Member')}</h2><p>Reported by a member${v.is_private ? ' · private album' : ''}</p>
+      el.innerHTML = `<h2 class="name">${esc(nm[v.user_id] || 'Member')}</h2><p>${v.review === 'pending' ? 'New video' : 'Reported by a member'}${v.is_private ? ' · private album' : ''}</p>
         ${su ? `<video src="${esc(su.signedUrl)}" controls playsinline style="max-width:300px;max-height:420px;display:block;margin-top:10px;border:1px solid var(--gold-soft)"></video>` : ''}
         ${btnRow('<button class="btn-out" type="button" data-v="ok">Allow video</button><button class="btn-out" type="button" data-v="del">Delete video</button>')}<p class="note"></p>`;
       el.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', async () => {
@@ -324,7 +333,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       const { data } = await sb.storage.from('application-photos').createSignedUrls(a.photo_paths, 3600);
       photos = (data || []).filter(p => p.signedUrl).map(p => `<a href="${esc(p.signedUrl)}" target="_blank" rel="noopener"><img src="${esc(p.signedUrl)}" alt="Applicant photo"></a>`).join('');
     }
-    const p = pt => pt ? `${esc(pt.first_name)}, ${age(pt.dob)} (${esc(pt.dob)})` : '';
+    const p = pt => pt ? `${esc(pt.first_name)}, ${pt.dob ? age(pt.dob) + ' (' + esc(pt.dob) + ')' : esc(pt.age) + ' (their choice)'}` : '';
     el.innerHTML = `
       <div class="head"><div><h2 class="name">${esc(a.username)}</h2>
         <p class="meta">${esc(nice(a.member_type))} · ${esc(x.city)}, ${esc(x.country)} · Applied ${new Date(a.created_at).toLocaleDateString()}</p></div>
@@ -332,7 +341,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       ${(a.flags || []).some(f => f.startsWith('photo_')) ? `<div class="pill" style="margin:10px 0 0">Photo notes: ${esc((a.flags || []).filter(f => f.startsWith('photo_')).map(f => PFL[f] || f).join(', '))}</div>` : ''}
       <div class="photos">${photos || '<p class="note">No photos.</p>'}</div>
       <dl>
-        <dt>Name (private)</dt><dd>${esc(x.first_name)}, ${age(x.dob)} (${esc(x.dob)})</dd>
+        <dt>Name (private)</dt><dd>${esc(x.first_name)}, ${x.dob ? age(x.dob) + ' (' + esc(x.dob) + ')' : esc(x.age) + ' (their choice)'}</dd>
         ${x.partner1 ? `<dt>Partner</dt><dd>${p(x.partner1)}</dd>` : ''}
         ${x.partner2 ? `<dt>Second partner</dt><dd>${p(x.partner2)}</dd>` : ''}
         <dt>Partner involvement</dt><dd>${esc(nice(a.partner_involvement))}</dd>
@@ -366,7 +375,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       el.querySelectorAll('button').forEach(x => x.disabled = true);
       const { error } = await sb.from('applications').update(upd).eq('id', a.id);
       el.querySelectorAll('button').forEach(x => x.disabled = false);
-      if (error) { out.textContent = 'Could not save. Please try again.'; out.classList.add('err'); console.error(error); return; }
+      if (error) { out.textContent = /under_21/.test(error.message || '') ? 'Cannot approve: the ID says under 21.' : 'Could not save. Please try again.'; out.classList.add('err'); console.error(error); return; }
       out.textContent = act === 'note' ? 'Note saved.' : 'Marked ' + LABEL[act] + '.';
       if (act === 'approved') {
         const { data: w } = await sb.functions.invoke('send-welcome', { body: { application_id: a.id } });
