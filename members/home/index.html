@@ -62,6 +62,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 .bub.mine{align-self:flex-end;background:rgba(217,183,122,.14)}
 .bub .t{display:block;margin-top:4px;font-size:11px;color:var(--muted)}
 .bub .pv{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--gold);border-radius:999px;background:none;color:var(--gold);font:inherit;font-size:13px;cursor:pointer}
+.mtop{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:4px 24px}.mtop .toggle{padding:8px 0;font-size:17px;color:var(--gold);justify-content:flex-end}.mtop .note{margin:0;text-align:right;min-height:0}@media(max-width:700px){.mtop>div{width:100%}.mtop .toggle{justify-content:space-between}.mtop .note{text-align:left}}
 .mtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .mtools .btn-out{min-height:34px;padding:0 14px;font-size:11px}
 .vview,.callbox{position:fixed;inset:0;z-index:50;background:rgba(10,3,9,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
@@ -779,7 +780,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     </section>
     <!-- Messenger -->
     <section class="view" id="v-messenger">
-      <h1>Messenger</h1>
+      <div class="mtop"><h1>Messenger</h1><div><label class="toggle">Appear offline<input type="checkbox" id="moff"><span class="sw"></span></label><p class="note" id="moffn" role="status"></p></div></div>
       <div class="mbar">
         <nav class="tabs mtabs" aria-label="Chat type"><button type="button" data-mt="direct" class="on">Messenger</button><button type="button" data-mt="group">Group</button></nav>
         <div class="mbtns">
@@ -1092,6 +1093,14 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     $('mselbtn').classList.toggle('on', mx.sel);
     $('mselct').textContent = mx.picked.size + ' selected';
   }
+  // Appear offline: the same switch as Settings › Privacy › Show when I'm online. Nobody sees the online dot or finds you under Online now.
+  const offShow = () => { const off = settings.privacy.show_online === false; $('moff').checked = off; say($('moffn'), off ? 'Only you know you\'re here.' : ''); };
+  $('moff').addEventListener('change', async () => {
+    const was = settings.privacy, off = $('moff').checked; $('moff').disabled = true;
+    const ok = await saveSettings({ privacy: { ...was, show_online: !off } }, $('moffn')); $('moff').disabled = false;
+    if (!ok) { settings.privacy = was; $('moff').checked = !off; return; }
+    offShow();
+  });
   async function openMessenger(a) {
     const parts = location.hash.slice(1).split('/');
     const gid = parts[1] === 'g' && parts[2] ? Number(parts[2]) : null;
@@ -1100,6 +1109,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     activeKey = gid ? 'g:' + gid : other ? 'u:' + other : null;
     groupWith = gid;
     $('msgr').classList.toggle('chat', !!activeKey);
+    offShow();
     syncTabs();
     await loadMx();
     const convs = await refreshUnread();
