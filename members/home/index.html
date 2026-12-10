@@ -203,6 +203,13 @@ a.lr-c:hover{border-color:var(--gold)}.lr-k{font:400 12px Montserrat,sans-serif;
 .ev .w{color:var(--gold);margin-top:6px}
 .ev .d{margin-top:10px;white-space:pre-wrap}
 .ev .actbar{margin-top:14px}
+.mh-top{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--gold-soft);margin-top:22px;background:rgba(28,9,24,.5)}.mh-ph{min-height:340px;background:linear-gradient(140deg,#4a1c3f,#2a0f24) center/cover}.mh-tx{padding:30px 32px}
+.mh-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.mh-hd .cat{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);padding-top:4px}.mh-logo{max-height:44px;max-width:120px;object-fit:contain}.mh-top h3{font:400 40px/1.1 'Playfair Display',serif;margin:14px 0 0}
+.mh-q{margin:18px 0 0;padding-left:16px;border-left:2px solid var(--gold);font:400 21px/1.4 'Playfair Display',serif;color:#f6dfb4}.mh-top p,.mh-c p{font-size:17px;line-height:1.55;margin:14px 0 0}
+.mh-take{margin:16px 0 0;padding-left:14px;border-left:2px solid var(--gold);font-size:16px;line-height:1.5}.mh-take b{display:block;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.mh-top .btn,.mh-c .btn{margin-top:20px}.mh-more{display:flex;align-items:center;gap:18px;border:0;padding:0;margin:44px 0 0;font:400 28px 'Playfair Display',serif;letter-spacing:0;text-transform:none;color:var(--ink)}.mh-more::after{content:'';flex:1;border-top:1px solid var(--gold-soft)}
+.mh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px;margin-top:20px}.mh-c{border:1px solid var(--gold-soft);padding:22px;background:rgba(28,9,24,.5)}.mh-cph{height:170px;margin:-22px -22px 18px;background:#140611 center/cover}.mh-c h3{font:400 26px 'Playfair Display',serif;margin:10px 0 0}
+.mh-ftc{margin:30px 0 0;font-size:14px;color:var(--muted)}@media(max-width:800px){.mh-top{grid-template-columns:1fr}.mh-ph{min-height:220px}.mh-tx{padding:24px 22px}.mh-top h3{font-size:32px}}
 .mh{border:1px solid var(--gold-soft);padding:20px 22px;margin-top:14px}
 .mh .cat{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
 .mh h3{font:400 24px 'Playfair Display',serif;margin:6px 0 0}
@@ -2197,10 +2204,18 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   // ---------- Mia's Must-Haves ----------
   async function openMustHaves() {
     const { data } = await sb.from('must_haves').select('*').eq('live', true).order('sort');
-    const list = data || [];
-    $('mhlist').innerHTML = list.length ? list.map(m => `<div class="mh">${m.category ? `<div class="cat">${esc(m.category)}</div>` : ''}<h3>${esc(m.name)}</h3>
-      ${m.blurb ? `<p>${esc(m.blurb)}</p>` : ''}${m.link ? `<a class="btn" href="${esc(m.link)}" target="_blank" rel="noopener sponsored" style="margin-top:12px;display:inline-flex">Shop ${esc(m.name)}</a>` : ''}</div>`).join('')
-      : none('Mia is adding her first picks. Check back soon.');
+    const list = data || [], MHU = 'https://vrecuusytqnomclezbeo.supabase.co/storage/v1/object/public/must-haves/';
+    if (!list.length) { $('mhlist').innerHTML = none('Mia is adding her first picks. Check back soon.'); return; }
+    const top = list.find(m => m.featured) || list[0], rest = list.filter(m => m !== top);
+    const img = p => p ? MHU + encodeURIComponent(p) : '';
+    const logo = m => m.logo_path ? `<img class="mh-logo" src="${esc(img(m.logo_path))}" alt="${esc(m.name)} logo">` : '';
+    const shop = m => /^https:\/\//.test(m.link || '') ? `<a class="btn" href="${esc(m.link)}" target="_blank" rel="noopener sponsored">Shop ${esc(m.name)}</a>` : '';
+    const take = m => m.take ? `<div class="mh-take"><b>Mia's take</b>${esc(m.take)}</div>` : '';
+    $('mhlist').innerHTML = `<article class="mh-top"><div class="mh-ph"${top.photo_path ? ` style="background-image:url('${esc(img(top.photo_path))}')"` : ''}></div>
+      <div class="mh-tx"><div class="mh-hd"><span class="cat">Mia's top pick${top.category ? ' · ' + esc(top.category) : ''}</span>${logo(top)}</div><h3>${esc(top.name)}</h3>
+      ${top.quote ? `<p class="mh-q">"${esc(top.quote)}"</p>` : ''}${top.blurb ? `<p>${esc(top.blurb)}</p>` : ''}${take(top)}${shop(top)}</div></article>
+      ${rest.length ? `<h2 class="mh-more"><span>More favorites</span></h2><div class="mh-grid">${rest.map(m => `<article class="mh-c">${m.photo_path ? `<div class="mh-cph" style="background-image:url('${esc(img(m.photo_path))}')"></div>` : ''}<div class="mh-hd">${m.category ? `<span class="cat">${esc(m.category)}</span>` : '<span></span>'}${logo(m)}</div><h3>${esc(m.name)}</h3>${m.blurb ? `<p>${esc(m.blurb)}</p>` : ''}${take(m)}${shop(m)}</article>`).join('')}</div>` : ''}
+      <p class="mh-ftc">Mia may earn a commission when you shop through these links.</p>`;
   }
 
   // ---------- one member ----------

@@ -339,6 +339,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       $('list').append(el);
     }
   }
+  const MH = 'https://vrecuusytqnomclezbeo.supabase.co/storage/v1/object/public/must-haves/';
   async function loadMustHaves() {
     const { data, error } = await sb.from('must_haves').select('*').order('sort');
     if (error) { $('dn').textContent = 'Could not load Must-Haves.'; console.error(error); return; }
@@ -348,7 +349,12 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       el.innerHTML = `<h2 class="name">${m.id ? esc(m.name) : 'Add a pick'}</h2>
         <label>Name</label><input data-f="name" maxlength="80" value="${esc(m.name || '')}">
         <label>Category</label><input data-f="category" maxlength="40" value="${esc(m.category || '')}" placeholder="e.g. Sexual health">
-        <label>Your words</label><textarea data-f="blurb" rows="4" maxlength="1000">${esc(m.blurb || '')}</textarea>
+        <label>Description</label><textarea data-f="blurb" rows="3" maxlength="1000">${esc(m.blurb || '')}</textarea>
+        <label>Pull-quote, in your voice (top pick only)</label><input data-f="quote" maxlength="160" value="${esc(m.quote || '')}">
+        <label>Mia's take: why you love it, how you use it</label><textarea data-f="take" rows="3" maxlength="400">${esc(m.take || '')}</textarea>
+        <label>Photo</label>${m.photo_path ? `<img alt="" src="${MH + esc(m.photo_path)}" style="max-width:220px;border-radius:10px;display:block;margin:6px 0">` : ''}<input data-u="photo_path" type="file" accept="image/jpeg,image/png,image/webp">
+        <label>Logo</label>${m.logo_path ? `<img alt="" src="${MH + esc(m.logo_path)}" style="max-height:50px;display:block;margin:6px 0">` : ''}<input data-u="logo_path" type="file" accept="image/jpeg,image/png,image/webp">
+        <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" data-f="featured" ${m.featured ? 'checked' : ''} style="width:auto"> Mia's top pick (shown big at the top)</label>
         <label>Affiliate link (https://…)</label><input data-f="link" value="${esc(m.link || '')}">
         <label>Order</label><input data-f="sort" type="number" value="${m.sort ?? (data.length + 1)}" style="max-width:120px">
         <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" data-f="live" ${m.live ? 'checked' : ''} style="width:auto"> Live</label>
@@ -358,9 +364,13 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
         const out = el.querySelector('.note'); let err;
         if (b.dataset.m === 'del') ({ error: err } = await sb.from('must_haves').delete().eq('id', m.id));
         else {
-          const row = { name: g('name').value.trim(), category: g('category').value.trim() || null, blurb: g('blurb').value.trim() || null, link: g('link').value.trim() || null, sort: Number(g('sort').value) || 0, live: g('live').checked };
+          const row = { name: g('name').value.trim(), category: g('category').value.trim() || null, blurb: g('blurb').value.trim() || null, quote: g('quote').value.trim() || null, take: g('take').value.trim() || null, featured: g('featured').checked, link: g('link').value.trim() || null, sort: Number(g('sort').value) || 0, live: g('live').checked };
           if (row.name.length < 2) { out.textContent = 'Please add a name.'; return; }
           if (row.link && !/^https:\/\//.test(row.link)) { out.textContent = 'The link must start with https://'; return; }
+          for (const u of el.querySelectorAll('[data-u]')) { const fl = u.files[0]; if (!fl) continue; if (fl.size > 5242880) { out.textContent = 'Please use an image under 5 MB.'; return; }
+            const path = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + (fl.type.split('/')[1] || 'jpg'); out.textContent = 'Uploading…';
+            const { error: ue } = await sb.storage.from('must-haves').upload(path, fl, { contentType: fl.type }); if (ue) { out.textContent = 'Could not upload the image.'; console.error(ue); return; } row[u.dataset.u] = path; }
+          if (row.featured) await sb.from('must_haves').update({ featured: false }).neq('id', m.id || '00000000-0000-0000-0000-000000000000');
           ({ error: err } = m.id ? await sb.from('must_haves').update(row).eq('id', m.id) : await sb.from('must_haves').insert(row));
         }
         if (err) { out.textContent = 'Could not save. Please try again.'; console.error(err); return; }
