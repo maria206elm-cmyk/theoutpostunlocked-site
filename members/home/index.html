@@ -135,7 +135,7 @@ body.lounge .lg-bg{display:block}
 .lg-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(18,8,6,.1),rgba(18,8,6,.2) 45%,rgba(18,8,6,.5))}
 @keyframes lgglow{0%{opacity:.75}35%{opacity:1}55%{opacity:.85}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.lg-bg::before{animation:none}}
-.lg-top{height:clamp(150px,30vh,300px)}
+.lg-top{height:clamp(40px,9vh,90px)}.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #v-lounge .fd{max-width:600px}#v-lounge h1{margin:0 0 22px;color:#f6dfb4;font-size:clamp(44px,6vw,56px);text-shadow:0 0 26px rgba(255,180,90,.55),0 2px 10px #000}#v-lounge .fd-sub{color:#ffeedd;font-size:20px;text-shadow:0 1px 8px #000,0 0 3px #000}
 #v-lounge .fd-c{background:linear-gradient(160deg,rgba(34,17,14,.80),rgba(14,9,12,.88));border-color:rgba(226,170,84,.55);box-shadow:0 10px 40px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 #v-lounge .fd-scope button:not(.on){background:rgba(16,9,10,.8)}#v-lounge #fdlist .empty{color:#ffeedd;text-shadow:0 1px 8px #000}
@@ -411,7 +411,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <section class="view" id="v-lounge">
       <div class="fd">
         <div class="lg-top"></div>
-        <h1>The Lounge</h1>
+        <h1 class="vh">The Lounge</h1>
         <form class="fd-c" id="f-feed" novalidate>
           <div class="fd-r"><span class="fd-av" id="fdme"></span><textarea id="fdbody" rows="1" maxlength="600" placeholder="What's on your mind tonight?" aria-label="What's on your mind tonight?"></textarea></div>
           <div id="fdpoll" hidden>
