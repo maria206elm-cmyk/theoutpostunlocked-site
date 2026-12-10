@@ -176,6 +176,7 @@ body.lounge .lg-bg{display:block}
 .vids figure.big .vwrap{flex:1;min-height:0}.vids figure.big video{height:100%;max-height:none;aspect-ratio:auto;object-fit:contain}
 .vids figcaption{display:flex;gap:6px;padding:6px;flex-wrap:wrap}
 .vids figcaption button{flex:1;min-height:34px;border:1px solid var(--gold-soft);border-radius:999px;background:transparent;color:var(--gold);font-size:10px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+.slot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}.slot select{flex:1 1 170px;margin:0}.slot input{flex:0 1 130px;margin:0}.slot span{color:var(--muted)}@media(max-width:700px){.slot select{flex-basis:100%}.slot input{flex:1 1 0}}.slotx{flex:none;width:40px;height:40px;border:1px solid var(--gold-soft);border-radius:50%;background:none;color:var(--gold);font-size:22px;cursor:pointer}
 .pt-f{display:flex;gap:10px;margin-top:18px}.pt-f [aria-pressed=true]{background:var(--gold);color:var(--bg)}
 .pt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px;margin-top:22px}
 .pt-c{display:block;border:1px solid var(--gold-soft);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;background:rgba(28,9,24,.45)}.pt-c .im{height:190px;background:#140611 center/cover}.pt-c .tx{padding:16px 18px}.pt-c h3{font:400 26px/1.2 'Playfair Display',serif;margin:0}.pt-c .w{color:var(--gold);font-size:16px;margin-top:4px}.pt-c .d{font-size:16px;margin-top:8px}
@@ -596,6 +597,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
               <div class="chips" id="phost"></div>
               <label>Best times (choose all that apply)</label>
               <div class="chips" id="ptimes"></div>
+              <div id="pslots" hidden><div id="pslotrows"></div><button type="button" class="btn-out" id="paddslot" style="margin-top:12px">+ Add another</button></div>
               <label>Limits: please answer each one (shown on your profile)</label>
               <div id="plimits" class="limits"></div>
               <label for="pabout">About <span id="pyou">you</span></label>
@@ -849,7 +851,10 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   const PLAY = [['soft', 'Soft swap'], ['full', 'Full swap'], ['same', 'Same room'], ['separate', 'Separate room'], ['anyplay', 'Cool with everything']];
   const PLAYL = Object.fromEntries(PLAY);
   const HOST = [['host', 'We can host'], ['travel', 'We travel'], ['hotel', 'Hotel only']];
-  const TIMES = [['weeknights', 'Weeknights'], ['weekends', 'Weekends'], ['daytime', 'Daytime'], ['travel', 'Travel dates']];
+  const TIMES = [['weeknights', 'Weeknights'], ['weekends', 'Weekends'], ['daytime', 'Daytime'], ['other', 'Other']];
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const hm12 = t => { const [h, m] = t.split(':').map(Number); return (h % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (h < 12 ? ' AM' : ' PM'); };
+  const slotTxt = x => x.day.slice(0, 3) + ' ' + hm12(x.from) + '–' + hm12(x.to);
   const LIMITS = ['Kissing', 'Same room', 'Separate room', 'Full swap', 'Girl/girl', 'Guy/guy', 'More than 2 couples', 'Overnight stays', 'Photos or video', 'Watching only'];
   const TAGL = { ...PLAYL, ...Object.fromEntries(HOST), ...Object.fromEntries(TIMES.map(([v, l]) => ['t_' + v, l])) };
   const ALERTS = [['message', 'New message'], ['like', 'New like'], ['validation', 'New validation'], ['friend', 'New friend request']];
@@ -1608,7 +1613,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const second = p.city2 ? ` · Also ${esc(p.city2)}${p.country2 ? ', ' + esc(p.country2) : ''}` : '';
     return `<h1>${esc(p.username)}</h1>
       <p class="who">${line(p)}${second}${dist ? ' · ' + esc(dist) : ''}${p.discreet ? ' <span class="dtag">Discreet</span>' : ' <span class="dtag sig" title="Shows their face in public photos">Skin in the game</span>'}</p>
-      <div class="tags">${(p.looking_for || []).map(v => `<span class="tag">Seeking ${esc(v)}</span>`).join('')}${(p.connection || []).map(v => `<span class="tag">${esc(CONNL[v] || v)}</span>`).join('')}${[...((p.her || {}).play || []), ...((p.her || {}).host || []), ...((p.her || {}).times || []).map(v => 't_' + v)].map(v => `<span class="tag">${esc(TAGL[v] || v)}</span>`).join('')}</div>
+      <div class="tags">${(p.looking_for || []).map(v => `<span class="tag">Seeking ${esc(v)}</span>`).join('')}${(p.connection || []).map(v => `<span class="tag">${esc(CONNL[v] || v)}</span>`).join('')}${[...((p.her || {}).play || []), ...((p.her || {}).host || []), ...((p.her || {}).times || []).filter(v => v !== 'other').map(v => 't_' + v)].filter(v => TAGL[v]).map(v => `<span class="tag">${esc(TAGL[v])}</span>`).join('')}${((p.her || {}).times || []).includes('other') ? ((p.her || {}).slots || []).map(x => `<span class="tag">${esc(slotTxt(x))}</span>`).join('') : ''}</div>
       <div class="photos">${pub.map(img).join('')}</div>
       ${p.about ? `<h2>About</h2><p class="about">${esc(p.about)}</p>` : ''}
       <div class="cols"><div><h2>${p.is_couple ? 'Her' : 'Details'}</h2>${details(p.her || {})}</div>${p.is_couple ? `<div><h2>Him</h2>${details(p.him || {})}</div>` : ''}</div>${limitsHtml(p)}`;
@@ -2358,6 +2363,17 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const [key, label, opts] = f, list = Array.isArray(opts) ? opts : opts[who];
     return `<label for="${who}-${key}">${esc(label)}</label><select id="${who}-${key}" required><option value="">Choose…</option>${list.map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
   }
+  // Best times › Other: pick a day and a time, as many as they like
+  function addSlot(x) {
+    x = x || {}; const d = document.createElement('div'); d.className = 'slot';
+    d.innerHTML = `<select aria-label="Day"><option value="">Pick a day</option>${DAYS.map(v => `<option${x.day === v ? ' selected' : ''}>${v}</option>`).join('')}</select><input type="time" aria-label="From" value="${esc(x.from || '')}"><span>to</span><input type="time" aria-label="Until" value="${esc(x.to || '')}"><button type="button" class="slotx" aria-label="Remove this time">×</button>`;
+    d.querySelector('.slotx').onclick = () => { d.remove(); if (!$('pslotrows').children.length) addSlot(); };
+    $('pslotrows').append(d);
+  }
+  const slotsShow = () => { const on = !!document.querySelector('[name=times][value=other]:checked'); $('pslots').hidden = !on; if (on && !$('pslotrows').children.length) addSlot(); };
+  const slotsGet = () => [...$('pslotrows').children].map(d => { const [a, b, c] = d.querySelectorAll('select,input'); return { day: a.value, from: b.value, to: c.value }; });
+  document.addEventListener('change', e => { if (e.target.name === 'times') slotsShow(); });
+  $('paddslot').addEventListener('click', () => addSlot());
   function buildForm() {
     const couple = app.partner_involvement === 'both', x = app.answers || {};
     $('himwrap').hidden = !couple;
@@ -2377,6 +2393,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     document.querySelectorAll('[name=host]').forEach(i => i.checked = ((p.her || {}).host || []).includes(i.value));
     $('ptimes').innerHTML = TIMES.map(([v, l]) => `<label class="chip"><input type="checkbox" name="times" value="${v}"><span>${esc(l)}</span></label>`).join('');
     document.querySelectorAll('[name=times]').forEach(i => i.checked = ((p.her || {}).times || []).includes(i.value));
+    $('pslotrows').innerHTML = ''; ((p.her || {}).slots || []).forEach(addSlot); slotsShow();
     const lim = (p.her || {}).lims || p.limits || {};
     $('plimits').innerHTML = LIMITS.map((l, n) => `<div class="lim"><span>${esc(l)}</span><select id="lim-${n}" aria-label="${esc(l)}"><option value="">Choose…</option><option value="yes"${lim[l] === 'yes' ? ' selected' : ''}>Yes</option><option value="soft"${lim[l] === 'soft' ? ' selected' : ''}>Maybe (soft limit)</option><option value="hard"${lim[l] === 'hard' ? ' selected' : ''}>Never (hard limit)</option></select></div>`).join('');
     for (const who of ['her', 'him']) {
@@ -2398,7 +2415,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const n = $('enote'), couple = app.partner_involvement === 'both', x = app.answers || {};
     const pick = name => [...document.querySelectorAll(`[name=${name}]:checked`)].map(i => i.value);
     const grab = who => Object.fromEntries(FIELDS.map(([k]) => [k, $(`${who}-${k}`).value]).concat([['lang', $(`${who}-lang`).value.trim()]]));
-    const her = { ...grab('her'), age: +$('her-age').value || null, play: pick('play'), host: pick('host'), times: pick('times'), lims: Object.fromEntries(LIMITS.map((l, n) => [l, $(`lim-${n}`).value]).filter(([, v]) => v)) }, him = couple ? { ...grab('him'), age: +$('him-age').value || null } : {};
+    const her = { ...grab('her'), age: +$('her-age').value || null, play: pick('play'), host: pick('host'), times: pick('times'), slots: pick('times').includes('other') ? slotsGet().filter(x => x.day && x.from && x.to) : [], lims: Object.fromEntries(LIMITS.map((l, n) => [l, $(`lim-${n}`).value]).filter(([, v]) => v)) }, him = couple ? { ...grab('him'), age: +$('him-age').value || null } : {};
     const missing = [];
     const zipOk = /^\d{5}$/.test($('pzip').value.trim());
     if (!zipOk && (!$('pcity').value.trim() || !$('pcountry').value.trim())) missing.push('your ZIP code, or your city and state');
@@ -2408,6 +2425,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (!pick('play').length) missing.push('your play style');
     if (!pick('host').length) missing.push('hosting');
     if (!pick('times').length) missing.push('your best times');
+    else if (pick('times').includes('other') && (!her.slots.length || slotsGet().some(x => (x.day || x.from || x.to) && !(x.day && x.from && x.to)))) missing.push('a day and time for Other');
     if (LIMITS.some(l => !her.lims[l])) missing.push('every limit');
     if (!$('pabout').value.trim()) missing.push('a few lines about you');
     if (!(her.age >= 21 && her.age <= 99) || (couple && !(him.age >= 21 && him.age <= 99))) missing.push('an age of 21 or over');
