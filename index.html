@@ -54,6 +54,16 @@ button:hover,button:focus-visible{filter:brightness(1.08);outline:2px solid var(
 .sub{text-wrap:balance}
 html{background:#1c0918}
 .hook{margin:0;font:400 clamp(30px,4.6vw,52px)/1.15 'Playfair Display',Georgia,serif;letter-spacing:.03em;color:var(--ink)}
+.whisper{text-wrap:balance;font-size:clamp(22px,3vw,36px);letter-spacing:.14em;line-height:1.5}
+.whisper .w1{display:block;text-wrap:balance}
+.whisper .w2{display:block;color:var(--gold)}
+/* Secret reveal: starts once the intro clears */
+.whisper .w1,.whisper .w2{opacity:0;filter:blur(8px)}
+body.found .w1{animation:w1 3s ease .3s forwards}
+body.found .w2{animation:w2 2.4s ease 4s forwards}
+@keyframes w1{to{opacity:.62;filter:none}}
+@keyframes w2{60%{opacity:1;filter:none;text-shadow:0 0 26px rgba(217,183,122,.75)}to{opacity:1;filter:none;text-shadow:0 0 10px rgba(217,183,122,.3)}}
+@media(prefers-reduced-motion:reduce){.whisper .w1,.whisper .w2{animation:none!important;opacity:1;filter:none}}
 .hook-sub{margin:14px auto 0;max-width:560px;font-size:clamp(15px,1.7vw,18px);font-weight:300;letter-spacing:.06em;color:var(--gold)}
 body>.hook-top{margin:auto 0 34px}body>.hook-top+.emblem{margin-top:0}
 .go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;margin:16px auto 0;border-radius:999px;background:var(--gold);color:var(--bg);font:600 13px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}.go:hover,.go:focus-visible{filter:brightness(1.08);outline:2px solid var(--ink);outline-offset:3px}
@@ -111,7 +121,7 @@ button.lnk:hover,button.lnk:focus-visible,.links a:hover{filter:none;outline:non
 <g class="key" fill="none" stroke="#d9b77a" stroke-width="2.6" stroke-linecap="square"><circle cx="250" cy="136" r="17"/><circle cx="250" cy="136" r="6.5" stroke-width="1.6"/><path d="M 250,153 V 194 M 250,239 V 372"/><path d="M 250,334 H 266 V 343 M 250,353 H 261 V 362"/></g>
 <g fill="#d9b77a" stroke="#2a0f24" stroke-width="5" paint-order="stroke" font-family="'Playfair Display', serif" font-weight="500" text-anchor="middle"><text x="293.8" y="232" font-size="40">E</text><text x="250" y="232" font-size="40">H</text><text x="205.8" y="232" font-size="40">T</text><text x="253" y="292" font-size="54" letter-spacing="6">OUTPOST</text></g>
 </svg>
-<p class="hook" style="margin-top:28px">You weren't supposed to find us. And yet…</p>
+<p class="hook whisper" style="margin-top:28px"><span class="w1">You weren't supposed to find us.</span> <span class="w2">And yet…</span></p>
 <p class="intro-p">Welcome to The Outpost Unlocked:<br>a private dating community for couples in the lifestyle, and the men and&nbsp;women who catch their&nbsp;eye.<br>Every member is ID&#8209;verified.<br>No fakes, no tire kickers.</p>
 <p class="intro-p"><b>Faces, not filters.</b><br>Be seen. Rise to the top.</p>
 <h1 class="title" style="margin-top:34px">The Outpost<span>Unlocked</span></h1>
@@ -148,7 +158,7 @@ button.lnk:hover,button.lnk:focus-visible,.links a:hover{filter:none;outline:non
 <script>
 (()=>{const intro=document.getElementById('intro');const src=document.querySelector('body > .emblem');const c=src.cloneNode(true);
 c.querySelectorAll('[id]').forEach(n=>{const o=n.id;n.id='i-'+o;c.querySelectorAll('[href="#'+o+'"]').forEach(u=>u.setAttribute('href','#i-'+o))});
-intro.append(c);const go=()=>{intro.classList.add('gone');setTimeout(()=>intro.remove(),900)};const t=setTimeout(go,4200);intro.addEventListener('click',()=>{clearTimeout(t);go()})})();
+intro.append(c);const go=()=>{intro.classList.add('gone');document.body.classList.add('found');setTimeout(()=>intro.remove(),900)};const t=setTimeout(go,4200);intro.addEventListener('click',()=>{clearTimeout(t);go()})})();
 const SUPABASE_URL = 'https://vrecuusytqnomclezbeo.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZyZWN1dXN5dHFub21jbGV6YmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzODgyMjgsImV4cCI6MjExMTk2NDIyOH0.Adldn1Q5BLm4CfD4O4aC6dWFTaCbi5K2zhYwdPOD5mM';
 const note = document.getElementById('note2') || document.getElementById('note');
