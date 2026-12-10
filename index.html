@@ -79,26 +79,36 @@ button.lnk:hover,button.lnk:focus-visible,.links a:hover{filter:none;outline:non
 .fob .tagg{transform-origin:185px 60px}
 .keybtn:hover .fob{transform:rotate(-6deg)}.keybtn:hover .k{transform:rotate(12deg)}
 .keybtn:active .fob{transform:scale(.98)}
-#doors{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:34px 20px;overflow:auto;background:rgba(20,7,18,.78);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+#doors{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:34px 20px;overflow:auto;background:rgba(16,5,14,.88);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
 #doors.on{opacity:1;visibility:visible}
-.sheet{position:relative;isolation:isolate;margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;width:min(600px,100%);padding:92px 80px 74px;color:#fbf1df;transform:translateY(14px) scale(.97);transition:transform .35s ease}
+.sheet{position:relative;isolation:isolate;margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;width:min(600px,100%);padding:88px 80px 78px;color:#fbf1df;transform:translateY(14px) scale(.97);transition:transform .35s ease}
 .sign{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
 .burst{position:absolute;z-index:1;pointer-events:none;overflow:visible;filter:drop-shadow(3px 4px 0 rgba(20,7,18,.7))}
-.burst.b1{width:118px;left:-34px;top:-18px}.burst.b2{width:74px;right:-10px;bottom:20px}
-.arrow{position:absolute;z-index:1;pointer-events:none;width:150px;right:8px;bottom:82px;overflow:visible;filter:drop-shadow(3px 4px 0 rgba(20,7,18,.6))}
-.sheet .count small{color:#f1dcc0}.sheet .closex{top:44px;right:44px;color:#fbf1df;border-color:var(--gold)}
+.burst.b1{width:104px;left:-48px;top:-48px}.burst.b2{width:64px;right:-30px;bottom:-30px}
+.grit{position:absolute;-webkit-mask:radial-gradient(ellipse at 50% 48%,transparent 42%,#000 78%);mask:radial-gradient(ellipse at 50% 48%,transparent 42%,#000 78%);inset:0;z-index:-1;pointer-events:none;opacity:.42;clip-path:inset(5% 3.8%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='600'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='5' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .62 0 0 0 0 .38 0 0 0 16 -11.4'/%3E%3C/filter%3E%3Crect width='700' height='600' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='600'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .014' numOctaves='5' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .02 0 0 0 0 .02 0 0 0 6 -2.9'/%3E%3C/filter%3E%3Crect width='700' height='600' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bulbs{fill:none;stroke:#ffe9b8;stroke-width:6.5px;stroke-linecap:round;stroke-dasharray:0 26;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px #ffb648);animation:blink 1.4s steps(1) infinite}
+.bulbs.alt{stroke-dashoffset:13px;animation-delay:-.7s}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.35}}
+.tube{fill:none;stroke:#ffb3a0;stroke-width:2px;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px #ff5a4a) drop-shadow(0 0 9px #ff2f2f)}
+.arrow{position:absolute;z-index:1;pointer-events:none;width:190px;right:-44px;top:81px;overflow:visible;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.sheet .hook{text-shadow:0 0 6px rgba(255,190,170,.9),0 0 18px #ff4a3d,0 0 38px #e0202a}
+.sheet .count b{color:#ffd98f;text-shadow:0 0 12px rgba(255,170,70,.75)}
+#doors.on .sheet .hook{animation:flick 1.5s linear .35s}
+@keyframes flick{0%,12%,22%,40%{opacity:.25}6%,18%,30%{opacity:1}46%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.bulbs,#doors.on .sheet .hook{animation:none}}
+.sheet .count small{color:#f1dcc0}.sheet .closex{top:48px;right:54px;color:#fbf1df;border-color:var(--gold)}
 .sheet .go{background:#f0cd8b}.sheet .go[aria-disabled=true]{opacity:.8}
-@media(max-width:600px){.sheet{padding:96px 38px 96px}.sheet .closex{top:40px;right:26px}.burst.b1{width:84px;left:-14px}.burst.b2{width:56px;right:-4px;bottom:8px}.arrow{width:66px;right:4px;bottom:122px}}
+@media(max-width:600px){.sheet{padding:100px 38px 84px}.sheet .closex{top:46px;right:34px}.bulbs{stroke-width:5px;stroke-dasharray:0 22}.bulbs.alt{stroke-dashoffset:11px}.arrow{width:84px;right:-14px;top:auto;bottom:90px}.burst.b1{width:84px;left:-24px;top:-36px}.burst.b2{width:56px;right:-20px;bottom:-26px}}
 #doors.on .sheet{transform:none}
-.sheet .hook{font-size:clamp(26px,4.4vmin,42px)}
+.sheet .hook{font-size:clamp(32px,6vmin,46px)}
 .count{display:flex;gap:2.2vmin;justify-content:center;margin:14px 0 4px}
 .count div{display:flex;flex-direction:column;align-items:center;min-width:6.5vmin}
 .count b{font:400 clamp(24px,4.6vmin,42px)/1 'Playfair Display',Georgia,serif;color:var(--gold)}
 .count small{margin-top:6px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .sheet .offer{font-size:clamp(13px,1.9vmin,16px);margin-top:8px}
 .sheet .who{margin-top:16px}.sheet .who span{min-height:40px;padding:0 16px;font-size:11px}
-.sheet .go{min-height:46px;margin-top:12px}
-.sheet .note{min-height:18px;margin-top:8px;font-size:13px}
+.sheet .go{min-height:46px;margin-top:18px}
+.sheet .note{min-height:0;margin-top:8px;font-size:13px}
 .closex{position:absolute;top:14px;right:14px;z-index:3;min-height:40px;padding:0 14px;background:transparent;color:var(--gold);border:1px solid var(--gold-soft);font-size:11px}
 @media(prefers-reduced-motion:reduce){#doors,.sheet{transition:none}}
 </style>
@@ -140,13 +150,15 @@ button.lnk:hover,button.lnk:focus-visible,.links a:hover{filter:none;outline:non
 <div id="doors" role="dialog" aria-modal="true" aria-label="Apply to The Outpost">
 <div class="sheet">
 <svg class="sign" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-<polygon points="0,30 34,0 100,14 78,100 14,94" fill="#6d2f60"/>
-<polygon points="3,12.5 99,3.5 93,98 9,92" fill="#140712"/>
-<polygon points="1,9 98,1 92,96 7,90" fill="#e0b367"/>
-<polygon points="3,11.2 96,3.6 90.4,93.4 8.6,87.8" fill="#97151a"/>
-<polygon points="4.4,12.7 94.4,5.3 89.2,91.4 9.8,86" fill="none" stroke="#e0b367" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<defs><radialGradient id="signred" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#a3191c"/><stop offset=".55" stop-color="#7f1015"/><stop offset="1" stop-color="#48070c"/></radialGradient>
+</defs>
+<polygon points="0.3,0.3 99.7,0.3 99.7,99.7 0.3,99.7" fill="#1a090b" stroke="#b98c48" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<polygon points="3.8,5 96.2,5 96.2,95 3.8,95" fill="url(#signred)"/>
+<polygon class="bulbs" points="2.1,2.7 97.9,2.7 97.9,97.3 2.1,97.3"/><polygon class="bulbs alt" points="2.1,2.7 97.9,2.7 97.9,97.3 2.1,97.3"/>
+<polygon class="tube" points="6,7.9 94,7.9 94,92.1 6,92.1"/>
 </svg>
-<svg class="arrow" viewBox="0 0 150 96" aria-hidden="true"><polygon points="150,0 136,66 52,66 52,86 0,53 52,20 52,40 112,40 121,4" fill="#e0b367"/></svg>
+<i class="grit" aria-hidden="true"></i>
+<svg class="arrow" viewBox="0 0 200 350" aria-hidden="true"><path d="M132,16 C186,12 194,70 188,150 C182,240 160,290 62,290" fill="none" stroke="#b98c48" stroke-width="34"/><path d="M132,16 C186,12 194,70 188,150 C182,240 160,290 62,290" fill="none" stroke="#2a0c0f" stroke-width="29"/><polygon points="2,290 74,240 74,340" fill="#2a0c0f" stroke="#b98c48" stroke-width="2.5"/><path d="M70,275.500 V304.500" stroke="#2a0c0f" stroke-width="12"/><path class="bulbs" d="M137,16 C186,12 194,70 188,150 C182,240 160,290 20,290"/><path class="bulbs alt" d="M137,16 C186,12 194,70 188,150 C182,240 160,290 20,290"/></svg>
 <svg class="burst b1" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,0.0 52.8,39.4 65.0,24.0 57.8,42.2 84.6,30.0 60.6,47.2 100.0,50.0 60.6,52.8 76.0,65.0 57.8,57.8 70.0,84.6 52.8,60.6 50.0,100.0 47.2,60.6 35.0,76.0 42.2,57.8 15.4,70.0 39.4,52.8 0.0,50.0 39.4,47.2 24.0,35.0 42.2,42.2 30.0,15.4 47.2,39.4" fill="#e9bd6c"/><polygon points="50.0,33.0 52.3,44.5 57.8,42.2 55.5,47.7 67.0,50.0 55.5,52.3 57.8,57.8 52.3,55.5 50.0,67.0 47.7,55.5 42.2,57.8 44.5,52.3 33.0,50.0 44.5,47.7 42.2,42.2 47.7,44.5" fill="#fff3d6"/></svg>
 <svg class="burst b2" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,0.0 52.8,39.4 65.0,24.0 57.8,42.2 84.6,30.0 60.6,47.2 100.0,50.0 60.6,52.8 76.0,65.0 57.8,57.8 70.0,84.6 52.8,60.6 50.0,100.0 47.2,60.6 35.0,76.0 42.2,57.8 15.4,70.0 39.4,52.8 0.0,50.0 39.4,47.2 24.0,35.0 42.2,42.2 30.0,15.4 47.2,39.4" fill="#e9bd6c"/><polygon points="50.0,33.0 52.3,44.5 57.8,42.2 55.5,47.7 67.0,50.0 55.5,52.3 57.8,57.8 52.3,55.5 50.0,67.0 47.7,55.5 42.2,57.8 44.5,52.3 33.0,50.0 44.5,47.7 42.2,42.2 47.7,44.5" fill="#fff3d6"/></svg>
 <button type="button" class="closex" id="closex">Close</button>
