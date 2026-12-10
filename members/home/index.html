@@ -728,7 +728,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
           <div class="sp" id="sp-notifications">
             <h1>Notifications</h1>
             <p class="lead">Choose the alerts you want. You can change these any time.</p>
-            <table class="nt"><thead><tr><th></th><th>Push</th><th>Email</th></tr></thead><tbody id="ntbody"></tbody></table>
+            <table class="nt"><thead><tr><th></th><th>Push</th></tr></thead><tbody id="ntbody"></tbody></table>
             <div style="margin-top:24px"><button type="button" class="btn" id="savenot">Save</button></div>
             <p class="note" id="ntnote" role="status"></p>
           </div>
@@ -2690,7 +2690,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const n = settings.notify || {};
     const cell = (k, ch) => { const key = k + '_' + ch, on = key in n ? n[key] : true;
       return `<td><label class="toggle" aria-label="${ch} for ${k}"><input type="checkbox" data-n="${key}"${on ? ' checked' : ''}><span class="sw"></span></label></td>`; };
-    $('ntbody').innerHTML = ALERTS.map(([k, l]) => `<tr><td>${l}</td>${cell(k, 'push')}${cell(k, 'email')}</tr>`).join('');
+    $('ntbody').innerHTML = ALERTS.map(([k, l]) => `<tr><td>${l}</td>${cell(k, 'push')}</tr>`).join('');
   }
   $('savenot').addEventListener('click', async () => {
     const notify = {}; document.querySelectorAll('#ntbody [data-n]').forEach(i => notify[i.dataset.n] = i.checked);
