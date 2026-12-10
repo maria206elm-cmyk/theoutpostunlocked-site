@@ -79,9 +79,16 @@ button.lnk:hover,button.lnk:focus-visible,.links a:hover{filter:none;outline:non
 .fob .tagg{transform-origin:185px 60px}
 .keybtn:hover .fob{transform:rotate(-6deg)}.keybtn:hover .k{transform:rotate(12deg)}
 .keybtn:active .fob{transform:scale(.98)}
-#doors{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,7,18,.78);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+#doors{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:34px 20px;overflow:auto;background:rgba(20,7,18,.78);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
 #doors.on{opacity:1;visibility:visible}
-.sheet{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:min(460px,100%);max-height:100%;overflow:auto;padding:60px 32px 32px;border:1px solid var(--gold-soft);border-radius:18px;background:radial-gradient(ellipse at 50% 30%,#4a1c3f 0%,#2a0f24 65%,#1c0918 100%);box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(14px) scale(.97);transition:transform .35s ease}
+.sheet{position:relative;isolation:isolate;margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;width:min(600px,100%);padding:92px 80px 74px;color:#fbf1df;transform:translateY(14px) scale(.97);transition:transform .35s ease}
+.sign{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+.burst{position:absolute;z-index:1;pointer-events:none;overflow:visible;filter:drop-shadow(3px 4px 0 rgba(20,7,18,.7))}
+.burst.b1{width:118px;left:-34px;top:-18px}.burst.b2{width:74px;right:-10px;bottom:20px}
+.arrow{position:absolute;z-index:1;pointer-events:none;width:150px;right:8px;bottom:82px;overflow:visible;filter:drop-shadow(3px 4px 0 rgba(20,7,18,.6))}
+.sheet .count small{color:#f1dcc0}.sheet .closex{top:44px;right:44px;color:#fbf1df;border-color:var(--gold)}
+.sheet .go{background:#f0cd8b}.sheet .go[aria-disabled=true]{opacity:.8}
+@media(max-width:600px){.sheet{padding:96px 38px 96px}.sheet .closex{top:40px;right:26px}.burst.b1{width:84px;left:-14px}.burst.b2{width:56px;right:-4px;bottom:8px}.arrow{width:66px;right:4px;bottom:122px}}
 #doors.on .sheet{transform:none}
 .sheet .hook{font-size:clamp(26px,4.4vmin,42px)}
 .count{display:flex;gap:2.2vmin;justify-content:center;margin:14px 0 4px}
@@ -132,6 +139,16 @@ button.lnk:hover,button.lnk:focus-visible,.links a:hover{filter:none;outline:non
 <p class="fine">Adults 21+ only · Private &amp; verified</p>
 <div id="doors" role="dialog" aria-modal="true" aria-label="Apply to The Outpost">
 <div class="sheet">
+<svg class="sign" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<polygon points="0,30 34,0 100,14 78,100 14,94" fill="#6d2f60"/>
+<polygon points="3,12.5 99,3.5 93,98 9,92" fill="#140712"/>
+<polygon points="1,9 98,1 92,96 7,90" fill="#e0b367"/>
+<polygon points="3,11.2 96,3.6 90.4,93.4 8.6,87.8" fill="#97151a"/>
+<polygon points="4.4,12.7 94.4,5.3 89.2,91.4 9.8,86" fill="none" stroke="#e0b367" stroke-width="1" vector-effect="non-scaling-stroke"/>
+</svg>
+<svg class="arrow" viewBox="0 0 150 96" aria-hidden="true"><polygon points="150,0 136,66 52,66 52,86 0,53 52,20 52,40 112,40 121,4" fill="#e0b367"/></svg>
+<svg class="burst b1" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,0.0 52.8,39.4 65.0,24.0 57.8,42.2 84.6,30.0 60.6,47.2 100.0,50.0 60.6,52.8 76.0,65.0 57.8,57.8 70.0,84.6 52.8,60.6 50.0,100.0 47.2,60.6 35.0,76.0 42.2,57.8 15.4,70.0 39.4,52.8 0.0,50.0 39.4,47.2 24.0,35.0 42.2,42.2 30.0,15.4 47.2,39.4" fill="#e9bd6c"/><polygon points="50.0,33.0 52.3,44.5 57.8,42.2 55.5,47.7 67.0,50.0 55.5,52.3 57.8,57.8 52.3,55.5 50.0,67.0 47.7,55.5 42.2,57.8 44.5,52.3 33.0,50.0 44.5,47.7 42.2,42.2 47.7,44.5" fill="#fff3d6"/></svg>
+<svg class="burst b2" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,0.0 52.8,39.4 65.0,24.0 57.8,42.2 84.6,30.0 60.6,47.2 100.0,50.0 60.6,52.8 76.0,65.0 57.8,57.8 70.0,84.6 52.8,60.6 50.0,100.0 47.2,60.6 35.0,76.0 42.2,57.8 15.4,70.0 39.4,52.8 0.0,50.0 39.4,47.2 24.0,35.0 42.2,42.2 30.0,15.4 47.2,39.4" fill="#e9bd6c"/><polygon points="50.0,33.0 52.3,44.5 57.8,42.2 55.5,47.7 67.0,50.0 55.5,52.3 57.8,57.8 52.3,55.5 50.0,67.0 47.7,55.5 42.2,57.8 44.5,52.3 33.0,50.0 44.5,47.7 42.2,42.2 47.7,44.5" fill="#fff3d6"/></svg>
 <button type="button" class="closex" id="closex">Close</button>
 <p class="hook">Worth the risk.</p>
 <p class="offer">Enjoy The Outpost on us for</p>
