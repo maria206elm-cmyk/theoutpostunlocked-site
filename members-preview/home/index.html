@@ -124,6 +124,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
 .vids figure{position:relative;margin:0;border:1px solid var(--gold-soft);background:#140611}
 .vids video{width:100%;aspect-ratio:9/16;max-height:420px;object-fit:cover;display:block;background:#000}
+.mcard .ph,.hcard .ph{position:relative}
+#member .photos figure::after,.mcard .ph::after,.hcard .ph::after,.vview::after{content:'';position:absolute;inset:0;pointer-events:none;background:var(--wm) center}
+#member .photos img,.mcard img,.hcard img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
 .vwrap{position:relative;overflow:hidden;-webkit-touch-callout:none}
 .wm{position:absolute;left:6%;top:8%;pointer-events:none;user-select:none;color:rgba(255,255,255,.5);font-size:14px;font-weight:300;letter-spacing:.08em;text-shadow:0 0 4px rgba(0,0,0,.8);animation:wm 24s ease-in-out infinite alternate}
 @keyframes wm{0%{left:6%;top:8%}25%{left:48%;top:30%}50%{left:10%;top:55%}75%{left:45%;top:72%}100%{left:20%;top:20%}}
@@ -870,7 +873,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     me = session.user;
     const { data: a } = await sb.from('applications').select('id,username,status,partner_involvement,answers,photo_paths').eq('id', me.id).maybeSingle();
     if (!a || a.status !== 'approved') { location.href = '../#account'; return; }
-    app = a;
+    app = a; watermark(a && a.username);
     const [{ data: p }, { data: st }] = await Promise.all([
       loadMine(),
       sb.from('member_settings').select('*').eq('id', me.id).maybeSingle(),
@@ -1726,6 +1729,15 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const { data } = await sb.storage.from('member-videos').createSignedUrls(paths, 900);
     return Object.fromEntries((data || []).filter(d => d.signedUrl).map(d => [d.path, d.signedUrl]));
   };
+  // Other members' photos: the viewer's username tiles over the picture, so a leaked screenshot points back to them.
+  function watermark(name) {
+    if (!name) return;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="110"><g transform="rotate(-24 75 55)" font-family="Montserrat,Arial,sans-serif" font-size="12" font-weight="300" letter-spacing="1" text-anchor="middle"><text x="75" y="59" fill="#000" fill-opacity=".3" dx=".6" dy=".6">${esc(name)}</text><text x="75" y="59" fill="#fff" fill-opacity=".42">${esc(name)}</text></g></svg>`;
+    document.documentElement.style.setProperty('--wm', `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}")`);
+  }
+  const PICS = '#member .photos, .mcard, .hcard';
+  document.addEventListener('contextmenu', e => { if (e.target.closest(PICS)) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (e.target.closest(PICS)) e.preventDefault(); });
   // Other members' videos: no save menu, the viewer's username floats over the picture, and 15-minute links renew themselves.
   $('member').addEventListener('contextmenu', e => { if (e.target.closest('.vwrap')) e.preventDefault(); });
   $('member').addEventListener('webkitbeginfullscreen', e => { if (e.target.closest('.vwrap') && e.target.webkitExitFullscreen) e.target.webkitExitFullscreen(); }, true);
