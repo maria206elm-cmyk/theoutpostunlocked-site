@@ -136,9 +136,8 @@ body.lounge .lg-bg{display:block}
 @keyframes lgglow{0%{opacity:.75}35%{opacity:1}55%{opacity:.85}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.lg-bg::before{animation:none}}
 .lg-rail{display:none}
-@media(min-width:901px){body.lounge .side{order:0;border-left:0;border-right:1px solid var(--line)}body.lounge .shell{grid-template-columns:230px minmax(0,1fr)}body.lounge .lg-bg{inset:68px 0 0 230px}}
 body.lounge #v-lounge.on{display:flex;gap:28px;align-items:flex-start;justify-content:center}#v-lounge .fd{flex:1 1 600px;margin:0}
-body.lounge .lg-rail{display:flex;flex-direction:column;gap:16px;order:2;flex:0 0 270px;position:sticky;top:98px;margin-top:clamp(40px,9vh,90px)}
+body.lounge .lg-rail{display:flex;flex-direction:column;gap:16px;order:0;flex:0 0 270px;position:sticky;top:98px;margin-top:clamp(40px,9vh,90px)}
 .lr-c{display:block;border:1px solid rgba(226,170,84,.55);border-radius:14px;padding:16px;background:linear-gradient(160deg,rgba(34,17,14,.82),rgba(14,9,12,.9));color:var(--ink);text-decoration:none;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 a.lr-c:hover{border-color:var(--gold)}.lr-k{font:400 12px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}.lr-im{height:150px;margin-top:12px;border-radius:10px;background:#140611 center/cover}.lr-n{margin-top:10px;font:400 22px/1.2 'Playfair Display',serif}.lr-s{font-size:15px;color:#e6d3de;margin-top:2px}.lr-p{font-size:15px;margin-top:8px;line-height:1.45}.lr-e{margin:8px 0 0;font-size:15px;color:#e6d3de;line-height:1.45}
 @media(max-width:1210px){body.lounge #v-lounge.on{flex-direction:column;align-items:center}body.lounge .lg-rail{position:static;order:0;flex:none;width:100%;max-width:600px;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin:clamp(24px,5vh,50px) 0 0;scrollbar-width:none}body.lounge #v-lounge .lg-top{height:22px}body.lounge .lg-rail .lr-c{flex:0 0 min(250px,72vw);scroll-snap-align:start}.lr-im{height:110px}#v-lounge .fd{flex:none;width:100%;max-width:600px}}
@@ -378,8 +377,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <a href="#new" data-v="new">New members <span class="ct" id="c-new" hidden></span></a>
     <a href="#online" data-v="online">Online now <span class="ct" id="c-online" hidden></span></a>
     <a href="#search" data-v="search">Search</a>
-    <a href="#messenger" data-v="messenger">Messenger <span class="ct" id="c-msg" hidden></span></a>
-    <a href="#hour" data-v="hour">The Eleventh Hour <span class="ct" id="c-hour" hidden></span><span class="hl">Same-day dates. Posts vanish when your time is up.</span></a>
+    <a href="#messenger" data-v="messenger" hidden>Messenger <span class="ct" id="c-msg" hidden></span></a>
+    <a href="#hour" data-v="hour">The Eleventh Hour <span class="ct" id="c-hour" hidden></span><span class="hl">Last-minute and same-day plans. Posts vanish when your time is up.</span></a>
     <a href="#settings/likes" data-v="likes" hidden>Likes <span class="ct" id="c-likes" hidden></span></a>
     <a href="#settings/friends" data-v="friends" hidden>Friends <span class="ct" id="c-friends" hidden></span></a>
     <a href="#settings/saved" data-v="saved" hidden>Saved</a>
@@ -389,7 +388,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <a href="#partners" data-v="partners" id="navpartners" hidden>The Little Black Book</a>
     <a href="#plans" data-v="plans">Let's Make Plans<span class="hl">Post a date for tomorrow or later.</span></a>
     <hr>
-    <a href="#musthaves" data-v="musthaves">Mia's Must-Haves</a>
+    <a href="#musthaves" data-v="musthaves">Mia's Must-Haves<span class="hl">Tried, tested and loved by Mia.</span></a>
   </nav>
   <div class="scrim" id="scrim"></div>
 
