@@ -74,6 +74,7 @@ form.as-couple .q-myinv,form.as-couple .c-solo{display:none!important}form:not(.
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .thumbs button{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(28,9,24,.8);color:var(--gold);font-size:18px;cursor:pointer}
 .agree{display:flex;gap:12px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);margin-top:24px}
+.nobg{margin:26px 0 0;font-size:16px;line-height:1.5;font-weight:700;color:var(--ink)}
 .agree input{width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:#d9b77a}
 .verify-note{margin:30px 0 0;padding:18px 20px;border:1px solid var(--gold-soft);font-size:16px;line-height:1.55}.verify-note b{display:block;margin-bottom:6px;font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
 .status{margin-top:26px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
@@ -130,6 +131,8 @@ form.as-couple .q-myinv,form.as-couple .c-solo{display:none!important}form:not(.
       </fieldset>
       <fieldset class="after-status">
         <label class="agree"><input type="checkbox" id="jok" required><span>I confirm I am 21 or older and agree to the Terms.</span></label>
+        <label class="agree"><input type="checkbox" id="jface" required><span>I agree to an ID check and face scan to verify me and my photos.</span></label>
+        <p class="nobg">THE OUTPOST UNLOCKED DOES NOT CONDUCT CRIMINAL BACKGROUND CHECKS ON ITS MEMBERS. WE VERIFY A GOVERNMENT ID AND A LIVE SELFIE, BUT ID VERIFICATION IS NOT A CRIMINAL BACKGROUND CHECK.</p>
       </fieldset>
       <button class="btn after-status" type="submit" id="jbtn">Send My RSVP</button>
       <p class="note err" id="jnote" role="alert"></p>
@@ -292,6 +295,7 @@ form.as-couple .q-myinv,form.as-couple .c-solo{display:none!important}form:not(.
     if (!(+v('ja') >= 21) || (fj.classList.contains('has-ptn') && v('jpa') && +v('jpa') < 21) || (fj.classList.contains('two-ptn') && v('jpa2') && +v('jpa2') < 21)) msg = 'Members must be 21 or older.';
     if (+v('jmin') < 21 || +v('jmax') < +v('jmin')) msg = 'Age range must start at 21 or above.';
     if (!$('jok').checked) msg = msg || 'Please confirm you are 21+ and agree to the Terms.';
+    if (!$('jface').checked) msg = msg || 'Please agree to the ID check and face scan.';
     return msg;
   }
 
@@ -334,7 +338,7 @@ form.as-couple .q-myinv,form.as-couple .c-solo{display:none!important}form:not(.
         partner2: isPtn && two ? { first_name: v('jpn2'), age: +v('jpa2') } : null,
         willing_to_meet: picks('who'), meet: pick('meet'),
         looking_for: picks('open'), age_min: +v('jmin'), age_max: +v('jmax'),
-        agreed_terms_at: new Date().toISOString(), side: 'women'
+        agreed_terms_at: new Date().toISOString(), agreed_face_scan_at: new Date().toISOString(), side: 'women'
       };
       const { error: aErr } = await sb.from('applications').insert({
         id: uid, status: 'pending', username, member_type: pick('status'),
