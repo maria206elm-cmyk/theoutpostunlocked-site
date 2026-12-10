@@ -85,6 +85,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       <button class="tab" data-s="reports">Reports</button>
       <button class="tab" data-s="mphotos">Photos to review</button>
       <button class="tab" data-s="mvideos">Videos to review</button>
+      <button class="tab" data-s="feed">Feed to review</button>
       <button class="tab" data-s="events">Events</button>
       <button class="tab" data-s="musthaves">Must-Haves</button>
     </div>
@@ -190,6 +191,31 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
   async function photoCount() {
     const { count } = await sb.from('profile_photos').select('id', { count: 'exact', head: true }).in('review', ['flagged', 'pending']);
     document.querySelector('[data-s="mphotos"]').textContent = 'Photos to review' + (count ? ' (' + count + ')' : '');
+  }
+
+  // Feed posts and comments held back by the check, reported, or not checked yet
+  async function loadFeedReview() {
+    const { data, error } = await sb.rpc('feed_review_list');
+    if (error) { $('dn').textContent = 'Could not load the feed.'; console.error(error); return; }
+    $('dn').textContent = data.length ? data.length + ' waiting for you (hidden from members)' : 'Nothing waiting in the feed.';
+    for (const p of data) {
+      const { data: su } = p.photo_path ? await sb.storage.from('feed-photos').createSignedUrl(p.photo_path, 600) : { data: null };
+      const el = document.createElement('article'); el.className = 'card';
+      el.innerHTML = `<h2 class="name">${esc(p.username || 'Member')}</h2>
+        <p>${p.what === 'post' ? 'Post' : 'Comment'} · ${esc(p.review_notes || (p.review === 'pending' ? 'Not checked yet' : 'Held back'))}</p>
+        ${p.body ? `<p>${esc(p.body)}</p>` : ''}${p.options && p.options.length ? `<p>Poll: ${p.options.map(esc).join(' / ')}</p>` : ''}
+        ${su ? `<img src="${esc(su.signedUrl)}" alt="" style="max-width:260px;max-height:320px;display:block;margin-top:10px;border:1px solid var(--gold-soft)">` : ''}
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn-out" type="button" data-f="ok">Approve</button><button class="btn-out" type="button" data-f="del">Delete</button></div><p class="note"></p>`;
+      el.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', async () => {
+        const out = el.querySelector('.note'); el.querySelectorAll('button').forEach(x => x.disabled = true);
+        const { error: err } = b.dataset.f === 'ok' ? await sb.rpc('feed_review_ok', { p_what: p.what, p_id: p.id })
+          : p.what === 'post' ? await sb.rpc('feed_delete', { p_post: p.id }) : await sb.rpc('feed_comment_delete', { p_comment: p.id });
+        if (err) { out.textContent = 'Could not save. Please try again.'; el.querySelectorAll('button').forEach(x => x.disabled = false); console.error(err); return; }
+        if (b.dataset.f === 'del' && p.photo_path) await sb.storage.from('feed-photos').remove([p.photo_path]);
+        out.textContent = b.dataset.f === 'ok' ? 'Approved. Members can see it now.' : 'Deleted.';
+      }));
+      $('list').append(el);
+    }
   }
 
   async function loadReports() {
@@ -316,6 +342,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     if (filter === 'mphotos') return loadFlaggedPhotos();
     if (filter === 'mvideos') return loadFlaggedVideos();
     if (filter === 'events') return loadEvents();
+    if (filter === 'feed') return loadFeedReview();
     if (filter === 'musthaves') return loadMustHaves();
     let q = sb.from('applications').select('*').order('created_at', { ascending: true });
     if (filter === 'auto') q = q.eq('status', 'approved').eq('auto_approved', true);

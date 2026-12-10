@@ -127,6 +127,35 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .mcard .ph,.hcard .ph{position:relative}
 #member .photos figure::after,.mcard .ph::after,.hcard .ph::after,.vview::after{content:'';position:absolute;inset:0;pointer-events:none;background:var(--wm) center}
 #member .photos img,.mcard img,.hcard img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
+.fd{max-width:640px;margin:0 auto;font-size:18px;font-weight:400}
+.fd h1{text-align:center}.fd-sub{text-align:center;color:#e6d3de;font-size:18px;margin:6px 0 22px}
+.fd-c{border:1px solid var(--gold-soft);border-radius:14px;padding:18px;margin-top:16px;background:rgba(28,9,24,.45)}
+.fd-r{display:flex;align-items:center;gap:12px}.fd-r .grow{flex:1;min-width:0}
+.fd-av{flex:none;width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);background:linear-gradient(140deg,#6b2b52,#2a0f24) center/cover;display:grid;place-items:center;color:var(--gold);font:400 20px 'Playfair Display',serif}
+.fd-n{color:var(--gold);font-size:19px}.fd-t{color:#e6d3de;font-size:15px}
+.fd-b{margin:14px 0 0;font-size:20px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.fd textarea,.fd input:not([type=file]),.fd select{font:400 18px/1.4 Montserrat,sans-serif;color:var(--ink);background:transparent}
+.fd textarea{flex:1;width:100%;min-height:50px;border:0;outline:0;resize:none;padding:12px 4px;margin:0}
+.fd textarea::placeholder,.fd input::placeholder{color:#cbb3c2;opacity:1}
+.fd-opt,#fdcity,.fd-two input,.fd-cf input{width:100%;min-height:48px;margin:10px 0 0;border:1px solid var(--gold-soft)!important;border-radius:10px;padding:0 14px}
+.fd-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fd-two label{margin:12px 0 0;font-size:15px;letter-spacing:0;text-transform:none}.fd-two input{margin-top:4px}
+.fd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.fd-tools select{flex:1;min-width:190px;min-height:44px;margin:0;border:0;font-size:16px;color:#e6d3de}.fd select option{background:#2a0f24}
+.fd-chip,.fd-scope button{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0 18px;border:1px solid var(--gold-soft);border-radius:999px;background:none;color:var(--gold);font:400 16px Montserrat,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.fd-chip input{position:absolute;opacity:0;width:1px;height:1px}.fd-chip:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.fd-chip.on,.fd-scope .on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.fd-scope{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}.fd-more{text-align:center;margin:22px 0}
+.fd-prev{margin-top:14px;position:relative}.fd-prev img{max-width:100%;max-height:320px;border-radius:10px;display:block}
+.fd-x{background:none;border:0;color:#e6d3de;font:400 15px Montserrat,sans-serif;cursor:pointer;padding:10px 0;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+.fpic{position:relative;margin-top:14px;border-radius:10px;overflow:hidden;background:#140611}.fpic img{display:block;width:100%;max-height:620px;object-fit:cover}
+.fpic::after{content:'';position:absolute;inset:0;pointer-events:none;background:var(--wm) center}
+.fd-bar{position:relative;display:flex;justify-content:space-between;gap:12px;width:100%;margin-top:10px;padding:13px 16px;border:1px solid var(--gold-soft);border-radius:10px;background:none;color:var(--ink);font:400 18px Montserrat,sans-serif;text-align:left;overflow:hidden;cursor:pointer}
+.fd-bar i{position:absolute;inset:0 auto 0 0;background:rgba(217,183,122,.2)}.fd-bar span{position:relative}.fd-bar.me{border-color:var(--gold)}
+.fd-a{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}.fd-a button,.fd-a a{min-height:44px;display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0 10px 0 0;color:#e6d3de;font:400 17px Montserrat,sans-serif;cursor:pointer}
+.fd-a .key svg{width:24px;height:24px;fill:none;stroke:#cbb3c2;stroke-width:1.5}.fd-a .key.on{color:#e9c88c}.fd-a .key.on svg{stroke:#e9c88c;filter:drop-shadow(0 0 6px rgba(233,200,140,.95))}
+.fd-a .hi{margin-left:auto;border:1px solid var(--gold);border-radius:999px;color:var(--gold);padding:0 18px}.fd-a .end{margin-left:auto;padding:0;font-size:15px}
+.fd-tag{color:var(--gold);font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}.fd-wait{margin:12px 0 0;font-size:16px;color:#f0cf9a}
+.fd .note:empty{display:none}@media(max-width:520px){.fd textarea,.fd-two input{font-size:16px!important}.fd-two input{padding:0 8px!important}}
+.fd-cm{border-top:1px solid var(--gold-soft);margin-top:14px;padding-top:6px}.fd-cm .one{padding:10px 0}.fd-cm .one p{margin:2px 0 0;overflow-wrap:anywhere}.fd-cm .one a{color:var(--gold)}.fd-cf{display:flex;gap:10px;align-items:center;margin-top:6px}.fd-cf input{margin:0}.fd-cf .btn{min-height:48px;padding:0 20px}
 .vwrap{position:relative;overflow:hidden;-webkit-touch-callout:none}
 .wm{position:absolute;left:6%;top:8%;pointer-events:none;user-select:none;color:rgba(255,255,255,.5);font-size:14px;font-weight:300;letter-spacing:.08em;text-shadow:0 0 4px rgba(0,0,0,.8);animation:wm 24s ease-in-out infinite alternate}
 @keyframes wm{0%{left:6%;top:8%}25%{left:48%;top:30%}50%{left:10%;top:55%}75%{left:45%;top:72%}100%{left:20%;top:20%}}
@@ -308,6 +337,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   <!-- ===== Left: main menu ===== -->
   <nav class="side" id="side" aria-label="Main menu" hidden>
     <div class="ylk" id="ylk" hidden></div>
+    <a href="#lounge" data-v="lounge" id="navlounge" hidden>The Lounge</a>
     <a href="#settings/profile" data-v="myprofile">My Profile</a>
     <a href="#new" data-v="new">New members <span class="ct" id="c-new" hidden></span></a>
     <a href="#online" data-v="online">Online now <span class="ct" id="c-online" hidden></span></a>
@@ -345,6 +375,37 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       <div class="carousel" id="hhour"></div>
       <h2>This week near you</h2>
       <div id="hevents"></div>
+    </section>
+
+    <!-- Members' feed (hidden until it opens) -->
+    <section class="view" id="v-lounge">
+      <div class="fd">
+        <h1>The Lounge</h1>
+        <p class="fd-sub">What's happening behind the door.</p>
+        <form class="fd-c" id="f-feed" novalidate>
+          <div class="fd-r"><span class="fd-av" id="fdme"></span><textarea id="fdbody" rows="1" maxlength="600" placeholder="What's on your mind tonight?" aria-label="What's on your mind tonight?"></textarea></div>
+          <div id="fdpoll" hidden>
+            <input class="fd-opt" maxlength="60" placeholder="First answer" aria-label="First answer"><input class="fd-opt" maxlength="60" placeholder="Second answer" aria-label="Second answer">
+            <input class="fd-opt" maxlength="60" placeholder="Third answer (optional)" aria-label="Third answer"><input class="fd-opt" maxlength="60" placeholder="Fourth answer (optional)" aria-label="Fourth answer">
+          </div>
+          <div id="fdtrip" hidden>
+            <input id="fdcity" maxlength="60" placeholder="Where are you going?" aria-label="Where are you going?">
+            <div class="fd-two"><label for="fdfrom">From<input id="fdfrom" type="date"></label><label for="fdto">Until<input id="fdto" type="date"></label></div>
+          </div>
+          <div class="fd-prev" id="fdprev" hidden><img id="fdimg" alt="Your photo"><button type="button" class="fd-x" id="fdnopic">Remove photo</button></div>
+          <div class="fd-tools">
+            <label class="fd-chip" for="fdpic">Photo<input id="fdpic" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <button type="button" class="fd-chip" data-fk="poll" aria-pressed="false">Poll</button>
+            <button type="button" class="fd-chip" data-fk="trip" aria-pressed="false">Trip</button>
+            <select id="fdaud" aria-label="Who can see this post"><option value="all">Seen by: everyone</option><option value="friends">Seen by: friends only</option></select>
+            <button type="submit" class="btn" id="fdsend">Post</button>
+          </div>
+          <p class="note" id="fdnote" role="status"></p>
+        </form>
+        <div class="fd-scope" id="fdscope"><button type="button" class="on" data-fs="all">Everyone</button><button type="button" data-fs="friends">Friends</button><button type="button" data-fs="near">Near me</button></div>
+        <div id="fdlist"></div>
+        <div class="fd-more"><button type="button" class="btn-out" id="fdmore" hidden>Show more</button></div>
+      </div>
     </section>
 
     <!-- The Eleventh Hour (today) and Let's Make Plans (tomorrow on) -->
@@ -840,21 +901,22 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   // ---------- routing ----------
   // #browse · #new · #search · #m/<id> · #settings/<item>[/<tab>]
   const SETTINGS = ['profile', 'edit', 'account', 'location', 'friends', 'likes', 'blocklist', 'notes', 'saved', 'privacy', 'notifications', 'services', 'bug', 'hide'];
-  let lastList = '#search';
+  let lastList = '#search', feedOn = false;
   const show = () => {
     const parts = (location.hash.slice(1) || 'home').split('/');
     let [v, a, b] = parts;
-    if (!mine || !mine.completed || !answered(mine) || okPhotos() < 2) { if (v !== 'settings') { location.hash = 'settings/edit'; return; } }
+    if (!mine || !mine.completed || !answered(mine) || okPhotos() < 2) { if (v !== 'settings' && !(v === 'lounge' && feedOn)) { location.hash = 'settings/edit'; return; } }
     if (v === 'settings' && !SETTINGS.includes(a)) { location.hash = 'settings/profile'; return; }
     if (v === 'browse') { location.replace('#search'); return; }   // Browse was merged into Search
-    const page = v === 'messenger' ? 'messenger' : v === 'home' ? 'home' : v === 'events' ? 'events' : v === 'musthaves' ? 'musthaves' : ['hour', 'plans'].includes(v) ? 'posts' : ['browse', 'new', 'search', 'online'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'home';
+    const page = v === 'lounge' && feedOn ? 'lounge' : v === 'messenger' ? 'messenger' : v === 'home' ? 'home' : v === 'events' ? 'events' : v === 'musthaves' ? 'musthaves' : ['hour', 'plans'].includes(v) ? 'posts' : ['browse', 'new', 'search', 'online'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'home';
     document.querySelectorAll('main > .view').forEach(s => s.classList.toggle('on', s.id === 'v-' + page));
-    const sideKey = page === 'messenger' ? 'messenger' : page === 'home' ? 'home' : page === 'events' ? 'events' : page === 'musthaves' ? 'musthaves' : page === 'posts' ? v : page === 'browse' ? v : page === 'settings' ? (a === 'profile' ? (b === 'vals' ? 'vals' : 'myprofile') : a) : '';
+    const sideKey = page === 'lounge' ? 'lounge' : page === 'messenger' ? 'messenger' : page === 'home' ? 'home' : page === 'events' ? 'events' : page === 'musthaves' ? 'musthaves' : page === 'posts' ? v : page === 'browse' ? v : page === 'settings' ? (a === 'profile' ? (b === 'vals' ? 'vals' : 'myprofile') : a) : '';
     document.querySelectorAll('#side a').forEach(x => x.classList.toggle('on', x.dataset.v === sideKey));
     document.querySelectorAll('[data-top]').forEach(x => x.classList.toggle('on', (x.dataset.top === 'search' && v === 'search') || (x.dataset.top === 'settings' && v === 'settings') || (x.dataset.top === 'messenger' && v === 'messenger') || (x.dataset.top === 'home' && v === 'home')));
     closeMenu(); $('ndrop').hidden = true;
     if (page === 'browse') { lastList = '#' + v; $('mback').href = lastList; openBrowse(v); }
     if (page === 'home') openHome();
+    if (page === 'lounge') openLounge();
     chatWith = page === 'messenger' ? (a || null) : null;
     if (page === 'messenger') openMessenger(a);
     if (page === 'posts') openPosts(v);
@@ -885,6 +947,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     $('topnav').hidden = false; $('side').hidden = false;
     buildForm();
     await loadMyPhotos();
+    try { const { data } = await sb.rpc('feed_ok'); feedOn = data === true; $('navlounge').hidden = !feedOn; } catch (e) { console.error(e); }
     refreshCounts();
     listenMessages();
     show();
@@ -1723,6 +1786,146 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   }
   $('hevents').addEventListener('click', async e => { const b = e.target.closest('[data-ev]'); if (!b) return; await eventAction(b); homeEvents(); });
 
+  // ---------- The Lounge (members' feed) ----------
+  const KEY = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="4"/><circle cx="12" cy="6" r="1.2"/><path d="M12 10V22M12 17h4v3M12 21h3"/></svg>';
+  const ago = d => { const m = Math.max(0, Math.round((Date.now() - new Date(d)) / 60000)); return m < 1 ? 'just now' : m < 60 ? m + ' minute' + (m === 1 ? '' : 's') + ' ago' : m < 1440 ? Math.round(m / 60) + ' hour' + (Math.round(m / 60) === 1 ? '' : 's') + ' ago' : fdate(d); };
+  const day = s => new Date(s + 'T12:00:00').toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  let fdKind = 'post', fdFile = null, fdScope = 'all', fdRows = [], fdCards = {}, fdRun = 0;
+  const fdAv = (c, name) => `<span class="fd-av"${c && c.cover ? ` style="background-image:url('${esc(c.cover)}')"` : ''}>${c && c.cover ? '' : esc((name || '?')[0].toUpperCase())}</span>`;
+  const fdWhy = e => isContact(e) ? PRIV : /feed_limit/.test(e.message) ? 'You\'ve reached today\'s limit. Come back tomorrow.' : /poll_needs/.test(e.message) ? 'A poll needs a question and at least 2 answers.' : /trip_needs/.test(e.message) ? 'Please add where you\'re going and your dates.' : /empty/.test(e.message) ? 'Write something or add a photo first.' : 'Something went wrong. Please try again.';
+  function fdMode(k) {
+    fdKind = k; if (k !== 'post') fdPic(null);
+    document.querySelectorAll('[data-fk]').forEach(b => { b.classList.toggle('on', b.dataset.fk === k); b.setAttribute('aria-pressed', b.dataset.fk === k); });
+    $('fdpoll').hidden = k !== 'poll'; $('fdtrip').hidden = k !== 'trip';
+    $('fdbody').placeholder = k === 'poll' ? 'Ask a question' : k === 'trip' ? 'Anything to add? (optional)' : 'What\'s on your mind tonight?';
+  }
+  function fdPic(f) {
+    if ($('fdimg').src.startsWith('blob:')) URL.revokeObjectURL($('fdimg').src);
+    fdFile = f; $('fdprev').hidden = !f; if (f) $('fdimg').src = URL.createObjectURL(f); else $('fdimg').removeAttribute('src');
+  }
+  document.querySelectorAll('[data-fk]').forEach(b => b.addEventListener('click', () => fdMode(fdKind === b.dataset.fk ? 'post' : b.dataset.fk)));
+  $('fdpic').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) { fdMode('post'); fdPic(f); } });
+  $('fdnopic').addEventListener('click', () => fdPic(null));
+  $('fdbody').addEventListener('input', e => { e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 'px'; });
+  const fdCheck = async body => {
+    const { data, error } = await sb.functions.invoke('check-feed', { body });
+    if (error) console.error(error);
+    return data && data.review ? data : { review: 'pending' };
+  };
+  $('f-feed').addEventListener('submit', async e => {
+    e.preventDefault();
+    const n = $('fdnote'), b = $('fdsend'); if (b.disabled) return; b.disabled = true; let path = null;
+    try {
+      const body = $('fdbody').value.trim();
+      if (fdKind === 'post' && !body && !fdFile) return say(n, 'Write something or add a photo first.', true);
+      say(n, 'Posting…');
+      if (fdFile) {
+        const pic = await shrink(fdFile);
+        if (pic === fdFile) return say(n, 'That photo could not be read. Please try another one.', true);
+        path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+        const { error } = await sb.storage.from('feed-photos').upload(path, pic, { contentType: 'image/jpeg' });
+        if (error) { path = null; throw error; }
+      }
+      const { data: id, error } = await sb.rpc('feed_post', { p_kind: fdKind, p_body: body, p_options: [...document.querySelectorAll('.fd-opt')].map(i => i.value), p_trip_city: $('fdcity').value, p_from: $('fdfrom').value || null, p_to: $('fdto').value || null, p_photo: path, p_audience: $('fdaud').value });
+      if (error) throw error;
+      path = null;
+      const r = await fdCheck({ post_id: id });
+      say(n, r.review === 'ok' ? 'Your post is up.' : r.review === 'flagged' ? 'We held that one back. ' + (r.notes || '') + '.' : 'Your post will show once it\'s approved.', r.review === 'flagged');
+      $('f-feed').reset(); $('fdbody').style.height = ''; fdMode('post'); fdPic(null);
+      loadFeed();
+    } catch (err) {
+      if (path) await sb.storage.from('feed-photos').remove([path]);
+      say(n, fdWhy(err), true); console.error(err);
+    } finally { b.disabled = false; }
+  });
+  $('fdscope').addEventListener('click', e => { const b = e.target.closest('[data-fs]'); if (!b) return; fdScope = b.dataset.fs; document.querySelectorAll('[data-fs]').forEach(x => x.classList.toggle('on', x === b)); loadFeed(); });
+  $('fdmore').addEventListener('click', () => loadFeed(true));
+  function openLounge() {
+    cards([me.id]).then(c => { const x = c[me.id]; $('fdme').style.backgroundImage = x && x.cover ? `url("${x.cover}")` : ''; $('fdme').textContent = x && x.cover ? '' : ((app && app.username) || '?')[0].toUpperCase(); });
+    loadFeed();
+  }
+  function fdPoll(p) {
+    const v = p.votes || [], total = v.reduce((a, b) => a + b, 0), show = p.my_vote || p.mine;
+    return p.options.map((o, i) => { const pct = total ? Math.round(100 * (v[i] || 0) / total) : 0;
+      return `<button type="button" class="fd-bar${p.my_vote === i + 1 ? ' me' : ''}" data-fa="vote" data-c="${i + 1}" aria-pressed="${p.my_vote === i + 1}">${show ? `<i style="width:${pct}%"></i>` : ''}<span>${esc(o)}</span>${show ? `<span>${pct}%</span>` : ''}</button>`; }).join('')
+      + `<div class="fd-t" style="margin-top:8px">${plural(total, 'vote')}</div>`;
+  }
+  function fdPost(p, url) {
+    const c = fdCards[p.user_id], live = p.review === 'ok', to = p.mine ? '#settings/profile' : '#m/' + p.user_id;
+    return `<article class="fd-c" data-post="${p.id}">${p.kind === 'trip' ? '<div class="fd-tag">On the road</div>' : ''}
+      <div class="fd-r"><a href="${to}" aria-label="${esc(p.username)}">${fdAv(c, p.username)}</a><div class="grow"><a class="fd-n" href="${to}">${esc(p.username)}</a><div class="fd-t">${p.is_couple ? 'Couple' : 'Woman'}${p.city ? ' · ' + esc(p.city) : ''} · ${ago(p.created_at)}${p.audience === 'friends' ? ' · friends only' : ''}</div></div></div>
+      ${p.kind === 'trip' ? `<p class="fd-b">${p.is_couple ? 'We\'re' : 'I\'m'} in ${esc(p.trip_city)}, ${p.trip_from === p.trip_to ? day(p.trip_from) : day(p.trip_from) + ' to ' + day(p.trip_to)}.</p>` : ''}
+      ${p.body ? `<p class="fd-b">${esc(p.body)}</p>` : ''}
+      ${p.photo_path && url ? `<div class="fpic"><img src="${esc(url)}" alt="Photo from ${esc(p.username)}" loading="lazy" draggable="false"></div>` : ''}
+      ${p.kind === 'poll' ? fdPoll(p) : ''}
+      ${live ? `<div class="fd-a"><button type="button" class="key${p.my_key ? ' on' : ''}" data-fa="key" aria-pressed="${p.my_key}" aria-label="Give a key">${KEY}<span>${p.key_count}</span></button><button type="button" data-fa="talk">${plural(p.comment_count, 'comment')}</button>${p.kind === 'trip' && !p.mine ? `<a class="hi" href="#messenger/${p.user_id}">Say hello</a>` : ''}<button type="button" class="${p.kind === 'trip' && !p.mine ? '' : 'end'}" data-fa="${p.mine ? 'del' : 'rep'}">${p.mine ? 'Delete' : 'Report'}</button></div><div class="fd-cm" hidden></div>`
+        : `<p class="fd-wait">${p.review === 'flagged' ? 'Held back. ' + esc(p.review_notes || '') + '.' : 'Waiting for approval. Only you can see it.'}</p><div class="fd-a"><button type="button" data-fa="del">Delete</button></div>`}
+    </article>`;
+  }
+  // Parties and tonight's dates show up in the feed by themselves
+  async function fdExtras() {
+    const now = new Date().toISOString(), out = [];
+    const [{ data: ev }, { data: hr }] = await Promise.all([
+      sb.from('events').select('id,title,starts_at,city,state').eq('status', 'approved').gt('ends_at', now).order('starts_at').limit(2),
+      sb.from('date_posts').select('id').gt('ends_at', now).neq('user_id', me.id).limit(50),
+    ]);
+    (ev || []).forEach(e => out.push(`<article class="fd-c"><div class="fd-tag">Party</div><a href="#events" style="font:400 26px 'Playfair Display',serif;color:var(--gold)">${esc(e.title)}</a><div class="fd-t">${new Date(e.starts_at).toLocaleString(undefined, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })}${e.city ? ' · ' + esc(e.city) : ''}</div><div class="fd-a"><a class="hi" href="#events">See the party</a></div></article>`));
+    if (hr && hr.length) out.push(`<article class="fd-c"><div class="fd-tag">The Eleventh Hour</div><p class="fd-b" style="margin:0">${hr.length === 1 ? '1 date is' : hr.length + ' dates are'} open right now.</p><div class="fd-a"><a class="hi" href="#hour">Take a look</a></div></article>`);
+    return out;
+  }
+  async function loadFeed(more) {
+    const run = ++fdRun, box = $('fdlist'), scope = fdScope;
+    if (!more) { box.innerHTML = '<p class="empty">One moment…</p>'; $('fdmore').hidden = true; }
+    const last = more && fdRows.length ? fdRows[fdRows.length - 1].created_at : null;
+    const [{ data, error }, extras] = await Promise.all([sb.rpc('feed_list', { p_scope: scope, p_before: last, p_lim: 20 }), !more && scope === 'all' ? fdExtras().catch(e => { console.error(e); return []; }) : []]);
+    if (run !== fdRun) return;
+    if (error) { console.error(error); if (!more) box.innerHTML = '<p class="empty">The feed could not load. Please try again.</p>'; return; }
+    const paths = data.map(p => p.photo_path).filter(Boolean);
+    const [c, su] = await Promise.all([cards(data.map(p => p.user_id)), paths.length ? sb.storage.from('feed-photos').createSignedUrls(paths, 900) : { data: [] }]);
+    if (run !== fdRun) return;
+    Object.assign(fdCards, c); fdRows = more ? fdRows.concat(data) : data;
+    const urls = Object.fromEntries((su.data || []).filter(x => x.signedUrl).map(x => [x.path, x.signedUrl]));
+    const html = data.map(p => fdPost(p, urls[p.photo_path]));
+    extras.forEach((x, i) => html.splice(Math.min(html.length, 2 + i * 4), 0, x));
+    const out = html.join('');
+    if (more) box.insertAdjacentHTML('beforeend', out);
+    else box.innerHTML = out || `<p class="empty">${scope === 'friends' ? 'Nothing from your friends yet.' : scope === 'near' ? 'Nothing near you yet.' : 'It\'s quiet in here. Be the first to say something.'}</p>`;
+    $('fdmore').hidden = data.length < 20;
+  }
+  async function fdTalk(art) {
+    const id = art.dataset.post, box = art.querySelector('.fd-cm');
+    const { data, error } = await sb.rpc('feed_comment_list', { p_post: id });
+    if (error) { console.error(error); box.innerHTML = '<p class="fd-t">Comments could not load.</p>'; return; }
+    box.innerHTML = data.map(c => `<div class="one" data-cm="${c.id}"><a href="${c.mine ? '#settings/profile' : '#m/' + c.user_id}">${esc(c.username)}</a> <span class="fd-t">${ago(c.created_at)}${c.review === 'pending' ? ' · waiting for approval' : c.review === 'flagged' ? ' · held back' : ''}</span><p>${esc(c.body)}</p>${c.can_delete ? '<button type="button" class="fd-x" data-fa="cdel">Delete</button>' : '<button type="button" class="fd-x" data-fa="crep">Report</button>'}</div>`).join('')
+      + '<form class="fd-cf" novalidate><input maxlength="400" placeholder="Add a comment" aria-label="Add a comment"><button type="submit" class="btn">Send</button></form><p class="note" role="status"></p>';
+    const n = data.filter(c => c.review === 'ok').length, row = fdRows.find(p => p.id === id); if (row) row.comment_count = n;
+    art.querySelector('[data-fa="talk"]').textContent = plural(n, 'comment');
+  }
+  $('fdlist').addEventListener('click', async e => {
+    const b = e.target.closest('[data-fa]'); if (!b || b.disabled) return;
+    const art = b.closest('[data-post]'), id = art.dataset.post, p = fdRows.find(x => x.id === id), a = b.dataset.fa; if (!p) return;
+    if (a === 'talk') { const box = art.querySelector('.fd-cm'); box.hidden = !box.hidden; if (!box.hidden) { box.innerHTML = '<p class="fd-t">One moment…</p>'; await fdTalk(art); } return; }
+    if (a === 'del') return pop('Delete this post?', { ok: 'Delete', onYes: async () => { const { data: path, error } = await sb.rpc('feed_delete', { p_post: id }); if (error) { pop('Could not delete. Please try again.'); return; } if (path) await sb.storage.from('feed-photos').remove([path]); fdRows = fdRows.filter(x => x.id !== id); art.remove(); } });
+    if (a === 'rep') return pop('Report this post? It will be hidden until we review it.', { ok: 'Report', onYes: async () => { const { error } = await sb.rpc('feed_report', { p_post: id }); if (error) pop('Could not report. Please try again.'); else { fdRows = fdRows.filter(x => x.id !== id); art.remove(); } } });
+    if (a === 'cdel' || a === 'crep') { const one = b.closest('[data-cm]'), cid = one.dataset.cm;
+      return pop(a === 'cdel' ? 'Delete this comment?' : 'Report this comment? It will be hidden until we review it.', { ok: a === 'cdel' ? 'Delete' : 'Report', onYes: async () => { const { error } = a === 'cdel' ? await sb.rpc('feed_comment_delete', { p_comment: cid }) : await sb.rpc('feed_report', { p_comment: cid }); if (error) pop('Could not do that. Please try again.'); else fdTalk(art); } }); }
+    b.disabled = true;
+    try {
+      if (a === 'key') { const { data: on, error } = await sb.rpc('feed_key', { p_post: id }); if (error) throw error; if (on !== p.my_key) p.key_count += on ? 1 : -1; p.my_key = on; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.querySelector('span').textContent = p.key_count; }
+      if (a === 'vote') { const ch = +b.dataset.c; if (p.review !== 'ok' || p.my_vote === ch) return; const { error } = await sb.rpc('feed_vote', { p_post: id, p_choice: ch }); if (error) throw error; if (p.my_vote) p.votes[p.my_vote - 1]--; p.votes[ch - 1]++; p.my_vote = ch; const im = art.querySelector('.fpic img'); art.outerHTML = fdPost(p, im && im.src); }
+    } catch (err) { console.error(err); pop('Something went wrong. Please try again.'); } finally { b.disabled = false; }
+  });
+  $('fdlist').addEventListener('submit', async e => {
+    const f = e.target.closest('.fd-cf'); if (!f) return; e.preventDefault();
+    const art = f.closest('[data-post]'), i = f.querySelector('input'), b = f.querySelector('button'), body = i.value.trim(); if (!body || b.disabled) return;
+    const n = f.parentNode.querySelector('.note'); b.disabled = true; say(n, 'Sending…');
+    const { data: cid, error } = await sb.rpc('feed_comment', { p_post: art.dataset.post, p_body: body });
+    if (error) { console.error(error); say(n, fdWhy(error), true); b.disabled = false; return; }
+    const r = await fdCheck({ comment_id: cid }); await fdTalk(art);
+    if (r.review !== 'ok') say(art.querySelector('.fd-cm .note'), r.review === 'flagged' ? 'We held that one back. ' + (r.notes || '') + '.' : 'Your comment will show once it\'s approved.', r.review === 'flagged');
+  });
+
   // ---------- Videos ----------
   const signedVids = async paths => {
     if (!paths.length) return {};
@@ -1791,7 +1994,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="110"><g transform="rotate(-24 75 55)" font-family="Montserrat,Arial,sans-serif" font-size="12" font-weight="300" letter-spacing="1" text-anchor="middle"><text x="75" y="59" fill="#000" fill-opacity=".3" dx=".6" dy=".6">${esc(name)}</text><text x="75" y="59" fill="#fff" fill-opacity=".42">${esc(name)}</text></g></svg>`;
     document.documentElement.style.setProperty('--wm', `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}")`);
   }
-  const PICS = '#member .photos, .mcard, .hcard';
+  const PICS = '#member .photos, .mcard, .hcard, .fpic';
   document.addEventListener('contextmenu', e => { if (e.target.closest(PICS)) e.preventDefault(); });
   document.addEventListener('dragstart', e => { if (e.target.closest(PICS)) e.preventDefault(); });
   // Other members' videos: no save menu, the viewer's username floats over the picture, and 15-minute links renew themselves.
