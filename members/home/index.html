@@ -153,6 +153,7 @@ body.lounge .lg-bg{display:block}
 .fd-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fd-two label{margin:12px 0 0;font-size:15px;letter-spacing:0;text-transform:none}.fd-two input{margin-top:4px}
 .fd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.fd-tools select{flex:1;min-width:190px;min-height:44px;margin:0;border:0;font-size:16px;color:#e6d3de}.fd select option{background:#2a0f24}
 .fd-chip,.fd-scope button{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0 18px;border:1px solid var(--gold-soft);border-radius:999px;background:none;color:var(--gold);font:400 16px Montserrat,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.fd-tools .fd-chip{min-height:36px;padding:0 14px;font-size:14px}
 .fd-chip input{position:absolute;opacity:0;width:1px;height:1px}.fd-chip:focus-within{outline:2px solid var(--ink);outline-offset:2px}
 .fd-chip.on,.fd-scope .on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
 .fd-scope{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}.fd-more{text-align:center;margin:22px 0}
@@ -409,7 +410,6 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
           <div class="fd-tools">
             <label class="fd-chip" for="fdpic">Photo<input id="fdpic" type="file" accept="image/jpeg,image/png,image/webp"></label>
             <button type="button" class="fd-chip" data-fk="poll" aria-pressed="false">Poll</button>
-            <button type="button" class="fd-chip" data-fk="trip" aria-pressed="false">Trip</button>
             <select id="fdaud" aria-label="Who can see this post"><option value="all">Seen by: everyone</option><option value="friends">Seen by: friends only</option></select>
             <button type="submit" class="btn" id="fdsend">Post</button>
           </div>
