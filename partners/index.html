@@ -117,6 +117,7 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
       <label for="pjoin">Your membership page (optional)</label><input id="pjoin" maxlength="300" inputmode="url" placeholder="https://yoursite.com/join">
       <p class="sm" style="margin:6px 0 0">Members get a "Become a member" button. Every visit carries our name, theoutpostunlocked, so you'll see who sent them.</p>
       <div class="sec"><h3>Just between us</h3><p class="sm" style="margin:6px 0 0">Members never see this part.</p>
+      <label for="plegal">Legal business name</label><input id="plegal" maxlength="120" placeholder="As it appears in your state's records">
       <div class="g2"><div><label for="pcontact">Owner or manager</label><input id="pcontact" maxlength="80" autocomplete="name"></div><div><label for="pphone">Phone</label><input id="pphone" type="tel" maxlength="25" autocomplete="tel"></div></div>
       <div class="g2"><div><label for="pyears">Years in business (optional)</label><input id="pyears" maxlength="40"></div><div><label for="psoc">Facebook or Instagram (optional)</label><input id="psoc" maxlength="200"></div></div></div>
       <div class="row"><button class="btn" id="pgb" type="submit">Save</button></div><p class="note" id="pgn" role="status"></p>
@@ -215,7 +216,7 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
     if (ok && t === 'events') loadEvs();
   }
   $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) tab(b.dataset.t); });
-  const PF = [['pname', 'name'], ['pkind', 'kind'], ['pcontact', 'contact_name'], ['pcity', 'city'], ['pstate', 'state'], ['pweb', 'website'], ['pabout', 'about'], ['pperk', 'perk'], ['phours', 'hours'], ['pcover', 'cover'], ['pdress', 'dress'], ['pfirst', 'first_time'], ['paddr', 'address'], ['pjoin', 'join_url'], ['pphone', 'phone'], ['pyears', 'years'], ['psoc', 'socials']];
+  const PF = [['pname', 'name'], ['pkind', 'kind'], ['pcontact', 'contact_name'], ['pcity', 'city'], ['pstate', 'state'], ['pweb', 'website'], ['pabout', 'about'], ['pperk', 'perk'], ['phours', 'hours'], ['pcover', 'cover'], ['pdress', 'dress'], ['pfirst', 'first_time'], ['paddr', 'address'], ['pjoin', 'join_url'], ['pphone', 'phone'], ['pyears', 'years'], ['psoc', 'socials'], ['plegal', 'legal_name']];
   const picks = n => [...document.querySelectorAll(`[name=${n}]`)];
   function fillPage() {
     PF.forEach(([i, k]) => $(i).value = (p && p[k]) || ''); ['welcome', 'inside'].forEach(n => picks(n).forEach(x => x.checked = !!p && (p[n] || []).includes(x.value))); $('pshow').checked = !!(p && p.show_address);
@@ -231,7 +232,7 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
     e.preventDefault(); if ($('pgb').disabled) return;
     for (const [i, n, m] of [['pname', 2, 'Please add your business name.'], ['pkind', 1, 'Please choose what you are.'], ['pabout', 20, 'Please tell us a little more about your place.']]) if (v(i).length < n) { $(i).focus(); return say('pgn', m, true); }
     if (!picks('welcome').some(x => x.checked)) { picks('welcome')[0].focus(); return say('pgn', 'Please choose who\'s welcome.', true); }
-    for (const [i, n, m] of [['phours', 2, 'Please add your days and hours.'], ['pcity', 2, 'Please add your city.'], ['pstate', 2, 'Please add your state or country.'], ['pcontact', 2, 'Please add the owner or manager\'s name.'], ['pphone', 7, 'Please add a phone number.']]) if (v(i).length < n) { $(i).focus(); return say('pgn', m, true); }
+    for (const [i, n, m] of [['phours', 2, 'Please add your days and hours.'], ['pcity', 2, 'Please add your city.'], ['pstate', 2, 'Please add your state or country.'], ['plegal', 2, 'Please add your legal business name.'], ['pcontact', 2, 'Please add the owner or manager\'s name.'], ['pphone', 7, 'Please add a phone number.']]) if (v(i).length < n) { $(i).focus(); return say('pgn', m, true); }
     const web = url('pweb', 'website address'); if (web === null) return; const join = url('pjoin', 'membership page address'); if (join === null) return;
     $('pgb').disabled = true; say('pgn', 'Saving…');
     try {
