@@ -209,7 +209,7 @@ a.lr-c:hover{border-color:var(--gold)}.lr-k{font:400 12px Montserrat,sans-serif;
 .mh-take{margin:16px 0 0;padding-left:14px;border-left:2px solid var(--gold);font-size:16px;line-height:1.5}.mh-take b{display:block;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
 .mh-top .btn,.mh-c .btn{margin-top:20px}.mh-more{display:flex;align-items:center;gap:18px;border:0;padding:0;margin:44px 0 0;font:400 28px 'Playfair Display',serif;letter-spacing:0;text-transform:none;color:var(--ink)}.mh-more::after{content:'';flex:1;border-top:1px solid var(--gold-soft)}
 .mh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px;margin-top:20px}.mh-c{border:1px solid var(--gold-soft);padding:22px;background:rgba(28,9,24,.5)}.mh-cph{height:170px;margin:-22px -22px 18px;background:#140611 center/cover}.mh-c h3{font:400 26px 'Playfair Display',serif;margin:10px 0 0}
-.mh-ftc{margin:30px 0 0;font-size:14px;color:var(--muted)}@media(max-width:800px){.mh-top{grid-template-columns:1fr}.mh-ph{min-height:220px}.mh-tx{padding:24px 22px}.mh-top h3{font-size:32px}}
+.mh-s{margin:4px 0 0!important;color:#e6d3de;font-size:16px!important}.mh-hd .pt-b{font-size:13px;padding:4px 12px}a.mh-ph,a.mh-cph{display:block}.mh-ftc{margin:30px 0 0;font-size:14px;color:var(--muted)}@media(max-width:800px){.mh-top{grid-template-columns:1fr}.mh-ph{min-height:220px}.mh-tx{padding:24px 22px}.mh-top h3{font-size:32px}}
 .mh{border:1px solid var(--gold-soft);padding:20px 22px;margin-top:14px}
 .mh .cat{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
 .mh h3{font:400 24px 'Playfair Display',serif;margin:6px 0 0}
@@ -1767,7 +1767,13 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const draw = () => {
       $('ptf').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(!!b.dataset.on === ptSaved)));
       const l = list.filter(p => !ptSaved || p.saved);
-      $('ptlist').innerHTML = l.length ? '<div class="pt-grid">' + l.map(p => `<a class="pt-c" href="#partners/${p.id}"><div class="im"${bg(p.photos[0] && urls[p.photos[0].path])}></div><div class="tx"><h3>${esc(p.name)}</h3><div class="w">${esc(p.kind)} · ${esc(p.city)}, ${esc(p.state)}</div>${p.likes ? `<div class="d">${p.likes} friend${p.likes === 1 ? '' : 's'}</div>` : ''}${p.perk ? `<div class="d">For our members: ${esc(p.perk)}</div>` : ''}</div></a>`).join('') + '</div>' : none('New places are on their way.');
+      // Same layout as Mia's Must-Haves: today's spotlight big at the top, the rest in a grid
+      const day = Math.floor(Date.now() / 864e5), top = ptSaved ? l[0] : l.length ? list[day % list.length] : null, rest = l.filter(p => p !== top);
+      const ph = p => p.photos[0] && urls[p.photos[0].path];
+      $('ptlist').innerHTML = !l.length ? none('New places are on their way.') : `<article class="mh-top"><a class="mh-ph" href="#partners/${top.id}" aria-label="${esc(top.name)}"${bg(ph(top))}></a>
+        <div class="mh-tx"><div class="mh-hd"><span class="cat">${ptSaved ? 'Saved' : 'Spotlight'} · ${esc(top.kind)}</span>${top.founding ? '<span class="pt-b">Founding Partner</span>' : ''}</div><h3>${esc(top.name)}</h3>
+        <p class="mh-s">${esc(top.city)}, ${esc(top.state)}</p><p>${esc(top.about)}</p>${top.perk ? `<div class="mh-take"><b>For our members</b>${esc(top.perk)}</div>` : ''}<a class="btn" href="#partners/${top.id}">See ${esc(top.name)}</a></div></article>
+        ${rest.length ? `<h2 class="mh-more"><span>More places</span></h2><div class="mh-grid">${rest.map(p => `<article class="mh-c">${ph(p) ? `<a class="mh-cph" href="#partners/${p.id}" aria-label="${esc(p.name)}"${bg(ph(p))}></a>` : ''}<div class="mh-hd"><span class="cat">${esc(p.kind)}</span>${p.founding ? '<span class="pt-b">Founding Partner</span>' : ''}</div><h3>${esc(p.name)}</h3><p class="mh-s">${esc(p.city)}, ${esc(p.state)}</p>${p.perk ? `<div class="mh-take"><b>For our members</b>${esc(p.perk)}</div>` : ''}<a class="btn" href="#partners/${p.id}">See ${esc(p.name)}</a></article>`).join('')}</div>` : ''}`;
     };
     $('ptf').onclick = e => { const b = e.target.closest('button'); if (b) { ptSaved = !!b.dataset.on; draw(); } };
     draw();
