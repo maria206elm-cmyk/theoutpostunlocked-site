@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Outpost Unlocked · Members</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0f24;--bg2:#1c0918;--ink:#f4ece0;--gold:#d9b77a;--gold-soft:rgba(217,183,122,.55);--line:rgba(217,183,122,.25);--muted:#c7aebd}
+*{box-sizing:border-box;min-width:0;font-style:normal!important}
+[hidden]{display:none!important}
+html,body{margin:0}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% -10%,#4a1c3f 0%,var(--bg) 45%,var(--bg2) 100%)}
+body{background:radial-gradient(ellipse at 50% -10%,#4a1c3f 0%,var(--bg) 45%,var(--bg2) 100%) fixed var(--bg2);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;font-weight:300;min-height:100vh;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;height:68px;padding:0 14px;background:rgba(28,9,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--gold-soft)}
+.brand{font:400 19px 'Playfair Display',serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-right:auto;white-space:nowrap}
+.tb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:60px;min-height:56px;padding:0 6px;border:0;background:none;color:var(--ink);font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.tb:hover,.tb.on{color:var(--gold)}
+.tb .av{width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);background:#140611 center/cover no-repeat;display:block}
+.badge{position:absolute;top:4px;right:10px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--gold);color:var(--bg);font:500 11px/18px Montserrat,sans-serif;letter-spacing:0;text-align:center}
+#menubtn{margin-right:2px}
+@media(max-width:560px){.tb span.l{display:none}.tb{min-width:46px}.top{padding-top:22px;gap:4px;box-sizing:border-box}.brand{position:absolute;top:8px;left:0;right:0;margin:0;text-align:center;font-size:13px;line-height:1.2;letter-spacing:.22em}#menubtn{margin-right:auto}}
+
+/* ---------- three-part layout ---------- */
+.shell{display:grid;grid-template-columns:minmax(0,1fr) 230px;min-height:calc(100vh - 68px)}
+.side{order:2;border-left:1px solid var(--line);padding:18px 0;position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto}
+.side a,.side button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 20px;border:0;background:none;color:var(--ink);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:left;cursor:pointer;border-left:2px solid transparent}
+.side a:hover,.side button:hover{color:var(--gold)}
+.side a .hl{display:block;flex-basis:100%;margin-top:4px;line-height:1.4;font-size:10px;letter-spacing:.06em;text-transform:none;color:var(--muted,#b9a7b3);font-style:normal}
+.side a:has(.hl){flex-wrap:wrap;row-gap:0;padding-top:10px;padding-bottom:10px}
+.fhelp{display:flex;flex-direction:column;gap:10px;grid-column:1/-1}
+.fhelp>div{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fhelp .note{margin:0;font-style:normal}
+.side a.on{color:var(--gold);border-left-color:var(--gold);background:rgba(217,183,122,.06)}
+.side .ct{margin-left:auto;min-width:22px;height:20px;padding:0 6px;border-radius:999px;border:1px solid var(--gold-soft);color:var(--gold);font-size:11px;line-height:18px;letter-spacing:0;text-align:center}
+.side .soon{margin-left:auto;font-size:9px;letter-spacing:.14em;color:var(--muted)}
+.side hr{border:0;border-top:1px solid var(--line);margin:12px 20px}
+.ylk h3{margin:0 20px 8px;font:400 11px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.ylk .r{display:flex;align-items:center;gap:10px;padding:6px 20px}
+.ylk .r .ph{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#3a1531;border:1px solid var(--gold-soft);padding:0;min-height:0}
+.ylk .r .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.side .ylk .r a.n{flex:1;min-width:0;min-height:0;padding:0;font-size:13px;letter-spacing:.04em;text-transform:none;border:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side .ylk .r button{flex:none;width:26px;min-height:26px;padding:0;justify-content:center;border:1px solid var(--gold-soft);border-radius:50%;color:var(--gold);font-size:16px;letter-spacing:0}
+.side .ylk a.all{min-height:32px;font-size:10px;color:var(--muted)}
+.main{padding:30px 32px 70px}
+.scrim{display:none}
+.msgr{display:grid;grid-template-columns:260px minmax(0,1fr);gap:0 26px;margin-top:20px;min-height:60vh}
+.mconv{border-right:1px solid var(--line)}
+.mconv a{display:flex;gap:10px;align-items:center;padding:12px 10px 12px 0;border-bottom:1px solid var(--line)}
+.mconv a.on .mu{color:var(--gold)}
+.mconv .mu{font-size:15px}.mconv .ms{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mconv .mt{flex:1;min-width:0}.mconv .ct{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--gold);color:var(--bg);font-size:11px;line-height:20px;text-align:center}
+.mthread{display:flex;flex-direction:column;gap:10px;max-height:55vh;overflow-y:auto;padding:6px 2px 12px}
+.bub{max-width:78%;padding:10px 14px;border:1px solid var(--gold-soft);border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.mine{align-self:flex-end;background:rgba(217,183,122,.14)}
+.bub .t{display:block;margin-top:4px;font-size:11px;color:var(--muted)}
+.bub .pv{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--gold);border-radius:999px;background:none;color:var(--gold);font:inherit;font-size:13px;cursor:pointer}
+.mtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mtools .btn-out{min-height:34px;padding:0 14px;font-size:11px}
+.vview,.callbox{position:fixed;inset:0;z-index:50;background:rgba(10,3,9,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
+.vview img{max-width:92vw;max-height:76vh;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.vview .cd,.callbox .cs{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+.callbox .rv{width:min(92vw,900px);max-height:70vh;background:#000;border:1px solid var(--gold-soft)}
+.callbox .lv{position:absolute;right:24px;bottom:110px;width:160px;border:1px solid var(--gold);background:#000}
+.callbox .cn{font:400 28px 'Playfair Display',serif;color:var(--ink)}
+.callbox .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.callbox .end{background:#b3394a;color:#fff}
+@media(max-width:700px){.msgr{grid-template-columns:minmax(0,1fr)}.mconv{border-right:0}.msgr.chat .mconv{display:none}.msgr:not(.chat) .mchat{display:none}}
+@media(max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;z-index:8;top:68px;right:0;width:260px;background:var(--bg2);transform:translateX(100%);transition:transform .25s}
+  body.menu .side{transform:none}
+  body.menu .scrim{display:block;position:fixed;inset:68px 0 0 0;z-index:7;background:rgba(20,6,17,.6)}
+  .main{padding:24px 18px 60px}
+}
+@media(min-width:901px){#menubtn{display:none}}
+
+/* ---------- shared ---------- */
+.view{display:none}.view.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font:400 clamp(28px,4.4vw,40px)/1.1 'Playfair Display',Georgia,serif;margin:0}
+h2{font:400 15px 'Playfair Display',serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:34px 0 10px;padding-top:22px;border-top:1px solid var(--gold-soft)}
+.lead{color:var(--muted);margin:10px 0 0}
+label{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:18px}
+input,select,textarea{width:100%;margin-top:8px;background:transparent;border:0;border-bottom:1px solid var(--gold-soft);color:var(--ink);font:300 16px Montserrat,sans-serif;padding:10px 2px;min-height:44px}
+select option{background:var(--bg2)}
+textarea{border:1px solid var(--gold-soft);padding:12px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px}
+@media(max-width:700px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.limits{display:grid;gap:8px;margin-top:10px}.lim{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(217,183,122,.18);padding:6px 0}.lim select{max-width:220px;margin:0}
+.chip{margin:0;font-size:12px;letter-spacing:.2em}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--gold-soft);border-radius:999px;color:var(--ink);cursor:pointer;text-transform:uppercase}
+.chip input:checked+span{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;border:0;border-radius:999px;background:var(--gold);color:var(--bg);font:500 14px Montserrat,sans-serif;letter-spacing:.1em;cursor:pointer}
+.btn-out{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--gold-soft);border-radius:999px;background:none;color:var(--gold);font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.btn-out.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.btn:disabled,.btn-out:disabled{opacity:.6;cursor:wait}
+.row-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.note{margin-top:14px;font-size:14px;color:var(--muted);min-height:18px}
+.note.err{color:#e8a0a0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+.who{font:400 20px 'Playfair Display',serif;margin:6px 0 0}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
+.photos figure{position:relative;margin:0;aspect-ratio:3/4;border:1px solid var(--gold-soft);overflow:hidden;background:#140611}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos figcaption{position:absolute;inset:auto 0 0 0;display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:linear-gradient(transparent,rgba(20,6,17,.9))}
+.photos figcaption button{flex:1 1 40%;padding:0 4px;min-height:32px;border:1px solid var(--gold-soft);border-radius:999px;background:rgba(28,9,24,.8);color:var(--gold);font-size:10px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+.drop{position:relative;display:flex;align-items:center;justify-content:center;min-height:90px;margin-top:14px;border:1px dashed var(--gold);cursor:pointer;letter-spacing:.3em;font-size:12px;color:var(--gold);text-transform:uppercase}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.vids figure{position:relative;margin:0;border:1px solid var(--gold-soft);background:#140611}
+.vids video{width:100%;aspect-ratio:9/16;max-height:420px;object-fit:cover;display:block;background:#000}
+.mcard .ph,.hcard .ph{position:relative}
+#member .photos figure::after,.mcard .ph::after,.hcard .ph::after,.vview::after{content:'';position:absolute;inset:0;pointer-events:none;background:var(--wm) center}
+#member .photos img,.mcard img,.hcard img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
+.vwrap{position:relative;overflow:hidden;-webkit-touch-callout:none}
+.wm{position:absolute;left:6%;top:8%;pointer-events:none;user-select:none;color:rgba(255,255,255,.5);font-size:14px;font-weight:300;letter-spacing:.08em;text-shadow:0 0 4px rgba(0,0,0,.8);animation:wm 24s ease-in-out infinite alternate}
+@keyframes wm{0%{left:6%;top:8%}25%{left:48%;top:30%}50%{left:10%;top:55%}75%{left:45%;top:72%}100%{left:20%;top:20%}}
+.vids figure.big{position:fixed;inset:0;z-index:9999;border:0;display:flex;flex-direction:column;background:#000}
+.vids figure.big .vwrap{flex:1;min-height:0}.vids figure.big video{height:100%;max-height:none;aspect-ratio:auto;object-fit:contain}
+.vids figcaption{display:flex;gap:6px;padding:6px;flex-wrap:wrap}
+.vids figcaption button{flex:1;min-height:34px;border:1px solid var(--gold-soft);border-radius:999px;background:transparent;color:var(--gold);font-size:10px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+.ev{border:1px solid var(--gold-soft);padding:18px 20px;margin-top:14px}
+.ev h3{font:400 22px 'Playfair Display',serif;margin:0}
+.ev .fly{width:100%;max-width:420px;max-height:520px;object-fit:contain;display:block;margin:0 0 14px;border:1px solid var(--gold-soft);background:#140611}
+.ev .w{color:var(--gold);margin-top:6px}
+.ev .d{margin-top:10px;white-space:pre-wrap}
+.ev .actbar{margin-top:14px}
+.mh{border:1px solid var(--gold-soft);padding:20px 22px;margin-top:14px}
+.mh .cat{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.mh h3{font:400 24px 'Playfair Display',serif;margin:6px 0 0}
+.mh p{white-space:pre-wrap}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 18px;align-items:end}
+@media(max-width:1000px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;margin-top:26px}
+.mcard{display:block;border:1px solid var(--gold-soft);padding:6px;transition:border-color .2s}
+.mcard:hover,.mcard:focus-visible{border-color:var(--gold);outline:none}
+.mcard .ph{aspect-ratio:3/4;background:#140611;overflow:hidden}
+.mcard img{width:100%;height:100%;object-fit:cover;display:block}
+.mcard .meta{padding:12px 8px 8px}
+.mcard .u{font:400 19px 'Playfair Display',serif}
+.mcard .s{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.mcard .ph{position:relative}
+.results>.lead{grid-column:1/-1}
+.mcard .dot{position:absolute;top:8px;right:8px;width:12px;height:12px;border-radius:50%;background:#5fd38d;box-shadow:0 0 0 2px var(--bg2)}
+.mcard .mi{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(28,9,24,.8);color:var(--gold);font-size:11px;letter-spacing:.08em}
+.mcard .st{display:flex;gap:10px;margin-top:8px;font-size:11px;color:var(--muted);letter-spacing:.04em}
+.dtag{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--gold-soft);border-radius:999px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);vertical-align:middle}
+.dtag.sig{background:var(--gold);color:var(--bg);border-color:var(--gold);padding:3px 11px 3px 9px;font-weight:500;font-size:10px;letter-spacing:.18em;display:inline-flex;align-items:center;gap:6px;margin-left:8px}
+.dtag.sig::before{content:'';width:12px;height:12px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a0f24' stroke-width='2'%3E%3Ccircle cx='8' cy='12' r='4'/%3E%3Cpath d='M12 12h9M18 12v3M21 12v2'/%3E%3C/svg%3E")}
+.tags .tag{font-size:9px;padding:3px 9px;letter-spacing:.14em}
+.ptag{position:absolute;left:6px;top:6px;padding:2px 8px;border-radius:999px;background:rgba(28,9,24,.85);color:var(--gold);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{padding:6px 14px;border:1px solid var(--gold-soft);border-radius:999px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+dl{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:8px 14px;margin:12px 0 0;font-size:15px}
+dt{color:var(--muted)}dd{margin:0}
+.about{font:400 18px/1.6 'Playfair Display',serif;white-space:pre-wrap;margin-top:12px}
+.lock{padding:22px;border:1px dashed var(--gold-soft);color:var(--muted);text-align:center;margin-top:12px}
+.center{text-align:center}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:12px}
+.carousel .hcard{flex:0 0 200px;scroll-snap-align:start;border:1px solid var(--gold-soft);padding:6px;display:block}
+.carousel .hcard:hover,.carousel .hcard:focus-visible{border-color:var(--gold);outline:none}
+.hcard .ph{aspect-ratio:1/1;background:#140611;overflow:hidden}
+.hcard img{width:100%;height:100%;object-fit:cover;display:block}
+.hcard .u{font:400 17px 'Playfair Display',serif;margin:10px 6px 0}
+.hcard .t{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:4px 6px 0}
+.hcard .n{font-size:14px;color:var(--ink);margin:6px 6px 6px}
+.postits{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px;margin-top:16px;padding:6px}
+.postit{background:#f3e3b6;color:#2a1424;padding:20px 18px 16px;box-shadow:0 8px 18px rgba(0,0,0,.35);transform:rotate(-1.5deg);min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.postit:nth-child(3n+2){background:#f0d7d1;transform:rotate(1.2deg)}
+.postit:nth-child(3n){background:#e9dcc4;transform:rotate(-.6deg)}
+.postit p{font:400 16px/1.5 'Playfair Display',serif;margin:0;white-space:pre-wrap}
+.postit .by{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6b4a5e;margin-top:14px}
+.vform{margin-top:18px}
+.vlabel{font:400 22px 'Playfair Display',serif;color:var(--gold)}
+.vsub{display:block;margin-top:16px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.vchips .chip{letter-spacing:.06em}.vchips .chip span{text-transform:none;font-size:16px}
+.vcallout{margin-top:16px;border-left:2px solid var(--gold);padding:10px 14px;background:rgba(217,183,122,.08);font-size:14px;line-height:1.6}
+.vcallout b{font-weight:400;color:var(--gold)}
+.vtags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.vtags span{font-size:12px;padding:4px 10px;border:1px solid currentColor;border-radius:999px;opacity:.85}
+.val{border-top:1px solid var(--gold-soft);padding:16px 0}
+.val:first-of-type{border-top:0}
+.val p{font:400 17px/1.6 'Playfair Display',serif;margin:0;white-space:pre-wrap}
+.val .by{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.val .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+/* ---------- settings: page + right-side list ---------- */
+.settings{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 30px;align-items:start}
+.slist{position:sticky;top:96px;order:-1;border-right:1px solid var(--line)}
+.slist a{display:flex;align-items:center;min-height:40px;padding:0 16px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;border-left:2px solid transparent;margin-left:-1px}
+.slist a:hover{color:var(--gold)}
+.slist a.on{color:var(--gold);border-left-color:var(--gold)}
+@media(max-width:1100px){
+  .settings{grid-template-columns:minmax(0,1fr)}
+  .slist{position:static;order:-1;display:flex;overflow-x:auto;border-left:0;border-bottom:1px solid var(--line);margin-bottom:22px;scrollbar-width:thin}
+  .slist a{flex:0 0 auto;border-left:0;border-bottom:2px solid transparent;margin:0 0 -1px}
+  .slist a.on{border-bottom-color:var(--gold)}
+}
+.tabs{display:flex;border-bottom:1px solid var(--gold-soft);margin-bottom:24px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a.on{color:var(--gold);border-bottom-color:var(--gold)}
+.tabs button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;font:inherit;font-size:12px;letter-spacing:.24em;text-transform:uppercase;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--ink);cursor:pointer}
+.tabs button.on{color:var(--gold);border-bottom-color:var(--gold)}
+.mbar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:16px;border-bottom:1px solid var(--gold-soft)}
+.mtabs{margin-bottom:0;border-bottom:0;flex:0 1 auto}
+.mbtns{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:8px}
+.mbtns .btn-out,.mselbar .btn-out{min-height:36px;padding:0 14px;font-size:11px}
+.mfilt{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:14px;margin-top:10px}
+.mfilt input,.mfilt select{margin-top:0}
+.mselbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;padding:10px 14px;border:1px solid var(--gold-soft)}
+.mselbar select{width:auto;margin:0;min-height:36px;font-size:13px}
+.mconv .mpick{width:18px;height:18px;min-height:0;margin:0;flex:none;accent-color:var(--gold)}
+.mf{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-soft);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.bub .gn{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.mpanel-in{max-width:520px;text-align:left;max-height:85vh;overflow:auto}
+.mpanel-in h3{font:400 24px 'Playfair Display',serif;margin:0 0 14px;color:var(--gold)}
+.mrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mrow .mt{flex:1;min-width:0}.mrow .ms{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow .btn-out{min-height:32px;padding:0 12px;font-size:11px}
+.fpick{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.fpick input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--gold)}
+@media(max-width:700px){.mfilt{grid-template-columns:minmax(0,1fr)}}
+.phead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.list .item{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.list .item:first-child{border-top:0}
+.list .thumb{width:54px;height:72px;flex:0 0 auto;background:#140611;border:1px solid var(--gold-soft);overflow:hidden}
+.list .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.list .txt{flex:1}
+.list .u{font:400 18px 'Playfair Display',serif}
+.list .s{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.list .body{font-size:15px;color:var(--ink);margin-top:6px;white-space:pre-wrap}
+.list .acts{display:flex;gap:8px;flex-wrap:wrap}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;border-top:1px solid var(--line);margin:0;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+.toggle:first-of-type{border-top:0}
+.toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.toggle .sw{flex:0 0 auto;width:46px;height:26px;border:1px solid var(--gold-soft);border-radius:999px;position:relative;transition:background .2s}
+.toggle .sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.toggle input:checked+.sw{background:rgba(217,183,122,.25);border-color:var(--gold)}
+.toggle input:checked+.sw::after{transform:translateX(20px);background:var(--gold)}
+.toggle input:focus-visible+.sw{outline:2px solid var(--ink);outline-offset:2px}
+table.nt{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+table.nt th{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:400;text-align:center;padding:8px}
+table.nt th:first-child,table.nt td:first-child{text-align:left}
+table.nt td{border-top:1px solid var(--line);padding:6px 8px;text-align:center}
+table.nt .toggle{border:0;padding:6px 0;justify-content:center}
+.actbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* ---------- notifications drop-down + popups ---------- */
+.ndrop{position:fixed;z-index:9;top:72px;right:10px;width:min(360px,calc(100vw - 20px));max-height:70vh;overflow-y:auto;background:var(--bg2);border:1px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.ndrop .nh{padding:14px 18px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line)}
+.ndrop a{display:block;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.ndrop a:hover{background:rgba(217,183,122,.06)}
+.ndrop .t{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.pop{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,6,17,.75)}
+.pop-in{max-width:400px;width:100%;background:var(--bg2);border:1.5px solid var(--gold);padding:30px 28px;text-align:center}
+.pop-in p{font:400 20px/1.4 'Playfair Display',serif;margin:0 0 22px}
+.pop-in .row-btns{justify-content:center;margin-top:0}
+</style>
+</head>
+<body>
+
+<!-- ===== Top bar: Menu · brand · Messenger · Notifications · Search · Settings ===== -->
+<header class="top">
+  <button type="button" class="tb" id="menubtn" aria-label="Menu" aria-expanded="false">
+    <svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="l">Menu</span>
+  </button>
+  <a class="brand" href="#home">The&nbsp;Outpost Unlocked</a>
+  <div id="topnav" hidden style="display:contents">
+    <a class="tb" href="#messenger" data-top="messenger">
+      <svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="l">Messenger</span>
+      <span class="badge" id="mbadge" hidden></span>
+    </a>
+    <button type="button" class="tb" id="nbtn" aria-haspopup="true" aria-expanded="false">
+      <svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4"/></svg><span class="l">Notifications</span>
+      <span class="badge" id="nbadge" hidden></span>
+    </button>
+    <a class="tb" href="#settings/profile" data-top="settings">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><span class="l">Settings</span>
+    </a>
+    <a class="tb" href="#home" data-top="home">
+      <svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span class="l">Home</span>
+    </a>
+    <a class="tb" href="#settings/profile" id="avbtn" aria-label="My profile" title="My profile">
+      <span class="av" id="avimg"></span><span class="l">Profile</span>
+    </a>
+  </div>
+</header>
+<div class="ndrop" id="ndrop" hidden role="region" aria-label="Notifications"></div>
+
+<div class="shell">
+  <!-- ===== Left: main menu ===== -->
+  <nav class="side" id="side" aria-label="Main menu" hidden>
+    <div class="ylk" id="ylk" hidden></div>
+    <a href="#settings/profile" data-v="myprofile">My Profile</a>
+    <a href="#new" data-v="new">New members <span class="ct" id="c-new" hidden></span></a>
+    <a href="#online" data-v="online">Online now <span class="ct" id="c-online" hidden></span></a>
+    <a href="#search" data-v="search">Search</a>
+    <a href="#messenger" data-v="messenger">Messenger <span class="ct" id="c-msg" hidden></span></a>
+    <a href="#hour" data-v="hour">The Eleventh Hour <span class="ct" id="c-hour" hidden></span><span class="hl">Same-day dates. Posts vanish when your time is up.</span></a>
+    <hr>
+    <a href="#settings/likes" data-v="likes">Likes <span class="ct" id="c-likes" hidden></span></a>
+    <a href="#settings/friends" data-v="friends">Friends <span class="ct" id="c-friends" hidden></span></a>
+    <a href="#settings/saved" data-v="saved">Saved</a>
+    <a href="#settings/profile/vals" data-v="vals">Validations <span class="ct" id="c-vals" hidden></span><span class="hl">Reviews from members you've met.</span></a>
+    <hr>
+    <a href="#events" data-v="events">Parties &amp; Events <span class="ct" id="c-events" hidden></span></a>
+    <a href="#plans" data-v="plans">Let's Make Plans<span class="hl">Post a date for tomorrow or later.</span></a>
+    <hr>
+    <a href="#musthaves" data-v="musthaves">Mia's Must-Haves</a>
+  </nav>
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ===== Middle: the page ===== -->
+  <main class="main">
+    <section class="view on" id="v-loading"><p class="empty">One moment…</p></section>
+
+    <!-- Home: who viewed me, new for you, this week -->
+    <section class="view" id="v-home">
+      <h1><span id="hgreet">Welcome back</span><span id="hname"></span><span id="hbadges"></span></h1>
+      <h2>Who viewed you</h2>
+      <p class="lead" id="hcredits"></p>
+      <div id="hviews"></div>
+      <h2>Near you</h2>
+      <div class="results" id="hnear"></div>
+      <h2>Check out our newest members, say hello</h2>
+      <div class="results" id="hnew"></div>
+      <h2>The Eleventh Hour · today</h2>
+      <div class="carousel" id="hhour"></div>
+      <h2>This week near you</h2>
+      <div id="hevents"></div>
+    </section>
+
+    <!-- The Eleventh Hour (today) and Let's Make Plans (tomorrow on) -->
+    <section class="view" id="v-posts">
+      <h1 id="ptitle">The Eleventh Hour</h1>
+      <p class="lead" id="plead"></p>
+      <form id="f-post" novalidate>
+        <div class="grid3">
+          <div id="pdatewrap"><label for="pdate">Date</label><input id="pdate" type="date"></div>
+          <div><label for="pfrom">From</label><input id="pfrom" type="time" required></div>
+          <div><label for="pto">Until</label><input id="pto" type="time" required></div>
+        </div>
+        <label for="pwhere">Where</label>
+        <input id="pwhere" maxlength="80" required placeholder="City or area, e.g. The Woodlands">
+        <label for="pnote">Short note</label>
+        <input id="pnote" maxlength="200" required placeholder="What's the plan?">
+        <div style="margin-top:20px"><button class="btn" id="psend" type="submit">Post</button></div>
+        <p class="note" id="pnote2"></p>
+      </form>
+      <h2 id="plisth">Today's postings</h2>
+      <div id="plist"></div>
+    </section>
+
+    <!-- Parties & Events -->
+    <section class="view" id="v-events">
+      <h1>Parties &amp; Events</h1>
+      <p class="lead">Upcoming parties and events. Hosting one? Post it below and it goes live right away.</p>
+      <div id="evlist"></div>
+      <div id="evminewrap" hidden><h2>My events</h2><div id="evmine"></div></div>
+      <h2>Host an event</h2>
+      <form id="f-event" novalidate>
+        <label for="etitle">Event name</label>
+        <input id="etitle" maxlength="80" required placeholder="e.g. Winter White Night">
+        <div class="grid3">
+          <div><label for="edate">Date</label><input id="edate" type="date" required></div>
+          <div><label for="efrom">From</label><input id="efrom" type="time" required></div>
+          <div><label for="eto">Until</label><input id="eto" type="time" required></div>
+        </div>
+        <label for="evenue">Venue</label>
+        <input id="evenue" maxlength="120" required placeholder="Venue name">
+        <div class="grid2">
+          <div><label for="ecity">City</label><input id="ecity" maxlength="60" required></div>
+          <div><label for="estate">State</label><input id="estate" maxlength="30" required></div>
+        </div>
+        <label for="edress">Dress code or theme (optional)</label>
+        <input id="edress" maxlength="80" placeholder="e.g. All white">
+        <label for="edetails">Details</label>
+        <textarea id="edetails" rows="5" maxlength="2000" required placeholder="What to expect, who it's for, how to join."></textarea>
+        <label class="drop" for="eflyer" id="eflyerlbl">+ Add a flyer or photo (optional)<input id="eflyer" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <div style="margin-top:20px"><button class="btn" id="esend" type="submit">Post event</button></div>
+        <p class="note" id="enote"></p>
+      </form>
+    </section>
+
+    <!-- Mia's Must-Haves -->
+    <section class="view" id="v-musthaves">
+      <h1>Mia's Must-Haves</h1>
+      <p class="lead">Products and services Mia has tried herself. Members only.</p>
+      <div id="mhlist"></div>
+    </section>
+
+    <!-- Browse / New members / Search -->
+    <section class="view" id="v-browse">
+      <h1 id="btitle">Browse</h1>
+      <div class="filters" id="filters" style="margin-top:10px">
+                <div><label for="fshow">Show</label><select id="fshow"><option value="">Women &amp; couples</option><option value="women">Women</option><option value="couples">Couples</option></select></div>
+        <div><label for="fcountry">State</label><input id="fcountry" placeholder="Any"></div>
+        <div id="fzipwrap"><label for="fzip">Zip code</label><input id="fzip" placeholder="Any" inputmode="numeric" maxlength="5"></div>
+        <div class="grid2" style="gap:0 10px"><div><label for="fmin">Age from</label><input id="fmin" type="number" min="21" max="99" value="21"></div><div><label for="fmax">To</label><input id="fmax" type="number" min="21" max="99" value="80"></div></div>
+        <div class="fhelp">
+          <div><label class="chip" title="Only shows members looking for your type"><input type="checkbox" id="fme" checked><span id="fmelbl">Into us</span></label><p class="note" id="fmehelp">Mutual matches only</p></div>
+          <div><label class="chip"><input type="checkbox" id="fdisc"><span>Hide Discreet profiles</span></label><p class="note">Hides members who pay to keep blurred photos.</p></div>
+        </div>
+      </div>
+      <div class="results" id="results"></div>
+      <p class="note center" id="bnote"></p>
+    </section>
+
+    <!-- One member -->
+    <section class="view" id="v-member">
+      <a href="#search" class="btn-out" id="mback">← Back</a>
+      <div id="member" style="margin-top:24px"></div>
+    </section>
+
+    <!-- Settings: page on the left, list on the right -->
+    <section class="view" id="v-settings">
+      <div class="settings">
+        <div id="spane">
+
+          <!-- PROFILE (tabs: Profile · Pictures · Videos · Album) -->
+          <div class="sp" id="sp-profile">
+            <nav class="tabs">
+              <a href="#settings/profile" data-t="view">Profile</a>
+              <a href="#settings/profile/pictures" data-t="pictures">Pictures</a>
+              <a href="#settings/profile/videos" data-t="videos">Videos</a>
+              <a href="#settings/profile/album" data-t="album">Album</a>
+            </nav>
+            <div class="tp" id="tp-view">
+              <div class="phead"><p class="lead" style="margin:0">This is how other members see you.</p><a class="btn" href="#settings/edit" style="min-height:36px;padding:0 18px;font-size:12px;flex:none">Edit my profile</a></div>
+              <div id="myprofile" style="margin-top:20px"></div>
+              <h2 id="vals">Validations about you</h2>
+              <p class="lead">Members you have met can write a few words about you. Nothing shows on your profile until you publish it.</p>
+              <div id="myvals"></div>
+            </div>
+            <div class="tp" id="tp-pictures">
+              <p class="lead" style="margin-top:0">Public photos — at least 2, with your face clearly shown. Couples show both partners. Your first vanilla photo is your cover. Mark nude or suggestive photos Adult: adult photos show on the website only, never in the app.</p>
+              <p class="lead" id="verhelp"></p>
+              <div class="photos" id="pubphotos"></div>
+              <label class="drop" for="addpub">+ Add pictures<input id="addpub" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+              <button type="button" class="btn-out" id="useapp" style="margin-top:14px" hidden>Use my application photos</button>
+              <p class="note" id="pnote" role="status"></p>
+            </div>
+            <div class="tp" id="tp-videos">
+              <p class="lead" style="margin-top:0">Short videos, up to 50 MB each (10 max). Public videos show on your profile. Private videos open only for members you share your album with. Mark nude or suggestive videos Adult.</p>
+              <div class="vids" id="myvids"></div>
+              <label class="drop" for="addvid">+ Add a video<input id="addvid" type="file" accept="video/mp4,video/quicktime,video/webm"></label>
+              <label class="chip" style="margin-top:10px;display:inline-flex"><input type="checkbox" id="vidpriv"><span>Add to private album</span></label>
+              <p class="note" style="margin-top:6px;font-style:normal">Only members you share your album with can see it.</p>
+              <p class="note" id="vnote3" role="status"></p>
+            </div>
+            <div class="tp" id="tp-album">
+              <p class="lead" style="margin-top:0">Your private album opens only for members you choose. Share it from their profile.</p>
+              <div class="photos" id="privphotos"></div>
+              <label class="drop" for="addpriv">+ Add to private album<input id="addpriv" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+              <p class="note" id="anote" role="status"></p>
+              <h2>Shared with</h2>
+              <div class="list" id="sharedwith"></div>
+            </div>
+          </div>
+
+          <!-- EDIT PROFILE (one page, Save + Go back) -->
+          <div class="sp" id="sp-edit">
+            <a href="#settings/profile" class="btn-out" id="goback">← Go back</a>
+            <h1 id="ehead" style="margin-top:22px">Edit profile</h1>
+            <p class="lead" id="elead">Finish your profile to start browsing.</p>
+            <form id="f-edit" novalidate>
+              <h2>The basics</h2>
+              <div class="grid2">
+                <div><label for="pcity">City</label><input id="pcity" required maxlength="60"></div>
+                <div class="grid2" style="gap:0 14px"><div><label for="pcountry">State</label><input id="pcountry" maxlength="40" placeholder="TX"></div><div><label for="pzip">ZIP code</label><input id="pzip" maxlength="5" inputmode="numeric" placeholder="Or your city"></div></div>
+              </div>
+              <label>Looking for</label>
+              <div class="chips" id="plook">
+                <label class="chip"><input type="checkbox" name="look" value="women"><span>Women</span></label>
+                <label class="chip"><input type="checkbox" name="look" value="couples"><span>Couples</span></label>
+                <label class="chip"><input type="checkbox" id="lookmen"><span>Men</span></label>
+              </div>
+              <label>Interested in</label>
+              <div class="chips" id="pconn"></div>
+              <label>Play style (choose all that apply)</label>
+              <div class="chips" id="pplay"></div>
+              <label>Hosting (choose all that apply)</label>
+              <div class="chips" id="phost"></div>
+              <label>Best times (choose all that apply)</label>
+              <div class="chips" id="ptimes"></div>
+              <label>Limits: please answer each one (shown on your profile)</label>
+              <div id="plimits" class="limits"></div>
+              <label for="pabout">About <span id="pyou">you</span></label>
+              <textarea id="pabout" rows="5" maxlength="1200" placeholder="A few lines about what makes a great connection for you."></textarea>
+              <div class="cols">
+                <div><h2 id="herh">About her</h2><div id="herf"></div></div>
+                <div id="himwrap" hidden><h2>About him</h2><div id="himf"></div></div>
+              </div>
+              <div style="margin-top:34px"><button class="btn" id="save" type="submit">Save</button></div>
+              <p class="note" id="enote" role="status"></p>
+            </form>
+          </div>
+
+          <!-- ACCOUNT -->
+          <div class="sp" id="sp-account">
+            <h1>Account</h1>
+            <dl style="margin-top:22px"><dt>Username</dt><dd id="acuser"></dd><dt>Joined</dt><dd id="acjoined"></dd><dt>Email</dt><dd id="acemail"></dd></dl>
+            <h2>Change email</h2>
+            <label for="newemail">New email</label><input id="newemail" type="email" autocomplete="email">
+            <div class="row-btns"><button type="button" class="btn-out" id="saveemail">Change email</button></div>
+            <p class="note" id="emnote" role="status"></p>
+            <h2>Change password</h2>
+            <div class="grid2">
+              <div><label for="pw1">New password</label><input id="pw1" type="password" autocomplete="new-password" minlength="8"></div>
+              <div><label for="pw2">Confirm password</label><input id="pw2" type="password" autocomplete="new-password" minlength="8"></div>
+            </div>
+            <div class="row-btns"><button type="button" class="btn-out" id="savepw">Save password</button></div>
+            <p class="note" id="pwnote" role="status"></p>
+            <h2>Sign out</h2>
+            <div class="row-btns"><button type="button" class="btn-out" id="out">Sign out</button></div>
+            <h2 id="discreet">Discreet photos</h2>
+            <p class="lead">Keep blurred photos on your profile for $2.50 a month. With blurred photos, members who are searching can opt you out of their search, so you fall to the bottom while others rise to the top. Your profile shows a small Discreet label.</p>
+            <div class="row-btns"><button type="button" class="btn" id="discreetbtn">Turn on Discreet · $2.50 a month</button></div>
+            <p class="note" id="discreetnote" role="status"></p>
+            <h2>Delete my account</h2>
+            <p class="lead">This permanently deletes your profile, photos and everything else. It cannot be undone.</p>
+            <label for="delname">Type your username to confirm</label><input id="delname" autocomplete="off">
+            <div class="row-btns"><button type="button" class="btn-out" id="delacct">Delete my account</button></div>
+            <p class="note" id="delnote" role="status"></p>
+          </div>
+
+          <!-- LOCATION -->
+          <div class="sp" id="sp-location">
+            <h1>Location</h1>
+            <h2>Your location</h2>
+            <div class="grid3">
+              <div><label for="lcity">City</label><input id="lcity" maxlength="60"></div>
+              <div><label for="lcountry">State</label><input id="lcountry" maxlength="60"></div>
+              <div><label for="lzip">ZIP code</label><input id="lzip" maxlength="5" inputmode="numeric" placeholder="Or your city"></div>
+            </div>
+            <h2>Second location</h2>
+            <p class="lead">A second home or a city you spend time in.</p>
+            <div class="grid2">
+              <div><label for="lcity2">City</label><input id="lcity2" maxlength="60"></div>
+              <div><label for="lcountry2">State</label><input id="lcountry2" maxlength="60"></div>
+            </div>
+            <div class="row-btns"><button type="button" class="btn-out" id="swaploc">⇅ Swap locations</button></div>
+            <div style="margin-top:28px"><button type="button" class="btn" id="saveloc">Save</button></div>
+            <p class="note" id="lnote" role="status"></p>
+          </div>
+
+          <!-- FRIENDS -->
+          <div class="sp" id="sp-friends">
+            <h1>Friends</h1>
+            <h2>Friend requests</h2><div class="list" id="frreq"></div>
+            <h2>Your friends</h2><div class="list" id="frlist"></div>
+            <h2>Requests you sent</h2><div class="list" id="frsent"></div>
+          </div>
+
+          <!-- INVITE FRIENDS -->
+          <div class="sp" id="sp-invite">
+            <h1>Invite friends</h1>
+            <p class="lead">Know a couple or a woman who belongs here? Anyone who applies with your link is connected to you as their referral.</p>
+            <label for="invmsg">Your message — edit freely</label>
+            <textarea id="invmsg" rows="6" maxlength="1200"></textarea>
+            <div class="row-btns"><button type="button" class="btn" id="invcopy">Copy message + link</button></div>
+            <p class="note" id="invnote" role="status"></p>
+          </div>
+
+          <!-- LIKES / DISLIKES -->
+          <div class="sp" id="sp-likes">
+            <h1>Likes</h1>
+            <nav class="tabs" style="margin-top:20px">
+              <a href="#settings/likes" data-t="in">Liked you</a>
+              <a href="#settings/likes/out" data-t="out">You liked</a>
+              <a href="#settings/likes/dis" data-t="dis">Disliked</a>
+            </nav>
+            <div class="list" id="likelist"></div>
+          </div>
+
+          <!-- BLOCKLIST -->
+          <div class="sp" id="sp-blocklist">
+            <h1>Blocklist</h1>
+            <p class="lead">Blocked members can't see you, and you won't see them.</p>
+            <div class="list" id="blocklist" style="margin-top:18px"></div>
+          </div>
+
+          <!-- NOTES -->
+          <div class="sp" id="sp-notes">
+            <h1>Notes</h1>
+            <p class="lead">Private notes you keep on members. Only you can see them.</p>
+            <div class="list" id="notelist" style="margin-top:18px"></div>
+          </div>
+
+          <!-- SAVED -->
+          <div class="sp" id="sp-saved">
+            <h1>Saved</h1>
+            <nav class="tabs" style="margin-top:20px">
+              <a href="#settings/saved" data-t="profiles">Profiles</a>
+              <a href="#settings/saved/parties" data-t="parties">Parties &amp; Events</a>
+              <a href="#settings/saved/classifieds" data-t="classifieds">Let's Make Plans</a>
+            </nav>
+            <div id="savedbox"></div>
+          </div>
+
+          <!-- PRIVACY -->
+          <div class="sp" id="sp-privacy">
+            <h1>Privacy</h1>
+            <p class="lead">Each switch takes effect as its feature opens.</p>
+            <div style="margin-top:18px" id="privbox">
+              <label class="toggle">Show members that I viewed their profile<input type="checkbox" data-p="show_views" checked><span class="sw"></span></label>
+              <label class="toggle">Show when I'm online<input type="checkbox" data-p="show_online" checked><span class="sw"></span></label>
+              <label class="toggle">Show my activity to my friends<input type="checkbox" data-p="show_activity" checked><span class="sw"></span></label>
+              <label class="toggle">Only friends can message me<input type="checkbox" data-p="friends_only_msg"><span class="sw"></span></label>
+            </div>
+            <div style="margin-top:24px"><button type="button" class="btn" id="savepriv">Save</button></div>
+            <p class="note" id="prnote" role="status"></p>
+          </div>
+
+          <!-- NOTIFICATIONS -->
+          <div class="sp" id="sp-notifications">
+            <h1>Notifications</h1>
+            <p class="lead">Choose the alerts you want. You can change these any time.</p>
+            <table class="nt"><thead><tr><th></th><th>Push</th><th>Email</th></tr></thead><tbody id="ntbody"></tbody></table>
+            <div style="margin-top:24px"><button type="button" class="btn" id="savenot">Save</button></div>
+            <p class="note" id="ntnote" role="status"></p>
+          </div>
+
+          <!-- MEMBER SERVICES -->
+          <div class="sp" id="sp-services">
+            <h1>Member services</h1>
+            <p class="lead">Services and businesses offered by members. Opens with Let's Make Plans.</p>
+            <p class="empty">Coming soon.</p>
+          </div>
+
+          <!-- BUG REPORT -->
+          <div class="sp" id="sp-bug">
+            <h1>Report a problem</h1>
+            <p class="lead">Please be as detailed as you can: what you tapped, what you expected, and what happened. We add your device and browser for you.</p>
+            <label for="bugtxt">What happened?</label>
+            <textarea id="bugtxt" rows="6" maxlength="4000"></textarea>
+            <div style="margin-top:20px"><button type="button" class="btn" id="bugsend">Send</button></div>
+            <p class="note" id="bugnote" role="status"></p>
+          </div>
+
+          <!-- HIDE PROFILE -->
+          <div class="sp" id="sp-hide">
+            <h1>Hide profile</h1>
+            <p class="lead" id="hidelead"></p>
+            <div class="row-btns"><button type="button" class="btn" id="hidebtn"></button></div>
+            <p class="note" id="hidenote" role="status"></p>
+          </div>
+        </div>
+
+        <!-- right-side list -->
+        <nav class="slist" id="slist" aria-label="Settings">
+          <a href="#settings/profile" data-s="profile">Profile</a>
+          <a href="#settings/account" data-s="account">Account</a>
+          <a href="#settings/location" data-s="location">Location</a>
+          <a href="#settings/friends" data-s="friends">Friends</a>
+          <a href="#settings/likes" data-s="likes">Likes / Dislike</a>
+          <a href="#settings/blocklist" data-s="blocklist">Blocklist</a>
+          <a href="#settings/notes" data-s="notes">Notes</a>
+          <a href="#settings/saved" data-s="saved">Saved</a>
+          <a href="#settings/privacy" data-s="privacy">Privacy</a>
+          <a href="#settings/notifications" data-s="notifications">Notifications</a>
+          <a href="#settings/services" data-s="services">Member services</a>
+          <a href="#settings/bug" data-s="bug">Bug report</a>
+          <a href="#settings/hide" data-s="hide">Hide profile</a>
+        </nav>
+      </div>
+    </section>
+    <!-- Messenger -->
+    <section class="view" id="v-messenger">
+      <h1>Messenger</h1>
+      <div class="mbar">
+        <nav class="tabs mtabs" aria-label="Chat type"><button type="button" data-mt="direct" class="on">Messenger</button><button type="button" data-mt="group">Group</button></nav>
+        <div class="mbtns">
+          <button type="button" class="btn-out" id="mnewg" hidden>New group</button>
+          <button type="button" class="btn-out" id="mtplbtn">Templates</button>
+          <button type="button" class="btn-out" id="mfolbtn">Folders</button>
+          <button type="button" class="btn-out" id="mselbtn">Select</button>
+        </div>
+      </div>
+      <div class="mfilt">
+        <input type="search" id="msearch" placeholder="Search names or messages" aria-label="Search chats">
+        <select id="mfilter" aria-label="Filter chats">
+          <option value="">All chats</option><option value="unread">Unread</option><option value="online">Online now</option>
+          <option value="couples">Couples</option><option value="women">Women</option><option value="men">Men</option>
+          <optgroup label="Folders" id="mfoldopts"></optgroup>
+        </select>
+      </div>
+      <div class="mselbar" id="mselbar" hidden>
+        <span id="mselct">0 selected</span>
+        <button type="button" class="btn-out" id="mselread">Mark read</button>
+        <select id="mselfolder" aria-label="Move to folder"></select>
+        <button type="button" class="btn-out" id="mselhide">Hide</button>
+        <button type="button" class="btn-out" id="mseldone">Done</button>
+      </div>
+      <div class="msgr" id="msgr">
+        <div class="mconv" id="mconv"></div>
+        <div class="mchat" id="mchat"><p class="lead">Choose a conversation.</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="pop" id="mpanel" hidden role="dialog" aria-modal="true" aria-label="Messenger tools"><div class="pop-in mpanel-in" id="mpanelin"></div></div>
+<div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="poptxt">
+  <div class="pop-in"><p id="poptxt"></p><div class="row-btns"><button type="button" class="btn-out" id="popno" hidden>Cancel</button><button type="button" class="btn" id="popok">OK</button></div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const sb = supabase.createClient('https://vrecuusytqnomclezbeo.supabase.co',
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZyZWN1dXN5dHFub21jbGV6YmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzODgyMjgsImV4cCI6MjExMTk2NDIyOH0.Adldn1Q5BLm4CfD4O4aC6dWFTaCbi5K2zhYwdPOD5mM');
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const PNS = 'Prefer not to say';
+  const HEIGHTS = []; for (let i = 58; i <= 80; i++) HEIGHTS.push(Math.floor(i / 12) + "'" + (i % 12) + '"');
+  const FIELDS = [
+    ['height', 'Height', HEIGHTS],
+    ['body', 'Body type', ['Slim', 'Athletic', 'Average', 'Curvy', 'Full figured', 'Muscular']],
+    ['ethnicity', 'Ethnic background', ['Asian', 'Black', 'Hispanic / Latino', 'Middle Eastern', 'Mixed', 'Native American', 'Pacific Islander', 'South Asian', 'White', 'Other']],
+    ['smoking', 'Smoking', ['No', 'Socially', 'Yes']],
+    ['drinking', 'Drinking', ['No', 'Socially', 'Yes']],
+    ['sexuality', 'Sexuality', { her: ['Straight', 'Bi-curious', 'Bisexual', 'Lesbian', 'Fluid'], him: ['Straight', 'Bi-curious', 'Bisexual', 'Gay', 'Fluid'] }],
+    ['orientation', 'Relationship style', ['Monogamous', 'Open-minded', 'Swinger', 'Polyamorous', 'ENM']],
+    ['experience', 'Experience', ['Curious', 'Newbie', 'Intermediate', 'Advanced']],
+    ['looks', 'How much does chemistry on sight matter?', ['Not important', 'Somewhat', 'Very']],
+    ['mind', 'How much does great conversation matter?', ['Not important', 'Somewhat', 'Very']],
+    ['pace', 'Pace', ['Slow burn', 'Drinks first, then see', 'Can click the same night']],
+    ['kiss', 'Kissing', ['Yes', 'Only with chemistry', 'No']],
+    ['protect', 'Protection', ['Always', 'Discuss first']],
+    ['f420', '420 friendly', ['Yes', 'No']],
+    ['role', 'What best describes me?', { her: ['Lifestyle wife', 'Hotwife', 'Vixen', 'Bi-curious wife', 'Unicorn', 'Third', 'Switch'], him: ['Stag', 'Cuckold', 'Bull', 'Third', 'Switch'] }],
+  ];
+  const CONN = [['dinner', 'Dinner & drinks'], ['casual', 'Casual'], ['ongoing', 'Ongoing'], ['longterm', 'Long-term connection'], ['friendship', 'Friendship'], ['travel', 'Travel'], ['adventure', 'Adventure']];
+  const CONNL = Object.fromEntries(CONN);
+  const PLAY = [['soft', 'Soft swap'], ['full', 'Full swap'], ['same', 'Same room'], ['separate', 'Separate room']];
+  const PLAYL = Object.fromEntries(PLAY);
+  const HOST = [['host', 'We can host'], ['travel', 'We travel'], ['hotel', 'Hotel only']];
+  const TIMES = [['weeknights', 'Weeknights'], ['weekends', 'Weekends'], ['daytime', 'Daytime'], ['travel', 'Travel dates']];
+  const LIMITS = ['Kissing', 'Same room', 'Separate room', 'Full swap', 'Girl/girl', 'Guy/guy', 'More than 2 couples', 'Overnight stays', 'Photos or video', 'Watching only'];
+  const TAGL = { ...PLAYL, ...Object.fromEntries(HOST), ...Object.fromEntries(TIMES.map(([v, l]) => ['t_' + v, l])) };
+  const ALERTS = [['message', 'New message'], ['like', 'New like'], ['validation', 'New validation'], ['friend', 'New friend request']];
+
+  let me = null, app = null, mine = null, myPhotos = [], settings = { privacy: {}, notify: {}, unit: 'mi' };
+
+  const ageFrom = born => { if (!born) return null; const [y, m] = born.split('-').map(Number), t = new Date(); let a = t.getFullYear() - y; if (t.getMonth() + 1 < m) a--; return a; };
+  // The age shown is the one the member chose. (Profiles saved before this used birth year + month.)
+  const ageOf = d => d ? (Number(d.age) || ageFrom(d.born)) : null;
+  const ages = p => [ageOf(p.her), p.is_couple ? ageOf(p.him) : null].filter(Boolean).join(' & ');
+  const VAL_TAGS = ['Respectful of boundaries', 'Great hosts', 'Fun from the first drink', 'Classy and polished', 'Communicates clearly', 'Felt completely safe', "We'd meet them again"];
+  const valTags = v => (v.tags || []).length ? `<div class="vtags">${v.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : '';
+  const fdate = d => new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  const say = (el, txt, err) => { el.textContent = txt; el.classList.toggle('err', !!err); };
+
+  // ---------- popup: notice or confirm ----------
+  let popYes = null;
+  function pop(text, opts = {}) {
+    $('poptxt').textContent = text;
+    $('popok').textContent = opts.ok || 'OK';
+    $('popno').hidden = !opts.onYes;
+    popYes = opts.onYes || null;
+    $('pop').hidden = false; $('popok').focus();
+  }
+  const closePop = () => { $('pop').hidden = true; popYes = null; };
+  $('popok').addEventListener('click', () => { const f = popYes; closePop(); if (f) f(); });
+  $('popno').addEventListener('click', closePop);
+  $('pop').addEventListener('click', e => { if (e.target.id === 'pop') closePop(); });
+  document.addEventListener('click', e => {
+    const s = e.target.closest('[data-soon]'); if (!s) return;
+    pop(s.dataset.soon + ' is coming soon.'); closeMenu();
+  });
+
+  // ---------- photos ----------
+  const PRIV = 'For everyone\'s privacy, phone numbers, emails, social handles and links stay off The Outpost Unlocked. Keep it here: share photos and call right in Messenger.';
+  const isContact = e => !!e && /contact_details/.test(e.message || '');
+  const shrink = async f => {
+    try {
+      const bm = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(bm.width, bm.height));
+      const c = document.createElement('canvas'); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
+      c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+      const b = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+      return b || f;
+    } catch (e) { return f; }
+  };
+  const signed = async paths => {
+    if (!paths.length) return {};
+    const { data } = await sb.storage.from('member-photos').createSignedUrls(paths, 3600);
+    return Object.fromEntries((data || []).filter(d => d.signedUrl).map(d => [d.path, d.signedUrl]));
+  };
+  // first public photo + basic info for a set of members (only those visible to me come back)
+  async function setAvatar() {
+    try { const c = (await cards([me.id]))[me.id]; if (c && c.cover) $('avimg').style.backgroundImage = `url("${c.cover}")`; } catch (e) { console.error(e); }
+  }
+  async function cards(ids) {
+    ids = [...new Set(ids)].filter(Boolean);
+    if (!ids.length) return {};
+    const [{ data: ps }, { data: ph }] = await Promise.all([
+      sb.from('profiles').select('id,username,is_couple,city,country,her,him,discreet').in('id', ids),
+      sb.from('profile_photos').select('user_id,path,sort,is_adult').in('user_id', ids).eq('is_private', false).order('is_profile', { ascending: false }).order('sort'),
+    ]);
+    const { data: sts } = await sb.rpc('card_stats', { ids });
+    const st = Object.fromEntries((sts || []).map(x => [x.id, x]));
+    const first = {}; (ph || []).forEach(p => { if (!p.is_adult && !first[p.user_id]) first[p.user_id] = p.path; });
+    const urls = await signed(Object.values(first));
+    return Object.fromEntries((ps || []).map(p => [p.id, { ...p, cover: urls[first[p.id]] || '', st: st[p.id] || {} }]));
+  }
+  const mcard = (p, c) => { c = c || {}; const st = c.st || {};
+    return `<a class="mcard" href="#m/${p.id}"><div class="ph">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(p.username)}" loading="lazy">` : ''}${st.online ? '<span class="dot" title="Online now"></span>' : ''}${st.miles != null ? `<span class="mi">${st.miles < 1 ? '< 1' : st.miles} mi</span>` : ''}</div>
+      <div class="meta"><div class="u">${esc(p.username)}${p.discreet ? ' <span class="dtag" title="This member pays to keep blurred photos">Discreet</span>' : ' <span class="dtag sig" title="Shows their face in public photos">Skin in the game</span>'}</div><div class="s">${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''}</div><div class="s">${esc(p.city)}, ${esc(p.country)}</div>
+      <div class="st"><span title="Photos">${st.photos || 0} photos</span><span title="Profile views">${st.views || 0} views</span><span title="Friends">${st.friends || 0} friends</span><span title="Validations">${st.vals || 0} validations</span></div></div></a>`; };
+  const line = p => `${p.is_couple ? 'Couple' : 'Woman'}${ages(p) ? ' · ' + esc(ages(p)) : ''} · ${esc(p.city)}, ${esc(p.country)}`;
+  const item = (id, c, extra = '', acts = '', fallback = 'A member') => c
+    ? `<div class="item"><a class="thumb" href="#m/${id}">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(c.username)}" loading="lazy">` : ''}</a>
+        <div class="txt"><a class="u" href="#m/${id}">${esc(c.username)}</a><div class="s">${line(c)}</div>${extra}</div><div class="acts">${acts}</div></div>`
+    : `<div class="item"><div class="thumb"></div><div class="txt"><div class="u">${esc(fallback)}</div><div class="s">Profile not available</div>${extra}</div><div class="acts">${acts}</div></div>`;
+  const none = t => `<p class="lead">${t}</p>`;
+
+  // ---------- left menu (phone) ----------
+  const closeMenu = () => { document.body.classList.remove('menu'); $('menubtn').setAttribute('aria-expanded', 'false'); };
+  $('menubtn').addEventListener('click', () => { const on = document.body.classList.toggle('menu'); $('menubtn').setAttribute('aria-expanded', on); });
+  $('scrim').addEventListener('click', closeMenu);
+
+  // ---------- routing ----------
+  // #browse · #new · #search · #m/<id> · #settings/<item>[/<tab>]
+  const SETTINGS = ['profile', 'edit', 'account', 'location', 'friends', 'likes', 'blocklist', 'notes', 'saved', 'privacy', 'notifications', 'services', 'bug', 'hide'];
+  let lastList = '#search';
+  const show = () => {
+    const parts = (location.hash.slice(1) || 'home').split('/');
+    let [v, a, b] = parts;
+    if (!mine || !mine.completed || !answered(mine) || okPhotos() < 2) { if (v !== 'settings') { location.hash = 'settings/edit'; return; } }
+    if (v === 'settings' && !SETTINGS.includes(a)) { location.hash = 'settings/profile'; return; }
+    if (v === 'browse') { location.replace('#search'); return; }   // Browse was merged into Search
+    const page = v === 'messenger' ? 'messenger' : v === 'home' ? 'home' : v === 'events' ? 'events' : v === 'musthaves' ? 'musthaves' : ['hour', 'plans'].includes(v) ? 'posts' : ['browse', 'new', 'search', 'online'].includes(v) ? 'browse' : v === 'm' ? 'member' : v === 'settings' ? 'settings' : 'home';
+    document.querySelectorAll('main > .view').forEach(s => s.classList.toggle('on', s.id === 'v-' + page));
+    const sideKey = page === 'messenger' ? 'messenger' : page === 'home' ? 'home' : page === 'events' ? 'events' : page === 'musthaves' ? 'musthaves' : page === 'posts' ? v : page === 'browse' ? v : page === 'settings' ? (a === 'profile' ? (b === 'vals' ? 'vals' : 'myprofile') : a) : '';
+    document.querySelectorAll('#side a').forEach(x => x.classList.toggle('on', x.dataset.v === sideKey));
+    document.querySelectorAll('[data-top]').forEach(x => x.classList.toggle('on', (x.dataset.top === 'search' && v === 'search') || (x.dataset.top === 'settings' && v === 'settings') || (x.dataset.top === 'messenger' && v === 'messenger') || (x.dataset.top === 'home' && v === 'home')));
+    closeMenu(); $('ndrop').hidden = true;
+    if (page === 'browse') { lastList = '#' + v; $('mback').href = lastList; openBrowse(v); }
+    if (page === 'home') openHome();
+    chatWith = page === 'messenger' ? (a || null) : null;
+    if (page === 'messenger') openMessenger(a);
+    if (page === 'posts') openPosts(v);
+    if (page === 'events') openEvents();
+    if (page === 'musthaves') openMustHaves();
+    if (page === 'member' && a) member(a);
+    if (page === 'settings') openSettings(a, b);
+    window.scrollTo(0, 0);
+  };
+  addEventListener('hashchange', show);
+
+  // ---------- start ----------
+  async function start() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) { location.href = '../#login'; return; }
+    me = session.user;
+    const { data: a } = await sb.from('applications').select('id,username,status,partner_involvement,answers,photo_paths').eq('id', me.id).maybeSingle();
+    if (!a || a.status !== 'approved') { location.href = '../#account'; return; }
+    app = a; watermark(a && a.username);
+    const [{ data: p }, { data: st }] = await Promise.all([
+      loadMine(),
+      sb.from('member_settings').select('*').eq('id', me.id).maybeSingle(),
+    ]);
+    mine = p; if (st) settings = st;
+    setAvatar();
+    { const cpl = mine ? mine.is_couple : app && app.is_couple; $('fmelbl').textContent = cpl ? 'Into us' : 'Into me';
+      $('fmehelp').textContent = 'Mutual matches only'; }
+    $('topnav').hidden = false; $('side').hidden = false;
+    buildForm();
+    await loadMyPhotos();
+    refreshCounts();
+    listenMessages();
+    show();
+    seen(); setInterval(() => { if (!document.hidden) seen(); }, 120000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) seen(); });
+    if (mine && (mine.zip || mine.city) && mine.lat == null) { const g = await geo(mine.zip, mine.city, mine.country); if (g) { const { error } = await savePrivate({ lat: g.lat, lng: g.lng }); if (!error) Object.assign(mine, { lat: g.lat, lng: g.lng }); } }
+  }
+  // ZIP, map point and limits live in member_private, which only the member can read.
+  const savePrivate = row => sb.from('member_private').upsert({ id: me.id, ...row });
+  async function loadMine() {
+    const [r, { data: mp }] = await Promise.all([
+      sb.from('profiles').select('*').eq('id', me.id).maybeSingle(),
+      sb.from('member_private').select('*').eq('id', me.id).maybeSingle(),
+    ]);
+    if (r.data) Object.assign(r.data, mp || {});
+    return r;
+  }
+  async function saveProfile(row, isNew) {
+    const priv = {}, pub = { ...row };
+    for (const k of ['zip', 'lat', 'lng', 'limits']) if (k in pub) { priv[k] = pub[k]; delete pub[k]; }
+    const { error: pe } = await savePrivate(priv);
+    if (pe) return { error: pe };
+    const r = isNew ? await sb.from('profiles').upsert(pub).select().single() : await sb.from('profiles').update(pub).eq('id', me.id).select().single();
+    if (r.data) Object.assign(r.data, { zip: mine && mine.zip, lat: mine && mine.lat, lng: mine && mine.lng, limits: mine && mine.limits }, priv);
+    return r;
+  }
+  const seen = () => sb.rpc('touch_seen', { visible: settings.privacy.show_online !== false });
+  // ZIP code -> centre of that ZIP (used only to show miles between members)
+  const STATES = { alabama:'AL', alaska:'AK', arizona:'AZ', arkansas:'AR', california:'CA', colorado:'CO', connecticut:'CT', delaware:'DE', florida:'FL', georgia:'GA', hawaii:'HI', idaho:'ID', illinois:'IL', indiana:'IN', iowa:'IA', kansas:'KS', kentucky:'KY', louisiana:'LA', maine:'ME', maryland:'MD', massachusetts:'MA', michigan:'MI', minnesota:'MN', mississippi:'MS', missouri:'MO', montana:'MT', nebraska:'NE', nevada:'NV', 'new hampshire':'NH', 'new jersey':'NJ', 'new mexico':'NM', 'new york':'NY', 'north carolina':'NC', 'north dakota':'ND', ohio:'OH', oklahoma:'OK', oregon:'OR', pennsylvania:'PA', 'rhode island':'RI', 'south carolina':'SC', 'south dakota':'SD', tennessee:'TN', texas:'TX', utah:'UT', vermont:'VT', virginia:'VA', washington:'WA', 'west virginia':'WV', wisconsin:'WI', wyoming:'WY', 'district of columbia':'DC' };
+  async function geo(zip, city, state) {
+    const z = String(zip || '').replace(/\D/g, '').slice(0, 5);
+    let url = z.length === 5 ? 'https://api.zippopotam.us/us/' + z : null;
+    if (!url && city && state) {
+      const st = String(state).trim(), ab = st.length === 2 ? st.toUpperCase() : STATES[st.toLowerCase()];
+      if (ab) url = 'https://api.zippopotam.us/us/' + ab.toLowerCase() + '/' + encodeURIComponent(String(city).trim().toLowerCase());
+    }
+    if (!url) return null;
+    try {
+      const r = await fetch(url); if (!r.ok) return null;
+      const j = await r.json(), pl = j.places && j.places[0];
+      return pl ? { lat: +pl.latitude, lng: +pl.longitude, city: pl['place name'] || '', state: pl['state abbreviation'] || j['state abbreviation'] || '' } : null;
+    } catch (e) { return null; }
+  }
+
+  // ---------- you liked (top of the right menu) ----------
+  async function loadYouLiked() {
+    const { data } = await sb.from('member_likes').select('liked_id,created_at').eq('liker_id', me.id).eq('is_like', true).order('created_at', { ascending: false }).limit(6);
+    const rows = data || [], box = $('ylk');
+    if (!rows.length) { box.hidden = true; box.innerHTML = ''; return; }
+    const c = await cards(rows.map(r => r.liked_id));
+    const list = rows.filter(r => c[r.liked_id]);
+    box.hidden = !list.length;
+    box.innerHTML = '<h3>You liked</h3>' + list.map(r => { const p = c[r.liked_id]; return `<div class="r">
+        <a class="ph" href="#m/${r.liked_id}">${p.cover ? `<img src="${esc(p.cover)}" alt="" loading="lazy">` : ''}</a>
+        <a class="n" href="#m/${r.liked_id}">${esc(p.username)}</a>
+        <button type="button" data-yl="${r.liked_id}" title="Remove ${esc(p.username)}" aria-label="Remove ${esc(p.username)}">–</button></div>`; }).join('')
+      + '<a class="all" href="#settings/likes/out">See all</a><hr>';
+  }
+  $('ylk').addEventListener('click', async e => {
+    const b = e.target.closest('[data-yl]'); if (!b) return;
+    b.disabled = true;
+    await sb.from('member_likes').delete().eq('liker_id', me.id).eq('liked_id', b.dataset.yl);
+    loadYouLiked();
+  });
+
+  // ---------- messenger ----------
+  let chatWith = null;
+  const mtime = d => new Date(d).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  // ---------- messenger tools: tabs, search, filters, folders, templates, select, groups ----------
+  const mx = { tab: 'direct', q: '', hits: null, filter: '', sel: false, picked: new Set(), folders: [], items: [], hidden: [], groups: [], info: {}, tpls: [] };
+  let lastConvs = [], activeKey = null, groupWith = null, gNames = {};
+  const keyOfRow = x => x.other_id ? 'u:' + x.other_id : 'g:' + x.group_id;
+  async function refreshUnread() {
+    const [{ data }, { data: gs }] = await Promise.all([sb.rpc('my_conversations'), sb.rpc('my_groups')]);
+    mx.groups = gs || [];
+    const n = (data || []).reduce((t, c) => t + (c.unread || 0), 0) + mx.groups.reduce((t, g) => t + (g.unread || 0), 0);
+    $('mbadge').textContent = n; $('mbadge').hidden = !n;
+    $('c-msg').textContent = n; $('c-msg').hidden = !n;
+    return data || [];
+  }
+  async function loadMx() {
+    const [f, it, hd, tp] = await Promise.all([
+      sb.from('msg_folders').select('*').order('name'),
+      sb.from('msg_folder_items').select('*'),
+      sb.from('msg_hidden').select('*'),
+      sb.from('msg_templates').select('*').order('created_at'),
+    ]);
+    mx.folders = f.data || []; mx.items = it.data || []; mx.hidden = hd.data || []; mx.tpls = tp.data || [];
+    $('mfoldopts').innerHTML = mx.folders.map(x => `<option value="f${x.id}">${esc(x.name)}</option>`).join('');
+    if (mx.filter.startsWith('f') && !mx.folders.some(x => 'f' + x.id === mx.filter)) mx.filter = '';
+    $('mfilter').value = mx.filter;
+    $('mselfolder').innerHTML = '<option value="">Move to folder…</option>' + mx.folders.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('') + '<option value="none">Remove from folder</option>';
+  }
+  async function loadInfo(ids) {
+    ids = [...new Set(ids)].filter(i => i && !(i in mx.info)); if (!ids.length) return;
+    const [{ data: ps }, { data: st }] = await Promise.all([sb.from('profiles').select('id,is_couple').in('id', ids), sb.rpc('card_stats', { ids })]);
+    ids.forEach(i => { mx.info[i] = {}; });
+    (ps || []).forEach(p => { mx.info[p.id].is_couple = p.is_couple; });
+    (st || []).forEach(x => { if (mx.info[x.id]) mx.info[x.id].online = x.online; });
+  }
+  function syncTabs() {
+    document.querySelectorAll('[data-mt]').forEach(b => b.classList.toggle('on', b.dataset.mt === mx.tab));
+    $('mnewg').hidden = mx.tab !== 'group';
+    $('mselbar').hidden = !mx.sel;
+    $('mselbtn').classList.toggle('on', mx.sel);
+    $('mselct').textContent = mx.picked.size + ' selected';
+  }
+  async function openMessenger(a) {
+    const parts = location.hash.slice(1).split('/');
+    const gid = parts[1] === 'g' && parts[2] ? Number(parts[2]) : null;
+    const other = gid || parts[1] === 'group' ? null : (a || null);
+    if (gid || parts[1] === 'group') mx.tab = 'group'; else if (other || !parts[1]) mx.tab = other ? 'direct' : mx.tab;
+    activeKey = gid ? 'g:' + gid : other ? 'u:' + other : null;
+    groupWith = gid;
+    $('msgr').classList.toggle('chat', !!activeKey);
+    syncTabs();
+    await loadMx();
+    const convs = await refreshUnread();
+    if (other && !convs.some(c => c.other_id === other)) {
+      const c = await cards([other]);
+      convs.unshift({ other_id: other, username: c[other] ? c[other].username : 'Member', last_body: '', unread: 0 });
+    }
+    mx.info = {}; await loadInfo(convs.map(c => c.other_id));
+    renderConvs(convs);
+    if (other) openChat(other, convs.find(c => c.other_id === other));
+    else if (gid) openGroup(gid);
+    else $('mchat').innerHTML = '<p class="lead">Choose a conversation.</p>';
+  }
+  function chatRows(convs) {
+    const direct = convs.map(c => ({ key: 'u:' + c.other_id, other_id: c.other_id, name: c.username || 'Member',
+      last: c.last_at ? (c.last_mine ? 'You: ' : '') + (c.last_body || 'Photo') : 'New conversation', last_at: c.last_at, unread: c.unread || 0, href: '#messenger/' + c.other_id }));
+    const groups = mx.groups.map(g => ({ key: 'g:' + g.id, group_id: g.id, name: g.name, sub: g.member_names || '',
+      last: g.last_at ? (g.last_sender ? g.last_sender + ': ' : '') + g.last_body : 'With ' + (g.member_names || 'just you'), last_at: g.last_at, unread: g.unread || 0, href: '#messenger/g/' + g.id }));
+    let rows = mx.tab === 'group' ? groups : direct;
+    const hid = new Map(mx.hidden.map(h => [keyOfRow(h), h.hidden_at]));
+    rows = rows.filter(r => r.key === activeKey || !hid.has(r.key) || (r.last_at && new Date(r.last_at) > new Date(hid.get(r.key))));
+    const fol = new Map(mx.items.map(i => [keyOfRow(i), i.folder_id]));
+    const q = mx.q.toLowerCase();
+    if (q) rows = rows.filter(r => r.name.toLowerCase().includes(q) || r.sub && r.sub.toLowerCase().includes(q) || mx.hits && mx.hits.has(r.key));
+    const f = mx.filter, inf = r => mx.info[r.other_id] || {};
+    if (f === 'unread') rows = rows.filter(r => r.unread);
+    else if (f === 'online') rows = rows.filter(r => r.other_id && inf(r).online);
+    else if (f === 'couples') rows = rows.filter(r => r.other_id && inf(r).is_couple === true);
+    else if (f === 'women') rows = rows.filter(r => r.other_id && inf(r).is_couple === false);
+    else if (f === 'men') rows = [];
+    else if (f.startsWith('f')) rows = rows.filter(r => String(fol.get(r.key)) === f.slice(1));
+    return rows.map(r => ({ ...r, folder: (mx.folders.find(x => x.id === fol.get(r.key)) || {}).name }));
+  }
+  function renderConvs(convs) {
+    if (convs) lastConvs = convs;
+    const rows = chatRows(lastConvs);
+    const empty = mx.q || mx.filter ? (mx.filter === 'men' ? 'The men\'s side opens January 1.' : 'No chats match.')
+      : mx.tab === 'group' ? 'No group chats yet. Press New group to start one with your friends.'
+      : 'No messages yet. Open a member\'s profile and press Message to say hello.';
+    $('mconv').innerHTML = rows.length ? rows.map(r => `<a href="${r.href}" data-k="${r.key}" class="${r.key === activeKey ? 'on' : ''}">
+        ${mx.sel ? `<input type="checkbox" class="mpick" tabindex="-1" ${mx.picked.has(r.key) ? 'checked' : ''} aria-label="Select ${esc(r.name)}">` : ''}
+        <div class="mt"><div class="mu">${esc(r.name)}${r.folder ? `<span class="mf">${esc(r.folder)}</span>` : ''}</div><div class="ms">${esc(r.last)}</div></div>
+        ${r.unread && r.key !== activeKey ? `<span class="ct">${r.unread}</span>` : ''}</a>`).join('')
+      : `<p class="lead">${esc(empty)}</p>`;
+  }
+  // tabs
+  document.querySelectorAll('[data-mt]').forEach(b => b.addEventListener('click', () => {
+    mx.tab = b.dataset.mt; mx.picked.clear(); syncTabs(); renderConvs();
+  }));
+  // search: names instantly, message text after a short pause
+  let qTimer = null;
+  $('msearch').addEventListener('input', e => {
+    mx.q = e.target.value.trim(); mx.hits = null; renderConvs();
+    clearTimeout(qTimer);
+    if (mx.q.length < 2) return;
+    qTimer = setTimeout(async () => {
+      const q = mx.q; const { data } = await sb.rpc('search_my_messages', { q });
+      if (q !== mx.q) return;
+      mx.hits = new Set((data || []).map(keyOfRow)); renderConvs();
+    }, 300);
+  });
+  $('mfilter').addEventListener('change', e => { mx.filter = e.target.value; renderConvs(); });
+  // select mode
+  $('mselbtn').addEventListener('click', () => { mx.sel = !mx.sel; mx.picked.clear(); syncTabs(); renderConvs(); });
+  $('mseldone').addEventListener('click', () => { mx.sel = false; mx.picked.clear(); syncTabs(); renderConvs(); });
+  $('mconv').addEventListener('click', e => {
+    if (!mx.sel) return;
+    const a = e.target.closest('a[data-k]'); if (!a) return;
+    e.preventDefault();
+    const k = a.dataset.k;
+    if (mx.picked.has(k)) mx.picked.delete(k); else mx.picked.add(k);
+    const cb = a.querySelector('.mpick'); if (cb) cb.checked = mx.picked.has(k);
+    syncTabs();
+  });
+  const pickedRows = () => [...mx.picked].map(k => k.startsWith('u:') ? { other_id: k.slice(2) } : { group_id: Number(k.slice(2)) });
+  const matchRow = (q, r) => r.other_id ? q.eq('other_id', r.other_id) : q.eq('group_id', r.group_id);
+  $('mselread').addEventListener('click', async () => {
+    const rs = pickedRows(); if (!rs.length) return;
+    await Promise.all(rs.map(r => r.other_id ? sb.rpc('mark_read', { other: r.other_id }) : sb.rpc('mark_group_read', { g: r.group_id })));
+    mx.picked.clear(); syncTabs(); openMessengerList();
+  });
+  $('mselfolder').addEventListener('change', async e => {
+    const v = e.target.value; e.target.value = ''; const rs = pickedRows(); if (!v || !rs.length) return;
+    for (const r of rs) {
+      await matchRow(sb.from('msg_folder_items').delete().eq('owner', me.id), r);
+      if (v !== 'none') await sb.from('msg_folder_items').insert({ owner: me.id, folder_id: Number(v), ...r });
+    }
+    mx.picked.clear(); syncTabs(); await loadMx(); renderConvs();
+  });
+  $('mselhide').addEventListener('click', async () => {
+    const rs = pickedRows(); if (!rs.length) return;
+    for (const r of rs) {
+      await matchRow(sb.from('msg_hidden').delete().eq('owner', me.id), r);
+      await sb.from('msg_hidden').insert({ owner: me.id, ...r });
+    }
+    mx.picked.clear(); syncTabs(); await loadMx(); renderConvs();
+  });
+  // panels
+  const panel = html => { $('mpanelin').innerHTML = html; $('mpanel').hidden = false; };
+  const closePanel = () => { $('mpanel').hidden = true; $('mpanelin').innerHTML = ''; };
+  $('mpanel').addEventListener('click', e => { if (e.target.id === 'mpanel' || e.target.closest('[data-close]')) closePanel(); });
+  // templates
+  function tplPanel(useMode) {
+    const canUse = useMode && $('mbody');
+    panel(`<h3>Templates</h3>
+      <div id="tlist">${mx.tpls.length ? mx.tpls.map(t => `<div class="mrow"><div class="mt"><div class="mu">${esc(t.title)}</div><div class="ms">${esc(t.body)}</div></div>
+        ${canUse ? `<button type="button" class="btn-out" data-use="${t.id}">Use</button>` : ''}<button type="button" class="btn-out" data-del="${t.id}">Delete</button></div>`).join('')
+        : '<p class="lead">No templates yet. Save a message you send often, like your intro.</p>'}</div>
+      <label for="tt">Template name</label><input id="tt" maxlength="40" placeholder="Our intro">
+      <label for="tb">Message</label><textarea id="tb" rows="4" maxlength="2000" placeholder="Hi, we're…"></textarea>
+      <div class="row-btns"><button type="button" class="btn" id="tsave">Save template</button><button type="button" class="btn-out" data-close>Close</button></div>
+      <p class="note" id="tnote" role="status"></p>`);
+    $('mpanelin').querySelectorAll('[data-use]').forEach(b => b.addEventListener('click', () => {
+      const t = mx.tpls.find(x => String(x.id) === b.dataset.use); if (!t || !$('mbody')) return;
+      $('mbody').value = t.body; closePanel(); $('mbody').focus();
+    }));
+    $('mpanelin').querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => {
+      await sb.from('msg_templates').delete().eq('id', Number(b.dataset.del));
+      mx.tpls = mx.tpls.filter(x => String(x.id) !== b.dataset.del); tplPanel(useMode);
+    }));
+    $('tsave').addEventListener('click', async () => {
+      const title = $('tt').value.trim(), body = $('tb').value.trim(), n = $('tnote');
+      if (!title || !body) { say(n, 'Add a name and a message.', true); return; }
+      const { data, error } = await sb.from('msg_templates').insert({ owner: me.id, title, body }).select().single();
+      if (error) { say(n, isContact(error) ? PRIV : 'Could not save. Please try again.', true); console.error(error); return; }
+      mx.tpls.push(data); tplPanel(useMode);
+    });
+  }
+  $('mtplbtn').addEventListener('click', () => tplPanel(true));
+  // folders
+  function folPanel() {
+    panel(`<h3>Folders</h3>
+      <div>${mx.folders.length ? mx.folders.map(f => `<div class="mrow"><div class="mt"><div class="mu">${esc(f.name)}</div><div class="ms">${mx.items.filter(i => i.folder_id === f.id).length} chats</div></div>
+        <button type="button" class="btn-out" data-show="${f.id}">Show</button><button type="button" class="btn-out" data-fdel="${f.id}">Delete</button></div>`).join('')
+        : '<p class="lead">No folders yet. Try "Met", "Maybe" or "Planning".</p>'}</div>
+      <label for="fn">New folder</label><input id="fn" maxlength="30" placeholder="Planning">
+      <div class="row-btns"><button type="button" class="btn" id="fsave">Add folder</button><button type="button" class="btn-out" data-close>Close</button></div>
+      <p class="lead" style="font-size:13px">To file chats, press Select, tick them, then choose Move to folder.</p>
+      <p class="note" id="fnote" role="status"></p>`);
+    $('mpanelin').querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => {
+      mx.filter = 'f' + b.dataset.show; $('mfilter').value = mx.filter; closePanel(); renderConvs();
+    }));
+    $('mpanelin').querySelectorAll('[data-fdel]').forEach(b => b.addEventListener('click', async () => {
+      await sb.from('msg_folders').delete().eq('id', Number(b.dataset.fdel));
+      await loadMx(); renderConvs(); folPanel();
+    }));
+    $('fsave').addEventListener('click', async () => {
+      const name = $('fn').value.trim(), n = $('fnote');
+      if (!name) { say(n, 'Name the folder.', true); return; }
+      const { error } = await sb.from('msg_folders').insert({ owner: me.id, name });
+      if (error) { say(n, /duplicate|unique/i.test(error.message) ? 'You already have a folder with that name.' : 'Could not add the folder.', true); console.error(error); return; }
+      await loadMx(); renderConvs(); folPanel();
+    });
+  }
+  $('mfolbtn').addEventListener('click', folPanel);
+  // new group (friends only, up to 10 including you)
+  $('mnewg').addEventListener('click', async () => {
+    panel('<h3>New group</h3><p class="lead">Loading your friends…</p>');
+    const { data: fr } = await sb.from('friendships').select('requester_id,addressee_id').eq('status', 'accepted').or(`requester_id.eq.${me.id},addressee_id.eq.${me.id}`);
+    const ids = (fr || []).map(f => f.requester_id === me.id ? f.addressee_id : f.requester_id);
+    const { data: ps } = ids.length ? await sb.from('profiles').select('id,username').in('id', ids).order('username') : { data: [] };
+    panel(`<h3>New group</h3>
+      <label for="gname">Group name</label><input id="gname" maxlength="60" placeholder="Saturday night">
+      <label>Add friends <span id="gcount">(0 of 9)</span></label>
+      <div id="gpick">${(ps || []).length ? ps.map(p => `<label class="fpick"><input type="checkbox" value="${p.id}"><span>${esc(p.username)}</span></label>`).join('')
+        : '<p class="lead">You can add members on your Friends list. Add friends first, then start a group.</p>'}</div>
+      <div class="row-btns"><button type="button" class="btn" id="gcreate"${(ps || []).length ? '' : ' disabled'}>Start group</button><button type="button" class="btn-out" data-close>Cancel</button></div>
+      <p class="note" id="gnote" role="status"></p>`);
+    const boxes = [...$('gpick').querySelectorAll('input')];
+    const upd = () => { const c = boxes.filter(b => b.checked).length; $('gcount').textContent = `(${c} of 9)`; boxes.forEach(b => { b.disabled = !b.checked && c >= 9; }); };
+    boxes.forEach(b => b.addEventListener('change', upd));
+    $('gcreate').addEventListener('click', async () => {
+      const name = $('gname').value.trim(), picked = boxes.filter(b => b.checked).map(b => b.value), n = $('gnote');
+      if (!name) { say(n, 'Name your group.', true); return; }
+      if (!picked.length) { say(n, 'Add at least one friend.', true); return; }
+      $('gcreate').disabled = true;
+      const { data: g, error } = await sb.rpc('create_group', { p_name: name, p_members: picked });
+      $('gcreate').disabled = false;
+      if (error) { say(n, error.hint || 'Could not start the group. Please try again.', true); console.error(error); return; }
+      closePanel(); location.hash = 'messenger/g/' + g;
+    });
+  });
+  // group chat
+  async function openGroup(gid) {
+    const g = mx.groups.find(x => x.id === gid);
+    if (!g) { $('mchat').innerHTML = '<p class="lead">This group is no longer available.</p>'; return; }
+    $('mchat').innerHTML = `<div class="mtools" style="margin:0 0 10px"><a href="#messenger/group" class="btn-out">Back</a> <span class="u" style="margin:0 auto 0 6px;color:var(--gold)">${esc(g.name)}</span>
+        <button type="button" class="btn-out" id="gleave">Leave group</button></div>
+      <p class="lead" style="margin:0 0 8px;font-size:13px">With ${esc(g.member_names || 'just you')}</p>
+      <div class="mthread" id="mthread"><p class="lead">Loading…</p></div>
+      <textarea id="mbody" rows="3" maxlength="2000" placeholder="Write to the group…"></textarea>
+      <div class="row-btns mtools"><button type="button" class="btn" id="msend">Send</button><button type="button" class="btn-out" id="mtpl">Templates</button></div>
+      <p class="note" id="mnote2" role="status"></p>`;
+    const [{ data, error }, { data: mem }] = await Promise.all([
+      sb.from('group_messages').select('*').eq('group_id', gid).order('created_at', { ascending: true }).limit(300),
+      sb.from('chat_group_members').select('member_id').eq('group_id', gid),
+    ]);
+    if (error) { $('mthread').innerHTML = '<p class="lead">Could not load messages.</p>'; console.error(error); return; }
+    const { data: ps } = await sb.from('profiles').select('id,username').in('id', (mem || []).map(m => m.member_id));
+    gNames = Object.fromEntries((ps || []).map(p => [p.id, p.username]));
+    $('mthread').innerHTML = (data || []).length ? '' : '<p class="lead">Say hello to the group.</p>';
+    (data || []).forEach(addGBubble);
+    if (g.unread) { await sb.rpc('mark_group_read', { g: gid }); refreshUnread(); }
+    const send = async () => {
+      const body = $('mbody').value.trim(), n = $('mnote2'); if (!body) return;
+      $('msend').disabled = true;
+      const { data: m, error: e } = await sb.from('group_messages').insert({ group_id: gid, sender_id: me.id, body }).select().single();
+      $('msend').disabled = false;
+      if (e) { say(n, isContact(e) ? PRIV : 'Could not send. Please try again.', true); console.error(e); return; }
+      say(n, ''); $('mbody').value = '';
+      if ($('mthread').querySelector('.lead')) $('mthread').innerHTML = '';
+      addGBubble(m);
+    };
+    $('msend').addEventListener('click', send);
+    $('mbody').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+    $('mtpl').addEventListener('click', () => tplPanel(true));
+    $('gleave').addEventListener('click', () => pop('Leave "' + g.name + '"? You will stop getting its messages.', { ok: 'Leave', onYes: async () => {
+      await sb.from('chat_group_members').delete().eq('group_id', gid).eq('member_id', me.id);
+      location.hash = 'messenger/group';
+    } }));
+    $('mbody').focus();
+  }
+  function addGBubble(m) {
+    const t = $('mthread'); if (!t) return;
+    const d = document.createElement('div'); d.className = 'bub' + (m.sender_id === me.id ? ' mine' : '');
+    if (m.sender_id !== me.id) { const nm = document.createElement('span'); nm.className = 'gn'; nm.textContent = gNames[m.sender_id] || 'Member'; d.append(nm); }
+    d.append(m.body);
+    const ts = document.createElement('span'); ts.className = 't'; ts.textContent = mtime(m.created_at); d.append(ts);
+    t.append(d); t.scrollTop = t.scrollHeight;
+  }
+  async function openChat(other, conv) {
+    const name = conv ? conv.username : 'Member';
+    $('mchat').innerHTML = `<div class="mtools" style="margin:0 0 10px"><a href="#messenger" class="btn-out">Back</a> <a href="#m/${other}" class="u" style="margin:0 auto 0 6px;color:var(--gold)">${esc(name)}</a>
+        <button type="button" class="btn-out" id="mcallv">Voice call</button><button type="button" class="btn-out" id="mcallc">Video call</button></div>
+      <div class="mthread" id="mthread"><p class="lead">Loading…</p></div>
+      <textarea id="mbody" rows="3" maxlength="2000" placeholder="Write a message…"></textarea>
+      <div class="row-btns mtools"><button type="button" class="btn" id="msend">Send</button>
+        <button type="button" class="btn-out" id="mtpl">Templates</button>
+        <label class="btn-out" style="cursor:pointer">Send a private photo<input type="file" id="mphoto" accept="image/*" hidden></label>
+        <span class="lead" style="margin:0;font-size:12px">Private photos disappear 10 seconds after they're opened.</span></div>
+      <p class="note" id="mnote2" role="status"></p>`;
+    const { data, error } = await sb.from('messages').select('*')
+      .or(`and(sender_id.eq.${me.id},recipient_id.eq.${other}),and(sender_id.eq.${other},recipient_id.eq.${me.id})`)
+      .order('created_at', { ascending: true }).limit(300);
+    if (error) { $('mthread').innerHTML = '<p class="lead">Could not load messages.</p>'; console.error(error); return; }
+    $('mthread').innerHTML = (data || []).length ? '' : `<p class="lead">Say hello to ${esc(name)}.</p>`;
+    (data || []).forEach(addBubble);
+    if ((data || []).some(m => m.recipient_id === me.id && !m.read_at)) { await sb.rpc('mark_read', { other }); refreshUnread(); }
+    const send = async () => {
+      const body = $('mbody').value.trim(), n = $('mnote2');
+      if (!body) return;
+      $('msend').disabled = true;
+      const { data: m, error: e } = await sb.from('messages').insert({ sender_id: me.id, recipient_id: other, body }).select().single();
+      $('msend').disabled = false;
+      if (e) { say(n, isContact(e) ? PRIV : 'Could not send. This member may not be available.', true); console.error(e); return; }
+      say(n, ''); $('mbody').value = '';
+      if ($('mthread').querySelector('.lead')) $('mthread').innerHTML = '';
+      addBubble(m);
+    };
+    $('msend').addEventListener('click', send);
+    $('mbody').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+    $('mtpl').addEventListener('click', () => tplPanel(true));
+    $('mcallv').addEventListener('click', () => startCall(other, name, false));
+    $('mcallc').addEventListener('click', () => startCall(other, name, true));
+    $('mphoto').addEventListener('change', async e => {
+      const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      const n = $('mnote2'); say(n, 'Sending photo…');
+      const b = await shrink(f), path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const up = await sb.storage.from('message-photos').upload(path, b, { contentType: 'image/jpeg' });
+      if (up.error) { say(n, 'Could not send the photo. Please try again.', true); console.error(up.error); return; }
+      const { data: m, error: e2 } = await sb.from('messages').insert({ sender_id: me.id, recipient_id: other, body: '', photo_path: path }).select().single();
+      if (e2) { await sb.storage.from('message-photos').remove([path]); say(n, 'Could not send the photo. This member may not be available.', true); console.error(e2); return; }
+      say(n, ''); if ($('mthread').querySelector('.lead')) $('mthread').innerHTML = '';
+      addBubble(m);
+    });
+    $('mbody').focus();
+  }
+  function addBubble(m) {
+    const t = $('mthread'); if (!t) return;
+    const d = document.createElement('div'); d.className = 'bub' + (m.sender_id === me.id ? ' mine' : ''); d.dataset.mid = m.id;
+    if (m.photo_path) {
+      if (m.sender_id === me.id) d.textContent = m.viewed_at ? 'Private photo · viewed' : 'Private photo sent · disappears after it is opened';
+      else if (m.viewed_at) d.textContent = 'Private photo · viewed';
+      else { const b = document.createElement('button'); b.type = 'button'; b.className = 'pv'; b.textContent = 'Tap to view private photo · 10 seconds'; b.addEventListener('click', () => viewPhoto(m, d)); d.append(b); }
+    } else d.textContent = m.body;
+    const ts = document.createElement('span'); ts.className = 't'; ts.textContent = mtime(m.created_at); d.append(ts);
+    t.append(d); t.scrollTop = t.scrollHeight;
+  }
+  async function viewPhoto(m, bubble) {
+    const { data: at, error } = await sb.rpc('open_photo', { msg: m.id });
+    if (error || !at) { bubble.textContent = 'This photo is no longer available.'; return; }
+    const { data: su } = await sb.storage.from('message-photos').createSignedUrl(m.photo_path, 15);
+    const left = Math.max(0, 10 - Math.floor((Date.now() - new Date(at).getTime()) / 1000));
+    if (!su || !left) { bubble.textContent = 'Private photo · viewed'; return; }
+    const v = document.createElement('div'); v.className = 'vview';
+    v.innerHTML = `<img alt="Private photo" src="${esc(su.signedUrl)}"><div class="cd"></div><button type="button" class="btn-out">Close</button>`;
+    v.addEventListener('contextmenu', e => e.preventDefault());
+    document.body.append(v);
+    let t = left; const tick = () => { v.querySelector('.cd').textContent = `Disappears in ${t} second${t === 1 ? '' : 's'}`; };
+    tick();
+    const done = async () => { clearInterval(iv); v.remove(); bubble.firstChild && bubble.firstChild.remove(); bubble.prepend('Private photo · viewed'); await sb.storage.from('message-photos').remove([m.photo_path]); };
+    const iv = setInterval(() => { t--; if (t <= 0) done(); else tick(); }, 1000);
+    v.querySelector('button').addEventListener('click', done);
+  }
+
+  // ---------- voice + video calls (peer to peer; signaling through call_signals) ----------
+  let call = null;
+  const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }];
+  const signal = (c, kind, payload) => sb.from('call_signals').insert({ call_id: c.id, sender_id: me.id, recipient_id: c.other, kind, payload: payload || null });
+  function callUI(c, status, incoming) {
+    let box = $('callbox');
+    if (!box) { box = document.createElement('div'); box.id = 'callbox'; box.className = 'callbox'; document.body.append(box); }
+    box.innerHTML = `<div class="cn">${esc(c.name)}</div><div class="cs">${esc(status)}</div>
+      <video class="rv" id="rvid" autoplay playsinline ${c.video ? '' : 'hidden'}></video><audio id="raud" autoplay></audio>
+      <video class="lv" id="lvid" autoplay playsinline muted ${c.video ? '' : 'hidden'}></video>
+      <div class="row">${incoming ? '<button type="button" class="btn" id="cans">Answer</button><button type="button" class="btn end" id="cdec">Decline</button>'
+        : '<button type="button" class="btn-out" id="cmute">Mute</button>' + (c.video ? '<button type="button" class="btn-out" id="ccam">Camera off</button>' : '') + '<button type="button" class="btn end" id="cend">Hang up</button>'}</div>`;
+    if (incoming) { $('cans').onclick = () => answerCall(); $('cdec').onclick = () => { signal(c, 'decline'); endCall(false); }; }
+    else {
+      $('cend').onclick = () => endCall(true);
+      $('cmute').onclick = e => { const tr = c.local && c.local.getAudioTracks()[0]; if (tr) { tr.enabled = !tr.enabled; e.target.textContent = tr.enabled ? 'Mute' : 'Unmute'; } };
+      if ($('ccam')) $('ccam').onclick = e => { const tr = c.local && c.local.getVideoTracks()[0]; if (tr) { tr.enabled = !tr.enabled; e.target.textContent = tr.enabled ? 'Camera off' : 'Camera on'; } };
+      if (c.local) $('lvid').srcObject = c.local;
+      if (c.remote) { $('rvid').srcObject = c.remote; $('raud').srcObject = c.remote; }
+    }
+  }
+  function makePeer(c) {
+    const pc = new RTCPeerConnection({ iceServers: ICE });
+    c.remote = new MediaStream();
+    pc.ontrack = e => { e.streams[0].getTracks().forEach(t => c.remote.addTrack(t)); if ($('rvid')) { $('rvid').srcObject = c.remote; $('raud').srcObject = c.remote; } };
+    pc.onicecandidate = e => { if (e.candidate) signal(c, 'ice', e.candidate.toJSON()); };
+    pc.onconnectionstatechange = () => {
+      if (pc.connectionState === 'connected') { const st = document.querySelector('#callbox .cs'); if (st) st.textContent = c.video ? 'Video call' : 'Voice call'; }
+      if (['failed', 'disconnected'].includes(pc.connectionState)) { const st = document.querySelector('#callbox .cs'); if (st) st.textContent = 'Connection lost'; }
+    };
+    c.local.getTracks().forEach(t => pc.addTrack(t, c.local));
+    c.pc = pc; return pc;
+  }
+  async function startCall(other, name, video) {
+    if (call) return;
+    const c = call = { id: crypto.randomUUID(), other, name, video, pending: [] };
+    try { c.local = await navigator.mediaDevices.getUserMedia({ audio: true, video }); }
+    catch (e) { call = null; pop('Please allow your ' + (video ? 'camera and microphone' : 'microphone') + ' to make a call.'); return; }
+    callUI(c, 'Calling…', false);
+    const pc = makePeer(c);
+    const offer = await pc.createOffer(); await pc.setLocalDescription(offer);
+    const { error } = await signal(c, 'offer', { sdp: offer, video });
+    if (error) { endCall(false); pop('This member is not available for calls.'); return; }
+    c.timer = setTimeout(() => { if (call === c && !c.answered) { endCall(true); pop(name + ' didn\'t answer.'); } }, 45000);
+  }
+  async function answerCall() {
+    const c = call; if (!c) return;
+    try { c.local = await navigator.mediaDevices.getUserMedia({ audio: true, video: c.video }); }
+    catch (e) { signal(c, 'decline'); endCall(false); pop('Please allow your ' + (c.video ? 'camera and microphone' : 'microphone') + ' to take calls.'); return; }
+    callUI(c, 'Connecting…', false);
+    const pc = makePeer(c);
+    await pc.setRemoteDescription(c.offer);
+    const ans = await pc.createAnswer(); await pc.setLocalDescription(ans);
+    await signal(c, 'answer', { sdp: ans });
+    for (const ice of c.pending) { try { await pc.addIceCandidate(ice); } catch (e) {} }
+    c.pending = [];
+  }
+  function endCall(notify) {
+    const c = call; if (!c) return;
+    if (notify) signal(c, 'end');
+    clearTimeout(c.timer);
+    if (c.pc) c.pc.close();
+    if (c.local) c.local.getTracks().forEach(t => t.stop());
+    call = null; const box = $('callbox'); if (box) box.remove();
+  }
+  async function onSignal(sg) {
+    if (sg.kind === 'offer') {
+      if (call) { sb.from('call_signals').insert({ call_id: sg.call_id, sender_id: me.id, recipient_id: sg.sender_id, kind: 'decline' }); return; }
+      if (Date.now() - new Date(sg.created_at).getTime() > 40000) return;
+      const c = await cards([sg.sender_id]);
+      call = { id: sg.call_id, other: sg.sender_id, name: c[sg.sender_id] ? c[sg.sender_id].username : 'A member', video: !!(sg.payload && sg.payload.video), offer: sg.payload.sdp, pending: [] };
+      callUI(call, (call.video ? 'Video' : 'Voice') + ' call', true);
+      return;
+    }
+    const c = call; if (!c || c.id !== sg.call_id) return;
+    if (sg.kind === 'answer' && c.pc) { c.answered = true; clearTimeout(c.timer); await c.pc.setRemoteDescription(sg.payload.sdp); for (const ice of c.pending) { try { await c.pc.addIceCandidate(ice); } catch (e) {} } c.pending = []; }
+    else if (sg.kind === 'ice') { if (c.pc && c.pc.remoteDescription) { try { await c.pc.addIceCandidate(sg.payload); } catch (e) {} } else c.pending.push(sg.payload); }
+    else if (sg.kind === 'end' || sg.kind === 'decline') { const nm = c.name, wasOut = !c.offer; endCall(false); if (sg.kind === 'decline' && wasOut) pop(nm + ' can\'t talk right now.'); }
+  }
+
+  function listenMessages() {
+    sb.channel('inbox-' + me.id)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: 'recipient_id=eq.' + me.id }, async ({ new: m }) => {
+        if (chatWith === m.sender_id) {
+          if ($('mthread') && $('mthread').querySelector('.lead')) $('mthread').innerHTML = '';
+          addBubble(m); await sb.rpc('mark_read', { other: m.sender_id });
+        }
+        if (location.hash.startsWith('#messenger')) openMessengerList(); else refreshUnread();
+      })
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'group_messages' }, async ({ new: m }) => {
+        if (m.sender_id === me.id) return;
+        if (groupWith === m.group_id && location.hash.startsWith('#messenger/g/')) {
+          if ($('mthread') && $('mthread').querySelector('.lead')) $('mthread').innerHTML = '';
+          addGBubble(m); await sb.rpc('mark_group_read', { g: m.group_id });
+        }
+        if (location.hash.startsWith('#messenger')) openMessengerList(); else refreshUnread();
+      })
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'call_signals', filter: 'recipient_id=eq.' + me.id }, ({ new: sg }) => onSignal(sg))
+      .subscribe();
+  }
+  async function openMessengerList() {
+    const convs = await refreshUnread();
+    if (!$('mconv')) return;
+    renderConvs(convs);
+  }
+
+  // ---------- counts + notifications ----------
+  let notes = [];
+  async function refreshCounts() {
+    const [{ data: lk }, { data: fr }, { data: vs }] = await Promise.all([
+      sb.from('member_likes').select('liker_id,created_at').eq('liked_id', me.id).eq('is_like', true).order('created_at', { ascending: false }).limit(50),
+      sb.from('friendships').select('requester_id,created_at').eq('addressee_id', me.id).eq('status', 'pending').order('created_at', { ascending: false }),
+      sb.from('validations').select('created_at').eq('about_id', me.id).eq('status', 'pending').order('created_at', { ascending: false }),
+    ]);
+    const setC = (id, n) => { $(id).textContent = n; $(id).hidden = !n; };
+    refreshUnread(); loadYouLiked();
+    sb.rpc('menu_counts').then(({ data }) => { const m = (data || [])[0] || {}; setC('c-online', m.online || 0); setC('c-new', m.new_week || 0); setC('c-hour', m.hour_today || 0); });
+    setC('c-likes', (lk || []).length); setC('c-friends', (fr || []).length); setC('c-vals', (vs || []).length);
+    const names = await cards([...(lk || []).map(x => x.liker_id), ...(fr || []).map(x => x.requester_id)]);
+    const nm = id => names[id] ? names[id].username : 'A member';
+    notes = [
+      ...(fr || []).map(x => ({ at: x.created_at, href: '#settings/friends', txt: nm(x.requester_id) + ' sent you a friend request' })),
+      ...(vs || []).map(x => ({ at: x.created_at, href: '#settings/profile/vals', txt: 'A verified member wrote you a validation' })),
+      ...(lk || []).slice(0, 15).map(x => ({ at: x.created_at, href: '#m/' + x.liker_id, txt: nm(x.liker_id) + ' likes your profile' })),
+    ].sort((a, b) => b.at.localeCompare(a.at));
+    const fresh = (fr || []).length + (vs || []).length;
+    $('nbadge').textContent = fresh; $('nbadge').hidden = !fresh;
+  }
+  $('nbtn').addEventListener('click', e => {
+    e.stopPropagation();
+    const d = $('ndrop'), open = d.hidden;
+    d.innerHTML = '<div class="nh">Notifications</div>' + (notes.length
+      ? notes.map(n => `<a href="${n.href}">${esc(n.txt)}<div class="t">${fdate(n.at)}</div></a>`).join('')
+      : '<p class="lead" style="padding:0 18px 16px">Nothing new yet.</p>');
+    d.hidden = !open; $('nbtn').setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('#ndrop')) $('ndrop').hidden = true; });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { $('ndrop').hidden = true; closePop(); closeMenu(); } });
+
+  // ---------- browse / new / search ----------
+  let timer, mode = 'browse';
+  ['fzip', 'fshow', 'fcountry', 'fmin', 'fmax', 'fme', 'fdisc'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(browse, 350); }));
+  function openBrowse(v) {
+    mode = v;
+    $('btitle').textContent = v === 'new' ? 'New members' : v === 'search' ? 'Search' : v === 'online' ? 'Online now' : 'Browse';
+    $('fzipwrap').hidden = v !== 'search';
+    $('filters').hidden = v === 'new' || v === 'online';
+    browse();
+  }
+  async function browse() {
+    const out = $('results'), n = $('bnote');
+    n.textContent = 'Loading…';
+    let q = sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for,discreet').eq('completed', true).neq('id', me.id)
+      .order('discreet', { ascending: true }).order(mode === 'new' ? 'created_at' : 'updated_at', { ascending: false }).limit(mode === 'new' ? 60 : 120);
+    const nf = mode === 'new' || mode === 'online';   // New members / Online now: no filters
+    if (mode === 'online') { const { data: on } = await sb.rpc('online_ids'); q = q.in('id', (on || []).length ? on : ['00000000-0000-0000-0000-000000000000']); }
+    const showv = nf ? '' : $('fshow').value;
+    if (showv === 'women') q = q.eq('is_couple', false);
+    if (showv === 'couples') q = q.eq('is_couple', true);
+    if (!nf && $('fdisc').checked) q = q.eq('discreet', false);
+    if (!nf && $('fme').checked) q = q.contains('looking_for', [mine.is_couple ? 'couples' : 'women']);
+    const c = nf ? '' : $('fcountry').value.trim(); if (c) q = q.ilike('country', '%' + c + '%');
+    const z = mode === 'search' ? $('fzip').value.replace(/\D/g, '').slice(0, 5) : ''; if (z.length >= 3) { const { data: zi } = await sb.rpc('members_in_zip_area', { z }); q = q.in('id', (zi || []).length ? zi : ['00000000-0000-0000-0000-000000000000']); }
+    const [{ data, error }, { data: dis }] = await Promise.all([q, sb.from('member_likes').select('liked_id').eq('liker_id', me.id).eq('is_like', false)]);
+    if (error) { n.textContent = 'Could not load members.'; console.error(error); return; }
+    const hide = new Set((dis || []).map(x => x.liked_id));
+    const lo = nf ? 0 : (+$('fmin').value || 21), hi = nf ? 200 : (+$('fmax').value || 99);
+    const list = (data || []).filter(p => !hide.has(p.id)).filter(p => { const a = ageOf(p.her); return !a || (a >= lo && a <= hi); });
+    const cv = await cards(list.map(p => p.id));
+    out.innerHTML = list.map(p => mcard(p, cv[p.id])).join('');
+    n.textContent = list.length ? '' : mode === 'online' ? 'No one else is online right now. Check back soon.' : 'No members match yet. Try widening your search.';
+  }
+
+  // ---------- a profile, as members see it ----------
+  const details = d => `<dl>${FIELDS.map(([k, l]) => d[k] && d[k] !== PNS ? `<dt>${esc(l)}</dt><dd>${esc(d[k])}</dd>` : '').join('')}${d.lang ? `<dt>Languages</dt><dd>${esc(d.lang)}</dd>` : ''}</dl>`;
+  const limitsHtml = p => {
+    const lims = (p.her || {}).lims || {}, of = k => LIMITS.filter(l => lims[l] === k);
+    const row = (k, t) => of(k).length ? `<dt>${t}</dt><dd>${of(k).map(esc).join(', ')}</dd>` : '';
+    const rows = row('yes', 'Yes') + row('soft', 'Maybe (soft limits)') + row('hard', 'Never (hard limits)');
+    return rows ? `<h2>Limits</h2><dl>${rows}</dl>` : '';
+  };
+  // Every profile question must be answered before a member can browse.
+  const okPhotos = () => myPhotos.filter(p => p.id && p.is_profile && !p.is_private && p.review === 'ok').length;
+  const answered = p => {
+    const h = p.her || {}, m = p.him || {}, full = d => FIELDS.every(([k]) => d[k]) && !!d.lang && +d.age >= 21;
+    return !!(p.about && (p.looking_for || []).length && (p.connection || []).length && (h.play || []).length && (h.host || []).length && (h.times || []).length
+      && LIMITS.every(l => (h.lims || {})[l]) && full(h) && (!p.is_couple || full(m)));
+  };
+  function profileHtml(p, pub, urls, dist) {
+    const img = x => `<figure><img src="${esc(urls[x.path] || '')}" alt="${esc(p.username)}" loading="lazy"></figure>`;
+    const second = p.city2 ? ` · Also ${esc(p.city2)}${p.country2 ? ', ' + esc(p.country2) : ''}` : '';
+    return `<h1>${esc(p.username)}</h1>
+      <p class="who">${line(p)}${second}${dist ? ' · ' + esc(dist) : ''}${p.discreet ? ' <span class="dtag">Discreet</span>' : ' <span class="dtag sig" title="Shows their face in public photos">Skin in the game</span>'}</p>
+      <div class="tags">${(p.looking_for || []).map(v => `<span class="tag">Seeking ${esc(v)}</span>`).join('')}${(p.connection || []).map(v => `<span class="tag">${esc(CONNL[v] || v)}</span>`).join('')}${[...((p.her || {}).play || []), ...((p.her || {}).host || []), ...((p.her || {}).times || []).map(v => 't_' + v)].map(v => `<span class="tag">${esc(TAGL[v] || v)}</span>`).join('')}</div>
+      <div class="photos">${pub.map(img).join('')}</div>
+      ${p.about ? `<h2>About</h2><p class="about">${esc(p.about)}</p>` : ''}
+      <div class="cols"><div><h2>${p.is_couple ? 'Her' : 'Details'}</h2>${details(p.her || {})}</div>${p.is_couple ? `<div><h2>Him</h2>${details(p.him || {})}</div>` : ''}</div>${limitsHtml(p)}`;
+  }
+
+  // ---------- home ----------
+  async function openHome() {
+    const hr = new Date().getHours();
+    $('hgreet').textContent = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+    $('hname').textContent = ', ' + app.username;
+    $('hbadges').innerHTML = mine && mine.discreet ? ' <span class="dtag" title="You pay to keep blurred photos">Discreet</span>'
+      : ' <span class="dtag sig" title="You show your face in public photos">Skin in the game</span>';
+    homeHour();
+    homeEvents();
+    const [{ data: cr }, { data: vw, error: vwErr }] = await Promise.all([
+      sb.from('member_credits').select('balance').eq('user_id', me.id).maybeSingle(),
+      sb.rpc('my_viewers'),
+    ]);
+    const bal = (cr && cr.balance) || 0;
+    $('hcredits').textContent = `You have ${bal} credit${bal === 1 ? '' : 's'}. Use 1 to see how many times someone viewed you. Earn 3 credits for every validation you leave that gets published. Buying credits is coming soon.`;
+    const views = vwErr ? [] : (vw || []);
+    const cv = await cards(views.map(v => v.viewer_id));
+    $('hviews').innerHTML = views.length ? views.map(v => item(v.viewer_id, cv[v.viewer_id],
+        `<div class="s">Viewed ${fdate(v.last_at)}${v.unlocked ? ' · ' + v.views + ' time' + (v.views === 1 ? '' : 's') : ''}</div>`,
+        v.unlocked ? '' : `<button type="button" class="btn-out" data-unlock="${v.viewer_id}">How many times? · 1 credit</button>`)).join('')
+      : none('No one yet. A complete profile with great photos gets noticed.');
+    // Near you: closest members by ZIP code
+    if (!mine || mine.lat == null) $('hnear').innerHTML = '<p class="lead">Add your ZIP code to your profile to see members near you. <a href="#settings/edit" style="color:var(--gold)">Edit my profile</a></p>';
+    else {
+      const { data: nr } = await sb.rpc('near_me', { lim: 12 });
+      const ids = (nr || []).map(x => x.id);
+      const [{ data: np }, ncard] = ids.length ? await Promise.all([sb.from('profiles').select('id,username,is_couple,city,country,her,him,discreet').in('id', ids), cards(ids)]) : [{ data: [] }, {}];
+      const byId = Object.fromEntries((np || []).map(p => [p.id, p]));
+      $('hnear').innerHTML = ids.filter(i => byId[i]).map(i => mcard(byId[i], ncard[i])).join('') || '<p class="lead">No members near you yet. Check back soon.</p>';
+    }
+    // New for you: everyone who joined this week, no filters
+    const since = new Date(Date.now() - 7 * 864e5).toISOString();
+    const { data: nw } = await sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for,discreet')
+      .eq('completed', true).neq('id', me.id).gte('created_at', since).order('created_at', { ascending: false }).limit(24);
+    const fit = nw || [];
+    const nc = await cards(fit.map(p => p.id));
+    $('hnew').innerHTML = fit.map(p => mcard(p, nc[p.id])).join('')
+      || '<p class="lead">No new members this week yet. Check back soon.</p>';
+  }
+  $('hviews').addEventListener('click', async e => {
+    const b = e.target.closest('[data-unlock]'); if (!b) return;
+    b.disabled = true;
+    const { error } = await sb.rpc('unlock_view_count', { viewer: b.dataset.unlock });
+    if (error) { b.textContent = /credits/.test(error.message) ? 'Not enough credits' : 'Try again later'; return; }
+    openHome();
+  });
+
+  // ---------- The Eleventh Hour + Let's Make Plans ----------
+  const tfmt = d => new Date(d).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  const dfmt = d => new Date(d).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  const when = p => (p.kind === 'plans' ? dfmt(p.starts_at) + ' · ' : '') + tfmt(p.starts_at) + '–' + tfmt(p.ends_at);
+  const ymd = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  let postKind = 'hour';
+  async function livePosts(kind) {
+    const { data } = await sb.from('date_posts').select('*').eq('kind', kind).gt('ends_at', new Date().toISOString())
+      .order('starts_at').limit(60);
+    return data || [];
+  }
+  async function openPosts(kind) {
+    postKind = kind;
+    const hour = kind === 'hour', tmr = new Date(Date.now() + 864e5);
+    $('ptitle').textContent = hour ? 'The Eleventh Hour' : "Let's Make Plans";
+    $('plead').innerHTML = hour ? 'Free today, day or night? Post your window. It disappears when your time is up. Planning for tomorrow or later? Use <a href="#plans" style="color:var(--gold)">Let\'s Make Plans</a>.'
+      : 'Plan a date for tomorrow or later. For today, use <a href="#hour" style="color:var(--gold)">The Eleventh Hour</a>.';
+    $('pdatewrap').hidden = hour;
+    $('pdate').min = ymd(tmr); $('pdate').max = ymd(new Date(Date.now() + 60 * 864e5));
+    if (!hour && !$('pdate').value) $('pdate').value = ymd(tmr);
+    $('plisth').textContent = hour ? "Today's postings" : 'Upcoming plans';
+    $('pnote2').textContent = '';
+    const list = await livePosts(kind), cv = await cards(list.map(p => p.user_id));
+    if (kind === 'plans') { const { data: sp } = await sb.from('saved_posts').select('post_id').eq('owner_id', me.id); savedPosts = new Set((sp || []).map(r => r.post_id)); }
+    $('plist').innerHTML = list.length ? list.map(p => item(p.user_id, cv[p.user_id] || (p.user_id === me.id ? { username: app.username, city: mine.city, country: mine.country, is_couple: mine.is_couple, her: mine.her, him: mine.him } : null),
+        `<div class="s" style="color:var(--gold)">${esc(when(p))}${p.place ? ' · ' + esc(p.place) : ''}</div>${p.note ? `<div style="margin-top:4px">${esc(p.note)}</div>` : ''}`,
+        p.user_id === me.id ? `<button type="button" class="btn-out" data-del="${p.id}">Remove</button>`
+          : kind === 'plans' ? `<button type="button" class="btn-out${savedPosts.has(p.id) ? ' on' : ''}" data-savepost="${p.id}">${savedPosts.has(p.id) ? '★ Saved' : '☆ Save'}</button>` : '')).join('')
+      : none(hour ? 'No one has posted for today yet. Be the first.' : 'No plans posted yet.');
+  }
+  let savedPosts = new Set();
+  $('plist').addEventListener('click', async e => {
+    const sv = e.target.closest('[data-savepost]');
+    if (sv) {
+      sv.disabled = true; const id = sv.dataset.savepost;
+      const { error } = savedPosts.has(id) ? await sb.from('saved_posts').delete().eq('owner_id', me.id).eq('post_id', id) : await sb.from('saved_posts').insert({ owner_id: me.id, post_id: id });
+      if (error) console.error(error); openPosts(postKind); return;
+    }
+    const b = e.target.closest('[data-del]'); if (!b) return;
+    b.disabled = true; await sb.from('date_posts').delete().eq('id', b.dataset.del); openPosts(postKind);
+  });
+  $('f-post').addEventListener('submit', async e => {
+    e.preventDefault();
+    const n = $('pnote2'), hour = postKind === 'hour';
+    const day = hour ? ymd(new Date()) : $('pdate').value, f = $('pfrom').value, t = $('pto').value;
+    if (!day || !f || !t) return say(n, 'Please choose your times.', true);
+    if (!$('pwhere').value.trim()) { $('pwhere').focus(); return say(n, 'Please add where.', true); }
+    if (!$('pnote').value.trim()) { $('pnote').focus(); return say(n, "Please add a short note about the plan.", true); }
+    const start = new Date(day + 'T' + f), end = new Date(day + 'T' + t);
+    if (end <= start) end.setDate(end.getDate() + 1);          // e.g. 10 PM – 2 AM
+    if (end <= new Date()) return say(n, 'That time has already passed.', true);
+    if (!hour && start <= new Date()) return say(n, 'Pick a date from tomorrow on.', true);
+    if (hour && start.toDateString() !== new Date().toDateString()) return say(n, "The Eleventh Hour is for today only. Use Let's Make Plans for later.", true);
+    $('psend').disabled = true;
+    const { error } = await sb.from('date_posts').insert({ user_id: me.id, kind: postKind, starts_at: start.toISOString(), ends_at: end.toISOString(), note: $('pnote').value.trim(), place: $('pwhere').value.trim() });
+    $('psend').disabled = false;
+    if (error) { say(n, isContact(error) ? PRIV : 'Could not post. Please try again.', true); console.error(error); return; }
+    $('pnote').value = ''; $('pwhere').value = ''; say(n, 'Posted.'); openPosts(postKind);
+  });
+  async function homeHour() {
+    const list = await livePosts('hour'), cv = await cards(list.map(p => p.user_id));
+    $('hhour').innerHTML = list.filter(p => cv[p.user_id] || p.user_id === me.id).map(p => {
+      const c = cv[p.user_id] || { username: app.username };
+      return `<a class="hcard" href="${p.user_id === me.id ? '#hour' : '#m/' + p.user_id}"><div class="ph">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(c.username)}" loading="lazy">` : ''}</div>
+        <div class="u">${esc(c.username)}</div><div class="t">${esc(when(p))}</div>${p.place ? `<div class="t" style="color:var(--muted)">${esc(p.place)}</div>` : ''}${p.note ? `<div class="n">${esc(p.note)}</div>` : ''}</a>`;
+    }).join('') || '<p class="lead">No one has posted for today yet. <a href="#hour" style="color:var(--gold)">Post your window</a>.</p>';
+  }
+
+  // ---------- Parties & Events ----------
+  const evWhen = e => { const a = new Date(e.starts_at), b = new Date(e.ends_at);
+    return dfmt(a) + ' · ' + tfmt(a) + '–' + (a.toDateString() === b.toDateString() ? tfmt(b) : dfmt(b) + ' ' + tfmt(b)); };
+  async function eventCards(evs, opts = {}) {
+    if (!evs.length) return '';
+    const ids = evs.map(e => e.id);
+    const [{ data: rs }, { data: se }] = await Promise.all([
+      sb.from('event_rsvps').select('event_id,user_id,status').in('event_id', ids),
+      sb.from('saved_events').select('event_id').eq('owner_id', me.id).in('event_id', ids),
+    ]);
+    const hosts = await cards(evs.map(e => e.host_id));
+    const fp = evs.map(e => e.flyer_path).filter(Boolean);
+    const { data: fu } = fp.length ? await sb.storage.from('event-flyers').createSignedUrls(fp, 3600) : { data: [] };
+    const fly = Object.fromEntries((fu || []).filter(d => d.signedUrl).map(d => [d.path, d.signedUrl]));
+    const savedSet = new Set((se || []).map(r => r.event_id));
+    return evs.map(e => {
+      const r = (rs || []).filter(x => x.event_id === e.id), going = r.filter(x => x.status === 'going').length, int = r.filter(x => x.status === 'interested').length;
+      const mineR = r.find(x => x.user_id === me.id), h = hosts[e.host_id];
+      const host = e.host_id === me.id ? 'You' : h ? `<a href="#m/${e.host_id}" style="color:var(--gold)">${esc(h.username)}</a>` : 'A member';
+      const status = e.status === 'approved' ? '' : `<span class="dtag">Taken down</span> `;
+      const acts = e.status !== 'approved' || e.host_id === me.id
+        ? (e.host_id === me.id ? `<button type="button" class="btn-out" data-ev="del" data-id="${e.id}">Remove</button>` : '')
+        : `<button type="button" class="btn-out${mineR && mineR.status === 'going' ? ' on' : ''}" data-ev="going" data-id="${e.id}">${mineR && mineR.status === 'going' ? '✓ Going' : 'Going'}</button>
+           <button type="button" class="btn-out${mineR && mineR.status === 'interested' ? ' on' : ''}" data-ev="interested" data-id="${e.id}">${mineR && mineR.status === 'interested' ? '✓ Interested' : 'Interested'}</button>
+           <button type="button" class="btn-out${savedSet.has(e.id) ? ' on' : ''}" data-ev="save" data-id="${e.id}" data-saved="${savedSet.has(e.id) ? 1 : ''}">${savedSet.has(e.id) ? '★ Saved' : '☆ Save'}</button>`;
+      const flyNote = e.flyer_path && e.host_id === me.id && e.flyer_review !== 'ok' ? `<p class="note${e.flyer_review === 'flagged' ? ' err' : ''}" style="margin:0 0 10px">${e.flyer_review === 'flagged' ? 'Your flyer is hidden: ' + esc(e.flyer_notes || 'it breaks our image rules') + '. Mia will take a look.' : 'Your flyer is being checked. Members see it once it passes.'}</p>` : '';
+      return `<div class="ev">${flyNote}${e.flyer_path && fly[e.flyer_path] && (e.flyer_review === 'ok' || e.host_id === me.id) ? `<img class="fly" src="${esc(fly[e.flyer_path])}" alt="${esc(e.title)} flyer" loading="lazy">` : ''}${status}<h3>${esc(e.title)}</h3>
+        <div class="w">${esc(evWhen(e))}</div>
+        <div class="s">${esc(e.venue)} · ${esc(e.city)}, ${esc(e.state)}${e.dress_code ? ' · Dress code: ' + esc(e.dress_code) : ''}</div>
+        ${opts.short ? '' : `<div class="d">${esc(e.details)}</div>`}
+        <div class="s" style="margin-top:8px">Hosted by ${host} · ${going} going · ${int} interested</div>
+        <div class="actbar">${acts}</div></div>`;
+    }).join('');
+  }
+  async function eventAction(b) {
+    const id = b.dataset.id, a = b.dataset.ev; b.disabled = true; let error;
+    if (a === 'del') { const ev = await sb.from('events').select('flyer_path').eq('id', id).maybeSingle(); ({ error } = await sb.from('events').delete().eq('id', id)); if (!error && ev.data && ev.data.flyer_path) await sb.storage.from('event-flyers').remove([ev.data.flyer_path]); }
+    else if (a === 'save') ({ error } = b.dataset.saved ? await sb.from('saved_events').delete().eq('owner_id', me.id).eq('event_id', id) : await sb.from('saved_events').insert({ owner_id: me.id, event_id: id }));
+    else {
+      const on = b.classList.contains('on');
+      ({ error } = on ? await sb.from('event_rsvps').delete().eq('event_id', id).eq('user_id', me.id)
+        : await sb.from('event_rsvps').upsert({ event_id: id, user_id: me.id, status: a }));
+    }
+    if (error) console.error(error);
+  }
+  async function openEvents() {
+    $('edate').min = ymd(new Date()); $('edate').max = ymd(new Date(Date.now() + 180 * 864e5));
+    if (!$('ecity').value && mine) { $('ecity').value = mine.city || ''; $('estate').value = mine.country || ''; }
+    const now = new Date().toISOString();
+    const [{ data: all }, { data: my }] = await Promise.all([
+      sb.from('events').select('*').eq('status', 'approved').gt('ends_at', now).order('starts_at').limit(60),
+      sb.from('events').select('*').eq('host_id', me.id).gt('ends_at', now).order('starts_at'),
+    ]);
+    const st = ((mine && mine.country) || '').toLowerCase();
+    const list = (all || []).sort((a, b) => ((b.state || '').toLowerCase() === st) - ((a.state || '').toLowerCase() === st));
+    $('evlist').innerHTML = list.length ? await eventCards(list) : none('No upcoming events yet. Be the first to host one.');
+    const pend = (my || []).filter(e => e.status !== 'approved');
+    $('evminewrap').hidden = !pend.length;
+    $('evmine').innerHTML = pend.length ? await eventCards(pend) : '';
+  }
+  $('eflyer').addEventListener('change', e => { const f = e.target.files[0]; $('eflyerlbl').firstChild.textContent = f ? '✓ ' + f.name : '+ Add a flyer or photo (optional)'; });
+  $('evlist').addEventListener('click', async e => { const b = e.target.closest('[data-ev]'); if (!b) return; await eventAction(b); openEvents(); });
+  $('evmine').addEventListener('click', async e => { const b = e.target.closest('[data-ev]'); if (!b) return; await eventAction(b); openEvents(); });
+  $('f-event').addEventListener('submit', async e => {
+    e.preventDefault();
+    const n = $('enote'), v = id => $(id).value.trim();
+    for (const [id, msg] of [['etitle', 'Please name your event.'], ['edate', 'Please choose a date.'], ['efrom', 'Please choose a start time.'], ['eto', 'Please choose an end time.'], ['evenue', 'Please add the venue.'], ['ecity', 'Please add the city.'], ['estate', 'Please add the state.'], ['edetails', 'Please add a few details.']])
+      if (!v(id)) { $(id).focus(); return say(n, msg, true); }
+    if (v('edetails').length < 10) { $('edetails').focus(); return say(n, 'Please add a little more detail.', true); }
+    const start = new Date(v('edate') + 'T' + v('efrom')), end = new Date(v('edate') + 'T' + v('eto'));
+    if (end <= start) end.setDate(end.getDate() + 1);
+    if (start <= new Date()) return say(n, 'Please pick a time in the future.', true);
+    $('esend').disabled = true;
+    let flyer_path = null; const ff = $('eflyer').files[0];
+    if (ff) {
+      say(n, 'Uploading flyer…');
+      const b = await shrink(ff), path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const { error: ue } = await sb.storage.from('event-flyers').upload(path, b, { contentType: 'image/jpeg' });
+      if (ue) { $('esend').disabled = false; say(n, 'The flyer could not be uploaded. Please try again.', true); console.error(ue); return; }
+      flyer_path = path;
+    }
+    const { data: evRow, error } = await sb.from('events').insert({ host_id: me.id, title: v('etitle'), starts_at: start.toISOString(), ends_at: end.toISOString(),
+      venue: v('evenue'), city: v('ecity'), state: v('estate'), dress_code: v('edress') || null, details: v('edetails'), flyer_path }).select('id').single();
+    $('esend').disabled = false;
+    if (error) { if (flyer_path) await sb.storage.from('event-flyers').remove([flyer_path]); say(n, isContact(error) ? PRIV : 'Could not post. Please try again.', true); console.error(error); return; }
+    ['etitle', 'edate', 'efrom', 'eto', 'evenue', 'edress', 'edetails', 'eflyer'].forEach(id => $(id).value = '');
+    $('eflyerlbl').firstChild.textContent = '+ Add a flyer or photo (optional)';
+    if (flyer_path && evRow) {
+      say(n, 'Your event is live. Checking your flyer…');
+      const { data: chk } = await sb.functions.invoke('check-event-flyer', { body: { event_id: evRow.id } });
+      say(n, chk && chk.review === 'ok' ? 'Your event and flyer are live.' : chk && chk.review === 'flagged' ? 'Your event is live, but the flyer is hidden: ' + (chk.notes || 'it breaks our image rules') + '.' : 'Your event is live. Your flyer shows once it passes our check.', !!(chk && chk.review === 'flagged'));
+    } else say(n, 'Your event is live.');
+    openEvents();
+  });
+  async function homeEvents() {
+    const now = new Date(), wk = new Date(Date.now() + 7 * 864e5);
+    const { data } = await sb.from('events').select('*').eq('status', 'approved').gt('ends_at', now.toISOString()).lte('starts_at', wk.toISOString()).order('starts_at').limit(20);
+    const st = ((mine && mine.country) || '').toLowerCase();
+    const list = (data || []).filter(e => !st || (e.state || '').toLowerCase() === st);
+    $('hevents').innerHTML = list.length ? await eventCards(list.slice(0, 6), { short: true }) + '<p style="margin-top:14px"><a href="#events" style="color:var(--gold)">See all Parties &amp; Events</a></p>'
+      : '<p class="lead">No events near you this week. <a href="#events" style="color:var(--gold)">Host one</a>.</p>';
+  }
+  $('hevents').addEventListener('click', async e => { const b = e.target.closest('[data-ev]'); if (!b) return; await eventAction(b); homeEvents(); });
+
+  // ---------- Videos ----------
+  const signedVids = async paths => {
+    if (!paths.length) return {};
+    const { data } = await sb.storage.from('member-videos').createSignedUrls(paths, 900);
+    return Object.fromEntries((data || []).filter(d => d.signedUrl).map(d => [d.path, d.signedUrl]));
+  };
+  // Other members' photos: the viewer's username tiles over the picture, so a leaked screenshot points back to them.
+  function watermark(name) {
+    if (!name) return;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="110"><g transform="rotate(-24 75 55)" font-family="Montserrat,Arial,sans-serif" font-size="12" font-weight="300" letter-spacing="1" text-anchor="middle"><text x="75" y="59" fill="#000" fill-opacity=".3" dx=".6" dy=".6">${esc(name)}</text><text x="75" y="59" fill="#fff" fill-opacity=".42">${esc(name)}</text></g></svg>`;
+    document.documentElement.style.setProperty('--wm', `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}")`);
+  }
+  const PICS = '#member .photos, .mcard, .hcard';
+  document.addEventListener('contextmenu', e => { if (e.target.closest(PICS)) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (e.target.closest(PICS)) e.preventDefault(); });
+  // Other members' videos: no save menu, the viewer's username floats over the picture, and 15-minute links renew themselves.
+  $('member').addEventListener('contextmenu', e => { if (e.target.closest('.vwrap')) e.preventDefault(); });
+  $('member').addEventListener('webkitbeginfullscreen', e => { if (e.target.closest('.vwrap') && e.target.webkitExitFullscreen) e.target.webkitExitFullscreen(); }, true);
+  $('member').addEventListener('error', async e => {
+    const v = e.target; if (!v.matches || !v.matches('video[data-vpath]') || Date.now() - (+v.dataset.renewed || 0) < 60000) return;
+    v.dataset.renewed = Date.now();
+    const at = v.currentTime, url = (await signedVids([v.dataset.vpath]))[v.dataset.vpath]; if (!url) return;
+    v.src = url; v.addEventListener('loadedmetadata', () => { v.currentTime = at; if (at) v.play().catch(() => {}); }, { once: true });
+  }, true);
+  $('member').addEventListener('click', e => {
+    const b = e.target.closest('[data-vbig]'); if (!b) return;
+    const fig = b.closest('figure'), on = fig.classList.toggle('big');
+    b.textContent = on ? 'Close' : 'Expand'; document.body.style.overflow = on ? 'hidden' : '';
+  });
+  window.addEventListener('hashchange', () => { document.body.style.overflow = ''; });
+  let myVids = [];
+  async function loadMyVideos() {
+    const { data } = await sb.from('profile_videos').select('*').eq('user_id', me.id).order('created_at');
+    myVids = data || [];
+    const urls = await signedVids(myVids.map(v => v.path));
+    $('myvids').innerHTML = myVids.length ? myVids.map(v => `<figure><video src="${esc(urls[v.path] || '')}" controls playsinline preload="metadata"></video>
+      ${v.review === 'flagged' ? '<p class="note err" style="padding:0 8px">Hidden after a report. Contact support.</p>' : v.review === 'pending' ? '<p class="note" style="padding:0 8px">Waiting for approval. Only you can see it.</p>' : ''}
+      <figcaption><button type="button" data-vt="${v.id}">${v.is_private ? 'Make public' : 'Move to album'}</button><button type="button" data-va="${v.id}">${v.is_adult ? 'Mark vanilla' : 'Mark adult'}</button><button type="button" data-vd="${v.id}">Remove</button></figcaption></figure>`).join('')
+      : '<p class="lead">No videos yet.</p>';
+  }
+  $('myvids').addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const v = myVids.find(x => x.id === (b.dataset.vt || b.dataset.va || b.dataset.vd)); if (!v) return;
+    b.disabled = true;
+    if (b.dataset.vt) await sb.from('profile_videos').update({ is_private: !v.is_private }).eq('id', v.id);
+    else if (b.dataset.va) await sb.from('profile_videos').update({ is_adult: !v.is_adult }).eq('id', v.id);
+    else { await sb.from('profile_videos').delete().eq('id', v.id); await sb.storage.from('member-videos').remove([v.path]); }
+    loadMyVideos();
+  });
+  $('addvid').addEventListener('change', async e => {
+    const f = e.target.files[0], n = $('vnote3'); e.target.value = ''; if (!f) return;
+    if (f.size > 50 * 1024 * 1024) return say(n, 'That video is over 50 MB. Please trim it and try again.', true);
+    if (myVids.length >= 10) return say(n, 'You can have up to 10 videos. Remove one to add another.', true);
+    const ext = f.type === 'video/quicktime' ? 'mov' : f.type === 'video/webm' ? 'webm' : 'mp4';
+    const path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    say(n, 'Uploading… please keep this page open.');
+    const { error } = await sb.storage.from('member-videos').upload(path, f, { contentType: f.type || 'video/mp4' });
+    if (error) { say(n, 'The video could not be uploaded. Please try again.', true); console.error(error); return; }
+    const { error: e2 } = await sb.from('profile_videos').insert({ user_id: me.id, path, is_private: $('vidpriv').checked });
+    if (e2) { await sb.storage.from('member-videos').remove([path]); say(n, 'The video could not be saved. Please try again.', true); console.error(e2); return; }
+    say(n, 'Video added. Members will see it once it is approved.'); loadMyVideos();
+  });
+  $('member').addEventListener('click', async e => {
+    const b = e.target.closest('[data-flagvid]'); if (!b) return;
+    pop('Report this video? It will be hidden until reviewed.', { ok: 'Report', onYes: async () => {
+      b.disabled = true; const { error } = await sb.rpc('flag_video', { vid: b.dataset.flagvid });
+      b.textContent = error ? 'Try again later' : 'Reported';
+    } });
+  });
+
+  // ---------- Mia's Must-Haves ----------
+  async function openMustHaves() {
+    const { data } = await sb.from('must_haves').select('*').eq('live', true).order('sort');
+    const list = data || [];
+    $('mhlist').innerHTML = list.length ? list.map(m => `<div class="mh">${m.category ? `<div class="cat">${esc(m.category)}</div>` : ''}<h3>${esc(m.name)}</h3>
+      ${m.blurb ? `<p>${esc(m.blurb)}</p>` : ''}${m.link ? `<a class="btn" href="${esc(m.link)}" target="_blank" rel="noopener sponsored" style="margin-top:12px;display:inline-flex">Shop ${esc(m.name)}</a>` : ''}</div>`).join('')
+      : none('Mia is adding her first picks. Check back soon.');
+  }
+
+  // ---------- one member ----------
+  async function member(id) {
+    const box = $('member'); box.innerHTML = '<p class="empty">One moment…</p>';
+    if (id === me.id) { location.hash = 'settings/profile'; return; }
+    sb.rpc('record_view', { viewed: id }).then(() => {}, () => {});
+    const { data: p } = await sb.from('profiles').select('*').eq('id', id).maybeSingle();
+    if (!p) { box.innerHTML = '<p class="empty">This profile is not available.</p>'; return; }
+    const [{ data: ph }, { data: grants }, { data: vals }, { data: lk }, { data: sv }, { data: fr }, { data: nt }, { data: cs }, { data: vd }] = await Promise.all([
+      sb.from('profile_photos').select('path,is_private,sort').eq('user_id', id).order('is_profile', { ascending: false }).order('sort'),
+      sb.from('album_access').select('owner_id,viewer_id').or(`and(owner_id.eq.${me.id},viewer_id.eq.${id}),and(owner_id.eq.${id},viewer_id.eq.${me.id})`),
+      sb.rpc('validations_for', { p_about: id }),
+      sb.from('member_likes').select('is_like').eq('liker_id', me.id).eq('liked_id', id).maybeSingle(),
+      sb.from('saved_profiles').select('saved_id').eq('owner_id', me.id).eq('saved_id', id).maybeSingle(),
+      sb.from('friendships').select('*').or(`and(requester_id.eq.${me.id},addressee_id.eq.${id}),and(requester_id.eq.${id},addressee_id.eq.${me.id})`).maybeSingle(),
+      sb.from('member_notes').select('body').eq('owner_id', me.id).eq('about_id', id).maybeSingle(),
+      sb.rpc('card_stats', { ids: [id] }),
+      sb.from('profile_videos').select('id,path,is_private,is_adult').eq('user_id', id).order('created_at'),
+    ]);
+    const pubVals = (vals || []).filter(v => v.status === 'published'), myVal = (vals || []).find(v => v.mine);
+    const photos = ph || [], urls = await signed(photos.map(x => x.path));
+    const iShare = (grants || []).some(g => g.owner_id === me.id), theyShare = (grants || []).some(g => g.owner_id === id);
+    const pub = photos.filter(x => !x.is_private), priv = photos.filter(x => x.is_private);
+    const img = x => `<figure><img src="${esc(urls[x.path] || '')}" alt="${esc(p.username)}" loading="lazy"></figure>`;
+    const vids = vd || [], vurls = await signedVids(vids.map(x => x.path));
+    const vfig = x => `<figure><div class="vwrap"><video src="${esc(vurls[x.path] || '')}" data-vpath="${esc(x.path)}" controls controlsList="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata"></video><span class="wm" aria-hidden="true">${esc((app && app.username) || 'member')}</span></div><figcaption><button type="button" data-vbig>Expand</button><button type="button" data-flagvid="${x.id}">Report video</button></figcaption></figure>`;
+    const pubV = vids.filter(x => !x.is_private), privV = vids.filter(x => x.is_private);
+    const vidsHtml = (pubV.length || privV.length) ? `<h2>Videos</h2>${pubV.length ? `<div class="vids">${pubV.map(vfig).join('')}</div>` : ''}${privV.length ? (theyShare ? `<div class="vids">${privV.map(vfig).join('')}</div>` : `<div class="lock">${privV.length} private video${privV.length > 1 ? 's' : ''}. Opens when ${esc(p.username)} shares their album with you.</div>`) : ''}` : '';
+    const liked = lk && lk.is_like, disliked = lk && !lk.is_like;
+    const frLabel = !fr ? '+ Add friend' : fr.status === 'accepted' ? '✓ Friends' : fr.requester_id === me.id ? 'Request sent' : 'Accept friend request';
+    box.innerHTML = `
+      ${profileHtml(p, pub, urls, (() => { const mi = cs && cs[0] ? cs[0].miles : null; return mi == null ? 'Distance not available' : (mi < 1 ? 'Less than 1 mile away' : mi + ' mile' + (mi === 1 ? '' : 's') + ' away'); })())}
+      <div class="actbar">
+        <button type="button" class="btn-out${liked ? ' on' : ''}" data-a="like">${liked ? '♥ Liked' : '♡ Like'}</button>
+        <button type="button" class="btn-out${disliked ? ' on' : ''}" data-a="dislike">${disliked ? 'Disliked' : 'Dislike'}</button>
+        <button type="button" class="btn-out${sv ? ' on' : ''}" data-a="save">${sv ? '★ Saved' : '☆ Save'}</button>
+        <button type="button" class="btn-out${fr && fr.status === 'accepted' ? ' on' : ''}" data-a="friend">${frLabel}</button>
+        <a class="btn-out" href="#messenger/${id}">Message</a>
+        <button type="button" class="btn-out" data-a="block">Block</button>
+        <button type="button" class="btn-out" data-a="report">Report</button>
+      </div>
+      <div id="repbox" hidden style="margin-top:18px;max-width:460px">
+        <label for="repwhy">Why are you reporting ${esc(p.username)}?</label>
+        <select id="repwhy"><option value="">Choose…</option><option value="fake">Fake or catfish</option><option value="harassment">Rude or harassing</option><option value="nudity">Nudity in public photos</option><option value="underage">Underage</option><option value="other">Other</option></select>
+        <label for="repnote">Note (optional)</label>
+        <textarea id="repnote" rows="3" maxlength="500" placeholder="Anything we should know."></textarea>
+        <p class="lead" style="margin:10px 0 0">Reporting also blocks ${esc(p.username)} for you.</p>
+        <div class="actbar"><button type="button" class="btn-out" data-a="repsend">Send report</button><button type="button" class="btn-out" data-a="repcancel">Cancel</button></div>
+      </div>
+      <p class="note" id="anote2"></p>
+      ${vidsHtml}
+      <h2>Private album</h2>
+      ${priv.length ? (theyShare ? `<div class="photos">${priv.map(img).join('')}</div>` : `<div class="lock">${priv.length} private photo${priv.length > 1 ? 's' : ''}. Opens when ${esc(p.username)} shares it with you.</div>`) : `<p class="lead">No private photos.</p>`}
+      <div style="margin-top:22px"><button class="btn-out" data-a="share" type="button">${iShare ? 'Stop sharing my private album' : 'Share my private album with ' + esc(p.username)}</button></div>
+      <h2>My private note</h2>
+      <p class="lead">Only you can see this.</p>
+      <textarea id="mnotebody" rows="3" maxlength="2000" placeholder="Where you met, what you talked about…">${esc(nt ? nt.body : '')}</textarea>
+      <div style="margin-top:14px"><button class="btn-out" data-a="note" type="button">Save note</button></div>
+      <p class="note" id="mnote"></p>
+      <h2>Validations</h2>
+      ${pubVals.length ? `<div class="postits">${pubVals.map(v => `<div class="postit">${valTags(v)}${v.body ? `<p>${esc(v.body)}</p>` : ''}<div class="by">A verified member</div></div>`).join('')}</div>` : '<p class="lead">No validations yet.</p>'}
+      <div class="vform">
+      <div class="vlabel">${myVal ? 'Your validation' + (myVal.status === 'published' ? '' : ' (waiting for ' + esc(p.username) + ' to publish)') : 'Met ' + esc(p.username) + '? Leave a validation'}</div>
+      <div class="vsub">Tap all that apply</div>
+      <div class="chips vchips">${VAL_TAGS.map((t, i) => `<label class="chip"><input type="checkbox" name="vtag" value="${esc(t)}"${myVal && (myVal.tags || []).includes(t) ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div>
+      <label for="vbody" class="vsub">Add a note (optional)</label>
+      <textarea id="vbody" rows="3" maxlength="1000" placeholder="A few words, if you like.">${esc(myVal ? myVal.body : '')}</textarea>
+      <div class="vcallout">Your name will never be shown. You'll appear as <b>a verified member</b>, with no date. ${esc(p.username)} approve it before it goes on their profile.</div>
+      <div style="margin-top:16px"><button class="btn" data-a="val" type="button">${myVal ? 'Update for approval' : 'Send for approval'}</button></div>
+      </div>
+      <p class="note" id="vnote"></p>`;
+
+    const fail = (el, err) => { say(el, 'Could not update. Please try again.', true); console.error(err); };
+    box.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', async () => {
+      const a = b.dataset.a, n = $('anote2');
+      if (a === 'report' || a === 'repcancel') { $('repbox').hidden = a === 'repcancel'; if (a === 'report') $('repwhy').focus(); return; }
+      if (a === 'repsend') {
+        const why = $('repwhy').value;
+        if (!why) return say(n, 'Please choose a reason.', true);
+        if (why === 'other' && !$('repnote').value.trim()) return say(n, 'Please add a short note.', true);
+        b.disabled = true;
+        const { error } = await sb.from('member_reports').insert({ reporter_id: me.id, reported_id: id, reason: why, note: $('repnote').value.trim() || null });
+        if (error) { b.disabled = false; return fail(n, error); }
+        await sb.from('member_blocks').insert({ blocker_id: me.id, blocked_id: id });
+        refreshCounts();
+        pop(`Thank you. We'll review your report. You won't see ${p.username} again.`);
+        location.hash = lastList.slice(1);
+        return;
+      }
+      if (a === 'block') {
+        pop(`Block ${p.username}? They won't see you, and you won't see them.`, { ok: 'Block', onYes: async () => {
+          const { error } = await sb.from('member_blocks').insert({ blocker_id: me.id, blocked_id: id });
+          if (error) return fail(n, error);
+          refreshCounts(); location.hash = lastList.slice(1);
+        } });
+        return;
+      }
+      b.disabled = true;
+      let r = {};
+      if (a === 'like' || a === 'dislike') {
+        const want = a === 'like';
+        r = (lk && lk.is_like === want)
+          ? await sb.from('member_likes').delete().eq('liker_id', me.id).eq('liked_id', id)
+          : await sb.from('member_likes').upsert({ liker_id: me.id, liked_id: id, is_like: want });
+      }
+      if (a === 'save') r = sv ? await sb.from('saved_profiles').delete().eq('owner_id', me.id).eq('saved_id', id)
+        : await sb.from('saved_profiles').insert({ owner_id: me.id, saved_id: id });
+      if (a === 'friend') {
+        if (!fr) r = await sb.from('friendships').insert({ requester_id: me.id, addressee_id: id });
+        else if (fr.status === 'pending' && fr.addressee_id === me.id) r = await sb.from('friendships').update({ status: 'accepted' }).eq('requester_id', id).eq('addressee_id', me.id);
+        else { location.hash = 'settings/friends'; return; }
+      }
+      if (a === 'share') r = iShare ? await sb.from('album_access').delete().eq('owner_id', me.id).eq('viewer_id', id)
+        : await sb.from('album_access').insert({ owner_id: me.id, viewer_id: id });
+      if (a === 'val') {
+        const body = $('vbody').value.trim(), vn = $('vnote');
+        const tags = [...box.querySelectorAll('input[name=vtag]:checked')].map(x => x.value);
+        if (!tags.length && body.length < 10) { say(vn, 'Tap at least one, or write a sentence.', true); b.disabled = false; return; }
+        if (body && body.length < 10) { say(vn, 'Make the note at least a sentence, or leave it empty.', true); b.disabled = false; return; }
+        r = myVal ? await sb.from('validations').update({ body, tags }).eq('id', myVal.id) : await sb.from('validations').insert({ about_id: id, author_id: me.id, body, tags });
+        if (r.error) { say(vn, isContact(r.error) ? PRIV : 'Could not send. Please try again.', true); console.error(r.error); b.disabled = false; return; }
+      }
+      if (a === 'note') {
+        const body = $('mnotebody').value.trim(), mn = $('mnote');
+        r = body ? await sb.from('member_notes').upsert({ owner_id: me.id, about_id: id, body, updated_at: new Date().toISOString() })
+          : await sb.from('member_notes').delete().eq('owner_id', me.id).eq('about_id', id);
+        b.disabled = false;
+        if (r.error) return fail(mn, r.error);
+        say(mn, body ? 'Note saved.' : 'Note removed.'); return;
+      }
+      if (r.error) { b.disabled = false; return fail(n, r.error); }
+      if (a === 'dislike' && !(lk && !lk.is_like)) { location.hash = lastList.slice(1); return; }
+      if (a === 'friend') refreshCounts();
+      if (a === 'like' || a === 'dislike') loadYouLiked();
+      member(id);
+    }));
+  }
+
+  // ---------- settings ----------
+  function openSettings(a, b) {
+    document.querySelectorAll('#spane > .sp').forEach(s => s.hidden = s.id !== 'sp-' + a);
+    document.querySelectorAll('#slist a').forEach(x => x.classList.toggle('on', x.dataset.s === a || (a === 'edit' && x.dataset.s === 'profile')));
+    const tabs = (sel, key) => document.querySelectorAll(sel + ' .tabs a').forEach(x => x.classList.toggle('on', x.dataset.t === key));
+    if (a === 'profile') {
+      const t = ['pictures', 'videos', 'album'].includes(b) ? b : 'view';
+      tabs('#sp-profile', t);
+      document.querySelectorAll('#sp-profile .tp').forEach(x => x.hidden = x.id !== 'tp-' + t);
+      if (t === 'view') { myProfile(); loadMyVals(); if (b === 'vals') setTimeout(() => $('vals').scrollIntoView({ behavior: 'smooth' }), 150); }
+      if (t === 'pictures' || t === 'album') { loadMyPhotos(); if (t === 'album') sharedWith(); }
+      if (t === 'videos') loadMyVideos();
+    }
+    if (a === 'edit') { buildForm(); $('goback').hidden = !(mine && mine.completed && answered(mine) && okPhotos() >= 2); }
+    if (a === 'account') account();
+    if (a === 'location') location_();
+    if (a === 'friends') friends();
+    if (a === 'invite') invite();
+    if (a === 'likes') { const t = ['out', 'dis'].includes(b) ? b : 'in'; tabs('#sp-likes', t); likes(t); }
+    if (a === 'blocklist') blocklist();
+    if (a === 'notes') notesList();
+    if (a === 'saved') { const t = ['parties', 'classifieds'].includes(b) ? b : 'profiles'; tabs('#sp-saved', t); saved(t); }
+    if (a === 'privacy') document.querySelectorAll('#privbox [data-p]').forEach(i => { if (i.dataset.p in settings.privacy) i.checked = !!settings.privacy[i.dataset.p]; });
+    if (a === 'notifications') notifTable();
+    if (a === 'hide') hideView();
+  }
+  async function saveSettings(patch, noteEl) {
+    settings = { ...settings, ...patch };
+    const { error } = await sb.from('member_settings').upsert({ id: me.id, privacy: settings.privacy, notify: settings.notify, unit: settings.unit, updated_at: new Date().toISOString() });
+    if (error) { say(noteEl, 'Could not save. Please try again.', true); console.error(error); return false; }
+    say(noteEl, 'Saved.'); seen(); return true;
+  }
+
+  // Profile tab: how others see me
+  async function myProfile() {
+    if (!mine || !mine.completed) { $('myprofile').innerHTML = '<p class="lead">Finish your profile to see how it looks to members.</p>'; return; }
+    const pub = myPhotos.filter(x => x.id && !x.is_private), urls = await signed(pub.map(x => x.path));
+    $('myprofile').innerHTML = (mine.hidden ? '<div class="lock" style="margin:0 0 20px">Your profile is hidden. <a href="#settings/hide" style="color:var(--gold)">Show it again</a></div>' : '') + profileHtml(mine, pub, urls);
+  }
+
+  // ---------- edit profile ----------
+  function selectHtml(who, f) {
+    const [key, label, opts] = f, list = Array.isArray(opts) ? opts : opts[who];
+    return `<label for="${who}-${key}">${esc(label)}</label><select id="${who}-${key}" required><option value="">Choose…</option>${list.map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
+  }
+  function buildForm() {
+    const couple = app.partner_involvement === 'both', x = app.answers || {};
+    $('himwrap').hidden = !couple;
+    $('herh').textContent = couple ? 'About her' : 'About you';
+    const ageHtml = w => `<label for="${w}-age">Age</label><input id="${w}-age" type="number" min="21" max="99" inputmode="numeric"><p class="note" style="margin-top:6px;font-style:normal">Show the age you like, 21 and up. The one on your ID stays our secret.</p>`;
+    $('pyou').textContent = couple ? 'you two' : 'you';
+    $('herf').innerHTML = ageHtml('her') + FIELDS.map(f => selectHtml('her', f)).join('') + `<label for="her-lang">Languages</label><input id="her-lang" maxlength="80" placeholder="English">`;
+    $('himf').innerHTML = ageHtml('him') + FIELDS.map(f => selectHtml('him', f)).join('') + `<label for="him-lang">Languages</label><input id="him-lang" maxlength="80" placeholder="English">`;
+    $('pconn').innerHTML = CONN.map(([v, l]) => `<label class="chip"><input type="checkbox" name="conn" value="${v}"><span>${esc(l)}</span></label>`).join('');
+    const p = mine || { city: x.city, country: '', looking_for: [], connection: (x.looking_for || []).filter(v => CONNL[v]), her: {}, him: {} };
+    $('pcity').value = p.city || ''; $('pcountry').value = p.country || ''; $('pzip').value = p.zip || ''; $('pabout').value = p.about || '';
+    document.querySelectorAll('[name=look]').forEach(i => i.checked = (p.looking_for || []).includes(i.value));
+    document.querySelectorAll('[name=conn]').forEach(i => i.checked = (p.connection || []).includes(i.value));
+    $('pplay').innerHTML = PLAY.map(([v, l]) => `<label class="chip"><input type="checkbox" name="play" value="${v}"><span>${esc(l)}</span></label>`).join('');
+    document.querySelectorAll('[name=play]').forEach(i => i.checked = ((p.her || {}).play || []).includes(i.value));
+    $('phost').innerHTML = HOST.map(([v, l]) => `<label class="chip"><input type="checkbox" name="host" value="${v}"><span>${esc(l)}</span></label>`).join('');
+    document.querySelectorAll('[name=host]').forEach(i => i.checked = ((p.her || {}).host || []).includes(i.value));
+    $('ptimes').innerHTML = TIMES.map(([v, l]) => `<label class="chip"><input type="checkbox" name="times" value="${v}"><span>${esc(l)}</span></label>`).join('');
+    document.querySelectorAll('[name=times]').forEach(i => i.checked = ((p.her || {}).times || []).includes(i.value));
+    const lim = (p.her || {}).lims || p.limits || {};
+    $('plimits').innerHTML = LIMITS.map((l, n) => `<div class="lim"><span>${esc(l)}</span><select id="lim-${n}" aria-label="${esc(l)}"><option value="">Choose…</option><option value="yes"${lim[l] === 'yes' ? ' selected' : ''}>Yes</option><option value="soft"${lim[l] === 'soft' ? ' selected' : ''}>Maybe (soft limit)</option><option value="hard"${lim[l] === 'hard' ? ' selected' : ''}>Never (hard limit)</option></select></div>`).join('');
+    for (const who of ['her', 'him']) {
+      const d = p[who] || {};
+      FIELDS.forEach(([k]) => { if (d[k]) $(`${who}-${k}`).value = d[k]; });
+      $(`${who}-lang`).value = d.lang || '';
+      const src = who === 'her' ? x : x.partner1 || {};
+      $(`${who}-age`).value = ageOf(d) || src.age || (src.dob ? ageFrom(src.dob.slice(0, 7)) : '') || '';
+    }
+    $('ehead').textContent = mine && mine.completed ? 'Edit profile' : 'Welcome, ' + app.username + '.';
+    { const done = !!(mine && mine.completed && answered(mine)), ver = okPhotos() >= 2;
+      $('elead').hidden = done && ver;
+      $('elead').textContent = done && !ver ? 'Almost there. You need your 2 verified profile photos. Add them under Pictures, and once they match your ID, you can see other members.' : 'Finish your profile to start browsing.'; }
+    $('useapp').hidden = !(app.photo_paths && app.photo_paths.length);
+  }
+
+  $('f-edit').addEventListener('submit', async e => {
+    e.preventDefault();
+    const n = $('enote'), couple = app.partner_involvement === 'both', x = app.answers || {};
+    const pick = name => [...document.querySelectorAll(`[name=${name}]:checked`)].map(i => i.value);
+    const grab = who => Object.fromEntries(FIELDS.map(([k]) => [k, $(`${who}-${k}`).value]).concat([['lang', $(`${who}-lang`).value.trim()]]));
+    const her = { ...grab('her'), age: +$('her-age').value || null, play: pick('play'), host: pick('host'), times: pick('times'), lims: Object.fromEntries(LIMITS.map((l, n) => [l, $(`lim-${n}`).value]).filter(([, v]) => v)) }, him = couple ? { ...grab('him'), age: +$('him-age').value || null } : {};
+    const missing = [];
+    const zipOk = /^\d{5}$/.test($('pzip').value.trim());
+    if (!zipOk && (!$('pcity').value.trim() || !$('pcountry').value.trim())) missing.push('your ZIP code, or your city and state');
+    else if ($('pzip').value.trim() && !zipOk) missing.push('a 5-digit ZIP code');
+    if (!pick('look').length) missing.push('who you are looking for');
+    if (!pick('conn').length) missing.push('what you are interested in');
+    if (!pick('play').length) missing.push('your play style');
+    if (!pick('host').length) missing.push('hosting');
+    if (!pick('times').length) missing.push('your best times');
+    if (LIMITS.some(l => !her.lims[l])) missing.push('every limit');
+    if (!$('pabout').value.trim()) missing.push('a few lines about you');
+    if (!(her.age >= 21 && her.age <= 99) || (couple && !(him.age >= 21 && him.age <= 99))) missing.push('an age of 21 or over');
+    if (!her.lang || (couple && !him.lang)) missing.push('languages');
+    if (FIELDS.some(([k]) => !her[k]) || (couple && FIELDS.some(([k]) => !him[k]))) missing.push('every profile question');
+    if (okPhotos() < 2) missing.push('your 2 verified profile photos (under Pictures)');
+    const row = {
+      id: me.id, username: app.username, city: $('pcity').value.trim(), country: $('pcountry').value.trim(), zip: $('pzip').value.trim() || null,
+      about: $('pabout').value.trim(), looking_for: pick('look'), connection: pick('conn'), her, him, completed: !missing.length,
+    };
+    const btn = $('save'); btn.disabled = true;
+    if (!mine || row.zip !== mine.zip || row.city !== mine.city || row.country !== mine.country || mine.lat == null) { const g = await geo(row.zip, row.city, row.country); row.lat = g ? g.lat : null; row.lng = g ? g.lng : null; if (g && !row.city) { row.city = g.city; row.country = g.state; } }
+    const { data, error } = await saveProfile(row, true);
+    btn.disabled = false;
+    if (error) { say(n, isContact(error) ? PRIV : 'Could not save. Please try again.', true); console.error(error); return; }
+    mine = data;
+    if (missing.length) { say(n, 'Saved. To start browsing, please add ' + missing.join(', ') + '.', true); return; }
+    say(n, 'Saved.');
+    setTimeout(() => { location.hash = 'settings/profile'; }, 600);
+  });
+
+  // ---------- pictures + album ----------
+  async function loadMyPhotos() {
+    const { data } = await sb.from('profile_photos').select('*').eq('user_id', me.id).order('sort');
+    myPhotos = data || [];
+    const urls = await signed(myPhotos.map(p => p.path));
+    const fig = p => `<figure style="position:relative"><img src="${esc(urls[p.path] || '')}" alt="Your photo">${p.review === 'flagged' ? '<span class="ptag" style="color:#ffb4b4">Hidden</span>' : p.review === 'pending' ? '<span class="ptag">Waiting for approval</span>' : p.is_profile ? '<span class="ptag">Verified profile photo</span>' : p.is_adult ? '<span class="ptag">Adult</span>' : ''}
+      <figcaption>${p.is_profile ? `<button type="button" data-s="${p.id}">Swap</button>` : ''}${!p.is_profile && !p.is_private && !p.is_adult && p.review === 'ok' && okPhotos() < 2 ? `<button type="button" data-v="${p.id}">Verify</button>` : ''}${p.is_profile ? '' : `<button type="button" data-t="${p.id}">${p.is_private ? 'Make public' : 'Move to album'}</button>${p.is_private ? '' : `<button type="button" data-a="${p.id}">${p.is_adult ? 'Mark vanilla' : 'Mark adult'}</button>`}<button type="button" data-d="${p.id}">Remove</button>`}</figcaption></figure>`;
+    const pub = myPhotos.filter(p => !p.is_private).sort((a, b) => b.is_profile - a.is_profile), priv = myPhotos.filter(p => p.is_private);
+    $('verhelp').textContent = okPhotos() < 2
+      ? (app && app.partner_involvement === 'both' ? 'Verify 2 face photos that match her ID to see other members. One must show both of you.' : 'Verify 2 face photos that match your ID to see other members.')
+      : 'Every member sees your 2 verified profile photos. To change one, tap Swap. Your current photo stays up until the new one matches your ID.';
+    $('pubphotos').innerHTML = pub.length ? pub.map(fig).join('') : '<p class="lead">No pictures yet.</p>';
+    $('privphotos').innerHTML = priv.length ? priv.map(fig).join('') : '<p class="lead">No private photos yet.</p>';
+  }
+  let swapId = null;   // the verified profile photo being swapped
+  const photoClick = async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const p = myPhotos.find(x => x.id === (b.dataset.t || b.dataset.d || b.dataset.a || b.dataset.s || b.dataset.v)); if (!p) return;
+    if (b.dataset.s) { swapId = p.id; $('addpub').click(); return; }
+    if (b.dataset.v) { b.disabled = true; b.textContent = 'Checking…'; const { data: chk } = await sb.functions.invoke('check-member-photo', { body: { photo_id: p.id } }); if (!(chk && chk.profile)) say($('pnote'), chk && chk.need_both ? 'One verified photo must show both of you. Please choose another.' : 'That photo did not match your ID yet. It is waiting for approval.', true); await loadMyPhotos(); return; }
+    b.disabled = true;
+    const keep = er => er && /keep_verified/.test(er.message || '');
+    if (b.dataset.a) await sb.from('profile_photos').update({ is_adult: !p.is_adult }).eq('id', p.id);
+    else if (b.dataset.t) { const { error } = await sb.from('profile_photos').update({ is_private: !p.is_private }).eq('id', p.id); if (keep(error)) pop('Add your new photo first. Once it is approved, you can remove this one.'); else if (!error && p.is_private) await sb.functions.invoke('check-member-photo', { body: { photo_id: p.id } }); }
+    else { const { error } = await sb.from('profile_photos').delete().eq('id', p.id); if (keep(error)) pop('Add your new photo first. Once it is approved, you can remove this one.'); else if (!error) await sb.storage.from('member-photos').remove([p.path]); }
+    await loadMyPhotos();
+  };
+  $('pubphotos').addEventListener('click', photoClick);
+  $('privphotos').addEventListener('click', photoClick);
+  async function addPhotos(files, priv, n, replace = null) {
+    n.classList.remove('err');
+    for (const f of [...files].slice(0, replace ? 1 : 12)) {
+      n.textContent = 'Uploading…';
+      const b = await shrink(f), path = `${me.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const { error } = await sb.storage.from('member-photos').upload(path, b, { contentType: 'image/jpeg' });
+      if (error) { say(n, 'A photo could not be uploaded. Please try again.', true); console.error(error); continue; }
+      const { data: row } = await sb.from('profile_photos').insert({ user_id: me.id, path, is_private: priv, sort: myPhotos.length + 1 }).select().single();
+      myPhotos.push({});
+      if (row) { n.textContent = 'Checking photo…'; const { data: chk } = await sb.functions.invoke('check-member-photo', { body: { photo_id: row.id, replace_id: replace } }); if (chk && chk.review === 'flagged') { if (/Blurred or hidden face/.test(chk.notes || '') && !priv) { say(n, ''); askDiscreet(); } else say(n, 'One photo is hidden: ' + (chk.notes || 'it breaks our photo rules') + '. Please remove it and choose another.', true); } else if (!priv && !(chk && chk.review === 'ok')) say(n, replace ? 'Your new photo is waiting for approval. Your current profile photo stays up until then.' : 'Your photo is waiting for approval.', true); else if (!priv && chk && chk.need_both) say(n, 'Photo added. One verified photo must show both of you, so please add one.', true); else if (replace && !(chk && chk.profile)) say(n, 'That photo was added, but a verified profile photo cannot be adult. Please choose another.', true); }
+    }
+    if (!n.classList.contains('err')) n.textContent = '';
+    await loadMyPhotos();
+  }
+  $('addpub').addEventListener('change', e => { const r = swapId; swapId = null; addPhotos(e.target.files, false, $('pnote'), r); e.target.value = ''; });
+  $('addpub').addEventListener('cancel', () => { swapId = null; });
+  $('addpriv').addEventListener('change', e => { addPhotos(e.target.files, true, $('anote')); e.target.value = ''; });
+  $('useapp').addEventListener('click', async () => {
+    const b = $('useapp'); b.disabled = true; b.textContent = 'Adding…';
+    const files = [];
+    for (const p of app.photo_paths || []) {
+      const { data } = await sb.storage.from('application-photos').download(p);
+      if (data) files.push(data);
+    }
+    await addPhotos(files, false, $('pnote'));
+    b.hidden = true;
+  });
+  async function sharedWith() {
+    const { data } = await sb.from('album_access').select('viewer_id').eq('owner_id', me.id);
+    const ids = (data || []).map(x => x.viewer_id), c = await cards(ids);
+    $('sharedwith').innerHTML = ids.length ? ids.map(id => item(id, c[id], '', `<button type="button" class="btn-out" data-unshare="${id}">Stop sharing</button>`)).join('') : none('You haven\'t shared your album with anyone yet.');
+  }
+  $('sharedwith').addEventListener('click', async e => {
+    const b = e.target.closest('[data-unshare]'); if (!b) return;
+    b.disabled = true; await sb.from('album_access').delete().eq('owner_id', me.id).eq('viewer_id', b.dataset.unshare); sharedWith();
+  });
+
+  // ---------- validations about me ----------
+  async function loadMyVals() {
+    const { data } = await sb.rpc('validations_for', { p_about: me.id });
+    const list = data || [], L = { pending: 'Waiting for you', published: 'Published', hidden: 'Hidden' };
+    $('myvals').innerHTML = list.length ? list.map(v => `<div class="val">${valTags(v)}${v.body ? `<p>${esc(v.body)}</p>` : ''}
+      <div class="by">A verified member · ${L[v.status]}</div>
+      <div class="acts">${v.status !== 'published' ? `<button type="button" class="btn-out" data-pub="${v.id}">Publish</button>` : ''}${v.status !== 'hidden' ? `<button type="button" class="btn-out" data-hide="${v.id}">Hide</button>` : ''}</div></div>`).join('')
+      : none('None yet.');
+  }
+  $('myvals').addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    b.disabled = true;
+    await sb.from('validations').update({ status: b.dataset.pub ? 'published' : 'hidden' }).eq('id', b.dataset.pub || b.dataset.hide);
+    loadMyVals(); refreshCounts();
+  });
+
+  // ---------- account ----------
+  function account() {
+    $('acuser').textContent = app.username;
+    $('acjoined').textContent = fdate(me.created_at);
+    $('acemail').textContent = me.email || '';
+  }
+  $('saveemail').addEventListener('click', async () => {
+    const v = $('newemail').value.trim(), n = $('emnote');
+    if (!/^\S+@\S+\.\S+$/.test(v)) return say(n, 'Please enter a valid email.', true);
+    $('saveemail').disabled = true;
+    const { error } = await sb.auth.updateUser({ email: v });
+    $('saveemail').disabled = false;
+    if (error && !/already|exists/i.test(error.message || '')) { say(n, 'Could not change email. Please try again.', true); return; }
+    say(n, 'Check both inboxes — we sent a link to confirm the change.');
+  });
+  $('savepw').addEventListener('click', async () => {
+    const a = $('pw1').value, b = $('pw2').value, n = $('pwnote');
+    if (a.length < 8) return say(n, 'Use at least 8 characters.', true);
+    if (a !== b) return say(n, 'The two passwords don\'t match.', true);
+    $('savepw').disabled = true;
+    const { error } = await sb.auth.updateUser({ password: a });
+    $('savepw').disabled = false;
+    if (error) { say(n, error.message || 'Could not save password.', true); return; }
+    $('pw1').value = $('pw2').value = ''; say(n, 'Password saved.');
+  });
+  $('out').addEventListener('click', async () => { await sb.auth.signOut(); location.href = '../'; });
+  // Discreet add-on: blurred public photos for $2.50 a month
+  const DISCREET = 'Your photo is blurred. With blurred photos, members who are searching can opt you out of their search, so you fall to the bottom while others rise to the top. Keep blurred photos with Discreet for $2.50 a month.';
+  function askDiscreet() { pop(DISCREET, { ok: 'Proceed', onYes: () => goPayDiscreet() }); }
+  function goPayDiscreet() {
+    location.hash = 'settings/account';
+    setTimeout(() => { const h = $('discreet'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); say($('discreetnote'), 'Payments open very soon. Your blurred photo stays hidden until Discreet is on.'); }, 300);
+  }
+  $('discreetbtn').addEventListener('click', () => say($('discreetnote'), 'Payments open very soon. We will let you know the moment Discreet is available.'));
+  $('delacct').addEventListener('click', () => {
+    const n = $('delnote');
+    if ($('delname').value.trim().toLowerCase() !== String(app.username).toLowerCase()) return say(n, 'Please type your username exactly.', true);
+    pop('Delete your account forever? This cannot be undone.', { ok: 'Delete', onYes: async () => {
+      $('delacct').disabled = true; say(n, 'Deleting…');
+      const { data, error } = await sb.functions.invoke('delete-account', { body: {} });
+      if (error || !data || !data.deleted) { $('delacct').disabled = false; return say(n, 'Could not delete your account. Please try again.', true); }
+      await sb.auth.signOut(); location.href = '../';
+    } });
+  });
+
+  // ---------- location ----------
+  function location_() {
+    const p = mine || {};
+    $('lcity').value = p.city || ''; $('lcountry').value = p.country || ''; $('lzip').value = p.zip || '';
+    $('lcity2').value = p.city2 || ''; $('lcountry2').value = p.country2 || '';
+  }
+  $('swaploc').addEventListener('click', () => {
+    const a = [$('lcity').value, $('lcountry').value];
+    $('lcity').value = $('lcity2').value; $('lcountry').value = $('lcountry2').value;
+    $('lcity2').value = a[0]; $('lcountry2').value = a[1];
+  });
+  $('saveloc').addEventListener('click', async () => {
+    const n = $('lnote');
+    const zip = $('lzip').value.trim();
+    if (zip && !/^\d{5}$/.test(zip)) return say(n, 'Please enter a 5-digit ZIP code.', true);
+    if (!zip && (!$('lcity').value.trim() || !$('lcountry').value.trim())) return say(n, 'Please enter your ZIP code, or your city and state.', true);
+    const b = $('saveloc'); b.disabled = true;
+    let ok = true;
+    if (mine) {
+      const upd = { city: $('lcity').value.trim(), country: $('lcountry').value.trim(), zip: zip || null, city2: $('lcity2').value.trim() || null, country2: $('lcountry2').value.trim() || null };
+      if (upd.zip !== mine.zip || upd.city !== mine.city || upd.country !== mine.country || mine.lat == null) { const g = await geo(upd.zip, upd.city, upd.country); upd.lat = g ? g.lat : null; upd.lng = g ? g.lng : null; if (g && !upd.city) { upd.city = g.city; upd.country = g.state; } }
+      const { data, error } = await saveProfile(upd, false);
+      if (error) { ok = false; say(n, 'Could not save. Please try again.', true); console.error(error); } else mine = data;
+    } else ok = false, say(n, 'Please finish your profile first.', true);
+    if (ok) say(n, 'Saved.');
+    b.disabled = false;
+  });
+
+  // ---------- friends ----------
+  async function friends() {
+    const { data } = await sb.from('friendships').select('*').or(`requester_id.eq.${me.id},addressee_id.eq.${me.id}`).order('created_at', { ascending: false });
+    const all = data || [], other = f => f.requester_id === me.id ? f.addressee_id : f.requester_id;
+    const c = await cards(all.map(other));
+    const req = all.filter(f => f.status === 'pending' && f.addressee_id === me.id);
+    const acc = all.filter(f => f.status === 'accepted');
+    const sent = all.filter(f => f.status === 'pending' && f.requester_id === me.id);
+    $('frreq').innerHTML = req.length ? req.map(f => item(other(f), c[other(f)], '', `<button type="button" class="btn-out" data-acc="${other(f)}">Accept</button><button type="button" class="btn-out" data-rm="${other(f)}">Decline</button>`)).join('') : none('No requests right now.');
+    $('frlist').innerHTML = acc.length ? acc.map(f => item(other(f), c[other(f)], '', `<button type="button" class="btn-out" data-rm="${other(f)}">Remove</button>`)).join('') : none('No friends yet. Add friends from their profile.');
+    $('frsent').innerHTML = sent.length ? sent.map(f => item(other(f), c[other(f)], '', `<button type="button" class="btn-out" data-rm="${other(f)}">Cancel</button>`)).join('') : none('None.');
+  }
+  $('sp-friends').addEventListener('click', async e => {
+    const b = e.target.closest('[data-acc],[data-rm]'); if (!b) return;
+    b.disabled = true;
+    if (b.dataset.acc) await sb.from('friendships').update({ status: 'accepted' }).eq('requester_id', b.dataset.acc).eq('addressee_id', me.id);
+    else { const o = b.dataset.rm; await sb.from('friendships').delete().or(`and(requester_id.eq.${me.id},addressee_id.eq.${o}),and(requester_id.eq.${o},addressee_id.eq.${me.id})`); }
+    friends(); refreshCounts();
+  });
+
+  // ---------- invite ----------
+  const inviteLink = () => 'https://theoutpostunlocked.com/members/?ref=' + encodeURIComponent(app.username) + '#join';
+  function invite() {
+    if (!$('invmsg').value) $('invmsg').value = `I'm on The Outpost Unlocked — curated dating for every arrangement, and every member is verified. I think you'd fit right in. Apply with my link and I'll be your referral:`;
+  }
+  $('invcopy').addEventListener('click', async () => {
+    const txt = $('invmsg').value.trim() + '\n' + inviteLink(), n = $('invnote');
+    try { await navigator.clipboard.writeText(txt); say(n, 'Copied. Paste it into a text or email.'); }
+    catch (e) { say(n, 'Your link: ' + inviteLink()); }
+  });
+
+  // ---------- likes ----------
+  async function likes(t) {
+    let rows = [];
+    if (t === 'in') ({ data: rows } = await sb.from('member_likes').select('liker_id,created_at').eq('liked_id', me.id).eq('is_like', true).order('created_at', { ascending: false }));
+    else ({ data: rows } = await sb.from('member_likes').select('liked_id,created_at').eq('liker_id', me.id).eq('is_like', t === 'out').order('created_at', { ascending: false }));
+    rows = rows || [];
+    const id = r => r.liker_id || r.liked_id, c = await cards(rows.map(id));
+    const empty = { in: 'No likes yet.', out: 'You haven\'t liked anyone yet.', dis: 'No one here. Disliked members are hidden from your browse.' }[t];
+    $('likelist').innerHTML = rows.length ? rows.map(r => item(id(r), c[id(r)], `<div class="s">${fdate(r.created_at)}</div>`,
+      t === 'in' ? '' : `<button type="button" class="btn-out" data-unlike="${id(r)}">${t === 'out' ? 'Unlike' : 'Undo'}</button>`)).join('') : none(empty);
+  }
+  $('likelist').addEventListener('click', async e => {
+    const b = e.target.closest('[data-unlike]'); if (!b) return;
+    b.disabled = true; await sb.from('member_likes').delete().eq('liker_id', me.id).eq('liked_id', b.dataset.unlike); loadYouLiked();
+    const t = (location.hash.split('/')[2]) || 'in'; likes(['out', 'dis'].includes(t) ? t : 'in');
+  });
+
+  // ---------- blocklist ----------
+  async function blocklist() {
+    const { data } = await sb.from('member_blocks').select('*').eq('blocker_id', me.id).order('created_at', { ascending: false });
+    const rows = data || [];
+    $('blocklist').innerHTML = rows.length ? rows.map(r => `<div class="item"><div class="txt"><div class="u">${esc(r.blocked_username || 'A member')}</div><div class="s">Blocked ${fdate(r.created_at)}</div></div>
+      <div class="acts"><button type="button" class="btn-out" data-unblock="${r.blocked_id}">Unblock</button></div></div>`).join('') : none('No one is blocked.');
+  }
+  $('blocklist').addEventListener('click', async e => {
+    const b = e.target.closest('[data-unblock]'); if (!b) return;
+    b.disabled = true; await sb.from('member_blocks').delete().eq('blocker_id', me.id).eq('blocked_id', b.dataset.unblock); blocklist();
+  });
+
+  // ---------- notes ----------
+  async function notesList() {
+    const { data } = await sb.from('member_notes').select('*').eq('owner_id', me.id).order('updated_at', { ascending: false });
+    const rows = data || [], c = await cards(rows.map(r => r.about_id));
+    $('notelist').innerHTML = rows.length ? rows.map(r => item(r.about_id, c[r.about_id], `<div class="body">${esc(r.body)}</div><div class="s">${fdate(r.updated_at)}</div>`,
+      `<button type="button" class="btn-out" data-delnote="${r.about_id}">Delete</button>`)).join('') : none('No notes yet. Add one from any member\'s profile.');
+  }
+  $('notelist').addEventListener('click', async e => {
+    const b = e.target.closest('[data-delnote]'); if (!b) return;
+    b.disabled = true; await sb.from('member_notes').delete().eq('owner_id', me.id).eq('about_id', b.dataset.delnote); notesList();
+  });
+
+  // ---------- saved ----------
+  async function saved(t) {
+    const box = $('savedbox');
+    if (t === 'parties') {
+      const { data } = await sb.from('saved_events').select('event_id').eq('owner_id', me.id).order('created_at', { ascending: false });
+      const ids = (data || []).map(r => r.event_id);
+      const { data: evs } = ids.length ? await sb.from('events').select('*').in('id', ids) : { data: [] };
+      box.innerHTML = (evs || []).length ? await eventCards(evs) : none('No saved events yet. Tap ☆ Save on any event.');
+      return;
+    }
+    if (t === 'classifieds') {
+      const { data } = await sb.from('saved_posts').select('post_id').eq('owner_id', me.id).order('created_at', { ascending: false });
+      const ids = (data || []).map(r => r.post_id);
+      const { data: ps } = ids.length ? await sb.from('date_posts').select('*').in('id', ids).gt('ends_at', new Date().toISOString()) : { data: [] };
+      const list = ps || [], cv = await cards(list.map(p => p.user_id));
+      box.innerHTML = `<div class="list">${list.length ? list.map(p => item(p.user_id, cv[p.user_id],
+          `<div class="s" style="color:var(--gold)">${esc(when(p))}${p.place ? ' · ' + esc(p.place) : ''}</div>${p.note ? `<div style="margin-top:4px">${esc(p.note)}</div>` : ''}`,
+          `<button type="button" class="btn-out" data-unsavepost="${p.id}">Remove</button>`)).join('') : none("No saved plans. Tap ☆ Save on any Let's Make Plans post. Past plans drop off on their own.")}</div>`;
+      return;
+    }
+    const { data } = await sb.from('saved_profiles').select('*').eq('owner_id', me.id).order('created_at', { ascending: false });
+    const rows = data || [], c = await cards(rows.map(r => r.saved_id));
+    box.innerHTML = `<div class="list">${rows.length ? rows.map(r => item(r.saved_id, c[r.saved_id], '', `<button type="button" class="btn-out" data-unsave="${r.saved_id}">Remove</button>`)).join('') : none('Nothing saved yet. Tap ☆ Save on any profile.')}</div>`;
+  }
+  $('savedbox').addEventListener('click', async e => {
+    const bp = e.target.closest('[data-unsavepost]');
+    if (bp) { bp.disabled = true; await sb.from('saved_posts').delete().eq('owner_id', me.id).eq('post_id', bp.dataset.unsavepost); saved('classifieds'); return; }
+    const be = e.target.closest('[data-ev]');
+    if (be) { await eventAction(be); saved('parties'); return; }
+    const b = e.target.closest('[data-unsave]'); if (!b) return;
+    b.disabled = true; await sb.from('saved_profiles').delete().eq('owner_id', me.id).eq('saved_id', b.dataset.unsave); saved('profiles');
+  });
+
+  // ---------- privacy ----------
+  $('savepriv').addEventListener('click', async () => {
+    const privacy = {}; document.querySelectorAll('#privbox [data-p]').forEach(i => privacy[i.dataset.p] = i.checked);
+    $('savepriv').disabled = true; await saveSettings({ privacy }, $('prnote')); $('savepriv').disabled = false;
+  });
+
+  // ---------- notifications ----------
+  function notifTable() {
+    const n = settings.notify || {};
+    const cell = (k, ch) => { const key = k + '_' + ch, on = key in n ? n[key] : true;
+      return `<td><label class="toggle" aria-label="${ch} for ${k}"><input type="checkbox" data-n="${key}"${on ? ' checked' : ''}><span class="sw"></span></label></td>`; };
+    $('ntbody').innerHTML = ALERTS.map(([k, l]) => `<tr><td>${l}</td>${cell(k, 'push')}${cell(k, 'email')}</tr>`).join('');
+  }
+  $('savenot').addEventListener('click', async () => {
+    const notify = {}; document.querySelectorAll('#ntbody [data-n]').forEach(i => notify[i.dataset.n] = i.checked);
+    $('savenot').disabled = true; await saveSettings({ notify }, $('ntnote')); $('savenot').disabled = false;
+  });
+
+  // ---------- bug report ----------
+  $('bugsend').addEventListener('click', async () => {
+    const body = $('bugtxt').value.trim(), n = $('bugnote');
+    if (body.length < 5) return say(n, 'Please tell us a little more.', true);
+    $('bugsend').disabled = true;
+    const { error } = await sb.from('bug_reports').insert({ user_id: me.id, body, device: navigator.userAgent.slice(0, 300), page: location.hash });
+    $('bugsend').disabled = false;
+    if (error) { say(n, 'Could not send. Please try again.', true); console.error(error); return; }
+    $('bugtxt').value = ''; say(n, 'Thank you — we\'ve got it.');
+  });
+
+  // ---------- hide profile ----------
+  function hideView() {
+    const h = !!(mine && mine.hidden);
+    $('hidelead').textContent = h ? 'Your profile is hidden. Members can\'t find or open it until you show it again.'
+      : 'Taking a break? Hide your profile and members won\'t find or open it. Your photos, likes and friends stay as they are.';
+    $('hidebtn').textContent = h ? 'Show my profile' : 'Hide my profile';
+    $('hidebtn').disabled = !mine;
+    if (!mine) say($('hidenote'), 'Please finish your profile first.', true);
+  }
+  $('hidebtn').addEventListener('click', async () => {
+    const b = $('hidebtn'); b.disabled = true;
+    const { data, error } = await sb.from('profiles').update({ hidden: !mine.hidden }).eq('id', me.id).select().single();
+    b.disabled = false;
+    if (error) { say($('hidenote'), 'Could not update. Please try again.', true); console.error(error); return; }
+    Object.assign(mine, { hidden: data.hidden }); say($('hidenote'), mine.hidden ? 'Your profile is now hidden.' : 'Your profile is visible again.'); hideView();
+  });
+
+  // "Men" is not open yet: show a notice instead of selecting it.
+  $('lookmen').addEventListener('change', e => { e.target.checked = false; pop('That feature has not launched yet.'); });
+
+  start();
+})();
+</script>
+</body>
+</html>

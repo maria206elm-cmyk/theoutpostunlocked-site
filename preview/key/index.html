@@ -108,7 +108,7 @@ const go = document.getElementById('go');
 const ref = new URLSearchParams(location.search).get("ref");
 document.querySelectorAll('input[name=who]').forEach(r => r.addEventListener('change', () => {
   const q = new URLSearchParams(); q.set('as', r.value); if (ref) q.set('ref', ref.slice(0, 24));
-  go.href = '/members-preview/?' + q.toString() + '#join'; go.setAttribute('aria-disabled', 'false'); note.textContent = '';
+  go.href = '/members/?' + q.toString() + '#join'; go.setAttribute('aria-disabled', 'false'); note.textContent = '';
 }));
 go.addEventListener('click', e => { if (go.getAttribute('aria-disabled') === 'true') { e.preventDefault(); note.textContent = 'Please choose: a woman or a couple.'; } });
 const f = document.getElementById('f'), em = document.getElementById('em'), enote = document.getElementById('note');

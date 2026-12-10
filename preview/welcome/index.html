@@ -146,7 +146,7 @@ button.lnk:hover,button.lnk:focus-visible,.links a:hover{filter:none;outline:non
 <p class="cta">Grab the key. See who's waiting.</p>
 
 <p class="gent">Gentlemen: open enrollment begins January 1. <button type="button" class="lnk" data-email="gentleman">Request early access</button></p>
-<p class="links">Not ready yet? <button type="button" class="lnk" data-email="">Leave your email.</button><br>Already a member? <a href="/members-preview/#login">Sign in.</a></p>
+<p class="links">Not ready yet? <button type="button" class="lnk" data-email="">Leave your email.</button><br>Already a member? <a href="/members/#login">Sign in.</a></p>
 <form id="f" novalidate hidden>
   <label for="em" style="position:absolute;left:-9999px">Email</label>
   <input id="em" type="email" autocomplete="email" placeholder="Your email" required>
@@ -194,7 +194,7 @@ const go = document.getElementById('go');
 const ref = null;
 document.querySelectorAll('input[name=who]').forEach(r => r.addEventListener('change', () => {
   const q = new URLSearchParams(); q.set('as', r.value); if (ref) q.set('ref', ref.slice(0, 24));
-  go.href = '/members-preview/?' + q.toString() + '#join'; go.setAttribute('aria-disabled', 'false'); note.textContent = '';
+  go.href = '/members/?' + q.toString() + '#join'; go.setAttribute('aria-disabled', 'false'); note.textContent = '';
 }));
 go.addEventListener('click', e => { if (go.getAttribute('aria-disabled') === 'true') { e.preventDefault(); note.textContent = 'Please choose: a woman or a couple.'; } });
 const f = document.getElementById('f'), em = document.getElementById('em'), enote = document.getElementById('note');
