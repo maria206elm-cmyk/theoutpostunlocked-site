@@ -804,6 +804,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
           <a href="#settings/account" data-s="account">Account</a>
           <a href="#settings/location" data-s="location">Location</a>
           <a href="#settings/friends" data-s="friends">Friends</a>
+          <a href="#settings/invite" data-s="invite">Invite friends</a>
           <a href="#settings/likes" data-s="likes">Likes / Dislike</a>
           <a href="#settings/blocklist" data-s="blocklist">Blocklist</a>
           <a href="#settings/notes" data-s="notes">Notes</a>
@@ -981,7 +982,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 
   // ---------- routing ----------
   // #browse · #new · #search · #m/<id> · #settings/<item>[/<tab>]
-  const SETTINGS = ['profile', 'edit', 'account', 'location', 'friends', 'likes', 'blocklist', 'notes', 'saved', 'privacy', 'notifications', 'services', 'bug', 'hide'];
+  const SETTINGS = ['profile', 'edit', 'account', 'location', 'friends', 'invite', 'likes', 'blocklist', 'notes', 'saved', 'privacy', 'notifications', 'services', 'bug', 'hide'];
   let lastList = '#search', feedOn = false;
   const show = () => {
     const parts = (location.hash.slice(1) || (feedOn && mine && mine.completed && answered(mine) && okPhotos() >= 2 ? 'lounge' : 'home')).split('/');
