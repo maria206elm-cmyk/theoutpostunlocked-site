@@ -232,6 +232,14 @@ a.lr-c:hover{border-color:var(--gold)}.lr-k{font:400 12px Montserrat,sans-serif;
 .mcard .st{display:flex;gap:10px;margin-top:8px;font-size:11px;color:var(--muted);letter-spacing:.04em}
 .dtag{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--gold-soft);border-radius:999px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);vertical-align:middle}
 .dtag.sig{background:var(--gold);color:var(--bg);border-color:var(--gold);padding:3px 11px 3px 9px;font-weight:500;font-size:10px;letter-spacing:.18em;display:inline-flex;align-items:center;gap:6px;margin-left:8px}
+.invgrid{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:28px;align-items:start;margin-top:18px}
+@media(max-width:700px){.invgrid{grid-template-columns:1fr}}
+.qrcard{background:#140611;border:1px solid var(--gold);padding:18px 18px 14px;text-align:center;max-width:260px}
+.qrcard canvas{width:100%;height:auto;display:block}
+.qrline{font:400 15px 'Playfair Display',serif;color:var(--gold);margin:12px 0 0}
+.months{font:400 40px 'Playfair Display',serif;color:var(--gold);margin:6px 0 2px}.months .of{font-size:18px;color:var(--muted)}
+.dtag.ref{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 11px 3px 9px;border-color:var(--gold)}
+.dtag.ref::before{content:'';width:12px;height:12px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b77a' stroke-width='2'%3E%3Ccircle cx='8' cy='12' r='4'/%3E%3Cpath d='M12 12h9M18 12v3M21 12v2'/%3E%3C/svg%3E")}
 .dtag.sig::before{content:'';width:12px;height:12px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a0f24' stroke-width='2'%3E%3Ccircle cx='8' cy='12' r='4'/%3E%3Cpath d='M12 12h9M18 12v3M21 12v2'/%3E%3C/svg%3E")}
 .tags .tag{font-size:9px;padding:3px 9px;letter-spacing:.14em}
 .ptag{position:absolute;left:6px;top:6px;padding:2px 8px;border-radius:999px;background:rgba(28,9,24,.85);color:var(--gold);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
@@ -687,11 +695,22 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
           <!-- INVITE FRIENDS -->
           <div class="sp" id="sp-invite">
             <h1>Invite friends</h1>
-            <p class="lead">Know a couple or a woman who belongs here? Anyone who applies with your link is connected to you as their referral.</p>
-            <label for="invmsg">Your message — edit freely</label>
-            <textarea id="invmsg" rows="6" maxlength="1200"></textarea>
-            <div class="row-btns"><button type="button" class="btn" id="invcopy">Copy message + link</button></div>
-            <p class="note" id="invnote" role="status"></p>
+            <p class="lead">Know a couple or a woman who belongs here? Anyone who joins with your link or QR code is connected to you, and you count as their first vouch.</p>
+            <div class="invgrid">
+              <div class="qrcard" id="qrcard"><canvas id="qrcanvas" width="560" height="560" aria-label="Your personal QR code"></canvas><p class="qrline">Join us. Use my key to get in.</p></div>
+              <div>
+                <label for="invlink">Your personal invite link</label>
+                <input id="invlink" readonly>
+                <label for="invmsg" style="margin-top:16px">Message — edit freely</label>
+                <textarea id="invmsg" rows="3" maxlength="1200"></textarea>
+                <div class="row-btns"><button type="button" class="btn" id="invshare">Share</button><button type="button" class="btn-out" id="invcopy">Copy message + link</button><button type="button" class="btn-out" id="invqr">Save QR code</button></div>
+                <p class="note" id="invnote" role="status"></p>
+              </div>
+            </div>
+            <h2>Free months earned</h2>
+            <p class="months"><span id="invearned">0</span> <span class="of">of 12</span></p>
+            <p class="note">You earn one free month for each friend you refer, once their first payment clears. Up to 12 free months.</p>
+            <div id="invlist"></div>
           </div>
 
           <!-- LIKES / DISLIKES -->
@@ -1666,7 +1685,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const img = x => `<figure><img src="${esc(urls[x.path] || '')}" alt="${esc(p.username)}" loading="lazy"></figure>`;
     const second = p.city2 ? ` · Also ${esc(p.city2)}${p.country2 ? ', ' + esc(p.country2) : ''}` : '';
     return `<h1>${esc(p.username)}</h1>
-      <p class="who">${line(p)}${second}${dist ? ' · ' + esc(dist) : ''}${p.discreet ? ' <span class="dtag">Discreet</span>' : ' <span class="dtag sig" title="Shows their face in public photos">Skin in the game</span>'}</p>
+      <p class="who">${line(p)}${second}${dist ? ' · ' + esc(dist) : ''}${p.discreet ? ' <span class="dtag">Discreet</span>' : ' <span class="dtag sig" title="Shows their face in public photos">Skin in the game</span>'}${p.referred ? ' <span class="dtag ref" title="Joined through a member\'s invite">Referred member · Verified</span>' : ''}</p>
       <div class="tags">${(p.looking_for || []).map(v => `<span class="tag">Seeking ${esc(v)}</span>`).join('')}${(p.connection || []).map(v => `<span class="tag">${esc(CONNL[v] || v)}</span>`).join('')}${[...((p.her || {}).play || []), ...((p.her || {}).host || []), ...((p.her || {}).times || []).filter(v => v !== 'other').map(v => 't_' + v)].filter(v => TAGL[v]).map(v => `<span class="tag">${esc(TAGL[v])}</span>`).join('')}${((p.her || {}).times || []).includes('other') ? ((p.her || {}).slots || []).map(x => `<span class="tag">${esc(slotTxt(x))}</span>`).join('') : ''}</div>
       <div class="photos">${pub.map(img).join('')}</div>
       ${p.about ? `<h2>About</h2><p class="about">${esc(p.about)}</p>` : ''}
@@ -2272,7 +2291,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     sb.rpc('record_view', { viewed: id }).then(() => {}, () => {});
     const { data: p } = await sb.from('profiles').select('*').eq('id', id).maybeSingle();
     if (!p) { box.innerHTML = '<p class="empty">This profile is not available.</p>'; return; }
-    const [{ data: ph }, { data: grants }, { data: vals }, { data: lk }, { data: sv }, { data: fr }, { data: nt }, { data: cs }, { data: vd }] = await Promise.all([
+    const [{ data: ph }, { data: grants }, { data: vals }, { data: lk }, { data: sv }, { data: fr }, { data: nt }, { data: cs }, { data: vd }, { data: rf }] = await Promise.all([
       sb.from('profile_photos').select('path,is_private,sort').eq('user_id', id).order('is_profile', { ascending: false }).order('sort'),
       sb.from('album_access').select('owner_id,viewer_id').or(`and(owner_id.eq.${me.id},viewer_id.eq.${id}),and(owner_id.eq.${id},viewer_id.eq.${me.id})`),
       sb.rpc('validations_for', { p_about: id }),
@@ -2282,7 +2301,9 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       sb.from('member_notes').select('body').eq('owner_id', me.id).eq('about_id', id).maybeSingle(),
       sb.rpc('card_stats', { ids: [id] }),
       sb.from('profile_videos').select('id,path,is_private,is_adult').eq('user_id', id).order('created_at'),
+      sb.rpc('referred_ids', { ids: [id] }),
     ]);
+    p.referred = (rf || []).length > 0;
     const pubVals = (vals || []).filter(v => v.status === 'published'), myVal = (vals || []).find(v => v.mine);
     const photos = ph || [], urls = await signed(photos.map(x => x.path));
     const iShare = (grants || []).some(g => g.owner_id === me.id), theyShare = (grants || []).some(g => g.owner_id === id);
@@ -2439,6 +2460,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   async function myProfile() {
     if (!mine || !mine.completed) { $('myprofile').innerHTML = '<p class="lead">Finish your profile to see how it looks to members.</p>'; return; }
     const pub = myPhotos.filter(x => x.id && !x.is_private), urls = await signed(pub.map(x => x.path));
+    const { data: rf } = await sb.rpc('referred_ids', { ids: [me.id] }); mine.referred = (rf || []).length > 0;
     $('myprofile').innerHTML = (mine.hidden ? '<div class="lock" style="margin:0 0 20px">Your profile is hidden. <a href="#settings/hide" style="color:var(--gold)">Show it again</a></div>' : '') + profileHtml(mine, pub, urls);
   }
 
@@ -2708,13 +2730,52 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 
   // ---------- invite ----------
   const inviteLink = () => 'https://theoutpostunlocked.com/members/?ref=' + encodeURIComponent(app.username) + '#join';
-  function invite() {
-    if (!$('invmsg').value) $('invmsg').value = `I'm on The Outpost Unlocked — curated dating for every arrangement, and every member is verified. I think you'd fit right in. Apply with my link and I'll be your referral:`;
+  const DEFMSG = "You're in.";
+  let qrLib;
+  const loadQr = () => qrLib || (qrLib = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js'; sc.onload = () => ok(window.qrcode); sc.onerror = no; document.head.appendChild(sc); }));
+  // QR in gold on the house plum, with the key emblem in the middle (high error correction keeps it scannable).
+  async function drawQr() {
+    const cv = $('qrcanvas'), g = cv.getContext('2d'), W = cv.width;
+    let qr; try { const Q = await loadQr(); qr = Q(0, 'H'); qr.addData(inviteLink()); qr.make(); } catch (e) { console.error(e); return; }
+    const n = qr.getModuleCount(), quiet = 2, cell = W / (n + quiet * 2);
+    g.fillStyle = '#140611'; g.fillRect(0, 0, W, W); g.fillStyle = '#d9b77a';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) g.fillRect(Math.floor((c + quiet) * cell), Math.floor((r + quiet) * cell), Math.ceil(cell), Math.ceil(cell));
+    const R = W * 0.13, cx = W / 2, cy = W / 2;
+    g.fillStyle = '#2a0f24'; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
+    g.strokeStyle = '#d9b77a'; g.lineWidth = R * 0.08; g.beginPath(); g.arc(cx, cy, R * 0.9, 0, 7); g.stroke();
+    const k = R / 250 * 1.25; g.save(); g.translate(cx, cy); g.scale(k, k); g.translate(-250, -250);
+    g.lineWidth = 22; g.lineCap = 'square'; g.beginPath(); g.arc(250, 140, 36, 0, 7); g.stroke();
+    g.beginPath(); g.moveTo(250, 176); g.lineTo(250, 380); g.moveTo(250, 318); g.lineTo(290, 318); g.lineTo(290, 336); g.moveTo(250, 356); g.lineTo(280, 356); g.lineTo(280, 374); g.stroke();
+    g.restore();
   }
+  async function invite() {
+    $('invlink').value = inviteLink();
+    if (!$('invmsg').value) $('invmsg').value = DEFMSG;
+    drawQr();
+    const { data, error } = await sb.rpc('my_referrals');
+    if (error) { console.error(error); $('invlist').innerHTML = ''; return; }
+    const rows = data || [];
+    $('invearned').textContent = Math.min(12, rows.filter(r => r.paid).length);
+    const st = r => r.paid ? 'First payment cleared · free month earned' : r.status === 'approved' ? 'Joined · free month when their first payment clears' : r.status === 'declined' ? 'Not approved' : 'Applied · waiting for approval';
+    $('invlist').innerHTML = rows.length ? rows.map(r => `<div class="item"><div class="txt"><div class="u">${esc(r.username)}</div><div class="s">${st(r)} · ${fdate(r.applied_at)}</div></div></div>`).join('')
+      : none('No referrals yet. Share your link or QR code to get started.');
+  }
+  const msgTxt = () => ($('invmsg').value.trim() || DEFMSG) + '\n' + inviteLink();
+  $('invshare').addEventListener('click', async () => {
+    if (navigator.share) { try { await navigator.share({ text: msgTxt() }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(msgTxt()); say($('invnote'), 'Copied. Paste it into a text or email.'); } catch (e) { say($('invnote'), 'Your link: ' + inviteLink()); }
+  });
   $('invcopy').addEventListener('click', async () => {
-    const txt = $('invmsg').value.trim() + '\n' + inviteLink(), n = $('invnote');
-    try { await navigator.clipboard.writeText(txt); say(n, 'Copied. Paste it into a text or email.'); }
-    catch (e) { say(n, 'Your link: ' + inviteLink()); }
+    try { await navigator.clipboard.writeText(msgTxt()); say($('invnote'), 'Copied. Paste it into a text or email.'); }
+    catch (e) { say($('invnote'), 'Your link: ' + inviteLink()); }
+  });
+  $('invqr').addEventListener('click', () => {
+    const src = $('qrcanvas'), W = src.width, out = document.createElement('canvas'); out.width = W + 80; out.height = W + 170;
+    const g = out.getContext('2d'); g.fillStyle = '#140611'; g.fillRect(0, 0, out.width, out.height);
+    g.strokeStyle = '#d9b77a'; g.lineWidth = 3; g.strokeRect(12, 12, out.width - 24, out.height - 24);
+    g.drawImage(src, 40, 40); g.fillStyle = '#d9b77a'; g.font = '400 34px "Playfair Display", serif'; g.textAlign = 'center';
+    g.fillText('Join us. Use my key to get in.', out.width / 2, W + 110);
+    const a = document.createElement('a'); a.download = 'my-outpost-key.png'; a.href = out.toDataURL('image/png'); a.click();
   });
 
   // ---------- likes ----------
