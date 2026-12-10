@@ -149,8 +149,7 @@ body.lounge .lg-bg{display:block}
 .fd textarea,.fd input:not([type=file]),.fd select{font:400 18px/1.4 Montserrat,sans-serif;color:var(--ink);background:transparent}
 .fd textarea{flex:1;width:100%;min-height:50px;border:0;outline:0;resize:none;padding:12px 4px;margin:0}
 .fd textarea::placeholder,.fd input::placeholder{color:#cbb3c2;opacity:1}
-.fd-opt,#fdcity,.fd-two input,.fd-cf input{width:100%;min-height:48px;margin:10px 0 0;border:1px solid var(--gold-soft)!important;border-radius:10px;padding:0 14px}
-.fd-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fd-two label{margin:12px 0 0;font-size:15px;letter-spacing:0;text-transform:none}.fd-two input{margin-top:4px}
+.fd-opt,#fdplace,.fd-cf input{width:100%;min-height:48px;margin:10px 0 0;border:1px solid var(--gold-soft)!important;border-radius:10px;padding:0 14px}
 .fd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.fd-tools select{flex:1;min-width:190px;min-height:44px;margin:0;border:0;font-size:16px;color:#e6d3de}.fd select option{background:#2a0f24}
 .fd-chip,.fd-scope button{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0 18px;border:1px solid var(--gold-soft);border-radius:999px;background:none;color:var(--gold);font:400 16px Montserrat,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
 .fd-tools .fd-chip{min-height:36px;padding:0 14px;font-size:14px}
@@ -166,8 +165,8 @@ body.lounge .lg-bg{display:block}
 .fd-a{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}.fd-a button,.fd-a a{min-height:44px;display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0 10px 0 0;color:#e6d3de;font:400 17px Montserrat,sans-serif;cursor:pointer}
 .fd-a .key svg{width:24px;height:24px;fill:none;stroke:#cbb3c2;stroke-width:1.5}.fd-a .key.on{color:#e9c88c}.fd-a .key.on svg{stroke:#e9c88c;filter:drop-shadow(0 0 6px rgba(233,200,140,.95))}
 .fd-a .hi{margin-left:auto;border:1px solid var(--gold);border-radius:999px;color:var(--gold);padding:0 18px}.fd-a .end{margin-left:auto;padding:0;font-size:15px}
-.fd-tag{color:var(--gold);font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}.fd-wait{margin:12px 0 0;font-size:16px;color:#f0cf9a}
-.fd .note:empty{display:none}@media(max-width:520px){.fd textarea,.fd-two input{font-size:16px!important}.fd-two input{padding:0 8px!important}}
+.fd-place{margin:14px 0 -4px;font:400 26px/1.3 'Playfair Display',serif;color:var(--gold);overflow-wrap:anywhere}.fd-tag{color:var(--gold);font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}.fd-wait{margin:12px 0 0;font-size:16px;color:#f0cf9a}
+.fd .note:empty{display:none}@media(max-width:520px){.fd textarea{font-size:16px!important}}
 .fd-cm{border-top:1px solid var(--gold-soft);margin-top:14px;padding-top:6px}.fd-cm .one{padding:10px 0}.fd-cm .one p{margin:2px 0 0;overflow-wrap:anywhere}.fd-cm .one a{color:var(--gold)}.fd-cf{display:flex;gap:10px;align-items:center;margin-top:6px}.fd-cf input{margin:0}.fd-cf .btn{min-height:48px;padding:0 20px}
 .vwrap{position:relative;overflow:hidden;-webkit-touch-callout:none}
 .wm{position:absolute;left:6%;top:8%;pointer-events:none;user-select:none;color:rgba(255,255,255,.5);font-size:14px;font-weight:300;letter-spacing:.08em;text-shadow:0 0 4px rgba(0,0,0,.8);animation:wm 24s ease-in-out infinite alternate}
@@ -402,14 +401,12 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
             <input class="fd-opt" maxlength="60" placeholder="First answer" aria-label="First answer"><input class="fd-opt" maxlength="60" placeholder="Second answer" aria-label="Second answer">
             <input class="fd-opt" maxlength="60" placeholder="Third answer (optional)" aria-label="Third answer"><input class="fd-opt" maxlength="60" placeholder="Fourth answer (optional)" aria-label="Fourth answer">
           </div>
-          <div id="fdtrip" hidden>
-            <input id="fdcity" maxlength="60" placeholder="Where are you going?" aria-label="Where are you going?">
-            <div class="fd-two"><label for="fdfrom">From<input id="fdfrom" type="date"></label><label for="fdto">Until<input id="fdto" type="date"></label></div>
-          </div>
+          <div id="fdreview" hidden><input id="fdplace" maxlength="60" placeholder="Name of the place" aria-label="Name of the place"></div>
           <div class="fd-prev" id="fdprev" hidden><img id="fdimg" alt="Your photo"><button type="button" class="fd-x" id="fdnopic">Remove photo</button></div>
           <div class="fd-tools">
             <label class="fd-chip" for="fdpic">Photo<input id="fdpic" type="file" accept="image/jpeg,image/png,image/webp"></label>
             <button type="button" class="fd-chip" data-fk="poll" aria-pressed="false">Poll</button>
+            <button type="button" class="fd-chip" data-fk="review" aria-pressed="false">Review</button>
             <select id="fdaud" aria-label="Who can see this post"><option value="all">Seen by: everyone</option><option value="friends">Seen by: friends only</option></select>
             <button type="submit" class="btn" id="fdsend">Post</button>
           </div>
@@ -1803,23 +1800,22 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   // ---------- The Lounge (members' feed) ----------
   const KEY = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="4"/><circle cx="12" cy="6" r="1.2"/><path d="M12 10V22M12 17h4v3M12 21h3"/></svg>';
   const ago = d => { const m = Math.max(0, Math.round((Date.now() - new Date(d)) / 60000)); return m < 1 ? 'just now' : m < 60 ? m + ' minute' + (m === 1 ? '' : 's') + ' ago' : m < 1440 ? Math.round(m / 60) + ' hour' + (Math.round(m / 60) === 1 ? '' : 's') + ' ago' : fdate(d); };
-  const day = s => new Date(s + 'T12:00:00').toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   let fdKind = 'post', fdFile = null, fdScope = 'all', fdRows = [], fdCards = {}, fdRun = 0;
   const fdAv = (c, name) => `<span class="fd-av"${c && c.cover ? ` style="background-image:url('${esc(c.cover)}')"` : ''}>${c && c.cover ? '' : esc((name || '?')[0].toUpperCase())}</span>`;
-  const fdWhy = e => isContact(e) ? PRIV : /feed_limit/.test(e.message) ? 'You\'ve reached today\'s limit. Come back tomorrow.' : /poll_needs/.test(e.message) ? 'A poll needs a question and at least 2 answers.' : /trip_needs/.test(e.message) ? 'Please add where you\'re going and your dates.' : /empty/.test(e.message) ? 'Write something or add a photo first.' : 'Something went wrong. Please try again.';
+  const fdWhy = e => isContact(e) ? PRIV : /feed_limit/.test(e.message) ? 'You\'ve reached today\'s limit. Come back tomorrow.' : /poll_needs/.test(e.message) ? 'A poll needs a question and at least 2 answers.' : /review_needs/.test(e.message) ? 'Name the place and tell us what you loved.' : /empty/.test(e.message) ? 'Write something or add a photo first.' : 'Something went wrong. Please try again.';
   function fdMode(k) {
-    fdKind = k; if (k !== 'post') fdPic(null);
+    fdKind = k; if (k === 'poll') fdPic(null);
     document.querySelectorAll('[data-fk]').forEach(b => { b.classList.toggle('on', b.dataset.fk === k); b.setAttribute('aria-pressed', b.dataset.fk === k); });
-    $('fdpoll').hidden = k !== 'poll'; $('fdtrip').hidden = k !== 'trip';
-    $('fdbody').placeholder = k === 'poll' ? 'Ask a question' : k === 'trip' ? 'Anything to add? (optional)' : 'What\'s on your mind tonight?';
+    $('fdpoll').hidden = k !== 'poll'; $('fdreview').hidden = k !== 'review';
+    $('fdbody').placeholder = k === 'poll' ? 'Ask a question' : k === 'review' ? 'What did you love about it?' : 'What\'s on your mind tonight?';
   }
   function fdPic(f) {
     if ($('fdimg').src.startsWith('blob:')) URL.revokeObjectURL($('fdimg').src);
     fdFile = f; $('fdprev').hidden = !f; if (f) $('fdimg').src = URL.createObjectURL(f); else $('fdimg').removeAttribute('src');
   }
   document.querySelectorAll('[data-fk]').forEach(b => b.addEventListener('click', () => fdMode(fdKind === b.dataset.fk ? 'post' : b.dataset.fk)));
-  $('fdpic').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) { fdMode('post'); fdPic(f); } });
+  $('fdpic').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) { if (fdKind === 'poll') fdMode('post'); fdPic(f); } });
   $('fdnopic').addEventListener('click', () => fdPic(null));
   $('fdbody').addEventListener('input', e => { e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 'px'; });
   const fdCheck = async body => {
@@ -1841,7 +1837,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
         const { error } = await sb.storage.from('feed-photos').upload(path, pic, { contentType: 'image/jpeg' });
         if (error) { path = null; throw error; }
       }
-      const { data: id, error } = await sb.rpc('feed_post', { p_kind: fdKind, p_body: body, p_options: [...document.querySelectorAll('.fd-opt')].map(i => i.value), p_trip_city: $('fdcity').value, p_from: $('fdfrom').value || null, p_to: $('fdto').value || null, p_photo: path, p_audience: $('fdaud').value });
+      const { data: id, error } = await sb.rpc('feed_post', { p_kind: fdKind, p_body: body, p_options: [...document.querySelectorAll('.fd-opt')].map(i => i.value), p_trip_city: $('fdplace').value, p_photo: path, p_audience: $('fdaud').value });
       if (error) throw error;
       path = null;
       const r = await fdCheck({ post_id: id });
@@ -1867,13 +1863,13 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   }
   function fdPost(p, url) {
     const c = fdCards[p.user_id], live = p.review === 'ok', to = p.mine ? '#settings/profile' : '#m/' + p.user_id;
-    return `<article class="fd-c" data-post="${p.id}">${p.kind === 'trip' ? '<div class="fd-tag">On the road</div>' : ''}
+    return `<article class="fd-c" data-post="${p.id}">${p.kind === 'review' ? '<div class="fd-tag">Review</div>' : ''}
       <div class="fd-r"><a href="${to}" aria-label="${esc(p.username)}">${fdAv(c, p.username)}</a><div class="grow"><a class="fd-n" href="${to}">${esc(p.username)}</a><div class="fd-t">${p.is_couple ? 'Couple' : 'Woman'}${p.city ? ' · ' + esc(p.city) : ''} · ${ago(p.created_at)}${p.audience === 'friends' ? ' · friends only' : ''}</div></div></div>
-      ${p.kind === 'trip' ? `<p class="fd-b">${p.is_couple ? 'We\'re' : 'I\'m'} in ${esc(p.trip_city)}, ${p.trip_from === p.trip_to ? day(p.trip_from) : day(p.trip_from) + ' to ' + day(p.trip_to)}.</p>` : ''}
+      ${p.kind === 'review' ? `<p class="fd-place">${esc(p.trip_city)}</p>` : ''}
       ${p.body ? `<p class="fd-b">${esc(p.body)}</p>` : ''}
       ${p.photo_path && url ? `<div class="fpic"><img src="${esc(url)}" alt="Photo from ${esc(p.username)}" loading="lazy" draggable="false"></div>` : ''}
       ${p.kind === 'poll' ? fdPoll(p) : ''}
-      ${live ? `<div class="fd-a"><button type="button" class="key${p.my_key ? ' on' : ''}" data-fa="key" aria-pressed="${p.my_key}" aria-label="Give a key">${KEY}<span>${p.key_count}</span></button><button type="button" data-fa="talk">${plural(p.comment_count, 'comment')}</button>${p.kind === 'trip' && !p.mine ? `<a class="hi" href="#messenger/${p.user_id}">Say hello</a>` : ''}<button type="button" class="${p.kind === 'trip' && !p.mine ? '' : 'end'}" data-fa="${p.mine ? 'del' : 'rep'}">${p.mine ? 'Delete' : 'Report'}</button></div><div class="fd-cm" hidden></div>`
+      ${live ? `<div class="fd-a"><button type="button" class="key${p.my_key ? ' on' : ''}" data-fa="key" aria-pressed="${p.my_key}" aria-label="Give a key">${KEY}<span>${p.key_count}</span></button><button type="button" data-fa="talk">${plural(p.comment_count, 'comment')}</button><button type="button" class="end" data-fa="${p.mine ? 'del' : 'rep'}">${p.mine ? 'Delete' : 'Report'}</button></div><div class="fd-cm" hidden></div>`
         : `<p class="fd-wait">${p.review === 'flagged' ? 'Held back. ' + esc(p.review_notes || '') + '.' : 'Waiting for approval. Only you can see it.'}</p><div class="fd-a"><button type="button" data-fa="del">Delete</button></div>`}
     </article>`;
   }
