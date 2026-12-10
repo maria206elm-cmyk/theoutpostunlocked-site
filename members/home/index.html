@@ -850,7 +850,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   const CONNL = Object.fromEntries(CONN);
   const PLAY = [['soft', 'Soft swap'], ['full', 'Full swap'], ['same', 'Same room'], ['separate', 'Separate room'], ['anyplay', 'Cool with everything']];
   const PLAYL = Object.fromEntries(PLAY);
-  const HOST = [['host', 'We can host'], ['travel', 'We travel'], ['hotel', 'Hotel only']];
+  const HOST = [['host', 'We can host'], ['travel', 'We travel'], ['hotel', 'Room key required']];
   const TIMES = [['weeknights', 'Weeknights'], ['weekends', 'Weekends'], ['daytime', 'Daytime'], ['other', 'Other']];
   const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   const hm12 = t => { const [h, m] = t.split(':').map(Number); return (h % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (h < 12 ? ' AM' : ' PM'); };
