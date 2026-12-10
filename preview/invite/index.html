@@ -64,6 +64,7 @@ button.lnk:hover,button.lnk:focus-visible,.links a:hover{filter:none;outline:non
 .gent{margin:22px 0 0;font-size:14px;font-weight:300;letter-spacing:.04em;color:var(--ink)}
 .gent .lnk{color:var(--gold)}
 #f[hidden]{display:none}
+.keys{display:block;flex-shrink:0;min-height:0;margin:26px auto 6px;padding:6px;background:none;border-radius:12px}.keys:hover,.keys:focus-visible{filter:none;outline:none}.keys:focus-visible{outline:1px solid var(--gold-soft)}.keys img{display:block;width:min(250px,58vw);height:auto;transform-origin:22% 6%;transition:transform .9s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}.keys:hover img{transform:rotate(-6deg)}.keys:active img{transform:scale(.98)}
 .title{margin-top:20px}
 </style>
 </head>
@@ -90,7 +91,8 @@ button.lnk:hover,button.lnk:focus-visible,.links a:hover{filter:none;outline:non
   <label><input type="radio" name="who" value="woman"><span>A woman</span></label>
   <label><input type="radio" name="who" value="couple"><span>A couple</span></label>
 </div>
-<a class="go" id="go" href="#" aria-disabled="true" style="max-width:500px;padding:14px 34px;line-height:1.7;text-align:center;text-wrap:balance">Grab the keys and open the door to your next adventure</a>
+<button type="button" class="keys" id="keys" aria-label="Grab the keys"><img src="/preview/assets/key-tag-777-key.webp" width="520" height="912" alt=""></button>
+<a class="go" id="go" href="#" aria-disabled="true" style="flex-shrink:0;max-width:500px;padding:14px 34px;line-height:1.7;text-align:center;text-wrap:balance">Grab the keys and open the door to your next adventure</a>
 
 
 <p class="note" id="note" role="status"></p>
@@ -110,6 +112,8 @@ document.querySelectorAll('input[name=who]').forEach(r => r.addEventListener('ch
   const q = new URLSearchParams(); q.set('as', r.value); if (ref) q.set('ref', ref.slice(0, 24));
   go.href = '/members/?' + q.toString() + '#join'; go.setAttribute('aria-disabled', 'false'); note.textContent = '';
 }));
+// The keychain opens the same door as the button
+document.getElementById('keys').addEventListener('click', () => go.click());
 go.addEventListener('click', e => { if (go.getAttribute('aria-disabled') === 'true') { e.preventDefault(); note.textContent = 'Please choose: a woman or a couple.'; } });
 const f = document.getElementById('f'), em = document.getElementById('em'), enote = document.getElementById('note');
 let emailType = '';
