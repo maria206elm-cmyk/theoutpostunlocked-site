@@ -208,6 +208,27 @@ dt{color:var(--muted)}dd{margin:0}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs a.on{color:var(--gold);border-bottom-color:var(--gold)}
+.tabs button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;font:inherit;font-size:12px;letter-spacing:.24em;text-transform:uppercase;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--ink);cursor:pointer}
+.tabs button.on{color:var(--gold);border-bottom-color:var(--gold)}
+.mbar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:16px;border-bottom:1px solid var(--gold-soft)}
+.mtabs{margin-bottom:0;border-bottom:0;flex:0 1 auto}
+.mbtns{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:8px}
+.mbtns .btn-out,.mselbar .btn-out{min-height:36px;padding:0 14px;font-size:11px}
+.mfilt{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:14px;margin-top:10px}
+.mfilt input,.mfilt select{margin-top:0}
+.mselbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;padding:10px 14px;border:1px solid var(--gold-soft)}
+.mselbar select{width:auto;margin:0;min-height:36px;font-size:13px}
+.mconv .mpick{width:18px;height:18px;min-height:0;margin:0;flex:none;accent-color:var(--gold)}
+.mf{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-soft);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.bub .gn{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.mpanel-in{max-width:520px;text-align:left;max-height:85vh;overflow:auto}
+.mpanel-in h3{font:400 24px 'Playfair Display',serif;margin:0 0 14px;color:var(--gold)}
+.mrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mrow .mt{flex:1;min-width:0}.mrow .ms{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow .btn-out{min-height:32px;padding:0 12px;font-size:11px}
+.fpick{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.fpick input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--gold)}
+@media(max-width:700px){.mfilt{grid-template-columns:minmax(0,1fr)}}
 .phead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .list .item{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
 .list .item:first-child{border-top:0}
@@ -655,6 +676,30 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <!-- Messenger -->
     <section class="view" id="v-messenger">
       <h1>Messenger</h1>
+      <div class="mbar">
+        <nav class="tabs mtabs" aria-label="Chat type"><button type="button" data-mt="direct" class="on">Messenger</button><button type="button" data-mt="group">Group</button></nav>
+        <div class="mbtns">
+          <button type="button" class="btn-out" id="mnewg" hidden>New group</button>
+          <button type="button" class="btn-out" id="mtplbtn">Templates</button>
+          <button type="button" class="btn-out" id="mfolbtn">Folders</button>
+          <button type="button" class="btn-out" id="mselbtn">Select</button>
+        </div>
+      </div>
+      <div class="mfilt">
+        <input type="search" id="msearch" placeholder="Search names or messages" aria-label="Search chats">
+        <select id="mfilter" aria-label="Filter chats">
+          <option value="">All chats</option><option value="unread">Unread</option><option value="online">Online now</option>
+          <option value="couples">Couples</option><option value="women">Women</option><option value="men">Men</option>
+          <optgroup label="Folders" id="mfoldopts"></optgroup>
+        </select>
+      </div>
+      <div class="mselbar" id="mselbar" hidden>
+        <span id="mselct">0 selected</span>
+        <button type="button" class="btn-out" id="mselread">Mark read</button>
+        <select id="mselfolder" aria-label="Move to folder"></select>
+        <button type="button" class="btn-out" id="mselhide">Hide</button>
+        <button type="button" class="btn-out" id="mseldone">Done</button>
+      </div>
       <div class="msgr" id="msgr">
         <div class="mconv" id="mconv"></div>
         <div class="mchat" id="mchat"><p class="lead">Choose a conversation.</p></div>
@@ -663,6 +708,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   </main>
 </div>
 
+<div class="pop" id="mpanel" hidden role="dialog" aria-modal="true" aria-label="Messenger tools"><div class="pop-in mpanel-in" id="mpanelin"></div></div>
 <div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="poptxt">
   <div class="pop-in"><p id="poptxt"></p><div class="row-btns"><button type="button" class="btn-out" id="popno" hidden>Cancel</button><button type="button" class="btn" id="popok">OK</button></div></div>
 </div>
@@ -878,29 +924,282 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   // ---------- messenger ----------
   let chatWith = null;
   const mtime = d => new Date(d).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  // ---------- messenger tools: tabs, search, filters, folders, templates, select, groups ----------
+  const mx = { tab: 'direct', q: '', hits: null, filter: '', sel: false, picked: new Set(), folders: [], items: [], hidden: [], groups: [], info: {}, tpls: [] };
+  let lastConvs = [], activeKey = null, groupWith = null, gNames = {};
+  const keyOfRow = x => x.other_id ? 'u:' + x.other_id : 'g:' + x.group_id;
   async function refreshUnread() {
-    const { data } = await sb.rpc('my_conversations');
-    const n = (data || []).reduce((t, c) => t + (c.unread || 0), 0);
+    const [{ data }, { data: gs }] = await Promise.all([sb.rpc('my_conversations'), sb.rpc('my_groups')]);
+    mx.groups = gs || [];
+    const n = (data || []).reduce((t, c) => t + (c.unread || 0), 0) + mx.groups.reduce((t, g) => t + (g.unread || 0), 0);
     $('mbadge').textContent = n; $('mbadge').hidden = !n;
     $('c-msg').textContent = n; $('c-msg').hidden = !n;
     return data || [];
   }
-  async function openMessenger(other) {
-    $('msgr').classList.toggle('chat', !!other);
+  async function loadMx() {
+    const [f, it, hd, tp] = await Promise.all([
+      sb.from('msg_folders').select('*').order('name'),
+      sb.from('msg_folder_items').select('*'),
+      sb.from('msg_hidden').select('*'),
+      sb.from('msg_templates').select('*').order('created_at'),
+    ]);
+    mx.folders = f.data || []; mx.items = it.data || []; mx.hidden = hd.data || []; mx.tpls = tp.data || [];
+    $('mfoldopts').innerHTML = mx.folders.map(x => `<option value="f${x.id}">${esc(x.name)}</option>`).join('');
+    if (mx.filter.startsWith('f') && !mx.folders.some(x => 'f' + x.id === mx.filter)) mx.filter = '';
+    $('mfilter').value = mx.filter;
+    $('mselfolder').innerHTML = '<option value="">Move to folder…</option>' + mx.folders.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('') + '<option value="none">Remove from folder</option>';
+  }
+  async function loadInfo(ids) {
+    ids = [...new Set(ids)].filter(i => i && !(i in mx.info)); if (!ids.length) return;
+    const [{ data: ps }, { data: st }] = await Promise.all([sb.from('profiles').select('id,is_couple').in('id', ids), sb.rpc('card_stats', { ids })]);
+    ids.forEach(i => { mx.info[i] = {}; });
+    (ps || []).forEach(p => { mx.info[p.id].is_couple = p.is_couple; });
+    (st || []).forEach(x => { if (mx.info[x.id]) mx.info[x.id].online = x.online; });
+  }
+  function syncTabs() {
+    document.querySelectorAll('[data-mt]').forEach(b => b.classList.toggle('on', b.dataset.mt === mx.tab));
+    $('mnewg').hidden = mx.tab !== 'group';
+    $('mselbar').hidden = !mx.sel;
+    $('mselbtn').classList.toggle('on', mx.sel);
+    $('mselct').textContent = mx.picked.size + ' selected';
+  }
+  async function openMessenger(a) {
+    const parts = location.hash.slice(1).split('/');
+    const gid = parts[1] === 'g' && parts[2] ? Number(parts[2]) : null;
+    const other = gid || parts[1] === 'group' ? null : (a || null);
+    if (gid || parts[1] === 'group') mx.tab = 'group'; else if (other || !parts[1]) mx.tab = other ? 'direct' : mx.tab;
+    activeKey = gid ? 'g:' + gid : other ? 'u:' + other : null;
+    groupWith = gid;
+    $('msgr').classList.toggle('chat', !!activeKey);
+    syncTabs();
+    await loadMx();
     const convs = await refreshUnread();
     if (other && !convs.some(c => c.other_id === other)) {
       const c = await cards([other]);
       convs.unshift({ other_id: other, username: c[other] ? c[other].username : 'Member', last_body: '', unread: 0 });
     }
-    renderConvs(convs, other);
+    mx.info = {}; await loadInfo(convs.map(c => c.other_id));
+    renderConvs(convs);
     if (other) openChat(other, convs.find(c => c.other_id === other));
+    else if (gid) openGroup(gid);
     else $('mchat').innerHTML = '<p class="lead">Choose a conversation.</p>';
   }
-  function renderConvs(convs, other) {
-    $('mconv').innerHTML = convs.length ? convs.map(c => `<a href="#messenger/${c.other_id}" class="${c.other_id === other ? 'on' : ''}">
-        <div class="mt"><div class="mu">${esc(c.username)}</div><div class="ms">${c.last_at ? (c.last_mine ? 'You: ' : '') + (c.last_body ? esc(c.last_body) : 'Photo') : 'New conversation'}</div></div>
-        ${c.unread ? `<span class="ct">${c.unread}</span>` : ''}</a>`).join('')
-      : '<p class="lead">No messages yet. Open a member\'s profile and press Message to say hello.</p>';
+  function chatRows(convs) {
+    const direct = convs.map(c => ({ key: 'u:' + c.other_id, other_id: c.other_id, name: c.username || 'Member',
+      last: c.last_at ? (c.last_mine ? 'You: ' : '') + (c.last_body || 'Photo') : 'New conversation', last_at: c.last_at, unread: c.unread || 0, href: '#messenger/' + c.other_id }));
+    const groups = mx.groups.map(g => ({ key: 'g:' + g.id, group_id: g.id, name: g.name, sub: g.member_names || '',
+      last: g.last_at ? (g.last_sender ? g.last_sender + ': ' : '') + g.last_body : 'With ' + (g.member_names || 'just you'), last_at: g.last_at, unread: g.unread || 0, href: '#messenger/g/' + g.id }));
+    let rows = mx.tab === 'group' ? groups : direct;
+    const hid = new Map(mx.hidden.map(h => [keyOfRow(h), h.hidden_at]));
+    rows = rows.filter(r => r.key === activeKey || !hid.has(r.key) || (r.last_at && new Date(r.last_at) > new Date(hid.get(r.key))));
+    const fol = new Map(mx.items.map(i => [keyOfRow(i), i.folder_id]));
+    const q = mx.q.toLowerCase();
+    if (q) rows = rows.filter(r => r.name.toLowerCase().includes(q) || r.sub && r.sub.toLowerCase().includes(q) || mx.hits && mx.hits.has(r.key));
+    const f = mx.filter, inf = r => mx.info[r.other_id] || {};
+    if (f === 'unread') rows = rows.filter(r => r.unread);
+    else if (f === 'online') rows = rows.filter(r => r.other_id && inf(r).online);
+    else if (f === 'couples') rows = rows.filter(r => r.other_id && inf(r).is_couple === true);
+    else if (f === 'women') rows = rows.filter(r => r.other_id && inf(r).is_couple === false);
+    else if (f === 'men') rows = [];
+    else if (f.startsWith('f')) rows = rows.filter(r => String(fol.get(r.key)) === f.slice(1));
+    return rows.map(r => ({ ...r, folder: (mx.folders.find(x => x.id === fol.get(r.key)) || {}).name }));
+  }
+  function renderConvs(convs) {
+    if (convs) lastConvs = convs;
+    const rows = chatRows(lastConvs);
+    const empty = mx.q || mx.filter ? (mx.filter === 'men' ? 'The men\'s side opens January 1.' : 'No chats match.')
+      : mx.tab === 'group' ? 'No group chats yet. Press New group to start one with your friends.'
+      : 'No messages yet. Open a member\'s profile and press Message to say hello.';
+    $('mconv').innerHTML = rows.length ? rows.map(r => `<a href="${r.href}" data-k="${r.key}" class="${r.key === activeKey ? 'on' : ''}">
+        ${mx.sel ? `<input type="checkbox" class="mpick" tabindex="-1" ${mx.picked.has(r.key) ? 'checked' : ''} aria-label="Select ${esc(r.name)}">` : ''}
+        <div class="mt"><div class="mu">${esc(r.name)}${r.folder ? `<span class="mf">${esc(r.folder)}</span>` : ''}</div><div class="ms">${esc(r.last)}</div></div>
+        ${r.unread && r.key !== activeKey ? `<span class="ct">${r.unread}</span>` : ''}</a>`).join('')
+      : `<p class="lead">${esc(empty)}</p>`;
+  }
+  // tabs
+  document.querySelectorAll('[data-mt]').forEach(b => b.addEventListener('click', () => {
+    mx.tab = b.dataset.mt; mx.picked.clear(); syncTabs(); renderConvs();
+  }));
+  // search: names instantly, message text after a short pause
+  let qTimer = null;
+  $('msearch').addEventListener('input', e => {
+    mx.q = e.target.value.trim(); mx.hits = null; renderConvs();
+    clearTimeout(qTimer);
+    if (mx.q.length < 2) return;
+    qTimer = setTimeout(async () => {
+      const q = mx.q; const { data } = await sb.rpc('search_my_messages', { q });
+      if (q !== mx.q) return;
+      mx.hits = new Set((data || []).map(keyOfRow)); renderConvs();
+    }, 300);
+  });
+  $('mfilter').addEventListener('change', e => { mx.filter = e.target.value; renderConvs(); });
+  // select mode
+  $('mselbtn').addEventListener('click', () => { mx.sel = !mx.sel; mx.picked.clear(); syncTabs(); renderConvs(); });
+  $('mseldone').addEventListener('click', () => { mx.sel = false; mx.picked.clear(); syncTabs(); renderConvs(); });
+  $('mconv').addEventListener('click', e => {
+    if (!mx.sel) return;
+    const a = e.target.closest('a[data-k]'); if (!a) return;
+    e.preventDefault();
+    const k = a.dataset.k;
+    if (mx.picked.has(k)) mx.picked.delete(k); else mx.picked.add(k);
+    const cb = a.querySelector('.mpick'); if (cb) cb.checked = mx.picked.has(k);
+    syncTabs();
+  });
+  const pickedRows = () => [...mx.picked].map(k => k.startsWith('u:') ? { other_id: k.slice(2) } : { group_id: Number(k.slice(2)) });
+  const matchRow = (q, r) => r.other_id ? q.eq('other_id', r.other_id) : q.eq('group_id', r.group_id);
+  $('mselread').addEventListener('click', async () => {
+    const rs = pickedRows(); if (!rs.length) return;
+    await Promise.all(rs.map(r => r.other_id ? sb.rpc('mark_read', { other: r.other_id }) : sb.rpc('mark_group_read', { g: r.group_id })));
+    mx.picked.clear(); syncTabs(); openMessengerList();
+  });
+  $('mselfolder').addEventListener('change', async e => {
+    const v = e.target.value; e.target.value = ''; const rs = pickedRows(); if (!v || !rs.length) return;
+    for (const r of rs) {
+      await matchRow(sb.from('msg_folder_items').delete().eq('owner', me.id), r);
+      if (v !== 'none') await sb.from('msg_folder_items').insert({ owner: me.id, folder_id: Number(v), ...r });
+    }
+    mx.picked.clear(); syncTabs(); await loadMx(); renderConvs();
+  });
+  $('mselhide').addEventListener('click', async () => {
+    const rs = pickedRows(); if (!rs.length) return;
+    for (const r of rs) {
+      await matchRow(sb.from('msg_hidden').delete().eq('owner', me.id), r);
+      await sb.from('msg_hidden').insert({ owner: me.id, ...r });
+    }
+    mx.picked.clear(); syncTabs(); await loadMx(); renderConvs();
+  });
+  // panels
+  const panel = html => { $('mpanelin').innerHTML = html; $('mpanel').hidden = false; };
+  const closePanel = () => { $('mpanel').hidden = true; $('mpanelin').innerHTML = ''; };
+  $('mpanel').addEventListener('click', e => { if (e.target.id === 'mpanel' || e.target.closest('[data-close]')) closePanel(); });
+  // templates
+  function tplPanel(useMode) {
+    const canUse = useMode && $('mbody');
+    panel(`<h3>Templates</h3>
+      <div id="tlist">${mx.tpls.length ? mx.tpls.map(t => `<div class="mrow"><div class="mt"><div class="mu">${esc(t.title)}</div><div class="ms">${esc(t.body)}</div></div>
+        ${canUse ? `<button type="button" class="btn-out" data-use="${t.id}">Use</button>` : ''}<button type="button" class="btn-out" data-del="${t.id}">Delete</button></div>`).join('')
+        : '<p class="lead">No templates yet. Save a message you send often, like your intro.</p>'}</div>
+      <label for="tt">Template name</label><input id="tt" maxlength="40" placeholder="Our intro">
+      <label for="tb">Message</label><textarea id="tb" rows="4" maxlength="2000" placeholder="Hi, we're…"></textarea>
+      <div class="row-btns"><button type="button" class="btn" id="tsave">Save template</button><button type="button" class="btn-out" data-close>Close</button></div>
+      <p class="note" id="tnote" role="status"></p>`);
+    $('mpanelin').querySelectorAll('[data-use]').forEach(b => b.addEventListener('click', () => {
+      const t = mx.tpls.find(x => String(x.id) === b.dataset.use); if (!t || !$('mbody')) return;
+      $('mbody').value = t.body; closePanel(); $('mbody').focus();
+    }));
+    $('mpanelin').querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => {
+      await sb.from('msg_templates').delete().eq('id', Number(b.dataset.del));
+      mx.tpls = mx.tpls.filter(x => String(x.id) !== b.dataset.del); tplPanel(useMode);
+    }));
+    $('tsave').addEventListener('click', async () => {
+      const title = $('tt').value.trim(), body = $('tb').value.trim(), n = $('tnote');
+      if (!title || !body) { say(n, 'Add a name and a message.', true); return; }
+      const { data, error } = await sb.from('msg_templates').insert({ owner: me.id, title, body }).select().single();
+      if (error) { say(n, isContact(error) ? PRIV : 'Could not save. Please try again.', true); console.error(error); return; }
+      mx.tpls.push(data); tplPanel(useMode);
+    });
+  }
+  $('mtplbtn').addEventListener('click', () => tplPanel(true));
+  // folders
+  function folPanel() {
+    panel(`<h3>Folders</h3>
+      <div>${mx.folders.length ? mx.folders.map(f => `<div class="mrow"><div class="mt"><div class="mu">${esc(f.name)}</div><div class="ms">${mx.items.filter(i => i.folder_id === f.id).length} chats</div></div>
+        <button type="button" class="btn-out" data-show="${f.id}">Show</button><button type="button" class="btn-out" data-fdel="${f.id}">Delete</button></div>`).join('')
+        : '<p class="lead">No folders yet. Try "Met", "Maybe" or "Planning".</p>'}</div>
+      <label for="fn">New folder</label><input id="fn" maxlength="30" placeholder="Planning">
+      <div class="row-btns"><button type="button" class="btn" id="fsave">Add folder</button><button type="button" class="btn-out" data-close>Close</button></div>
+      <p class="lead" style="font-size:13px">To file chats, press Select, tick them, then choose Move to folder.</p>
+      <p class="note" id="fnote" role="status"></p>`);
+    $('mpanelin').querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => {
+      mx.filter = 'f' + b.dataset.show; $('mfilter').value = mx.filter; closePanel(); renderConvs();
+    }));
+    $('mpanelin').querySelectorAll('[data-fdel]').forEach(b => b.addEventListener('click', async () => {
+      await sb.from('msg_folders').delete().eq('id', Number(b.dataset.fdel));
+      await loadMx(); renderConvs(); folPanel();
+    }));
+    $('fsave').addEventListener('click', async () => {
+      const name = $('fn').value.trim(), n = $('fnote');
+      if (!name) { say(n, 'Name the folder.', true); return; }
+      const { error } = await sb.from('msg_folders').insert({ owner: me.id, name });
+      if (error) { say(n, /duplicate|unique/i.test(error.message) ? 'You already have a folder with that name.' : 'Could not add the folder.', true); console.error(error); return; }
+      await loadMx(); renderConvs(); folPanel();
+    });
+  }
+  $('mfolbtn').addEventListener('click', folPanel);
+  // new group (friends only, up to 10 including you)
+  $('mnewg').addEventListener('click', async () => {
+    panel('<h3>New group</h3><p class="lead">Loading your friends…</p>');
+    const { data: fr } = await sb.from('friendships').select('requester_id,addressee_id').eq('status', 'accepted').or(`requester_id.eq.${me.id},addressee_id.eq.${me.id}`);
+    const ids = (fr || []).map(f => f.requester_id === me.id ? f.addressee_id : f.requester_id);
+    const { data: ps } = ids.length ? await sb.from('profiles').select('id,username').in('id', ids).order('username') : { data: [] };
+    panel(`<h3>New group</h3>
+      <label for="gname">Group name</label><input id="gname" maxlength="60" placeholder="Saturday night">
+      <label>Add friends <span id="gcount">(0 of 9)</span></label>
+      <div id="gpick">${(ps || []).length ? ps.map(p => `<label class="fpick"><input type="checkbox" value="${p.id}"><span>${esc(p.username)}</span></label>`).join('')
+        : '<p class="lead">You can add members on your Friends list. Add friends first, then start a group.</p>'}</div>
+      <div class="row-btns"><button type="button" class="btn" id="gcreate"${(ps || []).length ? '' : ' disabled'}>Start group</button><button type="button" class="btn-out" data-close>Cancel</button></div>
+      <p class="note" id="gnote" role="status"></p>`);
+    const boxes = [...$('gpick').querySelectorAll('input')];
+    const upd = () => { const c = boxes.filter(b => b.checked).length; $('gcount').textContent = `(${c} of 9)`; boxes.forEach(b => { b.disabled = !b.checked && c >= 9; }); };
+    boxes.forEach(b => b.addEventListener('change', upd));
+    $('gcreate').addEventListener('click', async () => {
+      const name = $('gname').value.trim(), picked = boxes.filter(b => b.checked).map(b => b.value), n = $('gnote');
+      if (!name) { say(n, 'Name your group.', true); return; }
+      if (!picked.length) { say(n, 'Add at least one friend.', true); return; }
+      $('gcreate').disabled = true;
+      const { data: g, error } = await sb.rpc('create_group', { p_name: name, p_members: picked });
+      $('gcreate').disabled = false;
+      if (error) { say(n, error.hint || 'Could not start the group. Please try again.', true); console.error(error); return; }
+      closePanel(); location.hash = 'messenger/g/' + g;
+    });
+  });
+  // group chat
+  async function openGroup(gid) {
+    const g = mx.groups.find(x => x.id === gid);
+    if (!g) { $('mchat').innerHTML = '<p class="lead">This group is no longer available.</p>'; return; }
+    $('mchat').innerHTML = `<div class="mtools" style="margin:0 0 10px"><a href="#messenger/group" class="btn-out">Back</a> <span class="u" style="margin:0 auto 0 6px;color:var(--gold)">${esc(g.name)}</span>
+        <button type="button" class="btn-out" id="gleave">Leave group</button></div>
+      <p class="lead" style="margin:0 0 8px;font-size:13px">With ${esc(g.member_names || 'just you')}</p>
+      <div class="mthread" id="mthread"><p class="lead">Loading…</p></div>
+      <textarea id="mbody" rows="3" maxlength="2000" placeholder="Write to the group…"></textarea>
+      <div class="row-btns mtools"><button type="button" class="btn" id="msend">Send</button><button type="button" class="btn-out" id="mtpl">Templates</button></div>
+      <p class="note" id="mnote2" role="status"></p>`;
+    const [{ data, error }, { data: mem }] = await Promise.all([
+      sb.from('group_messages').select('*').eq('group_id', gid).order('created_at', { ascending: true }).limit(300),
+      sb.from('chat_group_members').select('member_id').eq('group_id', gid),
+    ]);
+    if (error) { $('mthread').innerHTML = '<p class="lead">Could not load messages.</p>'; console.error(error); return; }
+    const { data: ps } = await sb.from('profiles').select('id,username').in('id', (mem || []).map(m => m.member_id));
+    gNames = Object.fromEntries((ps || []).map(p => [p.id, p.username]));
+    $('mthread').innerHTML = (data || []).length ? '' : '<p class="lead">Say hello to the group.</p>';
+    (data || []).forEach(addGBubble);
+    if (g.unread) { await sb.rpc('mark_group_read', { g: gid }); refreshUnread(); }
+    const send = async () => {
+      const body = $('mbody').value.trim(), n = $('mnote2'); if (!body) return;
+      $('msend').disabled = true;
+      const { data: m, error: e } = await sb.from('group_messages').insert({ group_id: gid, sender_id: me.id, body }).select().single();
+      $('msend').disabled = false;
+      if (e) { say(n, isContact(e) ? PRIV : 'Could not send. Please try again.', true); console.error(e); return; }
+      say(n, ''); $('mbody').value = '';
+      if ($('mthread').querySelector('.lead')) $('mthread').innerHTML = '';
+      addGBubble(m);
+    };
+    $('msend').addEventListener('click', send);
+    $('mbody').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+    $('mtpl').addEventListener('click', () => tplPanel(true));
+    $('gleave').addEventListener('click', () => pop('Leave "' + g.name + '"? You will stop getting its messages.', { ok: 'Leave', onYes: async () => {
+      await sb.from('chat_group_members').delete().eq('group_id', gid).eq('member_id', me.id);
+      location.hash = 'messenger/group';
+    } }));
+    $('mbody').focus();
+  }
+  function addGBubble(m) {
+    const t = $('mthread'); if (!t) return;
+    const d = document.createElement('div'); d.className = 'bub' + (m.sender_id === me.id ? ' mine' : '');
+    if (m.sender_id !== me.id) { const nm = document.createElement('span'); nm.className = 'gn'; nm.textContent = gNames[m.sender_id] || 'Member'; d.append(nm); }
+    d.append(m.body);
+    const ts = document.createElement('span'); ts.className = 't'; ts.textContent = mtime(m.created_at); d.append(ts);
+    t.append(d); t.scrollTop = t.scrollHeight;
   }
   async function openChat(other, conv) {
     const name = conv ? conv.username : 'Member';
@@ -909,6 +1208,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       <div class="mthread" id="mthread"><p class="lead">Loading…</p></div>
       <textarea id="mbody" rows="3" maxlength="2000" placeholder="Write a message…"></textarea>
       <div class="row-btns mtools"><button type="button" class="btn" id="msend">Send</button>
+        <button type="button" class="btn-out" id="mtpl">Templates</button>
         <label class="btn-out" style="cursor:pointer">Send a private photo<input type="file" id="mphoto" accept="image/*" hidden></label>
         <span class="lead" style="margin:0;font-size:12px">Private photos disappear 10 seconds after they're opened.</span></div>
       <p class="note" id="mnote2" role="status"></p>`;
@@ -932,6 +1232,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     };
     $('msend').addEventListener('click', send);
     $('mbody').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+    $('mtpl').addEventListener('click', () => tplPanel(true));
     $('mcallv').addEventListener('click', () => startCall(other, name, false));
     $('mcallc').addEventListener('click', () => startCall(other, name, true));
     $('mphoto').addEventListener('change', async e => {
@@ -1064,20 +1365,21 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
         }
         if (location.hash.startsWith('#messenger')) openMessengerList(); else refreshUnread();
       })
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'group_messages' }, async ({ new: m }) => {
+        if (m.sender_id === me.id) return;
+        if (groupWith === m.group_id && location.hash.startsWith('#messenger/g/')) {
+          if ($('mthread') && $('mthread').querySelector('.lead')) $('mthread').innerHTML = '';
+          addGBubble(m); await sb.rpc('mark_group_read', { g: m.group_id });
+        }
+        if (location.hash.startsWith('#messenger')) openMessengerList(); else refreshUnread();
+      })
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'call_signals', filter: 'recipient_id=eq.' + me.id }, ({ new: sg }) => onSignal(sg))
       .subscribe();
   }
   async function openMessengerList() {
     const convs = await refreshUnread();
     if (!$('mconv')) return;
-    $('mconv').querySelectorAll('a').forEach(a => {
-      const c = convs.find(x => a.getAttribute('href') === '#messenger/' + x.other_id);
-      if (!c) return;
-      a.querySelector('.ms').textContent = (c.last_mine ? 'You: ' : '') + (c.last_body || 'Photo');
-      const old = a.querySelector('.ct'); if (old) old.remove();
-      if (c.unread && c.other_id !== chatWith) a.insertAdjacentHTML('beforeend', `<span class="ct">${c.unread}</span>`);
-    });
-    if (convs.some(c => !$('mconv').querySelector(`a[href="#messenger/${c.other_id}"]`))) renderConvs(convs, chatWith);
+    renderConvs(convs);
   }
 
   // ---------- counts + notifications ----------
