@@ -943,7 +943,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   const SETTINGS = ['profile', 'edit', 'account', 'location', 'friends', 'likes', 'blocklist', 'notes', 'saved', 'privacy', 'notifications', 'services', 'bug', 'hide'];
   let lastList = '#search', feedOn = false;
   const show = () => {
-    const parts = (location.hash.slice(1) || (feedOn ? 'lounge' : 'home')).split('/');
+    const parts = (location.hash.slice(1) || (feedOn && mine && mine.completed && answered(mine) && okPhotos() >= 2 ? 'lounge' : 'home')).split('/');
     let [v, a, b] = parts;
     if (!mine || !mine.completed || !answered(mine) || okPhotos() < 2) { if (v !== 'settings' && !(v === 'lounge' && feedOn)) { location.hash = 'settings/edit'; return; } }
     if (v === 'settings' && !SETTINGS.includes(a)) { location.hash = 'settings/profile'; return; }
