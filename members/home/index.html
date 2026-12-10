@@ -337,6 +337,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 .ndrop .nh{padding:14px 18px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line)}
 .ndrop a{display:block;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px}
 .ndrop a:hover{background:rgba(217,183,122,.06)}
+.hdrop{width:260px;max-height:75vh}.hdrop a{padding:11px 18px}.hdrop a.all{color:var(--gold);font-size:13px;letter-spacing:.12em;text-transform:uppercase}.hdrop .ms{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ndrop .t{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px}
 .pop{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,6,17,.75)}
 .pop-in{max-width:400px;width:100%;background:var(--bg2);border:1.5px solid var(--gold);padding:30px 28px;text-align:center}
@@ -374,6 +375,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 </header>
 <div class="lg-bg" aria-hidden="true"></div>
 <div class="ndrop" id="ndrop" hidden role="region" aria-label="Notifications"></div>
+<nav class="ndrop hdrop" id="hdrop" hidden aria-label="Quick menu"></nav>
 
 <div class="shell">
   <!-- ===== Left: main menu ===== -->
@@ -1561,7 +1563,36 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const fresh = (fr || []).length + (vs || []).length;
     $('nbadge').textContent = fresh; $('nbadge').hidden = !fresh;
   }
+  // Hovering a top-bar tab shows what's inside it; every line can be picked
+  const hdrop = $('hdrop'); let hTab = null, hTimer = null;
+  const hItems = async t => {
+    const L = (h, txt, cls) => `<a href="${h}"${cls ? ` class="${cls}"` : ''}>${txt}</a>`;
+    if (t.id === 'nbtn') return '<div class="nh">Notifications</div>' + (notes.length ? notes.slice(0, 8).map(n => `<a href="${n.href}">${esc(n.txt)}<div class="t">${fdate(n.at)}</div></a>`).join('') : '<p class="lead" style="padding:0 18px 16px">Nothing new yet.</p>');
+    if (t.dataset.top === 'messenger') { const c = (lastConvs && lastConvs.length ? lastConvs : await refreshUnread()).slice(0, 5);
+      return '<div class="nh">Messenger</div>' + (c.length ? c.map(x => `<a href="#messenger/${x.other_id}">${esc(x.username || 'A member')}${x.unread ? ` <span class="badge" style="position:static;display:inline-block;margin-left:6px">${x.unread}</span>` : ''}<div class="ms">${esc(x.last_body || 'Photo')}</div></a>`).join('') : '<p class="lead" style="padding:0 18px 16px">No messages yet.</p>') + L('#messenger', 'All messages', 'all'); }
+    if (t.dataset.top === 'settings') return '<div class="nh">Settings</div>' + [...document.querySelectorAll('#slist a')].map(a => L(a.getAttribute('href'), esc(a.textContent))).join('');
+    if (t.dataset.top === 'home') return '<div class="nh">Main menu</div>' + [...document.querySelectorAll('#side > a')].filter(a => !a.hidden).map(a => L(a.getAttribute('href'), esc(a.firstChild.textContent.trim()))).join('');
+    if (t.id === 'avbtn') return '<div class="nh">' + esc((app && app.username) || 'Profile') + '</div>' + [['#settings/profile', 'My profile'], ['#settings/edit', 'Edit my profile'], ['#settings/profile/pictures', 'Pictures'], ['#settings/profile/videos', 'Videos'], ['#settings/profile/album', 'Private album'], ['#settings/profile/vals', 'Validations']].map(([h, x]) => L(h, x)).join('') + '<a href="#" data-out="1" class="all">Sign out</a>';
+    return '';
+  };
+  const hHide = () => { hTimer = setTimeout(() => { hdrop.hidden = true; hTab = null; }, 180); };
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('#topnav .tb').forEach(t => {
+      t.addEventListener('mouseenter', async () => {
+        clearTimeout(hTimer); hTab = t; $('ndrop').hidden = true;
+        const html = await hItems(t); if (hTab !== t) return;
+        hdrop.innerHTML = html; const b = t.getBoundingClientRect();
+        hdrop.style.right = 'auto'; hdrop.style.left = Math.max(10, Math.min(innerWidth - 270, b.left + b.width / 2 - 130)) + 'px'; hdrop.hidden = false;
+      });
+      t.addEventListener('mouseleave', hHide);
+    });
+    hdrop.addEventListener('mouseenter', () => clearTimeout(hTimer));
+    hdrop.addEventListener('mouseleave', hHide);
+  }
+  hdrop.addEventListener('click', async e => { const a = e.target.closest('a'); if (!a) return; hdrop.hidden = true; if (a.dataset.out) { e.preventDefault(); await sb.auth.signOut(); location.href = '../'; } });
+  addEventListener('hashchange', () => { hdrop.hidden = true; });
   $('nbtn').addEventListener('click', e => {
+    hdrop.hidden = true;
     e.stopPropagation();
     const d = $('ndrop'), open = d.hidden;
     d.innerHTML = '<div class="nh">Notifications</div>' + (notes.length
