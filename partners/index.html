@@ -57,7 +57,7 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
     <div class="perk"><b>For our members</b><span>A welcome drink for each of you</span></div>
     <dl><div><dt>Type</dt><dd>Off-premise club</dd></div><div><dt>Welcome</dt><dd>Couples, ladies, gentlemen</dd></div><div><dt>Open</dt><dd>Friday and Saturday, 9 PM to 2 AM</dd></div><div><dt>Cover</dt><dd>$60 a couple, $20 ladies</dd></div><div><dt>Dress</dt><dd>Black, or a little less</dd></div><div><dt>Inside</dt><dd>Dance floor, full bar, hot tub, late dinner</dd></div><div><dt>First time?</dt><dd>Ask for the 10 PM tour</dd></div><div><dt>Where</dt><dd>Houston, Texas</dd></div></dl>
     <div class="acts" aria-hidden="true"><span>2 upcoming events</span><span>Visit their site</span><span>Like</span><span class="go">Become a member</span></div>
-    <div class="likes" aria-hidden="true"><b>Liked by 24 members</b><div><i>V</i><i>S</i><i>L</i><i>M</i><i>R</i></div></div>
+    <div class="likes" aria-hidden="true"><b>Friends of Your Place</b><div><i>V</i><i>S</i><i>L</i><i>M</i><i>R</i></div></div>
   </div>
   <div class="box card">
     <form id="f-auth" novalidate>
@@ -205,7 +205,7 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
   const goodPh = () => ((p && p.photos) || []).filter(h => h.review !== 'flagged').length;
   function header() {
     const ck = (p && p.clicks) || {}, sent = (ck.join || 0) + (ck.site || 0);
-    $('pstats').hidden = !p || p.status !== 'approved'; $('pstats').textContent = `${sent} visit${sent === 1 ? '' : 's'} sent to you in the last 30 days. Liked by ${(p && p.likes) || 0}. Saved by ${(p && p.saves) || 0}.`;
+    $('pstats').hidden = !p || p.status !== 'approved'; $('pstats').textContent = `${sent} visit${sent === 1 ? '' : 's'} sent to you in the last 30 days. Friends: ${(p && p.likes) || 0}. Saved by ${(p && p.saves) || 0}.`;
     $('hname').textContent = p ? p.name : 'Tell us about your place';
     const free = p && p.free_until ? new Date(p.free_until + 'T12:00:00').toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) : '';
     $('hstat').textContent = !p ? 'A few details and we\'ll take a look.' : p.status === 'approved' ? 'Founding partner' + (free ? ' · free until ' + free : '') : p.status === 'pending' ? (goodPh() < 3 ? 'Almost there. Add at least 3 photos of your place.' : 'Thank you. We\'re looking over your page. Once we approve it, you can post events here.') : 'Your page isn\'t active. Please email support@theoutpostunlocked.com.';

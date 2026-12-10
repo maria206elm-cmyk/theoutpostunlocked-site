@@ -1739,7 +1739,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const draw = () => {
       $('ptf').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(!!b.dataset.on === ptSaved)));
       const l = list.filter(p => !ptSaved || p.saved);
-      $('ptlist').innerHTML = l.length ? '<div class="pt-grid">' + l.map(p => `<a class="pt-c" href="#partners/${p.id}"><div class="im"${bg(p.photos[0] && urls[p.photos[0].path])}></div><div class="tx"><h3>${esc(p.name)}</h3><div class="w">${esc(p.kind)} · ${esc(p.city)}, ${esc(p.state)}</div>${p.likes ? `<div class="d">${p.likes} ${p.likes === 1 ? 'member likes' : 'members like'} it here</div>` : ''}${p.perk ? `<div class="d">For our members: ${esc(p.perk)}</div>` : ''}</div></a>`).join('') + '</div>' : none('New places are on their way.');
+      $('ptlist').innerHTML = l.length ? '<div class="pt-grid">' + l.map(p => `<a class="pt-c" href="#partners/${p.id}"><div class="im"${bg(p.photos[0] && urls[p.photos[0].path])}></div><div class="tx"><h3>${esc(p.name)}</h3><div class="w">${esc(p.kind)} · ${esc(p.city)}, ${esc(p.state)}</div>${p.likes ? `<div class="d">${p.likes} friend${p.likes === 1 ? '' : 's'}</div>` : ''}${p.perk ? `<div class="d">For our members: ${esc(p.perk)}</div>` : ''}</div></a>`).join('') + '</div>' : none('New places are on their way.');
     };
     $('ptf').onclick = e => { const b = e.target.closest('button'); if (b) { ptSaved = !!b.dataset.on; draw(); } };
     draw();
@@ -1763,7 +1763,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       <div id="ptlikes"></div>
       <div id="ptevs"></div>`;
     const showLikes = async () => { const { data, error } = await sb.rpc('partner_likers', { p_id: p.id }); if (error) { console.error(error); return; } const ids = (data || []).map(x => x.id), c = await cards(ids), l = ids.filter(i => c[i]); if (!$('ptlikes') || location.hash !== '#partners/' + p.id) return;
-      $('ptlikes').innerHTML = l.length ? `<h2>Liked by</h2><div class="pt-lk">${l.map(i => `<a href="#m/${i}"><span class="ph">${c[i].cover ? `<img src="${esc(c[i].cover)}" alt="" loading="lazy">` : esc(c[i].username[0].toUpperCase())}</span><span>${esc(c[i].username)}</span></a>`).join('')}</div>` : ''; };
+      $('ptlikes').innerHTML = l.length ? `<h2>Friends of ${esc(p.name)}</h2><div class="pt-lk">${l.map(i => `<a href="#m/${i}"><span class="ph">${c[i].cover ? `<img src="${esc(c[i].cover)}" alt="" loading="lazy">` : esc(c[i].username[0].toUpperCase())}</span><span>${esc(c[i].username)}</span></a>`).join('')}</div>` : ''; };
     showLikes();
     const row = el.querySelector('.pt-row');
     if (row) {
