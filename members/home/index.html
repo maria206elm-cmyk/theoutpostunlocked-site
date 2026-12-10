@@ -1642,7 +1642,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const lo = nf ? 0 : (+$('fmin').value || 21), hi = nf ? 200 : (+$('fmax').value || 99);
     const list = (data || []).filter(p => !hide.has(p.id)).filter(p => { const a = ageOf(p.her); return !a || (a >= lo && a <= hi); });
     const cv = await cards(list.map(p => p.id));
-    out.innerHTML = list.map(p => (mode === 'new' ? ncard : mcard)(p, cv[p.id])).join('');
+    if (mode === 'online') { const mi = p => { const m = ((cv[p.id] || {}).st || {}).miles; return m == null ? 1e9 : m; }; list.sort((a, b) => mi(a) - mi(b)); }   // Online now: nearest first
+    out.innerHTML = list.map(p => (nf ? ncard : mcard)(p, cv[p.id])).join('');
     n.textContent = list.length ? '' : mode === 'online' ? 'No one else is online right now. Check back soon.' : mode === 'new' ? 'No new members yet. Check back soon.' : 'No members match yet. Try widening your search.';
   }
 
