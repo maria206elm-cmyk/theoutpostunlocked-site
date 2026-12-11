@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Work With Us | The Outpost Unlocked</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0f24;--bg2:#1c0918;--ink:#f4ece0;--gold:#d9b77a;--gs:rgba(217,183,122,.5);--muted:#e0ccd7}
+*{box-sizing:border-box;min-width:0;font-style:normal!important}[hidden]{display:none!important}
+html{background:var(--bg2)}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4a1c3f 0%,var(--bg) 45%,var(--bg2) 100%) fixed var(--bg2);color:var(--ink);font:300 18px/1.6 Montserrat,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}a{color:var(--gold)}
+.k{margin:0;text-align:center;font:400 16px 'Playfair Display',serif;letter-spacing:.3em;text-transform:uppercase}.k a{text-decoration:none}
+h1{font:400 clamp(36px,7vw,56px)/1.1 'Playfair Display',Georgia,serif;text-align:center;margin:22px 0 14px}h2{font:400 28px/1.25 'Playfair Display',serif;color:var(--gold);margin:44px 0 12px}h3{font:400 24px/1.25 'Playfair Display',serif;color:var(--gold);margin:0}
+.lead{text-align:center;max-width:580px;margin:0 auto;font-size:20px}.off{text-align:center;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:15px;margin:22px 0 0;font-weight:400}
+.gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:34px 0 0}.box{border:1px solid var(--gs);border-radius:14px;padding:20px;background:rgba(28,9,24,.45)}.gets p{margin:8px 0 0;font-size:16px}
+label{display:block;margin-top:18px;font-size:16px;font-weight:400;color:var(--gold)}
+input,select,textarea{display:block;width:100%;margin-top:6px;min-height:50px;padding:12px 14px;border:1px solid var(--gs);border-radius:10px;background:rgba(20,7,17,.6);color:var(--ink);font:400 17px Montserrat,sans-serif}textarea{min-height:110px;resize:vertical}select option{background:var(--bg)}
+input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.g2,.g3{display:grid;gap:0 14px;grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}}
+.btn,.out{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:var(--bg);font:500 16px Montserrat,sans-serif;cursor:pointer;text-decoration:none}.out{background:none;color:var(--gold);font-weight:400;min-height:42px;padding:0 18px;font-size:15px}
+.btn:disabled,.out:disabled{opacity:.55;cursor:wait}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.note{min-height:24px;margin:12px 0 0;font-size:16px;color:var(--muted)}.note.err{color:#f2b3b3}.sm{font-size:15px;color:var(--muted)}
+.tabs{display:flex;justify-content:center;gap:10px;margin:28px 0 0;flex-wrap:wrap}.tabs .on{background:var(--gold);color:var(--bg)}.center{text-align:center}.card{max-width:480px;margin:34px auto 0}
+.ev{margin-top:14px}.nums{display:flex;gap:26px;margin-top:12px;flex-wrap:wrap}.nums b{display:block;font:400 30px 'Playfair Display',serif;color:var(--gold)}.nums span{font-size:15px}.pill{display:inline-block;border:1px solid var(--gs);border-radius:99px;padding:3px 12px;font-size:14px;color:var(--gold)}.check{display:flex;gap:12px;align-items:flex-start;color:var(--ink);font-size:16px;font-weight:300}.check input{width:22px;min-height:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#d9b77a}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.chips label{margin:0;position:relative}.chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--gs);border-radius:99px;color:var(--ink);font-size:16px;font-weight:300;cursor:pointer}.chips input:checked+span{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:400}.chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}.lg{margin:18px 0 0;font-size:16px;color:var(--gold);font-weight:400}.sec{border-top:1px solid var(--gs);margin-top:30px;padding-top:24px}
+.phs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:16px}.phs img{width:100%;height:140px;object-fit:cover;border-radius:10px;border:1px solid var(--gs);display:block;background:#140611}.phs .row{margin-top:8px;gap:6px}.phs .out{min-height:40px;padding:0 13px;font-size:14px}.phs p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.ex{margin:18px 0 44px;border:1px solid var(--gs);border-radius:18px;padding:24px;background:radial-gradient(ellipse at 50% -5%,#4a1c3f,var(--bg) 55%,var(--bg2));font-size:17px}.ex .h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.ex .h h3{font-size:clamp(34px,6vw,46px);color:var(--ink);margin-right:auto}.ex .pill{font-size:15px;border-color:var(--gold)}.ex .a{margin:6px 0 16px;color:var(--muted)}
+.ex .top{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:150px 150px;gap:10px}.ex .ph{border:1px solid rgba(217,183,122,.4);border-radius:14px;background:#140611 center/cover}.ex .top .ph:first-child{grid-row:span 2}.ex .car{position:relative;margin-top:10px}.ex .roll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ex .roll::-webkit-scrollbar{display:none}.ex .roll .ph{flex:0 0 min(210px,60vw);height:150px;scroll-snap-align:start}
+.ex .ar{position:absolute;top:52px;width:46px;height:46px;border:0;border-radius:50%;background:var(--gold);color:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0}.ex .ar.l{left:-12px}.ex .ar.r{right:-12px}
+.ex .perk{display:flex;flex-wrap:wrap;gap:4px 18px;border:1px solid var(--gold);border-radius:14px;padding:13px 18px;margin-top:18px;background:rgba(217,183,122,.12)}.ex .perk b,.ex dt{color:var(--gold);font-weight:400}.ex dl{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:18px 0 0;border-top:1px solid rgba(217,183,122,.4)}.ex dl div{padding:11px 0;border-bottom:1px solid rgba(217,183,122,.28)}.ex dt{font-size:15px}.ex dd{margin:0}.ex .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ex .acts span{border:1px solid var(--gold);border-radius:99px;padding:9px 18px;color:var(--gold);font-size:16px}.ex .acts .go{background:var(--gold);color:var(--bg);margin-left:auto;font-weight:400}
+.ex .likes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(217,183,122,.4)}.ex .likes b{color:var(--gold);font-weight:400}.ex .likes div{display:flex;gap:8px}.ex .likes i{width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);background:linear-gradient(140deg,#6b2b52,#2a0f24);font:400 19px 'Playfair Display',serif}
+@media(max-width:560px){.ex{padding:18px}.ex .top{grid-template-columns:1fr 1fr;grid-template-rows:190px 110px}.ex .top .ph:first-child{grid-row:auto;grid-column:span 2}.ex dl{grid-template-columns:1fr}.ex .acts .go{margin:0;width:100%;text-align:center}}
+/* Hotel feel: square corners, a thin gold double frame, thin spaced capitals. Red from the key tag. */
+:root{--key:#7A1414}
+.offer{text-align:center;margin:30px auto 0}.seal{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:140px;height:140px;border-radius:50%;background:var(--key);border:1px solid var(--gold);box-shadow:inset 0 0 0 5px var(--key),inset 0 0 0 6px var(--gold),0 6px 18px rgba(0,0,0,.35);color:var(--gold)}.seal b{font:400 34px/1 'Playfair Display',Georgia,serif}.seal span{font:400 12px/1.35 Montserrat,sans-serif;letter-spacing:.18em;margin-top:6px}
+.bighead{font:400 clamp(28px,5vw,40px)/1.15 'Playfair Display',Georgia,serif;color:var(--gold);margin:18px 0 14px}.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px}.tags span{padding:8px 16px;background:var(--key);border:1px solid var(--gold);box-shadow:inset 0 0 0 2px var(--key),inset 0 0 0 3px rgba(217,183,122,.6);font:300 12px Montserrat,sans-serif;letter-spacing:.24em;color:var(--gold)}
+.off{margin:0;line-height:1.75}.gold{color:var(--gold)}.blue{color:#3BA3F5}
+.price{max-width:720px;margin:40px auto 0;text-align:center}.price h2{margin:0 0 12px}.price p{margin:0 0 12px}.cap{font:300 15px Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:22px 0 12px}.cap span{color:var(--ink)}
+.hgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(max-width:560px){.hgrid{grid-template-columns:1fr}}
+.hbox{padding:24px 18px;border:1px solid var(--gold);box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px rgba(217,183,122,.35);text-align:center}.hbox h3{font:300 13px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}.hbox p{margin:0;font-size:16px}
+.sub{text-align:center;margin:-4px 0 0;color:var(--muted)}
+.btn.hotel{width:100%;border-radius:0;background:transparent;color:var(--gold);border:1px solid var(--gold);box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px rgba(217,183,122,.35);min-height:54px;font:300 13px Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;transition:background .3s,color .3s}.btn.hotel:hover{background:var(--gold);color:var(--bg)}
+.ex .kw{margin-top:18px;padding-top:16px;border-top:1px solid rgba(217,183,122,.4)}.ex .kw b{color:var(--gold);font-weight:400;font-size:20px}.ex .kw div{padding:10px 0;border-bottom:1px solid rgba(217,183,122,.22)}.ex .kw p{margin:0 0 4px}.ex .kw small{font-size:14px;color:var(--muted)}.ex .kw .more{display:inline-block;margin-top:10px;color:var(--gold);font-size:15px}
+.hrs{margin-top:8px;border:1px solid var(--gs);border-radius:10px;padding:4px 14px}.hrs .d{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-top:1px solid rgba(217,183,122,.18)}.hrs .d:first-child{border-top:0}.hrs .d>b{width:104px;font-weight:400}
+.hrs .cl{display:inline-flex;gap:6px;align-items:center;margin:0;font-size:15px;color:var(--ink);font-weight:300}.hrs .cl input{width:18px;min-height:18px;height:18px;margin:0;accent-color:#d9b77a}.hrs .sl{display:inline-flex;align-items:center;gap:6px;font-size:15px}.hrs input[type=time]{display:inline-block;width:auto;min-height:40px;margin:0;padding:6px 8px;font-size:15px}
+.hrs .add,.hrs .rm{background:none;border:0;color:var(--gold);font:300 14px Montserrat,sans-serif;cursor:pointer;text-decoration:underline;padding:4px}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}.ins div{padding:16px;border:1px solid var(--gold);box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px rgba(217,183,122,.3)}.ins b{display:block;font:400 34px/1.1 'Playfair Display',serif;color:var(--gold)}.ins span{font-size:15px}.ins small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.per{display:flex;justify-content:center;gap:8px;margin-top:14px}.per button{min-height:38px;font-size:14px}
+.link{background:none;border:0;color:var(--gold);font:inherit;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:10px 0}footer{margin-top:60px;border-top:1px solid var(--gs);padding-top:18px;text-align:center;font-size:15px}footer a{margin:0 10px}
+
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}@media(max-width:560px){.doors{grid-template-columns:1fr}}
+a.hbox{display:block;text-decoration:none;color:var(--ink)}a.hbox:hover{background:rgba(217,183,122,.08)}.hbox .go{display:inline-block;margin-top:12px;color:var(--gold);font:300 12px Montserrat,sans-serif;letter-spacing:.24em}
+#done{text-align:center}
+</style>
+</head>
+<body><main>
+<p class="k"><a href="/">The Outpost Unlocked</a></p>
+<h1>Work with us.</h1>
+<p class="lead">Help us build the most trusted community in the lifestyle, and grow with&nbsp;us.</p>
+
+<div class="doors">
+  <a class="hbox" href="/partners/"><h3>For businesses</h3><p>Clubs, resorts, hotels, dining, travel and more. Free advertising for 6 months.</p><span class="go">BECOME A PARTNER</span></a>
+  <a class="hbox" href="#apply"><h3>Creators &amp; Ambassadors</h3><p>Bring couples and singles to The Outpost, and share in its success.</p><span class="go">APPLY BELOW</span></a>
+</div>
+
+<section class="price">
+  <h2>Two ways to join us</h2>
+  <div class="hgrid">
+    <div class="hbox"><h3>Creators</h3><p>Lifestyle influencers on Instagram, TikTok, X, YouTube, Reddit and beyond who share The Outpost with their audience.</p></div>
+    <div class="hbox"><h3>Ambassadors</h3><p>Verified Outpost members who welcome newcomers and host in their city.</p></div>
+  </div>
+  <p class="cap" style="margin-top:28px"><span>What you</span> get</p>
+  <div class="hgrid">
+    <div class="hbox"><h3>Your own link</h3><p>A tracked link and promo code, so every member you bring is credited to you.</p></div>
+    <div class="hbox"><h3>A share of the success</h3><p>Terms are shared personally once we approve you.</p></div>
+  </div>
+</section>
+
+<div class="box card" id="apply" style="max-width:620px;border-radius:0;border-color:var(--gold)">
+  <form id="f" novalidate>
+    <h3>Apply</h3>
+    <div role="group" aria-labelledby="lrole"><p class="lg" id="lrole">I'm applying as</p><div class="chips"><label><input type="checkbox" name="roles" value="Creator"><span>Creator</span></label><label><input type="checkbox" name="roles" value="Ambassador"><span>Ambassador</span></label></div><p class="sm" style="margin:6px 0 0">Choose both if both fit.</p></div>
+    <div class="g2"><div><label for="nm">Name</label><input id="nm" maxlength="80" autocomplete="name"></div><div><label for="em">Email</label><input id="em" type="email" maxlength="160" autocomplete="email"></div></div>
+    <label for="ph">Phone (optional)</label><input id="ph" type="tel" maxlength="25" autocomplete="tel">
+    <div class="g2"><div><label for="ct">City</label><input id="ct" maxlength="60"></div><div><label for="st">State or country</label><input id="st" maxlength="40"></div></div>
+    <div id="cw" hidden>
+      <div role="group" aria-labelledby="lpl"><p class="lg" id="lpl">Where you post</p><div class="chips"><label><input type="checkbox" name="platforms" value="Instagram"><span>Instagram</span></label><label><input type="checkbox" name="platforms" value="TikTok"><span>TikTok</span></label><label><input type="checkbox" name="platforms" value="X"><span>X</span></label><label><input type="checkbox" name="platforms" value="YouTube"><span>YouTube</span></label><label><input type="checkbox" name="platforms" value="Reddit"><span>Reddit</span></label><label><input type="checkbox" name="platforms" value="OnlyFans"><span>OnlyFans</span></label><label><input type="checkbox" name="platforms" value="Fansly"><span>Fansly</span></label><label><input type="checkbox" name="platforms" value="Blog or website"><span>Blog or website</span></label><label><input type="checkbox" name="platforms" value="Other"><span>Other</span></label></div></div>
+      <label for="lk">Links to your profiles</label><textarea id="lk" maxlength="1000" style="min-height:80px" placeholder="One link per line"></textarea>
+      <label for="au">Audience size</label><select id="au"><option value="">Choose one</option><option>Under 1,000</option><option>1,000 to 5,000</option><option>5,000 to 25,000</option><option>25,000 to 100,000</option><option>Over 100,000</option></select>
+    </div>
+    <div id="aw" hidden>
+      <label for="un">Your Outpost username</label><input id="un" maxlength="40" autocomplete="off">
+      <p class="sm" style="margin:6px 0 0">Ambassadors must be verified Outpost members.</p>
+      <div class="g2"><div><label for="cp">You are</label><select id="cp"><option value="">Choose one</option><option>Couple</option><option>Single woman</option><option>Single man</option></select></div><div><label for="hs">Would you host events?</label><select id="hs"><option value="">Choose one</option><option>Yes</option><option>Maybe</option><option>No</option></select></div></div>
+    </div>
+    <label for="wy">Why you'd be a great fit</label><textarea id="wy" maxlength="1000" placeholder="Tell us about you and your audience or community."></textarea>
+    <label class="check" style="margin-top:18px"><input type="checkbox" id="ag"><span>I'm 21 or older, and I agree to the <a href="/terms/" target="_blank">Terms</a> and <a href="/privacy/" target="_blank">Privacy Policy</a>.</span></label>
+    <div class="row"><button class="btn hotel" id="go" type="submit">Send my application</button></div>
+    <p class="note" id="n" role="status"></p>
+  </form>
+  <div id="done" hidden><h3>Thank you.</h3><p>We review every application personally and will be in touch by email.</p></div>
+</div>
+<footer><a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a> <a href="/safety/">Safety</a></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const sb = supabase.createClient('https://vrecuusytqnomclezbeo.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZyZWN1dXN5dHFub21jbGV6YmVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzODgyMjgsImV4cCI6MjExMTk2NDIyOH0.Adldn1Q5BLm4CfD4O4aC6dWFTaCbi5K2zhYwdPOD5mM', { auth: { persistSession: false } });
+  const $ = i => document.getElementById(i), v = i => $(i).value.trim(), picks = n => [...document.querySelectorAll(`[name=${n}]`)].filter(x => x.checked).map(x => x.value);
+  const say = (t, e) => { $('n').textContent = t; $('n').classList.toggle('err', !!e); };
+  const fit = () => { const r = picks('roles'); $('cw').hidden = !r.includes('Creator'); $('aw').hidden = !r.includes('Ambassador'); };
+  document.querySelectorAll('[name=roles]').forEach(x => x.addEventListener('change', fit));
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault(); const r = picks('roles');
+    if (!r.length) return say('Please choose Creator, Ambassador or both.', true);
+    for (const [i, n, m] of [['nm', 2, 'Please add your name.'], ['ct', 2, 'Please add your city.'], ['st', 2, 'Please add your state or country.']]) if (v(i).length < n) { $(i).focus(); return say(m, true); }
+    if (!/^\S+@\S+\.\S+$/.test(v('em'))) { $('em').focus(); return say('Please check your email.', true); }
+    if (r.includes('Creator') && (!picks('platforms').length || v('lk').length < 5 || !v('au'))) return say('Please add where you post, your links and your audience size.', true);
+    if (r.includes('Ambassador') && (!v('un') || !v('cp') || !v('hs'))) return say('Please add your Outpost username and the two ambassador answers.', true);
+    if (v('wy').length < 20) { $('wy').focus(); return say('Please tell us a little more about why you\'d be a great fit.', true); }
+    if (!$('ag').checked) return say('Please tick the box to agree.', true);
+    $('go').disabled = true; say('Sending…');
+    const p = { roles: r, name: v('nm'), email: v('em'), phone: v('ph'), city: v('ct'), state: v('st'), why: v('wy') };
+    if (r.includes('Creator')) Object.assign(p, { platforms: picks('platforms'), links: v('lk'), audience: v('au') });
+    if (r.includes('Ambassador')) Object.assign(p, { username: v('un'), as_couple: v('cp'), host: v('hs') });
+    const { data, error } = await sb.rpc('work_apply', { p }); $('go').disabled = false;
+    if (error) { console.error(error); return say(/busy/.test(error.message) ? 'We\'re receiving many applications. Please try again in an hour.' : 'Something went wrong. Please try again.', true); }
+    if (data === 'not_member') { $('un').focus(); return say('We couldn\'t find an approved member with that username. Ambassadors must be verified members first.', true); }
+    $('f').hidden = true; $('done').hidden = false; if (data === 'already') $('done').querySelector('p').textContent = 'You already have an application with us. We\'ll be in touch by email.';
+  });
+})();
+</script>
+</body>
+</html>

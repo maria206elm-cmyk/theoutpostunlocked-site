@@ -88,6 +88,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       <button class="tab" data-s="mvideos">Videos to review</button>
       <button class="tab" data-s="feed">Feed to review</button>
       <button class="tab" data-s="partners">Partners</button>
+      <button class="tab" data-s="work">Creators &amp; Ambassadors</button>
       <button class="tab" data-s="events">Events</button>
       <button class="tab" data-s="musthaves">Must-Haves</button>
     </div>
@@ -196,6 +197,29 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
   }
 
   // Clubs, resorts and hosts
+  // Creators and ambassadors who applied on /work-with-us/
+  async function loadWork() {
+    const { data, error } = await sb.rpc('work_admin_list');
+    if (error) { $('dn').textContent = 'Could not load applications.'; console.error(error); return; }
+    const w = data.filter(a => a.status === 'pending').length;
+    $('dn').textContent = data.length ? data.length + ' application' + (data.length === 1 ? '' : 's') + (w ? ' · ' + w + ' waiting for you' : '') : 'No applications yet.';
+    const PS = { pending: 'Waiting for you', approved: 'Approved', declined: 'Declined' };
+    for (const a of data) {
+      const el = document.createElement('article'); el.className = 'card';
+      const links = (a.links || '').split(/\s+/).filter(x => /^https?:\/\//i.test(x));
+      el.innerHTML = `<div><span class="pill">${PS[a.status]}</span> <span class="pill">${esc(a.roles.join(' + '))}</span></div><h2 class="name" style="margin-top:12px">${esc(a.name)}</h2>
+        <p>${esc(a.city)}, ${esc(a.state)} · ${esc(a.email)}${a.phone ? ' · ' + esc(a.phone) : ''}</p>
+        ${a.roles.includes('Creator') ? `<p>Posts on: ${esc(a.platforms.join(', '))} · Audience: ${esc(a.audience || '')}</p>${links.map(l => `<p><a href="${esc(l)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a></p>`).join('')}${a.links && !links.length ? `<p>${esc(a.links)}</p>` : ''}` : ''}
+        ${a.roles.includes('Ambassador') ? `<p>Member: ${a.member_id ? `<a href="/members/home/#m/${esc(a.member_id)}" target="_blank">${esc(a.username)}</a>` : esc(a.username || '')} · ${esc(a.as_couple || '')} · Would host: ${esc(a.host || '')}</p>` : ''}
+        <p style="white-space:pre-wrap">${esc(a.why)}</p><p class="note">Applied ${new Date(a.created_at).toLocaleDateString()}</p>
+        ${btnRow(a.status === 'pending' ? '<button class="btn-out" type="button" data-ws="approved">Approve</button><button class="btn-out" type="button" data-ws="declined">Decline</button>' : '<button class="btn-out" type="button" data-ws="pending">Move back to waiting</button>')}<p class="note"></p>`;
+      el.querySelectorAll('[data-ws]').forEach(b => b.addEventListener('click', async () => { el.querySelectorAll('button').forEach(x => x.disabled = true);
+        const { error: er } = await sb.rpc('work_set_status', { p_id: a.id, p_status: b.dataset.ws });
+        if (er) { console.error(er); el.querySelectorAll('button').forEach(x => x.disabled = false); return; }
+        el.querySelector('.note:last-child').textContent = b.dataset.ws === 'approved' ? 'Approved. Email them the terms.' : b.dataset.ws === 'declined' ? 'Declined.' : 'Moved back to waiting.'; }));
+      $('list').append(el);
+    }
+  }
   async function loadPartners() {
     const { data, error } = await sb.rpc('partner_admin_list');
     if (error) { $('dn').textContent = 'Could not load partners.'; console.error(error); return; }
@@ -420,6 +444,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     if (filter === 'events') return loadEvents();
     if (filter === 'feed') return loadFeedReview();
     if (filter === 'partners') return loadPartners();
+    if (filter === 'work') return loadWork();
     if (filter === 'musthaves') return loadMustHaves();
     let q = sb.from('applications').select('*').order('created_at', { ascending: true });
     if (filter === 'auto') q = q.eq('status', 'approved').eq('auto_approved', true);
