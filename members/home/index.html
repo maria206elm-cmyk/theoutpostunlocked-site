@@ -551,10 +551,12 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
                 <div><label for="fshow">Show</label><select id="fshow"><option value="">Women &amp; couples</option><option value="women">Women</option><option value="couples">Couples</option></select></div>
         <div><label for="fcountry">State</label><input id="fcountry" placeholder="Any"></div>
         <div id="fzipwrap"><label for="fzip">Zip code</label><input id="fzip" placeholder="Any" inputmode="numeric" maxlength="5"></div>
+        <div id="fdistwrap"><label for="fdist">Distance</label><select id="fdist"><option value="">Any distance</option><option value="25">Within 25 miles</option><option value="50">Within 50 miles</option><option value="100">Within 100 miles</option><option value="250">Within 250 miles</option></select></div>
+        <div id="flookwrap"><label for="flook">Looking for</label><select id="flook"><option value="">Anything</option></select></div>
         <div class="grid2" style="gap:0 10px"><div><label for="fmin">Age from</label><input id="fmin" type="number" min="21" max="99" value="21"></div><div><label for="fmax">To</label><input id="fmax" type="number" min="21" max="99" value="80"></div></div>
         <div class="fhelp">
-          <div><label class="chip" title="Only shows members looking for your type"><input type="checkbox" id="fme" checked><span id="fmelbl">Into us</span></label><p class="note" id="fmehelp">Mutual matches only</p></div>
-          <div><label class="chip"><input type="checkbox" id="fdisc"><span>Hide Discreet profiles</span></label><p class="note">Hides members who pay to keep blurred photos.</p></div>
+          <div><label class="chip" title="Only shows members looking for your type"><input type="checkbox" id="fme" checked><span id="fmelbl">Into us</span></label><p class="note" id="fmehelp">Only members looking for someone like you.</p></div>
+          <div><label class="chip"><input type="checkbox" id="fdisc"><span>Hide Discreet profiles</span></label><p class="note">Hides members with blurred profile images.</p></div>
         </div>
       </div>
       <div class="results" id="results"></div>
@@ -902,6 +904,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   ];
   const CONN = [['dinner', 'Dinner & drinks'], ['casual', 'Casual'], ['ongoing', 'Ongoing'], ['longterm', 'Long-term connection'], ['friendship', 'Friendship'], ['travel', 'Travel'], ['adventure', 'Adventure'], ['curious', 'Curious']];
   const CONNL = Object.fromEntries(CONN);
+  $('flook').insertAdjacentHTML('beforeend', CONN.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join(''));
   const PLAY = [['soft', 'Soft swap'], ['full', 'Full swap'], ['same', 'Same room'], ['separate', 'Separate room'], ['anyplay', "We'll cross that bridge when we get there"]];
   const PLAYL = Object.fromEntries(PLAY);
   const HOST = [['host', 'We can host'], ['travel', 'We travel'], ['hotel', 'Room key required']];
@@ -1044,7 +1047,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     mine = p; if (st) settings = st;
     setAvatar();
     { const cpl = mine ? mine.is_couple : app && app.is_couple; $('fmelbl').textContent = cpl ? 'Into us' : 'Into me';
-      $('fmehelp').textContent = 'Mutual matches only'; }
+      $('fmehelp').textContent = 'Only members looking for someone like you.'; }
     $('topnav').hidden = false; $('side').hidden = false;
     buildForm();
     await loadMyPhotos();
@@ -1651,11 +1654,11 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 
   // ---------- browse / new / search ----------
   let timer, mode = 'browse';
-  ['fzip', 'fshow', 'fcountry', 'fmin', 'fmax', 'fme', 'fdisc'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(browse, 350); }));
+  ['fzip', 'fshow', 'fcountry', 'fmin', 'fmax', 'fme', 'fdisc', 'fdist', 'flook'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(browse, 350); }));
   function openBrowse(v) {
     mode = v;
     $('btitle').textContent = v === 'new' ? 'New members' : v === 'search' ? 'Search' : v === 'online' ? 'Online now' : 'Browse';
-    $('fzipwrap').hidden = v !== 'search';
+    $('fzipwrap').hidden = v !== 'search'; $('fdistwrap').hidden = $('flookwrap').hidden = v !== 'search';
     $('filters').hidden = v === 'new' || v === 'online';
     $('blead').hidden = v !== 'new';
     browse();
@@ -1663,7 +1666,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   async function browse() {
     const out = $('results'), n = $('bnote');
     n.textContent = 'Loading…';
-    let q = sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for,discreet').eq('completed', true).neq('id', me.id)
+    let q = sb.from('profiles').select('id,username,is_couple,city,country,her,him,looking_for,connection,discreet').eq('completed', true).neq('id', me.id)
     q = mode === 'new' ? q.order('created_at', { ascending: false }).limit(1000)   // New members: everyone, newest first
       : q.order('discreet', { ascending: true }).order('updated_at', { ascending: false }).limit(120);
     const nf = mode === 'new' || mode === 'online';   // New members / Online now: no filters
@@ -1679,8 +1682,10 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (error) { n.textContent = 'Could not load members.'; console.error(error); return; }
     const hide = new Set((dis || []).map(x => x.liked_id));
     const lo = nf ? 0 : (+$('fmin').value || 21), hi = nf ? 200 : (+$('fmax').value || 99);
-    const list = (data || []).filter(p => !hide.has(p.id)).filter(p => { const a = ageOf(p.her); return !a || (a >= lo && a <= hi); });
+    const look = mode === 'search' ? $('flook').value : '';
+    let list = (data || []).filter(p => !hide.has(p.id)).filter(p => { const a = ageOf(p.her); return !a || (a >= lo && a <= hi); }).filter(p => !look || (p.connection || []).includes(look));
     const cv = await cards(list.map(p => p.id));
+    const far = mode === 'search' ? +$('fdist').value : 0; if (far) list = list.filter(p => { const m = ((cv[p.id] || {}).st || {}).miles; return m != null && m <= far; });
     if (mode === 'online') { const mi = p => { const m = ((cv[p.id] || {}).st || {}).miles; return m == null ? 1e9 : m; }; list.sort((a, b) => mi(a) - mi(b)); }   // Online now: nearest first
     out.innerHTML = list.map(p => (nf ? ncard : mcard)(p, cv[p.id])).join('');
     n.textContent = list.length ? '' : mode === 'online' ? 'No one else is online right now. Check back soon.' : mode === 'new' ? 'No new members yet. Check back soon.' : 'No members match yet. Try widening your search.';
