@@ -45,7 +45,7 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
 .off{margin:0;line-height:1.75}.gold{color:var(--gold)}.blue{color:#3BA3F5}
 .price{max-width:720px;margin:40px auto 0;text-align:center}.price h2{margin:0 0 12px}.price p{margin:0 0 12px}.cap{font:300 15px Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:22px 0 12px}.cap span{color:var(--ink)}
 .hgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(max-width:560px){.hgrid{grid-template-columns:1fr}}
-.hbox{padding:24px 18px;border:1px solid var(--gold);box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px rgba(217,183,122,.35);text-align:center}.hbox h3{font:300 13px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}.hbox p{margin:0;font-size:16px}
+.hbox{padding:24px 18px;border:1px solid var(--gold);box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px #B02A2A;text-align:center}.hbox h3{font:400 15px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}.hbox p{margin:0;font-size:18px;font-weight:400;color:#fff}
 .sub{text-align:center;margin:-4px 0 0;color:var(--muted)}
 .btn.hotel{width:100%;border-radius:0;background:transparent;color:var(--gold);border:1px solid var(--gold);box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px rgba(217,183,122,.35);min-height:54px;font:300 13px Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;transition:background .3s,color .3s}.btn.hotel:hover{background:var(--gold);color:var(--bg)}
 .ex .kw{margin-top:18px;padding-top:16px;border-top:1px solid rgba(217,183,122,.4)}.ex .kw b{color:var(--gold);font-weight:400;font-size:20px}.ex .kw div{padding:10px 0;border-bottom:1px solid rgba(217,183,122,.22)}.ex .kw p{margin:0 0 4px}.ex .kw small{font-size:14px;color:var(--muted)}.ex .kw .more{display:inline-block;margin-top:10px;color:var(--gold);font-size:15px}
@@ -79,7 +79,7 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
       <div class="hbox"><h3>A Founding Partner badge</h3><p>So members know you were here first.</p></div>
       <div class="hbox"><h3>Your events</h3><p>Post anytime and see who&rsquo;s going.</p></div>
       <div class="hbox"><h3>A treat for our members</h3><p>Every claim is counted, so you see what works.</p></div>
-      <div class="hbox"><h3>Kind words</h3><p>Reviews from verified members, approved before they post.</p></div>
+      <div class="hbox"><h3>Reviews</h3><p>From verified members, approved before they post.</p></div>
       <div class="hbox"><h3>Your insights</h3><p>Views, clicks, saves and treat claims, all in one place.</p></div>
     </div>
   </section>
@@ -94,10 +94,10 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
     <dl><div><dt>Type</dt><dd>Off-premise club</dd></div><div><dt>Open</dt><dd>Thursday, 6 PM to midnight<br>Friday and Saturday, 9 PM to 2 AM</dd></div><div><dt>Dress</dt><dd>Black, or a little less</dd></div><div><dt>Inside</dt><dd>Dance floor, full bar, hot tub, dining</dd></div><div><dt>First time?</dt><dd>Ask for the 10 PM tour</dd></div><div><dt>Where</dt><dd>Houston, Texas</dd></div></dl>
     <div class="acts" aria-hidden="true"><span>2 upcoming events</span><span>Visit their site</span><span>Like</span><span>Claim your treat</span><span class="go">Become a member</span></div>
     <div class="likes" aria-hidden="true"><b>Friends of Your Business</b><div><i>V</i><i>S</i><i>L</i><i>M</i><i>R</i></div></div>
-    <div class="kw" aria-hidden="true"><b>Kind words</b> <small>&middot; 9 reviews</small>
+    <div class="kw" aria-hidden="true"><b>Reviews</b> <small>&middot; 9</small>
       <div><p>Gorgeous room, friendly staff. We will be back.</p><small>V&amp;S &middot; Houston &middot; November</small></div>
       <div><p>Perfect first night out for us. The tour made us feel at ease.</p><small>M&amp;R &middot; The Woodlands &middot; October</small></div>
-      <span class="more">See all 9 &middot; Write a kind word</span></div>
+      <span class="more">See all 9 &middot; Write a review</span></div>
   </div>
   <div class="box card">
     <form id="f-auth" novalidate>
@@ -345,8 +345,8 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
     const box = (num, label, note) => `<div><b>${num}</b><span>${label}</span>${note ? `<small>${note}</small>` : ''}</div>`;
     $('insg').innerHTML = box(n(c.view), 'Looked at your page', ch === null ? '' : (ch >= 0 ? '+' : '') + ch + '% vs the ' + days + ' days before') + box(n(c.site), 'Clicked your website') + (p && p.join_url ? box(n(c.join), 'Clicked your membership page') : '')
       + (p && p.perk ? box(n(c.treat), 'Claimed your treat', 'Codes shown at your door') : '') + box(n(d.likes), 'Friends of your place', 'Members who liked you') + box(n(d.saves), 'Saved your place')
-      + box(go, 'Going or interested', 'Across your upcoming events') + box(n(d.reviews), 'Kind words', 'Reviews from members');
-    $('inskw').innerHTML = (d.latest || []).length ? '<h2>Latest kind words</h2>' + d.latest.map(r => `<p style="margin:0 0 12px">&ldquo;${esc(r.body)}&rdquo;</p>`).join('') : '';
+      + box(go, 'Going or interested', 'Across your upcoming events') + box(n(d.reviews), 'Reviews', 'From verified members');
+    $('inskw').innerHTML = (d.latest || []).length ? '<h2>Reviews, newest first</h2>' + d.latest.map(r => `<p style="margin:0 0 12px">&ldquo;${esc(r.body)}&rdquo;</p>`).join('') : '';
   }
   $('per').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; days = +b.dataset.d; $('per').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); loadIns(); });
 
