@@ -87,6 +87,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       <button class="tab" data-s="mphotos">Photos to review</button>
       <button class="tab" data-s="mvideos">Videos to review</button>
       <button class="tab" data-s="feed">Feed to review</button>
+      <button class="tab" data-s="stats">Stats</button>
       <button class="tab" data-s="partners">Partners</button>
       <button class="tab" data-s="work">Creators &amp; Ambassadors</button>
       <button class="tab" data-s="events">Events</button>
@@ -197,6 +198,27 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
   }
 
   // Clubs, resorts and hosts
+  // Stats: totals for the period, then partners and referrers ranked from most to least
+  let statDays = 30;
+  async function loadStats() {
+    const { data: d, error } = await sb.rpc('admin_stats', { p_days: statDays });
+    if (error || !d) { $('dn').textContent = 'Could not load stats.'; console.error(error); return; }
+    $('dn').textContent = 'Last ' + d.days + ' days';
+    const c = d.clicks || {}, n = x => Number(x || 0);
+    const tile = (num, label, note) => `<div style="padding:14px 16px;border:1px solid rgba(217,183,122,.5)"><div style="font:400 30px 'Playfair Display',serif;color:var(--gold)">${num}</div><div>${label}</div>${note ? `<div class="note" style="margin:2px 0 0">${note}</div>` : ''}</div>`;
+    const grid = h => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:12px">${h}</div>`;
+    const th = 'style="text-align:left;padding:8px 10px;border-bottom:1px solid rgba(217,183,122,.5);color:var(--gold);font-weight:400"', td = 'style="padding:8px 10px;border-bottom:1px solid rgba(217,183,122,.2)"';
+    const table = (head, rows) => rows.length ? `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:10px"><tr>${head.map(h => `<th ${th}>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(x => `<td ${td}>${x}</td>`).join('')}</tr>`).join('')}</table></div>` : '<p class="note">Nothing yet for this period.</p>';
+    const el = document.createElement('article'); el.className = 'card';
+    el.innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap">${[7, 30, 90].map(x => `<button class="btn-out" type="button" data-sd="${x}"${x === statDays ? ' style="background:var(--gold);color:#2a0f24"' : ''}>${x} days</button>`).join('')}</div>
+      <h2 class="name" style="margin-top:20px">Members</h2>${grid(tile(n(d.members.applied), 'Applied') + tile(n(d.members.approved), 'Approved') + tile(n(d.members.referred), 'Came from a referral') + tile(n(d.members.total_approved), 'Approved members, all time'))}
+      <h2 class="name" style="margin-top:24px">Partners</h2>${grid(tile(n(d.partners.approved), 'Live partners', n(d.partners.waiting) ? n(d.partners.waiting) + ' waiting for you' : '') + tile(n(c.view), 'Partner page views') + tile(n(c.site) + n(c.join), 'Visits sent to partners') + tile(n(c.treat), 'Treats claimed') + tile(n(d.likes), 'Partner likes') + tile(n(d.reviews.written), 'Reviews written', n(d.reviews.waiting) ? n(d.reviews.waiting) + ' waiting for you' : ''))}
+      <h2 class="name" style="margin-top:24px">Creators &amp; Ambassadors</h2>${grid(tile(n(d.work.applied), 'Applied', n(d.work.waiting) ? n(d.work.waiting) + ' waiting for you' : ''))}
+      <h2 class="name" style="margin-top:28px">Top partners</h2>${table(['Partner', 'Page views', 'Visits sent', 'Treats', 'Likes', 'Reviews'], (d.top_partners || []).map(p => [esc(p.name) + (p.city ? ' <span class="note">· ' + esc(p.city) + '</span>' : ''), p.views, p.visits, p.treats, p.likes, p.reviews]))}
+      <h2 class="name" style="margin-top:28px">Top referrers</h2>${table(['Member', 'Referred', 'Approved', 'Paying'], (d.top_referrers || []).map(r => [`<a href="/members/home/#m/${esc(r.id)}" target="_blank">${esc(r.username || 'Member')}</a>`, r.referred, r.approved, r.paid]))}`;
+    el.querySelectorAll('[data-sd]').forEach(b => b.addEventListener('click', () => { statDays = +b.dataset.sd; $('list').innerHTML = ''; loadStats(); }));
+    $('list').append(el);
+  }
   // Creators and ambassadors who applied on /work-with-us/
   async function loadWork() {
     const { data, error } = await sb.rpc('work_admin_list');
@@ -443,6 +465,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     if (filter === 'mvideos') return loadFlaggedVideos();
     if (filter === 'events') return loadEvents();
     if (filter === 'feed') return loadFeedReview();
+    if (filter === 'stats') return loadStats();
     if (filter === 'partners') return loadPartners();
     if (filter === 'work') return loadWork();
     if (filter === 'musthaves') return loadMustHaves();
