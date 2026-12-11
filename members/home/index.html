@@ -239,6 +239,10 @@ a.lr-c:hover{border-color:var(--gold)}.lr-k{font:400 12px Montserrat,sans-serif;
 .qrline{font:400 15px 'Playfair Display',serif;color:var(--gold);margin:12px 0 0}
 .terms{padding-left:18px;margin:8px 0 18px}.terms li{margin:3px 0}
 .qrid{font:300 12px Montserrat,sans-serif;letter-spacing:.16em;color:var(--gold);margin:12px 0 0;text-transform:uppercase;line-height:1.7}.qrid span{text-transform:none;letter-spacing:.04em;color:var(--muted)}
+.fbbtn{position:fixed;left:18px;bottom:18px;z-index:60;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--gold);background:#140611;color:var(--gold);font:400 11px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.fbbtn:hover{background:var(--gold);color:var(--bg)}
+.fbpanel{position:fixed;left:18px;bottom:70px;z-index:61;width:min(360px,calc(100vw - 36px));background:#1c0918;border:1px solid var(--gold);padding:18px 18px 12px}
+.fbpanel h2{margin:0 0 6px;font:400 20px 'Playfair Display',serif;color:var(--gold)}.fbpanel textarea{width:100%;margin-top:8px}
 .months{font:400 40px 'Playfair Display',serif;color:var(--gold);margin:6px 0 2px}.months .of{font-size:18px;color:var(--muted)}
 .dtag.ref{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 11px 3px 9px;border-color:var(--gold)}
 .dtag.ref::before{content:'';width:12px;height:12px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b77a' stroke-width='2'%3E%3Ccircle cx='8' cy='12' r='4'/%3E%3Cpath d='M12 12h9M18 12v3M21 12v2'/%3E%3C/svg%3E")}
@@ -411,6 +415,14 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <a href="#musthaves" data-v="musthaves">Mia's Must-Haves<span class="hl">Tried, tested and loved by Mia.</span></a>
   </nav>
   <div class="scrim" id="scrim"></div>
+  <button type="button" class="fbbtn" id="fbbtn" aria-haspopup="dialog">Help shape The Outpost</button>
+  <div class="fbpanel" id="fbpanel" role="dialog" aria-label="Help shape The Outpost" hidden>
+    <h2>Help shape The Outpost</h2>
+    <p class="note">What would you change, add or love to see? Every note is read by Mia.</p>
+    <textarea id="fbtxt" rows="5" maxlength="3900" aria-label="Your feedback"></textarea>
+    <div class="row-btns"><button type="button" class="btn" id="fbsend">Send</button><button type="button" class="btn-out" id="fbclose">Close</button></div>
+    <p class="note" id="fbnote" role="status"></p>
+  </div>
 
   <!-- ===== Middle: the page ===== -->
   <main class="main">
@@ -2784,6 +2796,19 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     g.strokeStyle = '#d9b77a'; g.lineWidth = 3; g.strokeRect(12, 12, out.width - 24, out.height - 24);
     g.drawImage(src, 40, 40);
     const a = document.createElement('a'); a.download = 'my-outpost-key.png'; a.href = out.toDataURL('image/png'); a.click();
+  });
+
+  // ---------- founding feedback ----------
+  $('fbbtn').addEventListener('click', () => { const p = $('fbpanel'); p.hidden = !p.hidden; if (!p.hidden) $('fbtxt').focus(); });
+  $('fbclose').addEventListener('click', () => { $('fbpanel').hidden = true; });
+  $('fbsend').addEventListener('click', async () => {
+    const t = $('fbtxt').value.trim(), n = $('fbnote');
+    if (t.length < 5) { say(n, 'Please write a little more.', true); return; }
+    $('fbsend').disabled = true;
+    const { error } = await sb.from('bug_reports').insert({ user_id: me.id, body: '[Feedback] ' + t, device: navigator.userAgent.slice(0, 300), page: location.hash });
+    $('fbsend').disabled = false;
+    if (error) { say(n, 'Could not send. Please try again.', true); console.error(error); return; }
+    $('fbtxt').value = ''; say(n, 'Thank you. Mia reads every note.');
   });
 
   // ---------- likes ----------

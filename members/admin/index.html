@@ -83,6 +83,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       <button class="tab" data-s="declined">Declined</button>
       <button class="tab" data-s="all">All</button>
       <button class="tab" data-s="reports">Reports</button>
+      <button class="tab" data-s="feedback">Feedback</button>
       <button class="tab" data-s="mphotos">Photos to review</button>
       <button class="tab" data-s="mvideos">Videos to review</button>
       <button class="tab" data-s="feed">Feed to review</button>
@@ -254,6 +255,24 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     }
   }
 
+  // Member feedback ("Help shape The Outpost") and problem reports
+  async function loadFeedback() {
+    const { data, error } = await sb.from('bug_reports').select('*').order('created_at', { ascending: false }).limit(300);
+    if (error) { $('dn').textContent = 'Could not load feedback.'; console.error(error); return; }
+    const ids = [...new Set((data || []).map(r => r.user_id))];
+    const { data: ap } = ids.length ? await sb.from('applications').select('id,username').in('id', ids) : { data: [] };
+    const nm = Object.fromEntries((ap || []).map(a => [a.id, a.username]));
+    $('dn').textContent = data.length ? data.length + ' note' + (data.length === 1 ? '' : 's') : 'No feedback yet.';
+    for (const r of data) {
+      const fb = r.body.startsWith('[Feedback] '), el = document.createElement('article'); el.className = 'card';
+      el.innerHTML = `<div><span class="pill">${fb ? 'Feedback' : 'Problem'}</span></div>
+        <h2 class="name" style="margin-top:12px">${esc(nm[r.user_id] || 'Member')}</h2>
+        <p>${new Date(r.created_at).toLocaleString()}${r.page ? ' · on ' + esc(r.page) : ''}</p>
+        <p style="white-space:pre-wrap">${esc(fb ? r.body.slice(11) : r.body)}</p>`;
+      $('list').append(el);
+    }
+  }
+
   async function loadReports() {
     const { data, error } = await sb.from('member_reports').select('*').order('status', { ascending: false }).order('created_at', { ascending: false });
     if (error) { $('dn').textContent = 'Could not load reports.'; console.error(error); return; }
@@ -385,6 +404,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
   async function load() {
     $('dn').textContent = 'Loading…'; $('list').innerHTML = '';
     if (filter === 'reports') return loadReports();
+    if (filter === 'feedback') return loadFeedback();
     if (filter === 'mphotos') return loadFlaggedPhotos();
     if (filter === 'mvideos') return loadFlaggedVideos();
     if (filter === 'events') return loadEvents();
