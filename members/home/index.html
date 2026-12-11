@@ -1790,7 +1790,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const hour = kind === 'hour', tmr = new Date(Date.now() + 864e5);
     $('ptitle').textContent = hour ? 'The Eleventh Hour' : "Let's Make Plans";
     $('plead').innerHTML = hour ? 'Free tonight? Post your window. It disappears when your time is up. Planning for tomorrow or later? Use <a href="#plans" style="color:var(--gold)">Let\'s Make Plans</a>.'
-      : 'Plan a date for tomorrow or later. For today, use <a href="#hour" style="color:var(--gold)">The Eleventh Hour</a>.';
+      : 'Planning ahead? Post your date for tomorrow or later, including trips, up to 2 months out. For today, use <a href="#hour" style="color:var(--gold)">The Eleventh Hour</a>.';
     $('pdatewrap').hidden = hour;
     $('pdate').min = ymd(tmr); $('pdate').max = ymd(new Date(Date.now() + 60 * 864e5));
     if (!hour && !$('pdate').value) $('pdate').value = ymd(tmr);
