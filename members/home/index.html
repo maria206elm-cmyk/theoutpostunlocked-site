@@ -138,7 +138,7 @@ body.lounge .lg-bg{display:block}
 .lg-rail{display:none}
 body.lounge #v-lounge.on{display:flex;gap:28px;align-items:flex-start;justify-content:center}#v-lounge .fd{flex:1 1 600px;margin:0}
 body.lounge .lg-rail{display:flex;flex-direction:column;gap:16px;order:0;flex:0 0 270px;position:sticky;top:98px;margin-top:clamp(40px,9vh,90px)}
-.hk{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;margin:0 0 14px;padding:10px 16px;border:1px solid rgba(217,183,122,.55);background:rgba(20,7,17,.55);font:300 14px Montserrat,sans-serif;letter-spacing:.06em}.hk a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}.hk a:hover{color:var(--gold)}.hk i{font-style:normal;color:var(--gold)}.hk b{font:400 18px 'Playfair Display',serif;color:var(--gold)}.hk span{color:rgba(217,183,122,.6)}
+.hk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-around;gap:8px 18px;margin:0 0 16px;padding:16px 20px;border:1px solid var(--gold);box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px rgba(217,183,122,.4),0 6px 18px rgba(0,0,0,.45);background:rgba(28,9,24,.92);font:400 16px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase}.hk[hidden]{display:none}.hk a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}.hk a[hidden]{display:none}.hk a:hover{color:var(--gold)}.hk i{font-style:normal;color:var(--gold);font-size:20px}.hk b{font:400 28px 'Playfair Display',serif;color:var(--gold);margin:0 4px}.hk span{display:none}
 .gw{position:relative;height:420px;margin:14px 0 20px;border:1px solid #d9b77a;box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px rgba(217,183,122,.35);overflow:hidden;background:#05030a}.gw #gl{position:absolute;inset:0}.gcap{position:absolute;left:0;right:0;bottom:14px;text-align:center;pointer-events:none}.gk{font:300 12px Montserrat,sans-serif;letter-spacing:.28em;color:#d9b77a;text-transform:uppercase}.gt{font:400 20px 'Playfair Display',serif;color:#f4ece0;margin-top:4px}@media(max-width:600px){.gw{height:320px}}
 .lr-c{display:block;border:1px solid rgba(226,170,84,.55);border-radius:14px;padding:16px;background:linear-gradient(160deg,rgba(34,17,14,.82),rgba(14,9,12,.9));color:var(--ink);text-decoration:none;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 a.lr-c:hover{border-color:var(--gold)}.lr-k{font:400 12px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}.lr-im{height:150px;margin-top:12px;border-radius:10px;background:#140611 center/cover}.lr-n{margin-top:10px;font:400 22px/1.2 'Playfair Display',serif}.lr-s{font-size:15px;color:#e6d3de;margin-top:2px}.lr-p{font-size:15px;margin-top:8px;line-height:1.45}.lr-e{margin:8px 0 0;font-size:15px;color:#e6d3de;line-height:1.45}
@@ -454,7 +454,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       <div class="fd">
         <div class="lg-top"></div>
         <h1 class="vh">The Lounge</h1>
-        <nav class="hk" id="hookbar" aria-label="Your activity"><a href="#home"><i>&#9673;</i><b id="hk-v">0</b> viewed you</a><span>&middot;</span><a href="#messenger"><i>&#9993;</i><b id="hk-m">0</b> new messages</a><span id="hk-os">&middot;</span><a href="#online" id="hk-ol"><i>&#9679;</i><b id="hk-o">0</b> online</a></nav>
+        <nav class="hk" id="hookbar" aria-label="Your activity" hidden><a href="#home" id="hk-vl"><i>&#9673;</i><b id="hk-v">0</b> viewed you</a><span>&middot;</span><a href="#messenger" id="hk-ml"><i>&#9993;</i><b id="hk-m">0</b> new messages</a><span id="hk-os">&middot;</span><a href="#online" id="hk-ol"><i>&#9679;</i><b id="hk-o">0</b> online</a></nav>
         <form class="fd-c" id="f-feed" novalidate>
           <div class="fd-r"><span class="fd-av" id="fdme"></span><textarea id="fdbody" rows="1" maxlength="600" placeholder="What's on your mind tonight?" aria-label="What's on your mind tonight?"></textarea></div>
           <div id="fdpoll" hidden>
@@ -2123,7 +2123,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const [{ data: vw }, msgs, { data: mc }] = await Promise.all([sb.rpc('my_viewers'), refreshUnread(), sb.rpc('menu_counts')]);
     const wk = Date.now() - 7 * 864e5, v = (vw || []).filter(x => new Date(x.last_at).getTime() > wk).length;
     const m = (msgs || []).reduce((t, c) => t + (c.unread || 0), 0) + (mx.groups || []).reduce((t, g) => t + (g.unread || 0), 0), o = (((mc || [])[0] || {}).online) || 0;
-    $('hk-v').textContent = v; $('hk-m').textContent = m; $('hk-o').textContent = o; $('hk-ol').hidden = $('hk-os').hidden = o < 3;
+    $('hk-v').textContent = v; $('hk-m').textContent = m; $('hk-o').textContent = o;
+    $('hk-vl').hidden = !v; $('hk-ml').hidden = !m; $('hk-ol').hidden = o < 3; $('hookbar').hidden = !v && !m && o < 3;   // no empty counts
   }
   // The glowing globe on Search: member cities light up, brighter as more join. City level only.
   let globeOn = false;
