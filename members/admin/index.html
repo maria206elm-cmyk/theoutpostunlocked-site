@@ -404,7 +404,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
     const { data, error } = await sb.from('events').select('*').gt('ends_at', new Date().toISOString()).order('starts_at');
     if (error) { $('dn').textContent = 'Could not load events.'; console.error(error); return; }
     const fl = data.filter(e => e.flyer_path && e.flyer_review !== 'ok').length;
-    data.sort((a, b) => (b.flyer_review === 'flagged') - (a.flyer_review === 'flagged'));
+    data.sort((a, b) => (b.status === 'pending') - (a.status === 'pending') || (b.flyer_review === 'flagged') - (a.flyer_review === 'flagged'));
     $('dn').textContent = data.length ? data.length + ' upcoming event' + (data.length === 1 ? '' : 's') + (fl ? ' · ' + fl + ' flyer' + (fl === 1 ? '' : 's') + ' waiting for you' : '') + '. Events go live right away; flyers show after they pass the check.' : 'No upcoming events.';
     const nm = await names(data.map(e => e.host_id)); ((await sb.rpc('partner_admin_list')).data || []).forEach(p => { nm[p.id] = p.name + ' (partner)'; });
     for (const e of data) {
@@ -413,11 +413,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       const el = document.createElement('article'); el.className = 'card';
       const live = e.status === 'approved';
       const fr = e.flyer_path ? (e.flyer_review === 'ok' ? 'Flyer approved' : e.flyer_review === 'flagged' ? 'Flyer flagged' : 'Flyer not checked') : '';
-      el.innerHTML = `<div><span class="pill">${live ? 'Live' : 'Taken down'}</span>${fr ? ` <span class="pill">${fr}</span>` : ''}</div>${e.flyer_notes ? `<p>${esc(e.flyer_notes)}</p>` : ''}
+      el.innerHTML = `<div><span class="pill">${live ? 'Live' : e.status === 'pending' ? 'Waiting for you' : 'Taken down'}</span>${fr ? ` <span class="pill">${fr}</span>` : ''}</div>${e.flyer_notes ? `<p>${esc(e.flyer_notes)}</p>` : ''}
         <h2 class="name" style="margin-top:12px">${esc(e.title)}</h2>
         <p>${new Date(e.starts_at).toLocaleString()} · ${esc(e.venue)} · ${esc(e.city)}, ${esc(e.state)}${e.dress_code ? ' · ' + esc(e.dress_code) : ''}</p>
         <p>Host: ${esc(nm[e.host_id] || 'Member')}</p><p style="white-space:pre-wrap">${esc(e.details)}</p>${fly}
-        ${btnRow(`${e.flyer_path && e.flyer_review !== 'ok' ? '<button class="btn-out" type="button" data-e="flyok">Approve flyer</button>' : ''}${e.flyer_path ? '<button class="btn-out" type="button" data-e="flydel">Remove flyer</button>' : ''}<button class="btn-out" type="button" data-e="${live ? 'declined' : 'approved'}">${live ? 'Take down event' : 'Put back up'}</button><button class="btn-out" type="button" data-e="del">Delete event</button>`)}<p class="note"></p>`;
+        ${btnRow(`${e.flyer_path && e.flyer_review !== 'ok' ? '<button class="btn-out" type="button" data-e="flyok">Approve flyer</button>' : ''}${e.flyer_path ? '<button class="btn-out" type="button" data-e="flydel">Remove flyer</button>' : ''}<button class="btn-out" type="button" data-e="${live ? 'declined' : 'approved'}">${live ? 'Take down event' : e.status === 'pending' ? 'Approve event' : 'Put back up'}</button><button class="btn-out" type="button" data-e="del">Delete event</button>`)}<p class="note"></p>`;
       el.querySelectorAll('[data-e]').forEach(b => b.addEventListener('click', async () => {
         const out = el.querySelector('.note'); el.querySelectorAll('button').forEach(x => x.disabled = true); let err;
         if (b.dataset.e === 'del') { ({ error: err } = await sb.from('events').delete().eq('id', e.id)); if (!err && e.flyer_path) await sb.storage.from('event-flyers').remove([e.flyer_path]); }
@@ -425,7 +425,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
         else if (b.dataset.e === 'flydel') { ({ error: err } = await sb.from('events').update({ flyer_path: null, flyer_review: 'ok', flyer_notes: null }).eq('id', e.id)); if (!err) await sb.storage.from('event-flyers').remove([e.flyer_path]); }
         else ({ error: err } = await sb.from('events').update({ status: b.dataset.e }).eq('id', e.id));
         if (err) { out.textContent = 'Could not save. Please try again.'; el.querySelectorAll('button').forEach(x => x.disabled = false); console.error(err); return; }
-        out.textContent = b.dataset.e === 'flyok' ? 'Flyer approved. Members can see it now.' : b.dataset.e === 'flydel' ? 'Flyer removed. The event stays up.' : b.dataset.e === 'del' ? 'Deleted.' : b.dataset.e === 'approved' ? 'Back up.' : 'Taken down. Members no longer see it.';
+        out.textContent = b.dataset.e === 'flyok' ? 'Flyer approved. Members can see it now.' : b.dataset.e === 'flydel' ? 'Flyer removed. The event stays up.' : b.dataset.e === 'del' ? 'Deleted.' : b.dataset.e === 'approved' ? (e.status === 'pending' ? 'Approved. Members can see it now.' : 'Back up.') : 'Taken down. Members no longer see it.';
       }));
       $('list').append(el);
     }

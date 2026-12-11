@@ -507,7 +507,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <!-- Parties & Events -->
     <section class="view" id="v-events">
       <h1>Parties &amp; Events</h1>
-      <p class="lead">Upcoming parties and events. Hosting one? Post it below and it goes live right away.</p>
+      <p class="lead">Upcoming parties and events. Hosting one? Post it below.</p>
       <div id="evlist"></div>
       <div id="evminewrap" hidden><h2>My events</h2><div id="evmine"></div></div>
       <h2>Host an event</h2>
@@ -2008,7 +2008,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   }
   async function openEvents() {
     $('edate').min = ymd(new Date()); $('edate').max = ymd(new Date(Date.now() + 180 * 864e5));
-    if (!$('ecity').value && mine) { $('ecity').value = mine.city || ''; $('estate').value = mine.country || ''; }
+    if (!$('ecity').value && mine) { $('ecity').value = mine.city || ''; $('estate').value = /^(united states|usa?|us)$/i.test((mine.country || '').trim()) ? '' : (mine.country || ''); }
     const now = new Date().toISOString();
     const [{ data: all }, { data: my }] = await Promise.all([
       sb.from('events').select('*').eq('status', 'approved').gt('ends_at', now).order('starts_at').limit(60),
@@ -2016,7 +2016,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     ]);
     const st = ((mine && mine.country) || '').toLowerCase();
     const list = (all || []).sort((a, b) => ((b.state || '').toLowerCase() === st) - ((a.state || '').toLowerCase() === st));
-    $('evlist').innerHTML = list.length ? await eventCards(list) : none('No upcoming events yet. Be the first to host one.');
+    $('evlist').innerHTML = list.length ? await eventCards(list) : '';   // no empty lists
     const pend = (my || []).filter(e => e.status !== 'approved');
     $('evminewrap').hidden = !pend.length;
     $('evmine').innerHTML = pend.length ? await eventCards(pend) : '';
@@ -2049,10 +2049,10 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     ['etitle', 'edate', 'efrom', 'eto', 'evenue', 'edress', 'edetails', 'eflyer'].forEach(id => $(id).value = '');
     $('eflyerlbl').firstChild.textContent = '+ Add a flyer or photo (optional)';
     if (flyer_path && evRow) {
-      say(n, 'Your event is live. Checking your flyer…');
+      say(n, 'Thank you. Checking your flyer…');
       const { data: chk } = await sb.functions.invoke('check-event-flyer', { body: { event_id: evRow.id } });
-      say(n, chk && chk.review === 'ok' ? 'Your event and flyer are live.' : chk && chk.review === 'flagged' ? 'Your event is live, but the flyer is hidden: ' + (chk.notes || 'it breaks our image rules') + '.' : 'Your event is live. Your flyer shows once it passes our check.', !!(chk && chk.review === 'flagged'));
-    } else say(n, 'Your event is live.');
+      say(n, chk && chk.review === 'flagged' ? 'Thank you. Your flyer breaks our image rules (' + (chk.notes || 'see the photo rules') + '), so it will be hidden. Your event goes live once it's approved.' : 'Thank you. Your event goes live once it's approved.');
+    } else say(n, 'Thank you. Your event goes live once it's approved.');
     openEvents();
   });
   async function homeEvents() {
