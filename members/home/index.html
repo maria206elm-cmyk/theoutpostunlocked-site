@@ -401,7 +401,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <a href="#lounge" data-v="lounge" id="navlounge" hidden>The Lounge</a>
     <a href="#settings/profile" data-v="myprofile" hidden>My Profile</a>
     <a href="#new" data-v="new">New members <span class="ct" id="c-new" hidden></span></a>
-    <a href="#online" data-v="online">Online now <span class="ct" id="c-online" hidden></span></a>
+    <a href="#online" data-v="online" id="navonline" hidden>Online now <span class="ct" id="c-online" hidden></span></a>
     <a href="#search" data-v="search">Search</a>
     <a href="#messenger" data-v="messenger" hidden>Messenger <span class="ct" id="c-msg" hidden></span></a>
     <a href="#hour" data-v="hour">The Eleventh Hour <span class="ct" id="c-hour" hidden></span><span class="hl">Last-minute and same-day plans. Posts vanish when your time is up.</span></a>
@@ -1596,7 +1596,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     ]);
     const setC = (id, n) => { $(id).textContent = n; $(id).hidden = !n; };
     refreshUnread(); loadYouLiked();
-    sb.rpc('menu_counts').then(({ data }) => { const m = (data || [])[0] || {}; setC('c-online', m.online || 0); setC('c-new', m.new_week || 0); setC('c-hour', m.hour_today || 0); });
+    sb.rpc('menu_counts').then(({ data }) => { const m = (data || [])[0] || {}; setC('c-online', m.online || 0); $('navonline').hidden = (m.online || 0) < 3; setC('c-new', m.new_week || 0); setC('c-hour', m.hour_today || 0); });
     setC('c-likes', (lk || []).length); setC('c-friends', (fr || []).length); setC('c-vals', (vs || []).length);
     const names = await cards([...(lk || []).map(x => x.liker_id), ...(fr || []).map(x => x.requester_id), ...(pr || []).map(x => x.responder_id)]);
     const nm = id => names[id] ? names[id].username : 'A member';
