@@ -200,8 +200,17 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
   // Clubs, resorts and hosts
   // Stats: totals for the period, then partners and referrers ranked from most to least
   let statDays = 30;
+  // Gold progress bars: this month's new approved members against each city's goal, with days left (Central time)
+  function goals(rows) {
+    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' })), end = new Date(now.getFullYear(), now.getMonth() + 1, 0), left = end.getDate() - now.getDate() + 1;
+    const g = rows.filter(x => x.goal);
+    if (!g.length) return '<p class="note">No goals set yet.</p>';
+    return g.map(x => { const pct = Math.min(100, Math.round(100 * x.month_new / x.goal));
+      return `<div style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>${esc(x.city)}</span><span style="color:var(--gold)">${x.month_new} of ${x.goal} · ${pct}% · ${left} day${left === 1 ? '' : 's'} left</span></div>
+        <div style="height:12px;border:1px solid var(--gold);margin-top:6px"><div style="height:100%;width:${pct}%;background:var(--gold)"></div></div></div>`; }).join('');
+  }
   async function loadStats() {
-    const [{ data: d, error }, { data: cities }] = await Promise.all([sb.rpc('admin_stats', { p_days: statDays }), sb.rpc('admin_city_stats', { p_days: statDays })]);
+    const [{ data: d, error }, { data: cities }, { data: grow }] = await Promise.all([sb.rpc('admin_stats', { p_days: statDays }), sb.rpc('admin_city_stats', { p_days: statDays }), sb.rpc('admin_city_growth', { p_days: statDays })]);
     if (error || !d) { $('dn').textContent = 'Could not load stats.'; console.error(error); return; }
     $('dn').textContent = 'Last ' + d.days + ' days';
     const c = d.clicks || {}, n = x => Number(x || 0);
@@ -214,10 +223,15 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
       <h2 class="name" style="margin-top:20px">Members</h2>${grid(tile(n(d.members.applied), 'Applied') + tile(n(d.members.approved), 'Approved') + tile(n(d.members.referred), 'Came from a referral') + tile(n(d.members.total_approved), 'Approved members, all time'))}
       <h2 class="name" style="margin-top:24px">Partners</h2>${grid(tile(n(d.partners.approved), 'Live partners', n(d.partners.waiting) ? n(d.partners.waiting) + ' waiting for you' : '') + tile(n(c.view), 'Partner page views') + tile(n(c.site) + n(c.join), 'Visits sent to partners') + tile(n(c.treat), 'Treats claimed') + tile(n(d.likes), 'Partner likes') + tile(n(d.reviews.written), 'Reviews written', n(d.reviews.waiting) ? n(d.reviews.waiting) + ' waiting for you' : ''))}
       <h2 class="name" style="margin-top:24px">Creators &amp; Ambassadors</h2>${grid(tile(n(d.work.applied), 'Applied', n(d.work.waiting) ? n(d.work.waiting) + ' waiting for you' : ''))}
+      <h2 class="name" style="margin-top:28px">Monthly goals</h2><p class="note" style="margin:4px 0 0">New approved members this month, by city. Set a goal in the table below.</p>${goals(grow || [])}
+      <h2 class="name" style="margin-top:28px">Membership by city</h2>${table(['City', 'Applied', 'Approved', 'ID-checked', 'From a referral', 'Active this week', 'Couples / singles', 'Still active after 30 days', 'Monthly goal'], (grow || []).map(x => [esc(x.city) + (x.region ? ' <span class="note">· ' + esc(x.region) + '</span>' : ''), x.applied, x.approved, x.checked, x.referred, x.active, x.couples + ' / ' + x.singles, x.retention == null ? '' : x.retention + '%', `<input type="number" min="0" value="${x.goal || ''}" data-goal="${esc(x.city)}" style="width:80px;padding:4px 6px"> <button class="btn-out" type="button" data-gs="${esc(x.city)}" style="padding:4px 10px">Save</button>`]))}
+      <p class="note">Applied, approved, ID-checked and referrals are for this period. Active, couples / singles and the 30-day figure count all approved members. Sources beyond referrals will show once creator links are live.</p>
       <h2 class="name" style="margin-top:28px">By city</h2>${table(['City', 'New partners', 'Live partners', 'Near the 6 cap', 'Creators', 'Ambassadors', 'Approved', 'Member applications'], (cities || []).map(x => [esc(x.city) + (x.region ? ' <span class="note">· ' + esc(x.region) + '</span>' : ''), x.new_partners, x.live_partners, esc(x.near_cap || ''), x.creators, x.ambassadors, x.work_approved, x.members]))}
       <p class="note">Approved = creators and ambassadors you've approved, all time. Live partners and the cap are all time; the rest are for this period.</p>
       <h2 class="name" style="margin-top:28px">Top partners</h2>${table(['Partner', 'Page views', 'Visits sent', 'Treats', 'Likes', 'Reviews'], (d.top_partners || []).map(p => [esc(p.name) + (p.city ? ' <span class="note">· ' + esc(p.city) + '</span>' : ''), p.views, p.visits, p.treats, p.likes, p.reviews]))}
       <h2 class="name" style="margin-top:28px">Top referrers</h2>${table(['Member', 'Referred', 'Approved', 'Paying'], (d.top_referrers || []).map(r => [`<a href="/members/home/#m/${esc(r.id)}" target="_blank">${esc(r.username || 'Member')}</a>`, r.referred, r.approved, r.paid]))}`;
+    el.querySelectorAll('[data-gs]').forEach(b => b.addEventListener('click', async () => { const i = [...el.querySelectorAll('[data-goal]')].find(x => x.dataset.goal === b.dataset.gs); b.disabled = true;
+      const { error: er } = await sb.rpc('admin_set_city_goal', { p_city: b.dataset.gs, p_goal: +i.value || 0 }); b.disabled = false; if (er) { console.error(er); b.textContent = 'Try again'; return; } $('list').innerHTML = ''; loadStats(); }));
     el.querySelectorAll('[data-sd]').forEach(b => b.addEventListener('click', () => { statDays = +b.dataset.sd; $('list').innerHTML = ''; loadStats(); }));
     $('list').append(el);
   }
