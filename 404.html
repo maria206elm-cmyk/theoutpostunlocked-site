@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>The Outpost Unlocked</title>
+<script>
+// Member key links: /k/1001 -> the join form with that member as the referral.
+(function () {
+  var m = location.pathname.match(/^\/k\/(\d{1,9})\/?$/i);
+  location.replace(m ? '/members/?ref=' + m[1] + '#join' : '/');
+})();
+</script>
+</head><body style="background:#2a0f24"></body></html>

@@ -238,6 +238,7 @@ a.lr-c:hover{border-color:var(--gold)}.lr-k{font:400 12px Montserrat,sans-serif;
 .qrcard canvas{width:100%;height:auto;display:block}
 .qrline{font:400 15px 'Playfair Display',serif;color:var(--gold);margin:12px 0 0}
 .terms{padding-left:18px;margin:8px 0 18px}.terms li{margin:3px 0}
+.qrid{font:300 12px Montserrat,sans-serif;letter-spacing:.16em;color:var(--gold);margin:12px 0 0;text-transform:uppercase;line-height:1.7}.qrid span{text-transform:none;letter-spacing:.04em;color:var(--muted)}
 .months{font:400 40px 'Playfair Display',serif;color:var(--gold);margin:6px 0 2px}.months .of{font-size:18px;color:var(--muted)}
 .dtag.ref{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 11px 3px 9px;border-color:var(--gold)}
 .dtag.ref::before{content:'';width:12px;height:12px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b77a' stroke-width='2'%3E%3Ccircle cx='8' cy='12' r='4'/%3E%3Cpath d='M12 12h9M18 12v3M21 12v2'/%3E%3C/svg%3E")}
@@ -698,7 +699,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
             <h1>Invite friends</h1>
             <p class="lead">Give a key. Get a month free.</p>
             <div class="invgrid">
-              <div class="qrcard" id="qrcard"><canvas id="qrcanvas" width="560" height="560" aria-label="Your personal QR code"></canvas></div>
+              <div class="qrcard" id="qrcard"><canvas id="qrcanvas" width="560" height="560" aria-label="Your personal QR code"></canvas><p class="qrid" id="qrid"></p></div>
               <div>
                 <label for="invlink">Your personal invite link</label>
                 <input id="invlink" readonly>
@@ -710,6 +711,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
             </div>
             <h2>Free months earned</h2>
             <p class="months"><span id="invearned">0</span> <span class="of">of 12</span></p>
+            <p class="note" id="invwelcome" hidden>+1 welcome month for joining with a member's key.</p>
             <ul class="note terms"><li>You earn one free month for each friend who joins with your link or QR code.</li><li>Up to 12 free months.</li><li>Free months go toward your membership and have no cash value.</li><li>You can't refer yourself or a second account.</li><li>We may change or end the program at any time. Free months you've already earned stay yours.</li></ul>
             <div id="invlist"></div>
           </div>
@@ -1018,7 +1020,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const { data: { session } } = await sb.auth.getSession();
     if (!session) { location.href = '../#login'; return; }
     me = session.user;
-    const { data: a } = await sb.from('applications').select('id,username,status,partner_involvement,answers,photo_paths').eq('id', me.id).maybeSingle();
+    const { data: a } = await sb.from('applications').select('id,username,status,partner_involvement,answers,photo_paths,member_no').eq('id', me.id).maybeSingle();
     if (!a || a.status !== 'approved') { location.href = '../#account'; return; }
     app = a; watermark(a && a.username);
     const [{ data: p }, { data: st }] = await Promise.all([
@@ -2755,6 +2757,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   }
   async function invite() {
     $('invlink').value = inviteLink();
+    $('qrid').innerHTML = app.member_no ? `Member ID ${esc(String(app.member_no))}<br><span>theoutpostunlocked.com/k/${esc(String(app.member_no))}</span>` : '';
+    sb.rpc('referred_ids', { ids: [me.id] }).then(({ data }) => { $('invwelcome').hidden = !(data || []).length; });
     if (!$('invmsg').value) $('invmsg').value = DEFMSG;
     drawQr();
     const { data, error } = await sb.rpc('my_referrals');
