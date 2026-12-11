@@ -1586,23 +1586,25 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   // ---------- counts + notifications ----------
   let notes = [];
   async function refreshCounts() {
-    const [{ data: lk }, { data: fr }, { data: vs }] = await Promise.all([
+    const [{ data: lk }, { data: fr }, { data: vs }, { data: pr }] = await Promise.all([
       sb.from('member_likes').select('liker_id,created_at').eq('liked_id', me.id).eq('is_like', true).order('created_at', { ascending: false }).limit(50),
       sb.from('friendships').select('requester_id,created_at').eq('addressee_id', me.id).eq('status', 'pending').order('created_at', { ascending: false }),
       sb.from('validations').select('created_at').eq('about_id', me.id).eq('status', 'pending').order('created_at', { ascending: false }),
+      sb.from('post_responses').select('responder_id,note,created_at,date_posts!inner(kind,user_id,ends_at)').eq('date_posts.user_id', me.id).gte('created_at', new Date(Date.now() - 7 * 864e5).toISOString()).order('created_at', { ascending: false }).limit(30),
     ]);
     const setC = (id, n) => { $(id).textContent = n; $(id).hidden = !n; };
     refreshUnread(); loadYouLiked();
     sb.rpc('menu_counts').then(({ data }) => { const m = (data || [])[0] || {}; setC('c-online', m.online || 0); setC('c-new', m.new_week || 0); setC('c-hour', m.hour_today || 0); });
     setC('c-likes', (lk || []).length); setC('c-friends', (fr || []).length); setC('c-vals', (vs || []).length);
-    const names = await cards([...(lk || []).map(x => x.liker_id), ...(fr || []).map(x => x.requester_id)]);
+    const names = await cards([...(lk || []).map(x => x.liker_id), ...(fr || []).map(x => x.requester_id), ...(pr || []).map(x => x.responder_id)]);
     const nm = id => names[id] ? names[id].username : 'A member';
     notes = [
+      ...(pr || []).map(x => ({ at: x.created_at, href: '#m/' + x.responder_id, txt: nm(x.responder_id) + ' is interested & available for your ' + (x.date_posts.kind === 'hour' ? 'Eleventh Hour' : "Let's Make Plans") + ' post' + (x.note ? ': "' + x.note + '"' : '') })),
       ...(fr || []).map(x => ({ at: x.created_at, href: '#settings/friends', txt: nm(x.requester_id) + ' sent you a friend request' })),
       ...(vs || []).map(x => ({ at: x.created_at, href: '#settings/profile/vals', txt: 'A verified member wrote you a validation' })),
       ...(lk || []).slice(0, 15).map(x => ({ at: x.created_at, href: '#m/' + x.liker_id, txt: nm(x.liker_id) + ' likes your profile' })),
     ].sort((a, b) => b.at.localeCompare(a.at));
-    const fresh = (fr || []).length + (vs || []).length;
+    const fresh = (fr || []).length + (vs || []).length + (pr || []).filter(x => new Date(x.date_posts.ends_at) > new Date()).length;
     $('nbadge').textContent = fresh; $('nbadge').hidden = !fresh;
   }
   // Hovering a top-bar tab shows what's inside it; every line can be picked
@@ -1779,14 +1781,32 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     $('pnote2').textContent = '';
     const list = await livePosts(kind), cv = await cards(list.map(p => p.user_id));
     if (kind === 'plans') { const { data: sp } = await sb.from('saved_posts').select('post_id').eq('owner_id', me.id); savedPosts = new Set((sp || []).map(r => r.post_id)); }
+    const { data: rs } = await sb.from('post_responses').select('post_id,responder_id').in('post_id', list.length ? list.map(p => p.id) : ['00000000-0000-0000-0000-000000000000']);
+    myResp = new Set((rs || []).filter(r => r.responder_id === me.id).map(r => r.post_id));
+    const respCount = {}; (rs || []).forEach(r => { respCount[r.post_id] = (respCount[r.post_id] || 0) + 1; });
+    const respBtn = p => myResp.has(p.id) ? `<button type="button" class="btn-out on" disabled>✓ Interested</button>`
+      : `<button type="button" class="btn-out" data-respond="${p.id}">Interested &amp; available</button>`;
     $('plist').innerHTML = list.length ? list.map(p => item(p.user_id, cv[p.user_id] || (p.user_id === me.id ? { username: app.username, city: mine.city, country: mine.country, is_couple: mine.is_couple, her: mine.her, him: mine.him } : null),
         `<div class="s" style="color:var(--gold)">${esc(when(p))}${p.place ? ' · ' + esc(p.place) : ''}</div>${p.note ? `<div style="margin-top:4px">${esc(p.note)}</div>` : ''}`,
-        p.user_id === me.id ? `<button type="button" class="btn-out" data-del="${p.id}">Remove</button>`
-          : kind === 'plans' ? `<button type="button" class="btn-out${savedPosts.has(p.id) ? ' on' : ''}" data-savepost="${p.id}">${savedPosts.has(p.id) ? '★ Saved' : '☆ Save'}</button>` : '')).join('')
+        p.user_id === me.id ? `${respCount[p.id] ? `<span class="s" style="color:var(--gold);margin-right:10px">${respCount[p.id]} interested</span>` : ''}<button type="button" class="btn-out" data-del="${p.id}">Remove</button>`
+          : respBtn(p) + (kind === 'plans' ? ` <button type="button" class="btn-out${savedPosts.has(p.id) ? ' on' : ''}" data-savepost="${p.id}">${savedPosts.has(p.id) ? '★ Saved' : '☆ Save'}</button>` : ''))).join('')
       : none(hour ? 'No one has posted for today yet. Be the first.' : 'No plans posted yet.');
   }
-  let savedPosts = new Set();
+  let savedPosts = new Set(), myResp = new Set();
   $('plist').addEventListener('click', async e => {
+    const rb = e.target.closest('[data-respond]');
+    if (rb) {   // ask for an optional line, then send
+      const id = rb.dataset.respond, box = rb.closest('.acts');
+      box.innerHTML = `<input class="rnote" maxlength="140" placeholder="Add a short note (optional)" aria-label="Optional note" style="min-width:200px"> <button type="button" class="btn" data-rsend="${id}">Send</button>`;
+      box.querySelector('.rnote').focus(); return;
+    }
+    const rs = e.target.closest('[data-rsend]');
+    if (rs) {
+      rs.disabled = true; const box = rs.closest('.acts'), note = box.querySelector('.rnote').value.trim();
+      const { error } = await sb.from('post_responses').insert({ post_id: rs.dataset.rsend, responder_id: me.id, note: note || null });
+      if (error) { rs.disabled = false; box.insertAdjacentHTML('beforeend', `<p class="note err">${isContact(error) ? esc(PRIV) : 'Could not send. Please try again.'}</p>`); console.error(error); return; }
+      openPosts(postKind); return;
+    }
     const sv = e.target.closest('[data-savepost]');
     if (sv) {
       sv.disabled = true; const id = sv.dataset.savepost;
