@@ -192,6 +192,8 @@ a.lr-c:hover{border-color:var(--gold)}.lr-k{font:400 12px Montserrat,sans-serif;
 .pt-car{position:relative;margin-top:12px}.pt-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pt-row::-webkit-scrollbar{display:none}.pt-row .pt-ph{flex:0 0 min(238px,62vw);height:168px;scroll-snap-align:start}
 .pt-ar{position:absolute;top:60px;width:48px;height:48px;border:0;border-radius:50%;background:var(--gold);color:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0}.pt-ar.l{left:-14px}.pt-ar.r{right:-14px}.pt-dots{display:flex;gap:9px;justify-content:center;margin-top:13px}.pt-dots i{width:9px;height:9px;border-radius:50%;background:rgba(217,183,122,.35)}.pt-dots i.on{background:var(--gold)}
 .pt-perk{display:flex;flex-wrap:wrap;gap:4px 20px;border:1px solid var(--gold);border-radius:14px;padding:15px 20px;margin-top:22px;background:rgba(217,183,122,.12)}.pt-perk b,.pt-g dt{color:var(--gold);font-weight:400}
+.pt-claim{margin-left:auto;background:var(--gold);color:var(--bg);border:0;border-radius:99px;padding:8px 18px;font:400 15px Montserrat,sans-serif;cursor:pointer}.pt-code{width:100%;color:var(--ink)}.pt-code b{color:var(--gold);font-weight:400;letter-spacing:.12em}
+.pt-kw{margin-top:30px}.pt-kw h2 small{font-size:16px;color:var(--muted)}.kw-r{padding:12px 0;border-bottom:1px solid rgba(217,183,122,.25)}.kw-r p{margin:0 0 4px}.kw-r small,.kw-none,.kw-wait{font-size:15px;color:var(--muted)}.kw-f{margin-top:18px}.kw-f label{display:block;color:var(--gold);margin-bottom:6px}.kw-f textarea{width:100%;min-height:90px}
 .pt-g{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;border-top:1px solid rgba(217,183,122,.4);margin:22px 0 0}.pt-g div{padding:13px 0;border-bottom:1px solid rgba(217,183,122,.28);overflow-wrap:anywhere}.pt-g dt{font-size:15px}.pt-g dd{margin:0;white-space:pre-line}
 .pt-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.pt-act>*{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid var(--gold);border-radius:99px;background:none;color:var(--gold);font:400 17px Montserrat,sans-serif;cursor:pointer;text-decoration:none}.pt-act .go{background:var(--gold);color:var(--bg);margin-left:auto}
 .pt-act [data-a=like]{gap:9px}.pt-lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:16px 10px;margin-top:16px}.pt-lk a{color:var(--ink);text-decoration:none;text-align:center;font-size:15px;min-width:0;overflow-wrap:anywhere}.pt-lk .ph{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 7px;border:1px solid var(--gold);border-radius:50%;overflow:hidden;background:linear-gradient(140deg,#6b2b52,#2a0f24);color:var(--gold);font:400 28px 'Playfair Display',serif;position:relative}.pt-lk .ph img{width:100%;height:100%;object-fit:cover}
@@ -1868,8 +1870,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       const ph = p => p.photos[0] && urls[p.photos[0].path];
       $('ptlist').innerHTML = !l.length ? none('New places are on their way.') : `<article class="mh-top"><a class="mh-ph" href="#partners/${top.id}" aria-label="${esc(top.name)}"${bg(ph(top))}></a>
         <div class="mh-tx"><div class="mh-hd"><span class="cat">${ptSaved ? 'Saved' : 'Spotlight'} · ${esc(top.kind)}</span>${top.founding ? '<span class="pt-b">Founding Partner</span>' : ''}</div><h3>${esc(top.name)}</h3>
-        <p class="mh-s">${esc(top.city)}, ${esc(top.state)}</p><p>${esc(top.about)}</p>${top.perk ? `<div class="mh-take"><b>For our members</b>${esc(top.perk)}</div>` : ''}<a class="btn" href="#partners/${top.id}">See ${esc(top.name)}</a></div></article>
-        ${rest.length ? `<h2 class="mh-more"><span>More places</span></h2><div class="mh-grid">${rest.map(p => `<article class="mh-c">${ph(p) ? `<a class="mh-cph" href="#partners/${p.id}" aria-label="${esc(p.name)}"${bg(ph(p))}></a>` : ''}<div class="mh-hd"><span class="cat">${esc(p.kind)}</span>${p.founding ? '<span class="pt-b">Founding Partner</span>' : ''}</div><h3>${esc(p.name)}</h3><p class="mh-s">${esc(p.city)}, ${esc(p.state)}</p>${p.perk ? `<div class="mh-take"><b>For our members</b>${esc(p.perk)}</div>` : ''}<a class="btn" href="#partners/${p.id}">See ${esc(p.name)}</a></article>`).join('')}</div>` : ''}`;
+        <p class="mh-s">${esc(top.city)}, ${esc(top.state)}</p><p>${esc(top.about)}</p>${top.perk ? `<div class="mh-take"><b>A treat for our members</b>${esc(top.perk)}</div>` : ''}<a class="btn" href="#partners/${top.id}">See ${esc(top.name)}</a></div></article>
+        ${rest.length ? `<h2 class="mh-more"><span>More places</span></h2><div class="mh-grid">${rest.map(p => `<article class="mh-c">${ph(p) ? `<a class="mh-cph" href="#partners/${p.id}" aria-label="${esc(p.name)}"${bg(ph(p))}></a>` : ''}<div class="mh-hd"><span class="cat">${esc(p.kind)}</span>${p.founding ? '<span class="pt-b">Founding Partner</span>' : ''}</div><h3>${esc(p.name)}</h3><p class="mh-s">${esc(p.city)}, ${esc(p.state)}</p>${p.perk ? `<div class="mh-take"><b>A treat for our members</b>${esc(p.perk)}</div>` : ''}<a class="btn" href="#partners/${p.id}">See ${esc(p.name)}</a></article>`).join('')}</div>` : ''}`;
     };
     $('ptf').onclick = e => { const b = e.target.closest('button'); if (b) { ptSaved = !!b.dataset.on; draw(); } };
     draw();
@@ -1881,17 +1883,34 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const heart = on => `<svg width="20" height="20" viewBox="0 0 24 24" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20s-7.5-4.6-9-9.2C2 7.500 4 5 6.800 5 9 5 10.800 6.200 12 8c1.200-1.800 3-3 5.200-3C20 5 22 7.500 21 10.800 19.500 15.400 12 20 12 20z"/></svg>`;
     const top = ph.slice(0, 3), more = ph.slice(3), site = ptLink(p.website), join = ptLink(p.join_url);
     const arrow = (c, d, t) => `<button type="button" class="pt-ar ${c}" aria-label="${t}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${d}"/></svg></button>`;
-    const rows = [['Type', p.kind], ['Welcome', p.welcome.join(', ')], ['Open', p.hours], ['Cover', p.cover], ['Dress', p.dress], ['Inside', p.inside.join(', ')], ['First time?', p.first_time], ['Where', p.address ? p.address + '\n' + p.city + ', ' + p.state : p.city + ', ' + p.state]].filter(x => x[1]);
+    const rows = [['Type', p.kind], ['Open', p.hours], ['Dress', p.dress], ['Inside', p.inside.map(x => x === 'Food' ? 'Dining' : x).join(', ')], ['First time?', p.first_time], ['Where', p.address ? p.address + '\n' + p.city + ', ' + p.state : p.city + ', ' + p.state]].filter(x => x[1]);
     el.innerHTML = `<a class="pt-back" href="#partners">Partners</a>
       <div class="pt-h"><h1>${esc(p.name)}</h1>${p.founding ? '<span class="pt-b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="6" r="4"/><circle cx="12" cy="6" r="1.2"/><path d="M12 10V22M12 17h4v3M12 21h3"/></svg>Founding Partner</span>' : ''}</div>
       <p class="pt-about">${esc(p.about)}</p>
       ${top.length ? `<div class="pt-top${top.length < 3 ? ' one' : ''}">${(top.length < 3 ? top.slice(0, 1) : top).map(pic).join('')}</div>` : ''}
       ${more.length ? `<div class="pt-car"><div class="pt-row">${more.map(pic).join('')}</div>${arrow('l', 'M15 5l-7 7 7 7', 'Earlier photos')}${arrow('r', 'M9 5l7 7-7 7', 'More photos')}<div class="pt-dots"></div></div>` : ''}
-      ${p.perk ? `<div class="pt-perk"><b>For our members</b><span>${esc(p.perk)}</span></div>` : ''}
+      ${p.perk ? `<div class="pt-perk"><b>A treat for our members</b><span>${esc(p.perk)}</span><button type="button" class="pt-claim" data-a="treat">Claim your treat</button><span class="pt-code" id="ptcode" hidden></span></div>` : ''}
       <dl class="pt-g">${rows.map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
       <div class="pt-act">${p.upcoming ? `<button type="button" data-a="evs">${p.upcoming} upcoming event${p.upcoming === 1 ? '' : 's'}</button>` : ''}${site ? `<a href="${esc(site)}" data-go="site" target="_blank" rel="noopener" referrerpolicy="origin">Visit their site</a>` : ''}<button type="button" data-a="like" aria-pressed="${!!p.liked}">${heart(p.liked)}<span>${p.liked ? 'Liked' : 'Like'}</span></button><button type="button" data-a="keep">${p.saved ? 'Saved' : 'Save'}</button>${join ? `<a class="go" href="${esc(join)}" data-go="join" target="_blank" rel="noopener" referrerpolicy="origin">Become a member at ${esc(p.name)}</a>` : ''}</div>
       <div id="ptlikes"></div>
-      <div id="ptevs"></div>`;
+      <div id="ptevs"></div>
+      <div id="ptkw" class="pt-kw"></div>`;
+    sb.rpc('partner_click', { p_id: p.id, p_kind: 'view' }).then(({ error }) => error && console.error(error));
+    // Kind words: approved reviews, and your own while it waits for approval
+    const showKw = async () => {
+      const { data, error } = await sb.rpc('partner_reviews_list', { p_id: p.id }); if (error) { console.error(error); return; }
+      const l = data || [], c = await cards(l.map(r => r.user_id)), mine = l.find(r => r.mine), shown = l.filter(r => r.status === 'approved' && (c[r.user_id] || r.mine));
+      if (!$('ptkw') || location.hash !== '#partners/' + p.id) return;
+      const when = d => new Date(d).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+      $('ptkw').innerHTML = `<h2>Kind words${shown.length ? ` <small>· ${shown.length} review${shown.length === 1 ? '' : 's'}</small>` : ''}</h2>
+        ${shown.length ? shown.map(r => `<div class="kw-r"><p>${esc(r.body)}</p><small>${c[r.user_id] ? `<a href="#m/${r.user_id}">${esc(c[r.user_id].username)}</a>${c[r.user_id].city ? ' · ' + esc(c[r.user_id].city) : ''}` : 'You'} · ${when(r.created_at)}</small></div>`).join('') : '<p class="kw-none">No kind words yet. Be the first.</p>'}
+        ${mine && mine.status !== 'approved' ? `<p class="kw-wait">${mine.status === 'pending' ? 'Thank you. Your kind words show once Mia approves them.' : 'Your last kind words weren\'t posted. You can write new ones.'}</p>` : ''}
+        <form class="kw-f" novalidate><label for="kwt">${mine ? 'Update your kind words' : 'Write a kind word'}</label><textarea id="kwt" maxlength="500" placeholder="What did you love about ${esc(p.name)}?">${mine ? esc(mine.body) : ''}</textarea><div style="margin-top:10px"><button class="btn" type="submit">Send for approval</button></div><p class="note" id="kwn" role="status"></p></form>`;
+      $('ptkw').querySelector('form').onsubmit = async e => { e.preventDefault(); const t = $('kwt').value.trim(); if (t.length < 10) return say($('kwn'), 'Please write a little more.', true);
+        const b = e.target.querySelector('button'); b.disabled = true; const { error: er } = await sb.rpc('partner_review_write', { p_id: p.id, p_body: t }); b.disabled = false;
+        if (er) { console.error(er); return say($('kwn'), 'Could not send. Please try again.', true); } showKw(); };
+    };
+    showKw();
     const showLikes = async () => { const { data, error } = await sb.rpc('partner_likers', { p_id: p.id }); if (error) { console.error(error); return; } const ids = (data || []).map(x => x.id), c = await cards(ids), l = ids.filter(i => c[i]); if (!$('ptlikes') || location.hash !== '#partners/' + p.id) return;
       $('ptlikes').innerHTML = l.length ? `<h2>Friends of ${esc(p.name)}</h2><div class="pt-lk">${l.map(i => `<a href="#m/${i}"><span class="ph">${c[i].cover ? `<img src="${esc(c[i].cover)}" alt="" loading="lazy">` : esc(c[i].username[0].toUpperCase())}</span><span>${esc(c[i].username)}</span></a>`).join('')}</div>` : ''; };
     showLikes();
@@ -1908,6 +1927,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       if (go) sb.rpc('partner_click', { p_id: p.id, p_kind: go.dataset.go }).then(({ error }) => error && console.error(error));
       const ev = e.target.closest('[data-ev]'); if (ev) { await eventAction(ev); showEvs(); }
       if (a && a.dataset.a === 'evs') $('ptevs').scrollIntoView({ behavior: 'smooth' });
+      if (a && a.dataset.a === 'treat' && !a.disabled) { a.disabled = true; const { data: code, error } = await sb.rpc('partner_treat_claim', { p_id: p.id }); a.disabled = false; if (error) { console.error(error); return; } a.hidden = true; $('ptcode').hidden = false; $('ptcode').innerHTML = `Show this at the door: <b>${esc(code)}</b>`; }
       if (a && a.dataset.a === 'like' && !a.disabled) { a.disabled = true; const { error } = await sb.rpc('partner_like', { p_id: p.id, p_on: !p.liked }); a.disabled = false; if (error) { console.error(error); return; } p.liked = !p.liked; a.innerHTML = heart(p.liked) + '<span>' + (p.liked ? 'Liked' : 'Like') + '</span>'; a.setAttribute('aria-pressed', String(p.liked)); showLikes(); }
       if (a && a.dataset.a === 'keep') { const { error } = await sb.rpc('partner_keep', { p_id: p.id, p_on: !p.saved }); if (error) { console.error(error); return; } p.saved = !p.saved; a.textContent = p.saved ? 'Saved' : 'Save'; }
     };
@@ -2085,7 +2105,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const hu = ((a.data || [])[0] || {}).signedUrl, pu = ((b.data || [])[0] || {}).signedUrl;
     $('lgrail').innerHTML =
       (h ? box('Hottest couple this week', `<div class="lr-im"${hu ? ` style="background-image:url('${esc(hu)}')"` : ''}></div><div class="lr-n">${esc(h.username)}</div><div class="lr-s">${plural(h.keys, 'key')}</div>`, '#m/' + h.user_id) : empty('Hottest couple this week', 'The couple whose photo gets the most keys this week shows here.'))
-      + (pt ? box('Business spotlight', `<div class="lr-im"${pu ? ` style="background-image:url('${esc(pu)}')"` : ''}></div><div class="lr-n">${esc(pt.name)}</div><div class="lr-s">${esc(pt.city)}, ${esc(pt.state)}</div>${pt.perk ? `<div class="lr-p">For our members: ${esc(pt.perk)}</div>` : ''}`, '#partners/' + pt.id) : empty('Business spotlight', 'A place from Partners shows here.'))
+      + (pt ? box('Business spotlight', `<div class="lr-im"${pu ? ` style="background-image:url('${esc(pu)}')"` : ''}></div><div class="lr-n">${esc(pt.name)}</div><div class="lr-s">${esc(pt.city)}, ${esc(pt.state)}</div>${pt.perk ? `<div class="lr-p">A treat for our members: ${esc(pt.perk)}</div>` : ''}`, '#partners/' + pt.id) : empty('Business spotlight', 'A place from Partners shows here.'))
       + (af ? box('Affiliate of the week', `<div class="lr-n">${esc(af.name)}</div>${af.category ? `<div class="lr-s">${esc(af.category)}</div>` : ''}${af.blurb ? `<div class="lr-p">${esc(af.blurb.length > 140 ? af.blurb.slice(0, 137) + '…' : af.blurb)}</div>` : ''}`, '#musthaves') : empty('Affiliate of the week', "One of Mia's Must-Haves shows here."));
   }
   function openLounge() {
