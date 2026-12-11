@@ -411,13 +411,13 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <a href="#settings/likes" data-v="likes" hidden>Likes <span class="ct" id="c-likes" hidden></span></a>
     <a href="#settings/friends" data-v="friends" hidden>Friends <span class="ct" id="c-friends" hidden></span></a>
     <a href="#settings/saved" data-v="saved" hidden>Saved</a>
-    <a href="#settings/profile/vals" data-v="vals" hidden>Validations <span class="ct" id="c-vals" hidden></span><span class="hl">Reviews from members you've met.</span></a>
+    <a href="#settings/profile/vals" data-v="vals" hidden>Validations <span class="ct" id="c-vals" hidden></span><span class="hl">What members you've met say about you.</span></a>
     <hr>
     <a href="#events" data-v="events">Parties &amp; Events <span class="ct" id="c-events" hidden></span></a>
     <a href="#partners" data-v="partners" id="navpartners">Partners</a>
     <a href="#plans" data-v="plans">Let's Make Plans<span class="hl">Post a date for tomorrow or later.</span></a>
     <hr>
-    <a href="#musthaves" data-v="musthaves">Mia's Must-Haves<span class="hl">Tried, tested and loved by Mia.</span></a>
+    <a href="#musthaves" data-v="musthaves" id="navmh" hidden>Mia's Must-Haves<span class="hl">Tried, tested and loved by Mia.</span></a>
   </nav>
   <div class="scrim" id="scrim"></div>
   <button type="button" class="fbbtn" id="fbbtn" aria-haspopup="dialog">Help shape The Outpost</button>
@@ -473,7 +473,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
           </div>
           <p class="note" id="fdnote" role="status"></p>
         </form>
-        <div class="fd-scope" id="fdscope"><button type="button" class="on" data-fs="all">Everyone</button><button type="button" data-fs="friends">Friends</button><button type="button" data-fs="near">Near me</button></div>
+        <div class="fd-scope" id="fdscope"><button type="button" class="on" data-fs="all">All members</button><button type="button" data-fs="friends">Friends</button><button type="button" data-fs="near">Near me</button></div>
         <div id="fdlist"></div>
         <div class="fd-more"><button type="button" class="btn-out" id="fdmore" hidden>Show more</button></div>
       </div>
@@ -547,7 +547,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <!-- Mia's Must-Haves -->
     <section class="view" id="v-musthaves">
       <h1>Mia's Must-Haves</h1>
-      <p class="lead">Products and services Mia has tried herself. Members only.</p>
+      <p class="lead">Tried, tested and loved by Mia.</p>
       <div id="mhlist"></div>
     </section>
 
@@ -737,7 +737,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
             <h2>Free months earned</h2>
             <p class="months"><span id="invearned">0</span> <span class="of">of 12</span></p>
             <p class="note" id="invwelcome" hidden>+1 welcome month for joining with a member's key.</p>
-            <ul class="note terms"><li>You earn one free month for each friend who joins with your link or QR code.</li><li>Up to 12 free months.</li><li>Free months go toward your membership and have no cash value.</li><li>You can't refer yourself or a second account.</li><li>We may change or end the program at any time. Free months you've already earned stay yours.</li></ul>
+            <ul class="note terms"><li>You earn one free month for each friend who joins with your link or QR code and becomes a paying member.</li><li>Up to 12 free months.</li><li>Free months go toward your membership and have no cash value.</li><li>You can't refer yourself or a second account.</li><li>We may change or end the program at any time. Free months you've already earned stay yours.</li></ul>
             <div id="invlist"></div>
           </div>
 
@@ -780,7 +780,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
           <!-- PRIVACY -->
           <div class="sp" id="sp-privacy">
             <h1>Privacy</h1>
-            <p class="lead">Each switch takes effect as its feature opens.</p>
+            <p class="lead">Some switches start working as new features open.</p>
             <div style="margin-top:18px" id="privbox">
               <label class="toggle">Show members that I viewed their profile<input type="checkbox" data-p="show_views" checked><span class="sw"></span></label>
               <label class="toggle">Show when I'm online<input type="checkbox" data-p="show_online" checked><span class="sw"></span></label>
@@ -833,14 +833,14 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
           <a href="#settings/location" data-s="location">Location</a>
           <a href="#settings/friends" data-s="friends">Friends</a>
           <a href="#settings/invite" data-s="invite">Invite friends</a>
-          <a href="#settings/likes" data-s="likes">Likes / Dislike</a>
+          <a href="#settings/likes" data-s="likes">Likes</a>
           <a href="#settings/blocklist" data-s="blocklist">Blocklist</a>
           <a href="#settings/notes" data-s="notes">Notes</a>
           <a href="#settings/saved" data-s="saved">Saved</a>
           <a href="#settings/privacy" data-s="privacy">Privacy</a>
           <a href="#settings/notifications" data-s="notifications">Notifications</a>
-          <a href="#settings/services" data-s="services">Member services</a>
-          <a href="#settings/bug" data-s="bug">Bug report</a>
+          <a href="#settings/services" data-s="services" hidden>Member services</a>
+          <a href="#settings/bug" data-s="bug">Report a problem</a>
           <a href="#settings/hide" data-s="hide">Hide profile</a>
         </nav>
       </div>
@@ -1608,6 +1608,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     ]);
     const setC = (id, n) => { $(id).textContent = n; $(id).hidden = !n; };
     refreshUnread(); loadYouLiked();
+    sb.from('must_haves').select('id', { count: 'exact', head: true }).eq('live', true).then(({ count }) => { $('navmh').hidden = !count; });
     sb.rpc('menu_counts').then(({ data }) => { const m = (data || [])[0] || {}; setC('c-online', m.online || 0); $('navonline').hidden = (m.online || 0) < 3; setC('c-new', m.new_week || 0); setC('c-hour', m.hour_today || 0); });
     setC('c-likes', (lk || []).length); setC('c-friends', (fr || []).length); setC('c-vals', (vs || []).length);
     const names = await cards([...(lk || []).map(x => x.liker_id), ...(fr || []).map(x => x.requester_id), ...(pr || []).map(x => x.responder_id)]);
@@ -2051,8 +2052,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (flyer_path && evRow) {
       say(n, 'Thank you. Checking your flyer…');
       const { data: chk } = await sb.functions.invoke('check-event-flyer', { body: { event_id: evRow.id } });
-      say(n, chk && chk.review === 'flagged' ? 'Thank you. Your flyer breaks our image rules (' + (chk.notes || 'see the photo rules') + '), so it will be hidden. Your event goes live once it's approved.' : 'Thank you. Your event goes live once it's approved.');
-    } else say(n, 'Thank you. Your event goes live once it's approved.');
+      say(n, chk && chk.review === 'flagged' ? 'Thank you. Your flyer breaks our image rules (' + (chk.notes || 'see the photo rules') + '), so it will be hidden. Your event goes live once it\'s approved.' : 'Thank you. Your event goes live once it\'s approved.');
+    } else say(n, 'Thank you. Your event goes live once it\'s approved.');
     openEvents();
   });
   async function homeEvents() {
@@ -2122,7 +2123,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   // ---------- Lounge side panel ----------
   async function loungeRail() {
     const box = (lbl, body, href) => `<a class="lr-c" href="${href}"><div class="lr-k">${lbl}</div>${body}</a>`;
-    const empty = (lbl, t) => `<div class="lr-c"><div class="lr-k">${lbl}</div><p class="lr-e">${t}</p></div>`;
+    const empty = () => '';   // no placeholder boxes: each shows once it has something in it
     const [{ data: hot }, parts, { data: mh }] = await Promise.all([sb.rpc('feed_hot_couple'), loadPartners(), sb.from('must_haves').select('*').eq('live', true).order('sort')]);
     const h = (hot || [])[0], day = Math.floor(Date.now() / 864e5), week = Math.floor((day + 3) / 7);
     const pt = parts.length ? parts[day % parts.length] : null, af = (mh || []).length ? mh[week % mh.length] : null;
