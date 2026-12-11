@@ -138,6 +138,8 @@ body.lounge .lg-bg{display:block}
 .lg-rail{display:none}
 body.lounge #v-lounge.on{display:flex;gap:28px;align-items:flex-start;justify-content:center}#v-lounge .fd{flex:1 1 600px;margin:0}
 body.lounge .lg-rail{display:flex;flex-direction:column;gap:16px;order:0;flex:0 0 270px;position:sticky;top:98px;margin-top:clamp(40px,9vh,90px)}
+.hk{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;margin:0 0 14px;padding:10px 16px;border:1px solid rgba(217,183,122,.55);background:rgba(20,7,17,.55);font:300 14px Montserrat,sans-serif;letter-spacing:.06em}.hk a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}.hk a:hover{color:var(--gold)}.hk i{font-style:normal;color:var(--gold)}.hk b{font:400 18px 'Playfair Display',serif;color:var(--gold)}.hk span{color:rgba(217,183,122,.6)}
+.gw{position:relative;height:420px;margin:14px 0 20px;border:1px solid #d9b77a;box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px rgba(217,183,122,.35);overflow:hidden;background:#05030a}.gw #gl{position:absolute;inset:0}.gcap{position:absolute;left:0;right:0;bottom:14px;text-align:center;pointer-events:none}.gk{font:300 12px Montserrat,sans-serif;letter-spacing:.28em;color:#d9b77a;text-transform:uppercase}.gt{font:400 20px 'Playfair Display',serif;color:#f4ece0;margin-top:4px}@media(max-width:600px){.gw{height:320px}}
 .lr-c{display:block;border:1px solid rgba(226,170,84,.55);border-radius:14px;padding:16px;background:linear-gradient(160deg,rgba(34,17,14,.82),rgba(14,9,12,.9));color:var(--ink);text-decoration:none;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 a.lr-c:hover{border-color:var(--gold)}.lr-k{font:400 12px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}.lr-im{height:150px;margin-top:12px;border-radius:10px;background:#140611 center/cover}.lr-n{margin-top:10px;font:400 22px/1.2 'Playfair Display',serif}.lr-s{font-size:15px;color:#e6d3de;margin-top:2px}.lr-p{font-size:15px;margin-top:8px;line-height:1.45}.lr-e{margin:8px 0 0;font-size:15px;color:#e6d3de;line-height:1.45}
 @media(max-width:1210px){body.lounge #v-lounge.on{flex-direction:column;align-items:center}body.lounge .lg-rail{position:static;order:0;flex:none;width:100%;max-width:600px;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin:clamp(24px,5vh,50px) 0 0;scrollbar-width:none}body.lounge #v-lounge .lg-top{height:22px}body.lounge .lg-rail .lr-c{flex:0 0 min(250px,72vw);scroll-snap-align:start}.lr-im{height:110px}#v-lounge .fd{flex:none;width:100%;max-width:600px}}
@@ -452,6 +454,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       <div class="fd">
         <div class="lg-top"></div>
         <h1 class="vh">The Lounge</h1>
+        <nav class="hk" id="hookbar" aria-label="Your activity"><a href="#home"><i>&#9673;</i><b id="hk-v">0</b> viewed you</a><span>&middot;</span><a href="#messenger"><i>&#9993;</i><b id="hk-m">0</b> new messages</a><span id="hk-os">&middot;</span><a href="#online" id="hk-ol"><i>&#9679;</i><b id="hk-o">0</b> online</a></nav>
         <form class="fd-c" id="f-feed" novalidate>
           <div class="fd-r"><span class="fd-av" id="fdme"></span><textarea id="fdbody" rows="1" maxlength="600" placeholder="What's on your mind tonight?" aria-label="What's on your mind tonight?"></textarea></div>
           <div id="fdpoll" hidden>
@@ -546,6 +549,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <!-- Browse / New members / Search -->
     <section class="view" id="v-browse">
       <h1 id="btitle">Browse</h1>
+      <div class="gw" id="globe" hidden><div id="gl"></div><div class="gcap"><div class="gk">The Outpost, around the world</div><div class="gt" id="gtxt"></div></div></div>
       <p class="lead" id="blead" hidden>Our newest members. Say hello.</p>
       <div class="filters" id="filters" style="margin-top:10px">
                 <div><label for="fshow">Show</label><select id="fshow"><option value="">Women &amp; couples</option><option value="women">Women</option><option value="couples">Couples</option></select></div>
@@ -1659,6 +1663,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     mode = v;
     $('btitle').textContent = v === 'new' ? 'New members' : v === 'search' ? 'Search' : v === 'online' ? 'Online now' : 'Browse';
     $('fzipwrap').hidden = v !== 'search'; $('fdistwrap').hidden = $('flookwrap').hidden = v !== 'search';
+    if (v === 'search') drawGlobe().catch(e => console.error(e)); else $('globe').hidden = true;
     $('filters').hidden = v === 'new' || v === 'online';
     $('blead').hidden = v !== 'new';
     browse();
@@ -2113,7 +2118,30 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       + (pt ? box('Business spotlight', `<div class="lr-im"${pu ? ` style="background-image:url('${esc(pu)}')"` : ''}></div><div class="lr-n">${esc(pt.name)}</div><div class="lr-s">${esc(pt.city)}, ${esc(pt.state)}</div>${pt.perk ? `<div class="lr-p">A treat for our members: ${esc(pt.perk)}</div>` : ''}`, '#partners/' + pt.id) : empty('Business spotlight', 'A place from Partners shows here.'))
       + (af ? box('Affiliate of the week', `<div class="lr-n">${esc(af.name)}</div>${af.category ? `<div class="lr-s">${esc(af.category)}</div>` : ''}${af.blurb ? `<div class="lr-p">${esc(af.blurb.length > 140 ? af.blurb.slice(0, 137) + '…' : af.blurb)}</div>` : ''}`, '#musthaves') : empty('Affiliate of the week', "One of Mia's Must-Haves shows here."));
   }
+  // The slim bar over the feed: who viewed you this week, unread messages, and who's online (shown from 3 up)
+  async function hooks() {
+    const [{ data: vw }, msgs, { data: mc }] = await Promise.all([sb.rpc('my_viewers'), refreshUnread(), sb.rpc('menu_counts')]);
+    const wk = Date.now() - 7 * 864e5, v = (vw || []).filter(x => new Date(x.last_at).getTime() > wk).length;
+    const m = (msgs || []).reduce((t, c) => t + (c.unread || 0), 0) + (mx.groups || []).reduce((t, g) => t + (g.unread || 0), 0), o = (((mc || [])[0] || {}).online) || 0;
+    $('hk-v').textContent = v; $('hk-m').textContent = m; $('hk-o').textContent = o; $('hk-ol').hidden = $('hk-os').hidden = o < 3;
+  }
+  // The glowing globe on Search: member cities light up, brighter as more join. City level only.
+  let globeOn = false;
+  async function drawGlobe() {
+    if (globeOn) { $('globe').hidden = false; return; } const { data, error } = await sb.rpc('globe_cities'); if (error) { console.error(error); return; }
+    const C = (data || []).map(c => ({ ...c, n: c.members })); if (!C.length) return;
+    if (!window.Globe) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/globe.gl@2.33.1/dist/globe.gl.min.js'; sc.onload = ok; sc.onerror = no; document.head.append(sc); });
+    globeOn = true; const w = $('globe'); w.hidden = false;
+    $('gtxt').textContent = `Members in ${C.length} cit${C.length === 1 ? 'y' : 'ies'} and counting`;
+    const g = Globe()($('gl')).width(w.clientWidth).height(w.clientHeight).backgroundColor('rgba(0,0,0,0)')
+      .globeImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg').showAtmosphere(true).atmosphereColor('#d9b77a').atmosphereAltitude(0.15)
+      .pointsData(C).pointLat('lat').pointLng('lng').pointColor(() => '#ffd98a').pointAltitude(0.01).pointRadius(d => 0.25 + Math.sqrt(d.n) * 0.08).pointLabel(d => esc(d.city))
+      .ringsData(C).ringLat('lat').ringLng('lng').ringColor(() => t => `rgba(255,217,138,${1 - t})`).ringMaxRadius(d => 1 + Math.sqrt(d.n) * 0.6).ringPropagationSpeed(0.8).ringRepeatPeriod(d => Math.max(900, 2600 - d.n * 30));
+    g.controls().autoRotate = true; g.controls().autoRotateSpeed = 0.45; g.controls().enableZoom = false; g.pointOfView({ lat: 30, lng: -75, altitude: 1.25 });
+    window.addEventListener('resize', () => g.width(w.clientWidth).height(w.clientHeight));
+  }
   function openLounge() {
+    hooks().catch(e => console.error(e));
     loungeRail().catch(e => console.error(e));
     cards([me.id]).then(c => { const x = c[me.id]; $('fdme').style.backgroundImage = x && x.cover ? `url("${x.cover}")` : ''; $('fdme').textContent = x && x.cover ? '' : ((app && app.username) || '?')[0].toUpperCase(); });
     loadFeed();
