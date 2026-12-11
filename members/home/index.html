@@ -491,7 +491,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
         <label for="pwhere">Where</label>
         <input id="pwhere" maxlength="80" required placeholder="City or area, e.g. The Woodlands">
         <label for="pnote">Short note</label>
-        <input id="pnote" maxlength="200" required placeholder="What's the plan?">
+        <input id="pnote" maxlength="200" required placeholder="What's the plan? Drinks, dinner, more…">
         <div style="margin-top:20px"><button class="btn" id="psend" type="submit">Post</button></div>
         <p class="note" id="pnote2"></p>
       </form>
@@ -1784,7 +1784,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     postKind = kind;
     const hour = kind === 'hour', tmr = new Date(Date.now() + 864e5);
     $('ptitle').textContent = hour ? 'The Eleventh Hour' : "Let's Make Plans";
-    $('plead').innerHTML = hour ? 'Free today, day or night? Post your window. It disappears when your time is up. Planning for tomorrow or later? Use <a href="#plans" style="color:var(--gold)">Let\'s Make Plans</a>.'
+    $('plead').innerHTML = hour ? 'Free tonight? Post your window. It disappears when your time is up. Planning for tomorrow or later? Use <a href="#plans" style="color:var(--gold)">Let\'s Make Plans</a>.'
       : 'Plan a date for tomorrow or later. For today, use <a href="#hour" style="color:var(--gold)">The Eleventh Hour</a>.';
     $('pdatewrap').hidden = hour;
     $('pdate').min = ymd(tmr); $('pdate').max = ymd(new Date(Date.now() + 60 * 864e5));
@@ -1803,6 +1803,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
         p.user_id === me.id ? `${respCount[p.id] ? `<span class="s" style="color:var(--gold);margin-right:10px">${respCount[p.id]} interested</span>` : ''}<button type="button" class="btn-out" data-del="${p.id}">Remove</button>`
           : respBtn(p) + (kind === 'plans' ? ` <button type="button" class="btn-out${savedPosts.has(p.id) ? ' on' : ''}" data-savepost="${p.id}">${savedPosts.has(p.id) ? '★ Saved' : '☆ Save'}</button>` : ''))).join('')
       : none(hour ? 'No one has posted for today yet. Be the first.' : 'No plans posted yet.');
+    $('plisth').hidden = !list.length; if (!list.length) $('plist').innerHTML = '';   // no empty lists
   }
   let savedPosts = new Set(), myResp = new Set();
   $('plist').addEventListener('click', async e => {
