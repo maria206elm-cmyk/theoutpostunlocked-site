@@ -234,7 +234,7 @@ a.lr-c:hover{border-color:var(--gold)}.lr-k{font:400 12px Montserrat,sans-serif;
 .dtag.sig{background:var(--gold);color:var(--bg);border-color:var(--gold);padding:3px 11px 3px 9px;font-weight:500;font-size:10px;letter-spacing:.18em;display:inline-flex;align-items:center;gap:6px;margin-left:8px}
 .invgrid{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:28px;align-items:start;margin-top:18px}
 @media(max-width:700px){.invgrid{grid-template-columns:1fr}}
-.qrcard{background:#140611;border:1px solid var(--gold);padding:18px 18px 14px;text-align:center;max-width:260px}
+.qrcard{background:#140611;border:1px solid var(--gold);padding:18px;text-align:center;max-width:260px}
 .qrcard canvas{width:100%;height:auto;display:block}
 .qrline{font:400 15px 'Playfair Display',serif;color:var(--gold);margin:12px 0 0}
 .terms{padding-left:18px;margin:8px 0 18px}.terms li{margin:3px 0}
@@ -698,7 +698,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
             <h1>Invite friends</h1>
             <p class="lead">Give a key. Get a month free.</p>
             <div class="invgrid">
-              <div class="qrcard" id="qrcard"><canvas id="qrcanvas" width="560" height="560" aria-label="Your personal QR code"></canvas><p class="qrline">Join us. Use my key to get in.</p></div>
+              <div class="qrcard" id="qrcard"><canvas id="qrcanvas" width="560" height="560" aria-label="Your personal QR code"></canvas></div>
               <div>
                 <label for="invlink">Your personal invite link</label>
                 <input id="invlink" readonly>
@@ -2742,12 +2742,15 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const n = qr.getModuleCount(), quiet = 2, cell = W / (n + quiet * 2);
     g.fillStyle = '#140611'; g.fillRect(0, 0, W, W); g.fillStyle = '#d9b77a';
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) g.fillRect(Math.floor((c + quiet) * cell), Math.floor((r + quiet) * cell), Math.ceil(cell), Math.ceil(cell));
-    const R = W * 0.13, cx = W / 2, cy = W / 2;
+    // logo key, horizontal, teeth down, on a plum disc
+    const R = W * 0.14, cx = W / 2, cy = W / 2;
     g.fillStyle = '#2a0f24'; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
-    g.strokeStyle = '#d9b77a'; g.lineWidth = R * 0.08; g.beginPath(); g.arc(cx, cy, R * 0.9, 0, 7); g.stroke();
-    const k = R / 250 * 1.25; g.save(); g.translate(cx, cy); g.scale(k, k); g.translate(-250, -250);
-    g.lineWidth = 22; g.lineCap = 'square'; g.beginPath(); g.arc(250, 140, 36, 0, 7); g.stroke();
-    g.beginPath(); g.moveTo(250, 176); g.lineTo(250, 380); g.moveTo(250, 318); g.lineTo(290, 318); g.lineTo(290, 336); g.moveTo(250, 356); g.lineTo(280, 356); g.lineTo(280, 374); g.stroke();
+    const k = (R * 1.7) / 216; g.save(); g.translate(cx, cy); g.rotate(-Math.PI / 2); g.scale(-k, k); g.translate(-250, -255);
+    g.strokeStyle = '#d9b77a'; g.lineCap = 'square';
+    g.lineWidth = 9; g.beginPath(); g.arc(250, 160, 26, 0, 7); g.stroke();
+    g.lineWidth = 5; g.beginPath(); g.arc(250, 160, 10, 0, 7); g.stroke();
+    g.lineWidth = 9; g.beginPath(); g.moveTo(250, 186); g.lineTo(250, 350);
+    g.moveTo(250, 312); g.lineTo(274, 312); g.lineTo(274, 326); g.moveTo(250, 336); g.lineTo(267, 336); g.lineTo(267, 350); g.stroke();
     g.restore();
   }
   async function invite() {
@@ -2772,11 +2775,10 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     catch (e) { say($('invnote'), 'Your link: ' + inviteLink()); }
   });
   $('invqr').addEventListener('click', () => {
-    const src = $('qrcanvas'), W = src.width, out = document.createElement('canvas'); out.width = W + 80; out.height = W + 170;
+    const src = $('qrcanvas'), W = src.width, out = document.createElement('canvas'); out.width = W + 80; out.height = W + 80;
     const g = out.getContext('2d'); g.fillStyle = '#140611'; g.fillRect(0, 0, out.width, out.height);
     g.strokeStyle = '#d9b77a'; g.lineWidth = 3; g.strokeRect(12, 12, out.width - 24, out.height - 24);
-    g.drawImage(src, 40, 40); g.fillStyle = '#d9b77a'; g.font = '400 34px "Playfair Display", serif'; g.textAlign = 'center';
-    g.fillText('Join us. Use my key to get in.', out.width / 2, W + 110);
+    g.drawImage(src, 40, 40);
     const a = document.createElement('a'); a.download = 'my-outpost-key.png'; a.href = out.toDataURL('image/png'); a.click();
   });
 
