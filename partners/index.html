@@ -16,7 +16,7 @@
 <style>
 :root{color-scheme:dark;--bg:#2a0f24;--bg2:#1c0918;--ink:#f4ece0;--gold:#d9b77a;--gs:rgba(217,183,122,.5);--muted:#e0ccd7}
 *{box-sizing:border-box;min-width:0;font-style:normal!important}[hidden]{display:none!important}
-html{background:var(--bg2)}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4a1c3f 0%,var(--bg) 45%,var(--bg2) 100%) fixed var(--bg2);color:var(--ink);font:300 18px/1.6 Montserrat,system-ui,sans-serif}
+html{background:#33122e}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#5a2350 0%,#3d1637 50%,#33122e 100%) fixed #33122e;color:var(--ink);font:300 18px/1.6 Montserrat,system-ui,sans-serif}
 main{max-width:760px;margin:0 auto;padding:40px 20px 80px}a{color:var(--gold)}
 .k{margin:0;text-align:center;font:400 16px 'Playfair Display',serif;letter-spacing:.3em;text-transform:uppercase}.k a{text-decoration:none}
 h1{font:400 clamp(36px,7vw,56px)/1.1 'Playfair Display',Georgia,serif;text-align:center;margin:22px 0 14px}h2{font:400 28px/1.25 'Playfair Display',serif;color:var(--gold);margin:44px 0 12px}h3{font:400 24px/1.25 'Playfair Display',serif;color:var(--gold);margin:0}
@@ -40,8 +40,8 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
 @media(max-width:560px){.ex{padding:18px}.ex .top{grid-template-columns:1fr 1fr;grid-template-rows:190px 110px}.ex .top .ph:first-child{grid-row:auto;grid-column:span 2}.ex dl{grid-template-columns:1fr}.ex .acts .go{margin:0;width:100%;text-align:center}}
 /* Hotel feel: square corners, a thin gold double frame, thin spaced capitals. Red from the key tag. */
 :root{--key:#7A1414}
-.offer{text-align:center;margin:30px auto 0}.seal{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:140px;height:140px;border-radius:50%;background:var(--key);border:1px solid var(--gold);box-shadow:inset 0 0 0 5px var(--key),inset 0 0 0 6px var(--gold),0 6px 18px rgba(0,0,0,.35);color:var(--gold)}.seal b{font:400 34px/1 'Playfair Display',Georgia,serif}.seal span{font:400 12px/1.35 Montserrat,sans-serif;letter-spacing:.18em;margin-top:6px}
-.bighead{font:400 clamp(28px,5vw,40px)/1.15 'Playfair Display',Georgia,serif;color:var(--gold);margin:18px 0 14px}.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px}.tags span{padding:8px 16px;background:var(--key);border:1px solid var(--gold);box-shadow:inset 0 0 0 2px var(--key),inset 0 0 0 3px rgba(217,183,122,.6);font:300 12px Montserrat,sans-serif;letter-spacing:.24em;color:var(--gold)}
+.offer{text-align:center;margin:30px auto 0}.seal{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:140px;height:140px;border-radius:50%;background:transparent;border:1px solid var(--gold);box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px rgba(217,183,122,.45);color:var(--gold)}.seal b{font:400 34px/1 'Playfair Display',Georgia,serif}.seal span{font:400 12px/1.35 Montserrat,sans-serif;letter-spacing:.18em;margin-top:6px}
+.bighead{font:400 clamp(28px,5vw,40px)/1.15 'Playfair Display',Georgia,serif;color:var(--gold);margin:18px 0 14px}.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px}.tags span{padding:8px 16px;background:transparent;border:1px solid var(--gold);box-shadow:inset 0 0 0 2px transparent,inset 0 0 0 3px rgba(217,183,122,.4);font:300 12px Montserrat,sans-serif;letter-spacing:.24em;color:var(--gold)}
 .off{margin:0;line-height:1.75}.gold{color:var(--gold)}.blue{color:#3BA3F5}
 .price{max-width:720px;margin:40px auto 0;text-align:center}.price h2{margin:0 0 12px}.price p{margin:0 0 12px}.cap{font:300 15px Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:22px 0 12px}.cap span{color:var(--ink)}
 .hgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(max-width:560px){.hgrid{grid-template-columns:1fr}}
