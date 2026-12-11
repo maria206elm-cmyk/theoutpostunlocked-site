@@ -409,7 +409,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <a href="#settings/profile/vals" data-v="vals" hidden>Validations <span class="ct" id="c-vals" hidden></span><span class="hl">Reviews from members you've met.</span></a>
     <hr>
     <a href="#events" data-v="events">Parties &amp; Events <span class="ct" id="c-events" hidden></span></a>
-    <a href="#partners" data-v="partners" id="navpartners" hidden>The Little Black Book</a>
+    <a href="#partners" data-v="partners" id="navpartners">Partners</a>
     <a href="#plans" data-v="plans">Let's Make Plans<span class="hl">Post a date for tomorrow or later.</span></a>
     <hr>
     <a href="#musthaves" data-v="musthaves">Mia's Must-Haves<span class="hl">Tried, tested and loved by Mia.</span></a>
@@ -527,7 +527,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
 
     <!-- Partners: clubs, resorts and hosts (hidden until there is one) -->
     <section class="view" id="v-partners">
-      <div id="ptall"><h1>The Little Black Book</h1>
+      <div id="ptall"><h1>Partners</h1>
       <p class="lead">Places that welcome our members.</p>
       <div class="pt-f" id="ptf" hidden><button type="button" class="fd-chip" data-on="" aria-pressed="true">All</button><button type="button" class="fd-chip" data-on="1" aria-pressed="false">Saved</button></div>
       <div id="ptlist"></div></div>
@@ -1846,7 +1846,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
   // ---------- Partners ----------
   let ptRows = null;
   async function loadPartners(fresh) {
-    if (!ptRows || fresh) { const { data, error } = await sb.rpc('partner_list'); if (error) console.error(error); ptRows = data || []; $('navpartners').hidden = !ptRows.length; }
+    if (!ptRows || fresh) { const { data, error } = await sb.rpc('partner_list'); if (error) console.error(error); ptRows = data || []; }
     return ptRows;
   }
   const ptUrls = async list => { const ps = list.flatMap(p => p.photos.map(h => h.path)), { data } = ps.length ? await sb.storage.from('partner-photos').createSignedUrls(ps, 3600) : { data: [] }; return Object.fromEntries((data || []).map(x => [x.path, x.signedUrl])); };
@@ -1882,7 +1882,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const top = ph.slice(0, 3), more = ph.slice(3), site = ptLink(p.website), join = ptLink(p.join_url);
     const arrow = (c, d, t) => `<button type="button" class="pt-ar ${c}" aria-label="${t}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${d}"/></svg></button>`;
     const rows = [['Type', p.kind], ['Welcome', p.welcome.join(', ')], ['Open', p.hours], ['Cover', p.cover], ['Dress', p.dress], ['Inside', p.inside.join(', ')], ['First time?', p.first_time], ['Where', p.address ? p.address + '\n' + p.city + ', ' + p.state : p.city + ', ' + p.state]].filter(x => x[1]);
-    el.innerHTML = `<a class="pt-back" href="#partners">The Little Black Book</a>
+    el.innerHTML = `<a class="pt-back" href="#partners">Partners</a>
       <div class="pt-h"><h1>${esc(p.name)}</h1>${p.founding ? '<span class="pt-b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="6" r="4"/><circle cx="12" cy="6" r="1.2"/><path d="M12 10V22M12 17h4v3M12 21h3"/></svg>Founding Partner</span>' : ''}</div>
       <p class="pt-about">${esc(p.about)}</p>
       ${top.length ? `<div class="pt-top${top.length < 3 ? ' one' : ''}">${(top.length < 3 ? top.slice(0, 1) : top).map(pic).join('')}</div>` : ''}
@@ -2085,7 +2085,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const hu = ((a.data || [])[0] || {}).signedUrl, pu = ((b.data || [])[0] || {}).signedUrl;
     $('lgrail').innerHTML =
       (h ? box('Hottest couple this week', `<div class="lr-im"${hu ? ` style="background-image:url('${esc(hu)}')"` : ''}></div><div class="lr-n">${esc(h.username)}</div><div class="lr-s">${plural(h.keys, 'key')}</div>`, '#m/' + h.user_id) : empty('Hottest couple this week', 'The couple whose photo gets the most keys this week shows here.'))
-      + (pt ? box('Business spotlight', `<div class="lr-im"${pu ? ` style="background-image:url('${esc(pu)}')"` : ''}></div><div class="lr-n">${esc(pt.name)}</div><div class="lr-s">${esc(pt.city)}, ${esc(pt.state)}</div>${pt.perk ? `<div class="lr-p">For our members: ${esc(pt.perk)}</div>` : ''}`, '#partners/' + pt.id) : empty('Business spotlight', 'A place from The Little Black Book shows here.'))
+      + (pt ? box('Business spotlight', `<div class="lr-im"${pu ? ` style="background-image:url('${esc(pu)}')"` : ''}></div><div class="lr-n">${esc(pt.name)}</div><div class="lr-s">${esc(pt.city)}, ${esc(pt.state)}</div>${pt.perk ? `<div class="lr-p">For our members: ${esc(pt.perk)}</div>` : ''}`, '#partners/' + pt.id) : empty('Business spotlight', 'A place from Partners shows here.'))
       + (af ? box('Affiliate of the week', `<div class="lr-n">${esc(af.name)}</div>${af.category ? `<div class="lr-s">${esc(af.category)}</div>` : ''}${af.blurb ? `<div class="lr-p">${esc(af.blurb.length > 140 ? af.blurb.slice(0, 137) + '…' : af.blurb)}</div>` : ''}`, '#musthaves') : empty('Affiliate of the week', "One of Mia's Must-Haves shows here."));
   }
   function openLounge() {
