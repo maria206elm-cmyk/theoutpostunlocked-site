@@ -538,7 +538,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     <!-- Partners: clubs, resorts and hosts (hidden until there is one) -->
     <section class="view" id="v-partners">
       <div id="ptall"><h1>Partners</h1>
-      <p class="lead">Places that welcome our members.</p>
+      <p class="lead">Businesses that welcome our members.</p>
       <div class="pt-f" id="ptf" hidden><button type="button" class="fd-chip" data-on="" aria-pressed="true">All</button><button type="button" class="fd-chip" data-on="1" aria-pressed="false">Saved</button></div>
       <div id="ptlist"></div></div>
       <div id="ptone" hidden></div>
@@ -1894,7 +1894,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
       // Same layout as Mia's Must-Haves: today's spotlight big at the top, the rest in a grid
       const day = Math.floor(Date.now() / 864e5), top = ptSaved ? l[0] : l.length ? list[day % list.length] : null, rest = l.filter(p => p !== top);
       const ph = p => p.photos[0] && urls[p.photos[0].path];
-      $('ptlist').innerHTML = !l.length ? none('New places are on their way.') : `<article class="mh-top"><a class="mh-ph" href="#partners/${top.id}" aria-label="${esc(top.name)}"${bg(ph(top))}></a>
+      $('ptlist').innerHTML = !l.length ? none('New partners are on their way.') : `<article class="mh-top"><a class="mh-ph" href="#partners/${top.id}" aria-label="${esc(top.name)}"${bg(ph(top))}></a>
         <div class="mh-tx"><div class="mh-hd"><span class="cat">${ptSaved ? 'Saved' : 'Spotlight'} · ${esc(top.kind)}</span>${top.founding ? '<span class="pt-b">Founding Partner</span>' : ''}</div><h3>${esc(top.name)}</h3>
         <p class="mh-s">${esc(top.city)}, ${esc(top.state)}</p><p>${esc(top.about)}</p>${top.perk ? `<div class="mh-take"><b>A treat for our members</b>${esc(top.perk)}</div>` : ''}<a class="btn" href="#partners/${top.id}">See ${esc(top.name)}</a></div></article>
         ${rest.length ? `<h2 class="mh-more"><span>More places</span></h2><div class="mh-grid">${rest.map(p => `<article class="mh-c">${ph(p) ? `<a class="mh-cph" href="#partners/${p.id}" aria-label="${esc(p.name)}"${bg(ph(p))}></a>` : ''}<div class="mh-hd"><span class="cat">${esc(p.kind)}</span>${p.founding ? '<span class="pt-b">Founding Partner</span>' : ''}</div><h3>${esc(p.name)}</h3><p class="mh-s">${esc(p.city)}, ${esc(p.state)}</p>${p.perk ? `<div class="mh-take"><b>A treat for our members</b>${esc(p.perk)}</div>` : ''}<a class="btn" href="#partners/${p.id}">See ${esc(p.name)}</a></article>`).join('')}</div>` : ''}`;
