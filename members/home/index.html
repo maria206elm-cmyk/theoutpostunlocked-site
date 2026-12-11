@@ -138,6 +138,7 @@ body.lounge .lg-bg{display:block}
 .lg-rail{display:none}
 body.lounge #v-lounge.on{display:flex;gap:28px;align-items:flex-start;justify-content:center}#v-lounge .fd{flex:1 1 600px;margin:0}
 body.lounge .lg-rail{display:flex;flex-direction:column;gap:16px;order:0;flex:0 0 270px;position:sticky;top:98px;margin-top:clamp(40px,9vh,90px)}
+.hf-sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.hf-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.hf-c{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--gold);color:var(--gold);font-size:14px}.hf-c button{background:none;border:0;color:var(--gold);font-size:18px;cursor:pointer;padding:0 2px}
 .hk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-around;gap:8px 18px;margin:0 0 16px;padding:16px 20px;border:1px solid var(--gold);box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px rgba(217,183,122,.4),0 6px 18px rgba(0,0,0,.45);background:rgba(28,9,24,.92);font:400 16px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase}.hk[hidden]{display:none}.hk a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}.hk a[hidden]{display:none}.hk a:hover{color:var(--gold)}.hk i{font-style:normal;color:var(--gold);font-size:20px}.hk b{font:400 28px 'Playfair Display',serif;color:var(--gold);margin:0 4px}.hk span{display:none}
 .gw{position:relative;height:420px;margin:14px 0 20px;border:1px solid #d9b77a;box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px rgba(217,183,122,.35);overflow:hidden;background:#05030a}.gw #gl{position:absolute;inset:0}.gcap{position:absolute;left:0;right:0;bottom:14px;text-align:center;pointer-events:none}.gk{font:300 12px Montserrat,sans-serif;letter-spacing:.28em;color:#d9b77a;text-transform:uppercase}.gt{font:400 20px 'Playfair Display',serif;color:#f4ece0;margin-top:4px}@media(max-width:600px){.gw{height:320px}}
 .lr-c{display:block;border:1px solid rgba(226,170,84,.55);border-radius:14px;padding:16px;background:linear-gradient(160deg,rgba(34,17,14,.82),rgba(14,9,12,.9));color:var(--ink);text-decoration:none;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
@@ -492,6 +493,10 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
         <input id="pwhere" maxlength="80" required placeholder="City or area, e.g. The Woodlands">
         <label for="pnote">Short note</label>
         <input id="pnote" maxlength="200" required placeholder="What's the plan? Drinks, dinner, more…">
+        <label for="phide">Hide from (optional)</label>
+        <input id="phide" maxlength="40" autocomplete="off" placeholder="Type a username">
+        <p class="note" style="margin:6px 0 0">The members you pick won't see this post, and they're never told.</p>
+        <div class="hf-sug" id="phidesug"></div><div class="hf-pick" id="phidepick"></div>
         <div style="margin-top:20px"><button class="btn" id="psend" type="submit">Post</button></div>
         <p class="note" id="pnote2"></p>
       </form>
@@ -1842,11 +1847,21 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     if (!hour && start <= new Date()) return say(n, 'Pick a date from tomorrow on.', true);
     if (hour && start.toDateString() !== new Date().toDateString()) return say(n, "The Eleventh Hour is for today only. Use Let's Make Plans for later.", true);
     $('psend').disabled = true;
-    const { error } = await sb.from('date_posts').insert({ user_id: me.id, kind: postKind, starts_at: start.toISOString(), ends_at: end.toISOString(), note: $('pnote').value.trim(), place: $('pwhere').value.trim() });
+    const { error } = await sb.rpc('date_post_create', { p_kind: postKind, p_starts: start.toISOString(), p_ends: end.toISOString(), p_note: $('pnote').value.trim(), p_place: $('pwhere').value.trim(), p_hide: [...hideFrom.keys()] });
     $('psend').disabled = false;
     if (error) { say(n, isContact(error) ? PRIV : 'Could not post. Please try again.', true); console.error(error); return; }
-    $('pnote').value = ''; $('pwhere').value = ''; say(n, 'Posted.'); openPosts(postKind);
+    $('pnote').value = ''; $('pwhere').value = ''; hideFrom.clear(); drawHide(); say(n, 'Posted.'); openPosts(postKind);
   });
+  // Hide from: pick members by username; they never see this post
+  const hideFrom = new Map(); let hideT;
+  const drawHide = () => { $('phidepick').innerHTML = [...hideFrom].map(([id, u]) => `<span class="hf-c">${esc(u)} <button type="button" data-unhide="${id}" aria-label="Stop hiding from ${esc(u)}">&times;</button></span>`).join(''); };
+  $('phide').addEventListener('input', () => { clearTimeout(hideT); hideT = setTimeout(async () => {
+    const q = $('phide').value.trim(); if (q.length < 2) { $('phidesug').innerHTML = ''; return; }
+    const { data } = await sb.from('profiles').select('id,username').ilike('username', q.replace(/[%_]/g, '') + '%').neq('id', me.id).limit(6);
+    $('phidesug').innerHTML = (data || []).filter(x => !hideFrom.has(x.id)).map(x => `<button type="button" class="btn-out" data-hide="${x.id}" data-u="${esc(x.username)}">${esc(x.username)}</button>`).join('');
+  }, 250); });
+  $('phidesug').addEventListener('click', e => { const b = e.target.closest('[data-hide]'); if (!b) return; hideFrom.set(b.dataset.hide, b.dataset.u); $('phide').value = ''; $('phidesug').innerHTML = ''; drawHide(); });
+  $('phidepick').addEventListener('click', e => { const b = e.target.closest('[data-unhide]'); if (!b) return; hideFrom.delete(b.dataset.unhide); drawHide(); });
   async function homeHour() {
     const list = await livePosts('hour'), cv = await cards(list.map(p => p.user_id));
     $('hhour').innerHTML = list.filter(p => cv[p.user_id] || p.user_id === me.id).map(p => {
