@@ -62,6 +62,8 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
 #s-in .btn:hover,#s-in .out:hover,#s-in .out.on,#s-pw .btn:hover,#s-in .pick:hover{background:var(--gold);color:var(--bg)}#s-in .pick{margin-top:16px}
 #s-in input[type=file]:not(.vh){border:0;padding:0;background:none;color:var(--muted);font-size:15px}#s-in input[type=file]::file-selector-button{margin-right:14px;padding:14px 22px;background:transparent;color:var(--gold);border:1px solid var(--gold);font:300 13px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
 .vh{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}#pfile:disabled+.pick{opacity:.5;cursor:default}#pfile:focus-visible+.pick{outline:2px solid var(--gold);outline-offset:2px}
+#s-in{position:relative}.soff{position:absolute;top:-34px;right:0;background:none;border:0;color:var(--gold);font:300 12px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:8px 0}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(20,6,17,.94);overflow:auto;padding:30px 16px}.ov .in{max-width:760px;margin:0 auto}.ov .ovh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:var(--gold);font:300 12px Montserrat,sans-serif;letter-spacing:.24em}.ov .ovh button{background:none;color:var(--gold);border:1px solid var(--gold);font:inherit;letter-spacing:inherit;padding:8px 14px;cursor:pointer}
 .link{background:none;border:0;color:var(--gold);font:inherit;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:10px 0}footer{margin-top:60px;border-top:1px solid var(--gs);padding-top:18px;text-align:center;font-size:15px}footer a{margin:0 10px}
 </style>
 </head>
@@ -124,9 +126,10 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
 <section id="s-pw" hidden><h1>New password</h1><form class="box card" id="f-pw" novalidate><label for="npw">Choose a new password</label><input id="npw" type="password" autocomplete="new-password" minlength="10"><div class="row"><button class="btn" type="submit">Save</button></div><p class="note" id="pwn" role="status"></p></form></section>
 
 <section id="s-in" hidden>
+  <button type="button" class="soff" id="signout">Sign out</button>
   <h1 id="hname">Welcome</h1>
   <p class="lead" id="hstat"></p>
-  <div class="tabs" id="tabs"><button type="button" class="out on" data-t="events">My events</button><button type="button" class="out" data-t="page">My page</button><button type="button" class="out" data-t="ins">Insights</button><button type="button" class="out" data-t="acct">Account</button></div>
+  <div class="tabs" id="tabs"><button type="button" class="out on" data-t="events">My events</button><button type="button" class="out" data-t="page">My listing</button><button type="button" class="out" data-t="ins">Insights</button></div>
 
   <div id="t-events" hidden>
     <h2>Upcoming</h2><div id="evs"></div>
@@ -148,6 +151,7 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
   </div>
 
   <div id="t-page" hidden>
+    <button type="button" class="out" id="seemine" style="display:flex;width:100%;margin-top:24px" hidden>See my listing</button>
     <p class="lead" id="pstats" style="margin-top:24px" hidden></p>
     <form id="f-page" class="box" style="margin-top:34px" novalidate>
       <h3>What members see</h3>
@@ -187,7 +191,7 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
     <p class="sm center" style="margin-top:20px">Counts only. We never tell you which member did what.</p>
   </div>
 
-  <div id="t-acct" hidden><div class="box" style="margin-top:34px"><p id="acctem" style="margin-top:0"></p><div class="row"><button type="button" class="out" id="signout">Sign out</button><button type="button" class="out" id="delacct">Delete my account</button></div><p class="note" id="acctn" role="status"></p><p class="sm">Need help? <a href="mailto:support@theoutpostunlocked.com">support@theoutpostunlocked.com</a></p></div></div>
+  <div id="t-acct" hidden><div class="box" id="acctbox" style="margin-top:34px"><p id="acctem" style="margin-top:0"></p><div class="row"><button type="button" class="out" id="delacct">Delete my account</button></div><p class="note" id="acctn" role="status"></p><p class="sm">Need help? <a href="mailto:support@theoutpostunlocked.com">support@theoutpostunlocked.com</a></p></div></div>
 </section>
 <p class="center" id="loading">One moment…</p>
 <footer><a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a> <a href="/safety/">Safety</a></footer>
@@ -269,7 +273,7 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
   function tab(t) {
     document.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t));
     const ok = p && p.status === 'approved', off = p && ['suspended', 'declined'].includes(p.status);
-    $('t-events').hidden = !ok || t !== 'events'; $('t-page').hidden = off || (ok && t !== 'page'); $('t-acct').hidden = ok && t !== 'acct'; $('t-ins').hidden = !ok || t !== 'ins';
+    $('t-events').hidden = !ok || t !== 'events'; $('t-page').hidden = off || (ok && t !== 'page'); $('t-acct').hidden = !off; ($('t-acct').hidden ? $('t-page') : $('t-acct')).append($('acctbox')); $('seemine').hidden = !p; $('t-ins').hidden = !ok || t !== 'ins';
     if (ok && t === 'events') loadEvs(); if (ok && t === 'ins') loadIns();
   }
   $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) tab(b.dataset.t); });
@@ -352,11 +356,33 @@ input::placeholder,textarea::placeholder{color:#b79fae;opacity:1}:focus-visible{
     const ch = d.before ? Math.round((n(c.view) - n(d.before)) / n(d.before) * 100) : null;
     const box = (num, label, note) => `<div><b>${num}</b><span>${label}</span>${note ? `<small>${note}</small>` : ''}</div>`;
     $('insg').innerHTML = box(n(c.view), 'Looked at your page', ch === null ? '' : (ch >= 0 ? '+' : '') + ch + '% vs the ' + days + ' days before') + box(n(c.site), 'Clicked your website') + (p && p.join_url ? box(n(c.join), 'Clicked your membership page') : '')
-      + (p && p.perk ? box(n(c.treat), 'Claimed your treat', 'Codes shown at your door') : '') + box(n(d.likes), 'Friends of your place', 'Members who liked you') + box(n(d.saves), 'Saved your place')
+      + (p && p.perk ? box(n(c.treat), 'Claimed your treat', 'Codes shown at your door') : '') + box(n(d.likes), 'Friends of your business', 'Members who liked you') + box(n(d.saves), 'Saved your business')
       + box(go, 'Going or interested', 'Across your upcoming events') + box(n(d.reviews), 'Reviews', 'From verified members');
     $('inskw').innerHTML = (d.latest || []).length ? '<h2>Reviews, newest first</h2>' + d.latest.map(r => `<p style="margin:0 0 12px">&ldquo;${esc(r.body)}&rdquo;</p>`).join('') : '';
   }
   $('per').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; days = +b.dataset.d; $('per').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); loadIns(); });
+
+  // ---------- See my listing: their page as members see it (view only) ----------
+  $('seemine').addEventListener('click', async () => {
+    if (!p) return; const ph = (p.photos || []).filter(h => h.review !== 'flagged');
+    const need = ph.map(h => h.path).filter(x => !phUrls[x]); if (need.length) { const { data } = await sb.storage.from('partner-photos').createSignedUrls(need, 3600); (data || []).forEach(x => { if (x.signedUrl) phUrls[x.path] = x.signedUrl; }); }
+    const { data: d } = await sb.rpc('partner_insights', { p_days: 365 });
+    const pic = h => `<div class="ph" style="background-image:url('${esc(phUrls[h.path] || '')}')"></div>`, top = ph.slice(0, 3), more = ph.slice(3);
+    const rows = [['Type', p.kind], ['Open', p.hours], ['Dress', p.dress], ['Inside', (p.inside || []).map(x => x === 'Food' ? 'Dining' : x).join(', ')], ['First time?', p.first_time], ['Where', (p.show_address && p.address ? p.address + '\n' : '') + p.city + ', ' + p.state]].filter(x => x[1]);
+    const rv = (d && d.latest) || [];
+    const o = document.createElement('div'); o.className = 'ov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Your listing, as members see it');
+    o.innerHTML = `<div class="in"><div class="ovh"><span>YOUR LISTING, AS MEMBERS SEE IT</span><button type="button">CLOSE</button></div>
+      <div class="ex" style="margin:0"><div class="h"><h3>${esc(p.name)}</h3>${p.free_until ? '<span class="pill">Founding Partner</span>' : ''}</div><p class="a">${esc(p.about)}</p>
+      ${top.length ? `<div class="top"${top.length < 3 ? ' style="grid-template-columns:1fr;grid-template-rows:300px"' : ''}>${(top.length < 3 ? top.slice(0, 1) : top).map(pic).join('')}</div>` : ''}
+      ${more.length ? `<div class="car"><div class="roll">${more.map(pic).join('')}</div></div>` : ''}
+      ${p.perk ? `<div class="perk"><b>A treat for our members</b><span>${esc(p.perk)}</span></div>` : ''}
+      <dl>${rows.map(r => `<div><dt>${r[0]}</dt><dd style="white-space:pre-line">${esc(r[1])}</dd></div>`).join('')}</dl>
+      <div class="acts"><span>Visit their site</span><span>Like</span>${p.perk ? '<span>Claim your treat</span>' : ''}${p.join_url ? `<span class="go">Become a member at ${esc(p.name)}</span>` : ''}</div>
+      <div class="kw"><b>Reviews</b> <small>&middot; ${rv.length}</small>${rv.length ? rv.slice(0, 5).map(r => `<div><p>${esc(r.body)}</p></div>`).join('') : '<div><p style="color:var(--muted)">No reviews yet.</p></div>'}</div></div></div>`;
+    const close = () => { o.remove(); $('seemine').focus(); };
+    o.querySelector('.ovh button').onclick = close; o.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    document.body.append(o); o.querySelector('.ovh button').focus();
+  });
 
   // ---------- photos ----------
   let phUrls = {};
