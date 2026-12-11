@@ -237,6 +237,7 @@ a.lr-c:hover{border-color:var(--gold)}.lr-k{font:400 12px Montserrat,sans-serif;
 .qrcard{background:#140611;border:1px solid var(--gold);padding:18px 18px 14px;text-align:center;max-width:260px}
 .qrcard canvas{width:100%;height:auto;display:block}
 .qrline{font:400 15px 'Playfair Display',serif;color:var(--gold);margin:12px 0 0}
+.terms{padding-left:18px;margin:8px 0 18px}.terms li{margin:3px 0}
 .months{font:400 40px 'Playfair Display',serif;color:var(--gold);margin:6px 0 2px}.months .of{font-size:18px;color:var(--muted)}
 .dtag.ref{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 11px 3px 9px;border-color:var(--gold)}
 .dtag.ref::before{content:'';width:12px;height:12px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b77a' stroke-width='2'%3E%3Ccircle cx='8' cy='12' r='4'/%3E%3Cpath d='M12 12h9M18 12v3M21 12v2'/%3E%3C/svg%3E")}
@@ -695,7 +696,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
           <!-- INVITE FRIENDS -->
           <div class="sp" id="sp-invite">
             <h1>Invite friends</h1>
-            <p class="lead">Know a couple or a woman who belongs here? Anyone who joins with your link or QR code is connected to you, and you count as their first vouch.</p>
+            <p class="lead">Give a key. Get a month free.</p>
             <div class="invgrid">
               <div class="qrcard" id="qrcard"><canvas id="qrcanvas" width="560" height="560" aria-label="Your personal QR code"></canvas><p class="qrline">Join us. Use my key to get in.</p></div>
               <div>
@@ -709,7 +710,7 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
             </div>
             <h2>Free months earned</h2>
             <p class="months"><span id="invearned">0</span> <span class="of">of 12</span></p>
-            <p class="note">You earn one free month for each friend you refer, once their first payment clears. Up to 12 free months.</p>
+            <ul class="note terms"><li>You earn one free month for each friend who joins with your link or QR code.</li><li>Up to 12 free months.</li><li>Free months go toward your membership and have no cash value.</li><li>You can't refer yourself or a second account.</li><li>We may change or end the program at any time. Free months you've already earned stay yours.</li></ul>
             <div id="invlist"></div>
           </div>
 
@@ -2756,8 +2757,8 @@ table.nt .toggle{border:0;padding:6px 0;justify-content:center}
     const { data, error } = await sb.rpc('my_referrals');
     if (error) { console.error(error); $('invlist').innerHTML = ''; return; }
     const rows = data || [];
-    $('invearned').textContent = Math.min(12, rows.filter(r => r.paid).length);
-    const st = r => r.paid ? 'First payment cleared · free month earned' : r.status === 'approved' ? 'Joined · free month when their first payment clears' : r.status === 'declined' ? 'Not approved' : 'Applied · waiting for approval';
+    $('invearned').textContent = Math.min(12, rows.filter(r => r.status === 'approved').length);
+    const st = r => r.status === 'approved' ? 'Joined · free month earned' : r.status === 'declined' ? 'Not approved' : 'Applied · waiting for approval';
     $('invlist').innerHTML = rows.length ? rows.map(r => `<div class="item"><div class="txt"><div class="u">${esc(r.username)}</div><div class="s">${st(r)} · ${fdate(r.applied_at)}</div></div></div>`).join('')
       : none('No referrals yet. Share your link or QR code to get started.');
   }
